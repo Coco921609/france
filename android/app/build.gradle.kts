@@ -32,8 +32,8 @@ android {
         applicationId = "com.france_secrete.france_secrete"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
-        versionCode = 54
-        versionName = "15.0.0"
+        versionCode = 55
+        versionName = "16.0.0"
     }
 
     signingConfigs {
