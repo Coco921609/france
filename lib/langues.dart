@@ -103,6 +103,35 @@ class _LanguesPageState extends State<LanguesPage>
     );
   }
 
+  // ---- Textes propres au nouveau design ----
+  static const Map<String, String> _greetings = {
+    'fr': 'Bonjour',
+    'en': 'Hello',
+    'ar': 'مرحبًا',
+  };
+  static const Map<String, String> _subtitles = {
+    'fr': 'Choisissez la langue dans laquelle vous êtes le plus à l’aise.',
+    'en': 'Choose the language you feel most comfortable with.',
+    'ar': 'اختر اللغة التي تشعر معها بالراحة.',
+  };
+  static const Map<String, String> _nativeNames = {
+    'fr': 'Français',
+    'en': 'English',
+    'ar': 'العربية',
+  };
+  static const Map<String, String> _monograms = {
+    'fr': 'FR',
+    'en': 'EN',
+    'ar': 'ع',
+  };
+
+  static Widget _topStartLayout(Widget? current, List<Widget> previous) {
+    return Stack(
+      alignment: AlignmentDirectional.topStart,
+      children: [...previous, if (current != null) current],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final currentLanguagesList =
@@ -113,174 +142,70 @@ class _LanguesPageState extends State<LanguesPage>
     );
     final String currentQuestion = selectedLangItem['question'] ?? '';
     final Color accent = selectedLangItem['color'] ?? BubbleTheme.coral;
-
     final uiText = localizedUi[_selectedCode] ?? localizedUi['fr'] ?? {};
-    final String welcomeMessage = uiText['welcome'] ?? 'Bienvenue !';
-    final String validateText = uiText['validate'] ?? 'Valider';
-
+    final String welcomeMessage = uiText['welcome'] ?? 'Welcome!';
+    final String validateText = uiText['validate'] ?? 'Continue';
     final bool isRtl = _selectedCode == 'ar';
 
-    final Widget page = Directionality(
+    final page = Directionality(
       textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
-        backgroundColor: BubbleTheme.background,
+        backgroundColor: _kBg,
         body: Stack(
           children: [
+            _buildBackground(accent),
             SafeArea(
-              child: Stack(
+              child: Column(
                 children: [
-                  Column(
-                    children: [
-                      const SizedBox(height: 20),
-                      _stagger(
-                        0.0,
-                        0.5,
-                        _OrbitBadge(
-                          animation: _ambientController,
-                          color: accent,
-                        ),
-                      ),
-                      const SizedBox(height: 18),
-                      _stagger(
-                        0.08,
-                        0.6,
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 28.0),
-                          child: Column(
-                            children: [
-                              SizedBox(
-                                height: 92,
-                                child: Center(
-                                  child: AnimatedSwitcher(
-                                    duration: const Duration(milliseconds: 500),
-                                    transitionBuilder: (child, anim) {
-                                      return FadeTransition(
-                                        opacity: anim,
-                                        child: SlideTransition(
-                                          position: Tween<Offset>(
-                                            begin: const Offset(0, 0.3),
-                                            end: Offset.zero,
-                                          ).animate(anim),
-                                          child: child,
-                                        ),
-                                      );
-                                    },
-                                    child: ShaderMask(
-                                      key: ValueKey<String>('q$_selectedCode'),
-                                      blendMode: BlendMode.srcIn,
-                                      shaderCallback: (rect) =>
-                                          LinearGradient(
-                                            colors: [
-                                              Colors.white,
-                                              Colors.white.withOpacity(0.85),
-                                              accent.withOpacity(0.9),
-                                            ],
-                                            stops: const [0.0, 0.55, 1.0],
-                                          ).createShader(rect),
-                                      child: Text(
-                                        currentQuestion,
-                                        textAlign: TextAlign.center,
-                                        style: TextStyle(
-                                          fontSize: 25,
-                                          fontWeight: FontWeight.w800,
-                                          height: 1.25,
-                                          letterSpacing: 0.2,
-                                          shadows: [
-                                            Shadow(
-                                              color: accent.withOpacity(0.45),
-                                              blurRadius: 26,
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 10),
-                              AnimatedContainer(
-                                duration: const Duration(milliseconds: 500),
-                                width: 64,
-                                height: 4,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(4),
-                                  gradient: LinearGradient(
-                                    colors: [
-                                      accent,
-                                      BubbleTheme.primaryGradientEnd,
-                                    ],
-                                  ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: accent.withOpacity(0.6),
-                                      blurRadius: 12,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
+                  Expanded(
+                    child: SingleChildScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      padding: const EdgeInsets.fromLTRB(24, 20, 24, 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _stagger(0.0, 0.45, _buildTopBar(accent)),
+                          const SizedBox(height: 40),
+                          _stagger(
+                            0.05,
+                            0.55,
+                            _buildHero(accent, currentQuestion, isRtl),
                           ),
-                        ),
-                      ),
-                      const SizedBox(height: 14),
-                      Expanded(
-                        child: Center(
-                          child: SingleChildScrollView(
-                            physics: const BouncingScrollPhysics(),
-                            padding:
-                            const EdgeInsets.symmetric(horizontal: 22.0),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                for (int i = 0;
-                                i < currentLanguagesList.length;
-                                i++)
-                                  _buildCard(currentLanguagesList[i], i),
-                              ],
+                          const SizedBox(height: 14),
+                          _stagger(
+                            0.10,
+                            0.62,
+                            AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 300),
+                              layoutBuilder: _topStartLayout,
+                              child: Text(
+                                _subtitles[_selectedCode] ?? '',
+                                key: ValueKey('sub_$_selectedCode'),
+                                style: const TextStyle(
+                                  color: _kMuted,
+                                  fontSize: 14,
+                                  height: 1.5,
+                                ),
+                              ),
                             ),
                           ),
-                        ),
+                          const SizedBox(height: 32),
+                          for (int i = 0; i < currentLanguagesList.length; i++)
+                            _buildCard(currentLanguagesList[i], i),
+                          const SizedBox(height: 8),
+                        ],
                       ),
-                      const SizedBox(height: 120),
-                    ],
+                    ),
                   ),
-
-                  // ---- Barre de validation (verre dépoli) ----
-                  Positioned(
-                    bottom: 22,
-                    left: 18,
-                    right: 18,
-                    child: AnimatedBuilder(
-                      animation: Listenable.merge([
-                        _entranceController,
-                        _pulseController,
-                        _ambientController,
-                      ]),
-                      builder: (context, _) {
-                        final double p = Curves.easeOutCubic.transform(
-                          ((_entranceController.value - 0.35) / 0.65)
-                              .clamp(0.0, 1.0),
-                        );
-                        final double pulse =
-                        Curves.easeInOut.transform(_pulseController.value);
-                        final double shimmer =
-                            (_ambientController.value * 5) % 1.0;
-                        return Opacity(
-                          opacity: p,
-                          child: Transform.translate(
-                            offset: Offset(0, (1 - p) * 90),
-                            child: _buildBottomBar(
-                              accent: accent,
-                              welcomeMessage: welcomeMessage,
-                              validateText: validateText,
-                              languageName: selectedLangItem['name'] ?? '',
-                              isRtl: isRtl,
-                              pulse: pulse,
-                              shimmer: shimmer,
-                            ),
-                          ),
-                        );
-                      },
+                  _stagger(
+                    0.28,
+                    0.78,
+                    _buildBottomPanel(
+                      accent,
+                      welcomeMessage,
+                      selectedLangItem['name'] ?? '',
+                      validateText,
+                      isRtl,
                     ),
                   ),
                 ],
@@ -291,22 +216,336 @@ class _LanguesPageState extends State<LanguesPage>
       ),
     );
 
-    return Stack(
-      fit: StackFit.expand,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light
+          .copyWith(statusBarColor: Colors.transparent),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          page,
+          if (_introVisible)
+            Positioned.fill(
+              child: IgnorePointer(
+                ignoring: _introFading,
+                child: AnimatedOpacity(
+                  opacity: _introFading ? 0.0 : 1.0,
+                  duration: const Duration(milliseconds: 800),
+                  child: ParisIntro(animation: _introController),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  // Fond clair dégradé + halos de couleur qui flottent lentement
+  Widget _buildBackground(Color accent) {
+    return Positioned.fill(
+      child: TweenAnimationBuilder<Color?>(
+        tween: ColorTween(end: accent),
+        duration: const Duration(milliseconds: 700),
+        builder: (context, animated, _) {
+          final Color a = animated ?? accent;
+          return AnimatedBuilder(
+            animation: _ambientController,
+            builder: (context, _) {
+              final double t = _ambientController.value * 2 * pi;
+              return Stack(
+                children: [
+                  const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0xFF0B0A1A), Color(0xFF15102E)],
+                      ),
+                    ),
+                    child: SizedBox.expand(),
+                  ),
+                  Positioned(
+                    top: -130 + 22 * sin(t),
+                    right: -100 + 26 * cos(t),
+                    child: _blob(a, 380, 0.32),
+                  ),
+                  Positioned(
+                    top: 330 + 30 * cos(t),
+                    left: -170 + 22 * sin(t),
+                    child: _blob(const Color(0xFF8A65F5), 340, 0.20),
+                  ),
+                  Positioned(
+                    bottom: -150 + 24 * sin(t + 1.5),
+                    right: -90 + 20 * cos(t + 1.5),
+                    child: _blob(a, 340, 0.16),
+                  ),
+                ],
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _blob(Color color, double size, double opacity) {
+    return IgnorePointer(
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [color.withOpacity(opacity), color.withOpacity(0.0)],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTopBar(Color accent) {
+    return Row(
       children: [
-        page,
-        if (_introVisible)
-          Positioned.fill(
-            child: IgnorePointer(
-              ignoring: _introFading,
-              child: AnimatedOpacity(
-                opacity: _introFading ? 0.0 : 1.0,
-                duration: const Duration(milliseconds: 800),
-                child: ParisIntro(animation: _introController),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.06),
+            borderRadius: BorderRadius.circular(30),
+            border: Border.all(color: Colors.white.withOpacity(0.10)),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.language_rounded, size: 18, color: accent),
+              const SizedBox(width: 8),
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 250),
+                child: Text(
+                  _selectedCode.toUpperCase(),
+                  key: ValueKey('top_$_selectedCode'),
+                  style: const TextStyle(
+                    color: _kInk,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.6,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // Grand salut dégradé + question
+  Widget _buildHero(Color accent, String question, bool isRtl) {
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 400),
+      layoutBuilder: _topStartLayout,
+      transitionBuilder: (child, animation) => FadeTransition(
+        opacity: animation,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0, 0.12),
+            end: Offset.zero,
+          ).animate(animation),
+          child: child,
+        ),
+      ),
+      child: Column(
+        key: ValueKey('hero_$_selectedCode'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ShaderMask(
+            shaderCallback: (rect) => LinearGradient(
+              colors: [
+                Color.lerp(accent, Colors.white, 0.18)!,
+                Color.lerp(accent, const Color(0xFF9D7CFF), 0.65)!,
+              ],
+            ).createShader(rect),
+            child: Text(
+              _greetings[_selectedCode] ?? '',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 54,
+                height: 1.1,
+                fontWeight: FontWeight.w800,
+                // un espacement négatif casse la liaison des lettres en arabe
+                letterSpacing: isRtl ? 0 : -1.8,
               ),
             ),
           ),
-      ],
+          const SizedBox(height: 10),
+          Text(
+            question,
+            style: TextStyle(
+              color: _kInk,
+              fontSize: 21,
+              height: 1.3,
+              fontWeight: FontWeight.w600,
+              letterSpacing: isRtl ? 0 : -0.3,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Panneau flottant en verre dépoli avec le bouton de validation
+  Widget _buildBottomPanel(
+      Color accent,
+      String welcome,
+      String languageName,
+      String validate,
+      bool isRtl,
+      ) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(34),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.45),
+              blurRadius: 30,
+              offset: const Offset(0, 12),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(34),
+          child: BackdropFilter(
+            filter: ui.ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+            child: Container(
+              padding: const EdgeInsetsDirectional.fromSTEB(24, 14, 14, 14),
+              decoration: BoxDecoration(
+                color: _kSurface.withOpacity(0.82),
+                borderRadius: BorderRadius.circular(34),
+                border: Border.all(color: Colors.white.withOpacity(0.09)),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 250),
+                          layoutBuilder: _topStartLayout,
+                          child: Text(
+                            welcome,
+                            key: ValueKey('welcome_$_selectedCode'),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: _kInk,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Row(
+                          children: [
+                            AnimatedContainer(
+                              duration: const Duration(milliseconds: 300),
+                              width: 8,
+                              height: 8,
+                              decoration: BoxDecoration(
+                                color: accent,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            const SizedBox(width: 7),
+                            Flexible(
+                              child: AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 250),
+                                layoutBuilder: _topStartLayout,
+                                child: Text(
+                                  languageName,
+                                  key: ValueKey('lang_$_selectedCode'),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: Color.lerp(accent, Colors.white, 0.2),
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  AnimatedBuilder(
+                    animation: _pulseController,
+                    builder: (context, _) {
+                      final double glow =
+                      Curves.easeInOut.transform(_pulseController.value);
+                      return Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          onTap: _confirmSelection,
+                          borderRadius: BorderRadius.circular(28),
+                          child: Ink(
+                            height: 56,
+                            padding: const EdgeInsets.symmetric(horizontal: 26),
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: [
+                                  accent,
+                                  Color.lerp(
+                                    accent,
+                                    const Color(0xFF8A65F5),
+                                    0.5,
+                                  )!,
+                                ],
+                              ),
+                              borderRadius: BorderRadius.circular(28),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: accent.withOpacity(0.26 + 0.14 * glow),
+                                  blurRadius: 16 + 10 * glow,
+                                  offset: const Offset(0, 8),
+                                ),
+                              ],
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  validate,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Icon(
+                                  isRtl
+                                      ? Icons.arrow_back_rounded
+                                      : Icons.arrow_forward_rounded,
+                                  color: Colors.white,
+                                  size: 20,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 
@@ -314,18 +553,20 @@ class _LanguesPageState extends State<LanguesPage>
     final String code = item['code'] ?? 'fr';
     final String name = item['name'] ?? '';
     final Color color = item['color'] ?? BubbleTheme.coral;
-    final IconData icon = item['icon'] ?? Icons.language;
     final bool isSelected = (code == _selectedCode);
+
+    final String native = _nativeNames[code] ?? name;
 
     return _LanguageCard(
       code: code,
       name: name,
+      // nom dans sa propre écriture ; si identique, on affiche le code
+      subtitle: native == name ? code.toUpperCase() : native,
+      monogram: _monograms[code] ?? code.toUpperCase(),
       color: color,
-      icon: icon,
       isSelected: isSelected,
       index: index,
       entrance: _entranceController,
-      ambient: _ambientController,
       onTap: () {
         if (code != _selectedCode) {
           HapticFeedback.selectionClick();
@@ -336,391 +577,195 @@ class _LanguesPageState extends State<LanguesPage>
       },
     );
   }
-
-  Widget _buildBottomBar({
-    required Color accent,
-    required String welcomeMessage,
-    required String validateText,
-    required String languageName,
-    required bool isRtl,
-    required double pulse,
-    required double shimmer,
-  }) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(32),
-        boxShadow: [
-          BoxShadow(
-            color: accent.withOpacity(0.20 + 0.18 * pulse),
-            blurRadius: 40,
-            spreadRadius: -2,
-            offset: const Offset(0, 14),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(32),
-        child: BackdropFilter(
-          filter: ui.ImageFilter.blur(sigmaX: 22, sigmaY: 22),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  const Color(0xFF1B1836).withOpacity(0.86),
-                  const Color(0xFF110E24).withOpacity(0.82),
-                ],
-              ),
-              borderRadius: BorderRadius.circular(32),
-              border: Border.all(
-                color: accent.withOpacity(0.38 + 0.3 * pulse),
-                width: 1.4,
-              ),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 350),
-                        child: Text(
-                          welcomeMessage,
-                          key: ValueKey<String>('w$_selectedCode'),
-                          style: const TextStyle(
-                            color: BubbleTheme.textLight,
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 3),
-                      AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 350),
-                        child: Text(
-                          languageName,
-                          key: ValueKey<String>('n$_selectedCode'),
-                          style: TextStyle(
-                            color: accent,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: 0.3,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(26),
-                    boxShadow: [
-                      BoxShadow(
-                        color: BubbleTheme.primaryGradientEnd
-                            .withOpacity(0.30 + 0.30 * pulse),
-                        blurRadius: 18 + 10 * pulse,
-                        offset: const Offset(0, 6),
-                      ),
-                    ],
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(26),
-                    child: Material(
-                      color: Colors.transparent,
-                      child: Ink(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              BubbleTheme.primaryGradientStart,
-                              accent,
-                            ],
-                          ),
-                        ),
-                        child: InkWell(
-                          onTap: _confirmSelection,
-                          child: Stack(
-                            children: [
-                              Positioned.fill(
-                                child: IgnorePointer(
-                                  child: DecoratedBox(
-                                    decoration: BoxDecoration(
-                                      gradient: LinearGradient(
-                                        begin: Alignment(
-                                            -2.0 + 4.0 * shimmer, -0.5),
-                                        end: Alignment(
-                                            -1.0 + 4.0 * shimmer, 0.5),
-                                        colors: [
-                                          Colors.white.withOpacity(0.0),
-                                          Colors.white.withOpacity(0.35),
-                                          Colors.white.withOpacity(0.0),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 22, vertical: 15),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      validateText,
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w800,
-                                        letterSpacing: 0.3,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Transform.translate(
-                                      offset: Offset(
-                                          (isRtl ? -1 : 1) * 4 * pulse, 0),
-                                      child: Icon(
-                                        isRtl
-                                            ? Icons.arrow_back_rounded
-                                            : Icons.arrow_forward_rounded,
-                                        color: Colors.white,
-                                        size: 18,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 // ===========================================================================
 //  PAGE LANGUES : composants du nouveau design
 // ===========================================================================
 
+// Palette du mode sombre
+const Color _kInk = Color(0xFFF4F2FF); // texte principal (clair)
+const Color _kMuted = Color(0xFF9B97B8); // texte secondaire
+const Color _kBg = Color(0xFF0B0A1A); // fond de page
+const Color _kSurface = Color(0xFF171431); // surface des cartes / panneau
+
 class _LanguageCard extends StatelessWidget {
   final String code;
   final String name;
+  final String subtitle;
+  final String monogram;
   final Color color;
-  final IconData icon;
   final bool isSelected;
   final int index;
   final Animation<double> entrance;
-  final Animation<double> ambient;
   final VoidCallback onTap;
 
   const _LanguageCard({
     required this.code,
     required this.name,
+    required this.subtitle,
+    required this.monogram,
     required this.color,
-    required this.icon,
     required this.isSelected,
     required this.index,
     required this.entrance,
-    required this.ambient,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: Listenable.merge([entrance, ambient]),
-      builder: (context, _) {
-        final double start = (0.13 * index).clamp(0.0, 0.6);
-        final double p = Curves.easeOutCubic.transform(
-          ((entrance.value - start) / 0.5).clamp(0.0, 1.0),
-        );
-        final double angle = ambient.value * 2 * pi;
-        final double shimmer = (ambient.value * 4 + index * 0.2) % 1.0;
+    final bool subtitleIsCode = subtitle == code.toUpperCase();
 
+    return AnimatedBuilder(
+      animation: entrance,
+      builder: (context, _) {
+        final start = (0.12 * index).clamp(0.0, 0.6);
+        final p = Curves.easeOutCubic.transform(
+          ((entrance.value - start) / 0.48).clamp(0.0, 1.0),
+        );
         return Opacity(
           opacity: p,
           child: Transform.translate(
-            offset: Offset(0, (1 - p) * 44),
-            child: AnimatedScale(
-              scale: isSelected ? 1.02 : 1.0,
-              duration: const Duration(milliseconds: 350),
-              curve: Curves.easeOutBack,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 9.0),
+            offset: Offset(0, (1 - p) * 22),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 14),
+              child: AnimatedScale(
+                scale: isSelected ? 1.0 : 0.975,
+                duration: const Duration(milliseconds: 280),
+                curve: Curves.easeOutCubic,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: onTap,
                   child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 400),
+                    duration: const Duration(milliseconds: 280),
                     curve: Curves.easeOutCubic,
-                    height: 92,
+                    padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
+                      color: isSelected
+                          ? Color.alphaBlend(color.withOpacity(0.16), _kSurface)
+                          : Colors.white.withOpacity(0.05),
                       borderRadius: BorderRadius.circular(30),
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: isSelected
-                            ? [
-                          color.withOpacity(0.38),
-                          color.withOpacity(0.12),
-                          const Color(0xFF17132B).withOpacity(0.85),
-                        ]
-                            : [
-                          const Color(0xFF1E1A38).withOpacity(0.72),
-                          const Color(0xFF131027).withOpacity(0.55),
-                        ],
-                      ),
                       border: Border.all(
                         color: isSelected
-                            ? color.withOpacity(0.95)
-                            : Colors.white.withOpacity(0.09),
-                        width: isSelected ? 1.8 : 1.0,
+                            ? color.withOpacity(0.85)
+                            : Colors.white.withOpacity(0.08),
+                        width: isSelected ? 1.5 : 1,
                       ),
                       boxShadow: [
                         BoxShadow(
                           color: isSelected
-                              ? color.withOpacity(0.38)
-                              : Colors.black.withOpacity(0.30),
+                              ? color.withOpacity(0.30)
+                              : Colors.black.withOpacity(0.18),
                           blurRadius: isSelected ? 34 : 16,
-                          spreadRadius: isSelected ? -2 : 0,
                           offset: Offset(0, isSelected ? 12 : 6),
                         ),
                       ],
                     ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(30),
-                      child: Stack(
-                        children: [
-                          // Reflet lumineux qui balaie la carte sélectionnée
-                          if (isSelected)
-                            Positioned.fill(
-                              child: IgnorePointer(
-                                child: DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      begin: Alignment(
-                                          -2.0 + 4.0 * shimmer, -0.4),
-                                      end: Alignment(
-                                          -1.0 + 4.0 * shimmer, 0.4),
-                                      colors: [
-                                        Colors.white.withOpacity(0.0),
-                                        color.withOpacity(0.20),
-                                        Colors.white.withOpacity(0.0),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          // Liseré lumineux à gauche de la carte sélectionnée
-                          if (isSelected)
-                            Positioned(
-                              left: 0,
-                              top: 22,
-                              bottom: 22,
-                              width: 4,
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  borderRadius: const BorderRadius.horizontal(
-                                    right: Radius.circular(4),
-                                  ),
-                                  gradient: LinearGradient(
-                                    begin: Alignment.topCenter,
-                                    end: Alignment.bottomCenter,
-                                    colors: [
-                                      color,
-                                      BubbleTheme.primaryGradientEnd,
-                                    ],
-                                  ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: color.withOpacity(0.7),
-                                      blurRadius: 10,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          Padding(
-                            padding:
-                            const EdgeInsets.symmetric(horizontal: 18.0),
-                            child: Row(
-                              children: [
-                                _IconOrb(
-                                  icon: icon,
-                                  color: color,
-                                  isSelected: isSelected,
-                                  angle: angle,
-                                ),
-                                const SizedBox(width: 16),
-                                Expanded(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    crossAxisAlignment:
-                                    CrossAxisAlignment.start,
-                                    children: [
-                                      AnimatedDefaultTextStyle(
-                                        duration:
-                                        const Duration(milliseconds: 300),
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: isSelected ? 20 : 18,
-                                          fontWeight: isSelected
-                                              ? FontWeight.w800
-                                              : FontWeight.w600,
-                                          letterSpacing: 0.3,
-                                        ),
-                                        child: Text(name),
-                                      ),
-                                      const SizedBox(height: 6),
-                                      AnimatedContainer(
-                                        duration:
-                                        const Duration(milliseconds: 300),
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 8, vertical: 2),
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                          BorderRadius.circular(8),
-                                          color: isSelected
-                                              ? color.withOpacity(0.18)
-                                              : Colors.white
-                                              .withOpacity(0.04),
-                                        ),
-                                        child: Text(
-                                          code.toUpperCase(),
-                                          style: TextStyle(
-                                            color: isSelected
-                                                ? color
-                                                : Colors.white38,
-                                            fontSize: 11,
-                                            fontWeight: FontWeight.w700,
-                                            letterSpacing: 2.5,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                _CheckBadge(
-                                  isSelected: isSelected,
-                                  color: color,
-                                ),
+                    child: Row(
+                      children: [
+                        // Monogramme dans un cercle dégradé
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 280),
+                          width: 58,
+                          height: 58,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            gradient: LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: isSelected
+                                  ? [
+                                Color.lerp(color, Colors.white, 0.25)!,
+                                color,
+                              ]
+                                  : [
+                                color.withOpacity(0.22),
+                                color.withOpacity(0.10),
                               ],
                             ),
                           ),
-                        ],
-                      ),
+                          child: Text(
+                            monogram,
+                            style: TextStyle(
+                              color: isSelected
+                                  ? Colors.white
+                                  : Color.lerp(color, Colors.white, 0.25),
+                              fontSize: monogram.length == 1 ? 27 : 17,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: monogram.length == 1 ? 0 : 0.6,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                name,
+                                style: const TextStyle(
+                                  color: _kInk,
+                                  fontSize: 19,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                subtitle,
+                                style: TextStyle(
+                                  color: isSelected
+                                      ? Color.lerp(color, Colors.white, 0.2)
+                                      : _kMuted,
+                                  fontSize: subtitleIsCode ? 11 : 14,
+                                  fontWeight: subtitleIsCode
+                                      ? FontWeight.w800
+                                      : FontWeight.w500,
+                                  letterSpacing: subtitleIsCode ? 2.2 : 0,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        // Indicateur de sélection
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 260),
+                          width: 30,
+                          height: 30,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            gradient: isSelected
+                                ? LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [
+                                Color.lerp(color, Colors.white, 0.2)!,
+                                color,
+                              ],
+                            )
+                                : null,
+                            border: Border.all(
+                              color: isSelected
+                                  ? Colors.transparent
+                                  : Colors.white.withOpacity(0.22),
+                              width: 1.6,
+                            ),
+                          ),
+                          child: AnimatedScale(
+                            scale: isSelected ? 1.0 : 0.0,
+                            duration: const Duration(milliseconds: 260),
+                            curve: Curves.easeOutBack,
+                            child: const Icon(
+                              Icons.check_rounded,
+                              color: Colors.white,
+                              size: 18,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                      ],
                     ),
                   ),
                 ),
@@ -1037,11 +1082,11 @@ class ParisIntro extends StatelessWidget {
 
   static const List<_IntroGreeting> _greetings = [
     _IntroGreeting(
-        hello: 'Bonjour', sub: 'Bienvenue à Paris', label: 'Français'),
-    _IntroGreeting(hello: 'Hello', sub: 'Welcome to Paris', label: 'English'),
+        hello: 'Bonjour', sub: 'Bienvenue en France', label: 'Français'),
+    _IntroGreeting(hello: 'Hello', sub: 'Welcome to France', label: 'English'),
     _IntroGreeting(
         hello: 'مرحباً',
-        sub: 'أهلاً بكم في باريس',
+        sub: 'أهلاً بكم في فرنسا',
         label: 'العربية',
         rtl: true),
   ];
