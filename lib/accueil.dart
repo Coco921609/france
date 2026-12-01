@@ -3369,7 +3369,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
 
 
 // ===========================================================================
-//  ATELIER VOYAGE — 40 FONCTIONNALITÉS (20 + 10 + 10 inédites, voir les blocs 21→30 et 31→40 en bas)
+//  ATELIER VOYAGE — 43 FONCTIONNALITÉS (20 + 10 + 10 inédites + 3, voir les blocs 21→30, 31→40 et 41→43 en bas)
 //
 //   1  Recherche tolérante aux fautes        11  Humeur du jour
 //   2  Historique de recherche               12  Quiz « Devine le lieu »
@@ -3403,7 +3403,7 @@ class LabText {
   static const Map<String, List<String>> _s = {
     // Hub
     'labTitle': ['Atelier Voyage', 'Travel Lab', 'ورشة السفر'],
-    'labSub': ['40 fonctionnalités pour explorer autrement', '40 features to explore differently', '40 ميزة لاستكشاف مختلف'],
+    'labSub': ['43 fonctionnalités pour explorer autrement', '43 features to explore differently', '43 ميزة لاستكشاف مختلف'],
     'seeAll': ['Tout voir', 'See all', 'عرض الكل'],
     'close': ['Fermer', 'Close', 'إغلاق'],
     'tool_roulette': ['Surprends-moi', 'Surprise me', 'فاجئني'],
@@ -3589,6 +3589,57 @@ class LabText {
 
     // ===== 10 fonctionnalités inédites (21 → 30) =====
     'newBadge': ['Nouveau', 'New', 'جديد'],
+
+    // ===== 3 fonctionnalités de plus (41 → 43) =====
+    'tool_roadtrip': ['Road-trip malin', 'Smart road trip', 'رحلة ذكية'],
+    'tool_roadtrip_d': ['Le meilleur ordre de visite, calculé pour toi.', 'The best visiting order, computed for you.', 'أفضل ترتيب للزيارة محسوب لأجلك.'],
+    'tool_golden': ['Heure dorée', 'Golden hour', 'الساعة الذهبية'],
+    'tool_golden_d': ['Lever, coucher du soleil et meilleure lumière photo.', 'Sunrise, sunset and the best photo light.', 'الشروق والغروب وأفضل إضاءة للتصوير.'],
+    'tool_stars': ['Constellation de France', 'France constellation', 'كوكبة فرنسا'],
+    'tool_stars_d': ['Chaque favori devient une étoile, le road-trip les relie.', 'Each favorite becomes a star, the road trip links them.', 'كل مفضلة تصبح نجمة ويربطها مسار الرحلة.'],
+    'rtSource': ['Lieux à relier', 'Places to link', 'الأماكن المراد ربطها'],
+    'rtFavs': ['Favoris', 'Favorites', 'المفضلة'],
+    'rtTrip': ['Itinéraire', 'Itinerary', 'المسار'],
+    'rtAll': ['Tous les lieux', 'All places', 'كل الأماكن'],
+    'rtLoop': ['Boucle : retour au départ', 'Loop: back to the start', 'حلقة: العودة إلى البداية'],
+    'rtNeed': ['Choisis au moins 2 lieux sur le continent pour tracer un road-trip.', 'Pick at least 2 mainland places to plan a road trip.', 'اختر مكانين على الأقل في البر الرئيسي لرسم رحلة.'],
+    'rtIsland': ['Hors continent, exclu du tracé :', 'Off the mainland, left out of the route:', 'خارج البر الرئيسي، مستبعد من المسار:'],
+    'rtTotal': ['Distance', 'Distance', 'المسافة'],
+    'rtDrive': ['Route', 'Driving', 'القيادة'],
+    'rtVisit': ['Visites', 'Visits', 'الزيارات'],
+    'rtDaysHint': ['{n} jour(s) conseillé(s), 8 h maximum par jour (route + visites).', '{n} day(s) suggested, 8 h maximum per day (road + visits).', '{n} يوم مقترح، 8 ساعات كحد أقصى يومياً (طريق + زيارات).'],
+    'rtSaved': ['{n} km économisés par rapport à l’ordre de ta liste.', '{n} km saved compared with the order of your list.', 'وفّرت {n} كم مقارنة بترتيب قائمتك.'],
+    'rtDay': ['Jour', 'Day', 'اليوم'],
+    'rtStart': ['Départ', 'Start', 'البداية'],
+    'rtBack': ['Retour au départ', 'Back to the start', 'العودة إلى نقطة البداية'],
+    'rtApply': ['Envoyer dans mon itinéraire', 'Send to my itinerary', 'أرسل إلى مساري'],
+    'rtApplied': ['Itinéraire mis à jour', 'Itinerary updated', 'تم تحديث المسار'],
+    'rtCopy': ['Copier le road-trip', 'Copy the road trip', 'انسخ الرحلة'],
+    'rtCopied': ['Copié', 'Copied', 'تم النسخ'],
+    'ghIntro': ['La meilleure lumière pour photographier, calculée sur place sans connexion.', 'The best light for photos, computed on the spot without a connection.', 'أفضل إضاءة للتصوير، محسوبة في المكان دون اتصال.'],
+    'ghChange': ['Changer de lieu', 'Change place', 'غيّر المكان'],
+    'ghToday': ['Aujourd’hui', 'Today', 'اليوم'],
+    'ghBack': ['Revenir à aujourd’hui', 'Back to today', 'العودة إلى اليوم'],
+    'ghSunrise': ['Lever du soleil', 'Sunrise', 'شروق الشمس'],
+    'ghSunset': ['Coucher du soleil', 'Sunset', 'غروب الشمس'],
+    'ghGoldAm': ['Heure dorée du matin', 'Morning golden hour', 'الساعة الذهبية صباحاً'],
+    'ghGoldPm': ['Heure dorée du soir', 'Evening golden hour', 'الساعة الذهبية مساءً'],
+    'ghBlueAm': ['Heure bleue du matin', 'Morning blue hour', 'الساعة الزرقاء صباحاً'],
+    'ghBluePm': ['Heure bleue du soir', 'Evening blue hour', 'الساعة الزرقاء مساءً'],
+    'ghLength': ['Durée du jour', 'Day length', 'طول النهار'],
+    'ghNowIn': ['C’est l’heure dorée en ce moment. Sors l’appareil photo !', 'It is golden hour right now. Grab your camera!', 'إنها الساعة الذهبية الآن. أخرج الكاميرا!'],
+    'ghNext': ['Prochaine heure dorée à {a}, dans {b}.', 'Next golden hour at {a}, in {b}.', 'الساعة الذهبية القادمة عند {a}، بعد {b}.'],
+    'ghGone': ['La lumière du jour est passée. Rendez-vous demain vers {a}.', 'Today’s light is gone. See you tomorrow around {a}.', 'انتهى ضوء اليوم. موعدنا غداً حوالي {a}.'],
+    'ghTip': ['Arrive 20 minutes avant l’heure dorée pour être prêt quand la lumière devient magique.', 'Arrive 20 minutes before golden hour to be ready when the light turns magical.', 'احضر قبل الساعة الذهبية بـ 20 دقيقة لتكون جاهزاً عندما يصبح الضوء ساحراً.'],
+    'ghNoSun': ['Le soleil ne suit pas un cycle normal ce jour-là à cet endroit.', 'The sun does not follow a normal cycle that day at this place.', 'لا تتبع الشمس دورة عادية في ذلك اليوم في هذا المكان.'],
+    'stIntro': ['Tes favoris deviennent des étoiles. Celles que tu as visitées brillent, et ton road-trip les relie.', 'Your favorites become stars. The ones you visited shine, and your road trip links them.', 'تتحول مفضلتك إلى نجوم. التي زرتها تلمع، ويربط مسار رحلتك بينها.'],
+    'stLit': ['{n} allumées', '{n} lit', '{n} مضيئة'],
+    'stDim': ['{n} à allumer', '{n} to light up', '{n} لتضيء'],
+    'stTap': ['Touche une étoile pour voir le lieu.', 'Tap a star to see the place.', 'المس نجمة لرؤية المكان.'],
+    'stOn': ['Étoile allumée : lieu visité', 'Star lit: place visited', 'نجمة مضيئة: مكان تمت زيارته'],
+    'stOff': ['Étoile éteinte : pas encore visité', 'Star unlit: not visited yet', 'نجمة مطفأة: لم تتم زيارته بعد'],
+    'stReplay': ['Rejouer le tracé', 'Replay the drawing', 'أعد الرسم'],
+    'stEmpty': ['Ajoute des favoris pour allumer ta constellation.', 'Add favorites to light up your constellation.', 'أضف مفضلات لتضيء كوكبتك.'],
 
     'tool_dna': ['ADN du voyageur', 'Traveler DNA', 'الحمض النووي للمسافر'],
     'tool_dna_d': ['Ton profil de voyage dessiné à partir de tes choix.', 'Your travel profile drawn from your choices.', 'ملفك السفري مرسوم من اختياراتك.'],
@@ -3950,6 +4001,10 @@ class LabToolDef {
 }
 
 const List<LabToolDef> kLabTools = [
+  // ---- 3 fonctionnalités de plus (41 → 43) ----
+  LabToolDef('roadtrip', Icons.alt_route_rounded, Color(0xFF22D3EE), isNew: true),
+  LabToolDef('golden', Icons.wb_twilight_rounded, Color(0xFFFF9F43), isNew: true),
+  LabToolDef('stars', Icons.auto_awesome_rounded, Color(0xFF8AB4FF), isNew: true),
   // ---- 10 fonctionnalités de plus (31 → 40) ----
   LabToolDef('fund', Icons.savings_rounded, Color(0xFF4ADE80), isNew: true),
   LabToolDef('bingo', Icons.grid_view_rounded, Color(0xFFFF8A4C), isNew: true),
@@ -5264,6 +5319,15 @@ Future<void> labOpenTool(BuildContext context, LabEnv env, String tool) async {
       break;
     case 'rating':
       builder = (ctx) => _LabRating(env: env);
+      break;
+    case 'roadtrip':
+      builder = (ctx) => _LabRoadTrip(env: env);
+      break;
+    case 'golden':
+      builder = (ctx) => _LabGolden(env: env);
+      break;
+    case 'stars':
+      builder = (ctx) => _LabStars(env: env);
       break;
     case 'display':
     default:
@@ -10436,4 +10500,1250 @@ class _LabRating extends StatelessWidget {
       },
     );
   }
+}
+
+// ===========================================================================
+//  ATELIER VOYAGE — 3 FONCTIONNALITÉS DE PLUS  (41 → 43)
+//
+//  41  Road-trip malin          le meilleur ordre de visite, en jours et en km
+//  42  Heure dorée              lever, coucher du soleil et meilleure lumière
+//  43  Constellation de France  tes favoris en étoiles, reliées par ton road-trip
+// ===========================================================================
+
+// ---------------------------------------------------------------------------
+//  OUTILS GÉOGRAPHIQUES COMMUNS : coordonnées, distances, route, soleil
+// ---------------------------------------------------------------------------
+class LabGeo {
+  LabGeo._();
+
+  static const double roadFactor = 1.3; // vol d'oiseau -> route (estimation)
+  static const double avgSpeed = 75.0; // km/h moyen
+  static const Set<String> islands = {'calanques_de_piana'};
+
+  // Coordonnées approximatives (latitude, longitude) : à ajuster librement.
+  static const Map<String, List<double>> coords = {
+    'chateau_de_verseilles': [48.8049, 2.1204],
+    'chateau_de_chambord': [47.6162, 1.5170],
+    'sentier_des_ocres': [43.9020, 5.2930],
+    'orgues_d_ille': [42.6700, 2.6210],
+    'rougier_de_camares': [43.8170, 2.8670],
+    'altschlossfelsen': [49.0530, 7.4770],
+    'dune_du_pilat': [44.5894, -1.2130],
+    'gorges_du_verdon': [43.7480, 6.3300],
+    'ile_de_la_vierge': [48.2600, -4.5500],
+    'gorges_du_fier': [45.9330, 6.0230],
+    'cascades_des_tufs': [46.8860, 5.7740],
+    'meandre_de_queuille': [46.0000, 2.7900],
+    'lac_de_lorceyrette': [44.9300, 6.7000],
+    'lac_d_allos': [44.2360, 6.7130],
+    'plateau_des_1000_etangs': [47.8800, 6.5700],
+    'buttes_chaumont': [48.8809, 2.3831],
+    'palais_ideal': [45.2547, 5.0289],
+    'parc_monceau': [48.8796, 2.3089],
+    'foret_fontainebleau': [48.4047, 2.6980],
+    'chemin_des_cimes': [48.3600, 7.3000],
+    'mont_saint_michel': [48.6361, -1.5115],
+    'foret_de_broceliande': [48.0180, -2.1700],
+    'gouffre_de_padirac': [44.8580, 1.7450],
+    'puy_de_dome': [45.7723, 2.9640],
+    'pont_du_gard': [43.9475, 4.5350],
+    'marais_d_aigues_mortes': [43.5660, 4.1920],
+    'etretat': [49.7070, 0.2060],
+    'calanque_de_sugiton': [43.2100, 5.4400],
+    'calanques_de_cassis': [43.2150, 5.5390],
+    'calanques_de_piana': [42.2560, 8.6370],
+  };
+
+  static final Map<String, double> _kmCache = <String, double>{};
+
+  /// Distance à vol d'oiseau (haversine) entre deux lieux, en km.
+  static double km(String a, String b) {
+    final String id = a.compareTo(b) < 0 ? '$a|$b' : '$b|$a';
+    final double? cached = _kmCache[id];
+    if (cached != null) return cached;
+    final List<double> p = coords[a]!;
+    final List<double> q = coords[b]!;
+    const double r = 6371.0;
+    final double dLat = (q[0] - p[0]) * math.pi / 180;
+    final double dLng = (q[1] - p[1]) * math.pi / 180;
+    final double h = math.sin(dLat / 2) * math.sin(dLat / 2) +
+        math.cos(p[0] * math.pi / 180) *
+            math.cos(q[0] * math.pi / 180) *
+            math.sin(dLng / 2) *
+            math.sin(dLng / 2);
+    final double d = 2 * r * math.asin(math.sqrt(h));
+    _kmCache[id] = d;
+    return d;
+  }
+
+  static double length(List<String> r, {bool loop = false}) {
+    double s = 0;
+    for (int i = 0; i < r.length - 1; i++) {
+      s += km(r[i], r[i + 1]);
+    }
+    if (loop && r.length > 2) s += km(r.last, r.first);
+    return s;
+  }
+
+  /// Plus proche voisin depuis chaque départ possible, puis amélioration 2-opt.
+  static List<String> optimize(List<String> keys, {bool loop = false}) {
+    if (keys.length <= 2) return List<String>.from(keys);
+    List<String> best = List<String>.from(keys);
+    double bestLen = double.infinity;
+
+    for (final String start in keys) {
+      final List<String> left = List<String>.from(keys)..remove(start);
+      final List<String> route = <String>[start];
+      while (left.isNotEmpty) {
+        final String last = route.last;
+        left.sort((a, b) => km(last, a).compareTo(km(last, b)));
+        route.add(left.removeAt(0));
+      }
+
+      bool improved = true;
+      int guard = 0;
+      while (improved && guard < 60) {
+        improved = false;
+        guard++;
+        for (int i = 1; i < route.length - 1; i++) {
+          for (int j = i + 1; j < route.length; j++) {
+            final List<String> cand = <String>[
+              ...route.sublist(0, i),
+              ...route.sublist(i, j + 1).reversed,
+              ...route.sublist(j + 1),
+            ];
+            if (length(cand, loop: loop) + 1e-9 < length(route, loop: loop)) {
+              route
+                ..clear()
+                ..addAll(cand);
+              improved = true;
+            }
+          }
+        }
+      }
+
+      final double len = length(route, loop: loop);
+      if (len < bestLen) {
+        bestLen = len;
+        best = List<String>.from(route);
+      }
+    }
+    return best;
+  }
+
+  static String dur(double h) {
+    final int total = (h * 60).round();
+    final int hh = total ~/ 60;
+    final int mm = total % 60;
+    if (hh == 0) return '$mm min';
+    return '${hh}h${mm.toString().padLeft(2, '0')}';
+  }
+
+  static String hm(double h) {
+    final int total = (h * 60).round() % 1440;
+    final int hh = total ~/ 60;
+    final int mm = total % 60;
+    return '${hh.toString().padLeft(2, '0')}:${mm.toString().padLeft(2, '0')}';
+  }
+
+  static double _rad(double d) => d * math.pi / 180.0;
+  static double _deg(double r) => r * 180.0 / math.pi;
+  static double _mod(double a, double b) => ((a % b) + b) % b;
+
+  /// Heure locale (0 à 24) à laquelle le soleil atteint l'angle zénithal donné.
+  /// Zénith 90,833° = lever/coucher · 84° = soleil à +6° · 94° = -4° · 98° = -8°.
+  static double? sun(DateTime date, double lat, double lng, double zenith, bool rising) {
+    final int n = DateTime.utc(date.year, date.month, date.day)
+        .difference(DateTime.utc(date.year, 1, 1))
+        .inDays +
+        1;
+    final double lngHour = lng / 15.0;
+    final double t = n + ((rising ? 6.0 : 18.0) - lngHour) / 24.0;
+    final double m = 0.9856 * t - 3.289;
+    final double l = _mod(
+      m + 1.916 * math.sin(_rad(m)) + 0.020 * math.sin(_rad(2 * m)) + 282.634,
+      360.0,
+    );
+    double ra = _mod(_deg(math.atan(0.91764 * math.tan(_rad(l)))), 360.0);
+    final double lQuadrant = (l / 90.0).floor() * 90.0;
+    final double raQuadrant = (ra / 90.0).floor() * 90.0;
+    ra = (ra + (lQuadrant - raQuadrant)) / 15.0;
+    final double sinDec = 0.39782 * math.sin(_rad(l));
+    final double cosDec = math.cos(math.asin(sinDec));
+    final double cosH = (math.cos(_rad(zenith)) - sinDec * math.sin(_rad(lat))) /
+        (cosDec * math.cos(_rad(lat)));
+    if (cosH > 1.0 || cosH < -1.0) return null;
+    double h = rising ? 360.0 - _deg(math.acos(cosH)) : _deg(math.acos(cosH));
+    h = h / 15.0;
+    final double tt = h + ra - 0.06571 * t - 6.622;
+    final double ut = _mod(tt - lngHour, 24.0);
+    final double offset =
+        DateTime(date.year, date.month, date.day, 12).timeZoneOffset.inMinutes / 60.0;
+    return _mod(ut + offset, 24.0);
+  }
+}
+
+// ---------------------------------------------------------------------------
+//  41  ROAD-TRIP MALIN
+// ---------------------------------------------------------------------------
+class _LabRoadTrip extends StatefulWidget {
+  final LabEnv env;
+  const _LabRoadTrip({required this.env});
+
+  @override
+  State<_LabRoadTrip> createState() => _LabRoadTripState();
+}
+
+class _LabRoadTripState extends State<_LabRoadTrip> {
+  String _src = 'favs'; // favs · trip · all
+  bool _loop = false;
+  bool _applied = false;
+  bool _copied = false;
+
+  void _change(VoidCallback f) {
+    setState(() {
+      f();
+      _applied = false;
+      _copied = false;
+    });
+  }
+
+  List<String> _source() {
+    final LabEnv env = widget.env;
+    final List<String> raw = _src == 'favs'
+        ? env.favorites
+        : (_src == 'trip'
+        ? env.store.trip
+        : <String>[for (final LabPlace p in env.places) p.key]);
+    final List<String> out = <String>[];
+    for (final String k in raw) {
+      if (!out.contains(k) && LabGeo.coords.containsKey(k) && env.place(k) != null) {
+        out.add(k);
+      }
+    }
+    return out;
+  }
+
+  Future<void> _apply(List<String> route) async {
+    final LabStore s = widget.env.store;
+    final List<String> rest = <String>[
+      for (final String k in s.trip) if (!route.contains(k)) k,
+    ];
+    s.trip = <String>[...route, ...rest];
+    await s._saveTrip();
+    if (!mounted) return;
+    setState(() => _applied = true);
+  }
+
+  Future<void> _copy(String text) async {
+    await Clipboard.setData(ClipboardData(text: text));
+    if (!mounted) return;
+    setState(() => _copied = true);
+  }
+
+  Widget _badge(int n, Color c) {
+    return Container(
+      width: 26,
+      height: 26,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: c.withOpacity(0.2),
+        border: Border.all(color: c),
+      ),
+      child: Text(
+        '$n',
+        style: TextStyle(color: c, fontSize: 12, fontWeight: FontWeight.w900),
+      ),
+    );
+  }
+
+  Widget _stat(IconData icon, String value, String label, Color c) {
+    return Expanded(
+      child: LuxGlass(
+        radius: 18,
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+        child: Column(
+          children: [
+            Icon(icon, size: 18, color: c),
+            const SizedBox(height: 6),
+            LuxText(
+              value,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: ModernTheme.textLight,
+                fontSize: 15,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+            const SizedBox(height: 2),
+            LuxText(
+              label,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: ModernTheme.textMuted,
+                fontSize: 11.5,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final LabEnv env = widget.env;
+    final List<String> all = _source();
+    final List<String> mainland = <String>[
+      for (final String k in all) if (!LabGeo.islands.contains(k)) k,
+    ];
+    final List<String> islandKeys = <String>[
+      for (final String k in all) if (LabGeo.islands.contains(k)) k,
+    ];
+
+    final List<Widget> head = <Widget>[
+      labLabel(Icons.checklist_rounded, env.tr('rtSource'), env.color),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          LabChip(
+            label: env.tr('rtFavs'),
+            icon: Icons.favorite_rounded,
+            selected: _src == 'favs',
+            color: env.color,
+            onTap: () => _change(() => _src = 'favs'),
+          ),
+          LabChip(
+            label: env.tr('rtTrip'),
+            icon: Icons.route_rounded,
+            selected: _src == 'trip',
+            color: env.color,
+            onTap: () => _change(() => _src = 'trip'),
+          ),
+          LabChip(
+            label: env.tr('rtAll'),
+            icon: Icons.public_rounded,
+            selected: _src == 'all',
+            color: env.color,
+            onTap: () => _change(() => _src = 'all'),
+          ),
+        ],
+      ),
+      const SizedBox(height: 12),
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: LabChip(
+          label: env.tr('rtLoop'),
+          icon: Icons.sync_rounded,
+          selected: _loop,
+          color: env.color,
+          onTap: () => _change(() => _loop = !_loop),
+        ),
+      ),
+    ];
+
+    if (mainland.length < 2) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [...head, labNote(env.tr('rtNeed'))],
+      );
+    }
+
+    // ---- calcul du parcours ------------------------------------------------
+    final List<String> route = LabGeo.optimize(mainland, loop: _loop);
+    final double optKm = LabGeo.length(route, loop: _loop) * LabGeo.roadFactor;
+    final double listKm = LabGeo.length(mainland, loop: _loop) * LabGeo.roadFactor;
+    final double saved = listKm - optKm;
+    final List<double> legs = <double>[
+      for (int i = 1; i < route.length; i++)
+        LabGeo.km(route[i - 1], route[i]) * LabGeo.roadFactor,
+    ];
+    final double backKm =
+    _loop ? LabGeo.km(route.last, route.first) * LabGeo.roadFactor : 0.0;
+    final double driveH = optKm / LabGeo.avgSpeed;
+    final double visitH =
+    route.fold<double>(0.0, (double t, String k) => t + LabData.of(k).hours);
+
+    // Découpage en journées de 8 h maximum (route + visites).
+    final List<List<int>> days = <List<int>>[<int>[]];
+    final List<double> dayHours = <double>[0.0];
+    for (int i = 0; i < route.length; i++) {
+      final double add =
+          (i == 0 ? 0.0 : legs[i - 1] / LabGeo.avgSpeed) + LabData.of(route[i]).hours;
+      if (days.last.isNotEmpty && dayHours.last + add > 8.0) {
+        days.add(<int>[]);
+        dayHours.add(0.0);
+      }
+      days.last.add(i);
+      dayHours[dayHours.length - 1] += add;
+    }
+
+    final StringBuffer sb = StringBuffer();
+    sb.writeln(env.tr('tool_roadtrip'));
+    for (int i = 0; i < route.length; i++) {
+      sb.writeln('${i + 1}. ${env.place(route[i])!.name}');
+      if (i < legs.length) {
+        sb.writeln('   ↓ ${legs[i].round()} km · ${LabGeo.dur(legs[i] / LabGeo.avgSpeed)}');
+      }
+    }
+    if (_loop) {
+      sb.writeln('   ↓ ${backKm.round()} km · ${LabGeo.dur(backKm / LabGeo.avgSpeed)}');
+    }
+    sb.writeln('≈ ${optKm.round()} km · ${LabGeo.dur(driveH)}');
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ...head,
+        const SizedBox(height: 18),
+        Row(
+          children: [
+            _stat(Icons.straighten_rounded, '${optKm.round()} km', env.tr('rtTotal'), env.color),
+            const SizedBox(width: 10),
+            _stat(Icons.directions_car_rounded, LabGeo.dur(driveH), env.tr('rtDrive'), const Color(0xFF22D3EE)),
+            const SizedBox(width: 10),
+            _stat(Icons.hiking_rounded, labHours(visitH, env.lang), env.tr('rtVisit'), const Color(0xFF4ADE80)),
+          ],
+        ),
+        const SizedBox(height: 12),
+        LuxText(
+          labTpl(env.tr('rtDaysHint'), n: days.length),
+          style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5, height: 1.45),
+        ),
+        if (saved > 1) ...[
+          const SizedBox(height: 10),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              color: const Color(0xFF4ADE80).withOpacity(0.14),
+              border: Border.all(color: const Color(0xFF4ADE80).withOpacity(0.5)),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(Icons.eco_rounded, size: 18, color: Color(0xFF4ADE80)),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: LuxText(
+                    labTpl(env.tr('rtSaved'), n: saved.round()),
+                    style: const TextStyle(
+                      color: Color(0xFF4ADE80),
+                      fontSize: 13,
+                      height: 1.4,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+        const SizedBox(height: 22),
+        for (int d = 0; d < days.length; d++) ...[
+          labLabel(
+            Icons.wb_sunny_rounded,
+            '${env.tr('rtDay')} ${d + 1} · ${labHours(dayHours[d], env.lang)}',
+            ModernTheme.gold,
+          ),
+          for (final int i in days[d])
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: LabPlaceRow(
+                env: env,
+                place: env.place(route[i])!,
+                subtitle: i == 0
+                    ? env.tr('rtStart')
+                    : '${legs[i - 1].round()} km · ${LabGeo.dur(legs[i - 1] / LabGeo.avgSpeed)}',
+                trailing: _badge(i + 1, env.color),
+                onTap: () => env.open(context, route[i]),
+              ),
+            ),
+          const SizedBox(height: 8),
+        ],
+        if (_loop)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: LuxGlass(
+              radius: 20,
+              fillOpacity: 0.05,
+              padding: const EdgeInsets.all(14),
+              child: Row(
+                children: [
+                  Icon(Icons.sync_rounded, color: env.color, size: 22),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: LuxText(
+                      env.tr('rtBack'),
+                      style: const TextStyle(
+                        color: ModernTheme.textLight,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  LuxText(
+                    '${backKm.round()} km · ${LabGeo.dur(backKm / LabGeo.avgSpeed)}',
+                    style: const TextStyle(
+                      color: ModernTheme.textMuted,
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        if (islandKeys.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          LuxText(
+            '${env.tr('rtIsland')} ${islandKeys.map((k) => env.place(k)!.name).join(', ')}',
+            style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5, height: 1.45),
+          ),
+        ],
+        const SizedBox(height: 18),
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          alignment: WrapAlignment.center,
+          children: [
+            LabButton(
+              label: _applied ? env.tr('rtApplied') : env.tr('rtApply'),
+              icon: _applied ? Icons.check_rounded : Icons.add_road_rounded,
+              color: const Color(0xFF22D3EE),
+              onTap: _applied ? null : () => _apply(route),
+            ),
+            LabButton(
+              label: _copied ? env.tr('rtCopied') : env.tr('rtCopy'),
+              icon: _copied ? Icons.check_rounded : Icons.copy_rounded,
+              color: env.color,
+              filled: false,
+              onTap: () => _copy(sb.toString()),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+//  42  HEURE DORÉE
+// ---------------------------------------------------------------------------
+class _LabSeg {
+  final double from;
+  final double to;
+  final Color color;
+  const _LabSeg(this.from, this.to, this.color);
+}
+
+class _LabGolden extends StatefulWidget {
+  final LabEnv env;
+  const _LabGolden({required this.env});
+
+  @override
+  State<_LabGolden> createState() => _LabGoldenState();
+}
+
+class _LabGoldenState extends State<_LabGolden> {
+  static const Color _night = Color(0xFF0B1026);
+  static const Color _blue = Color(0xFF4C6EF5);
+  static const Color _gold = Color(0xFFFFB347);
+  static const Color _sky = Color(0xFF8EC9FF);
+
+  String? _key;
+  int _day = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    final LabEnv env = widget.env;
+    if (env.favorites.isNotEmpty && env.place(env.favorites.first) != null) {
+      _key = env.favorites.first;
+    } else if (env.places.isNotEmpty) {
+      _key = env.places.first.key;
+    }
+  }
+
+  Future<void> _pick() async {
+    final LabPlace? p = await labPickPlace(context, widget.env);
+    if (p != null && mounted) setState(() => _key = p.key);
+  }
+
+  Widget _row(IconData icon, Color color, String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: LuxGlass(
+        radius: 20,
+        fillOpacity: 0.05,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        child: Row(
+          children: [
+            Container(
+              width: 34,
+              height: 34,
+              decoration: BoxDecoration(shape: BoxShape.circle, color: color.withOpacity(0.2)),
+              child: Icon(icon, size: 18, color: color),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: LuxText(
+                label,
+                style: const TextStyle(
+                  color: ModernTheme.textLight,
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w700,
+                  height: 1.3,
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            LuxText(
+              value,
+              style: TextStyle(color: color, fontSize: 14.5, fontWeight: FontWeight.w900),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _navButton(IconData icon, VoidCallback onTap) {
+    return LuxPress(
+      onTap: onTap,
+      child: LuxGlass(
+        radius: 20,
+        width: 40,
+        height: 40,
+        alignment: Alignment.center,
+        child: Icon(icon, color: ModernTheme.textLight),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final LabEnv env = widget.env;
+    final String? key = _key;
+    final LabPlace? place = key == null ? null : env.place(key);
+    if (key == null || place == null) return labNote(env.tr('stEmpty'));
+
+    final List<double> c = LabGeo.coords[key] ?? const <double>[46.6, 2.4];
+    final DateTime now = DateTime.now();
+    final DateTime date = DateTime(now.year, now.month, now.day + _day);
+
+    double? ev(double z, bool rising) => LabGeo.sun(date, c[0], c[1], z, rising);
+    final double? sunrise = ev(90.833, true);
+    final double? sunset = ev(90.833, false);
+    final double? goldMS = ev(94.0, true);
+    final double? goldME = ev(84.0, true);
+    final double? goldES = ev(84.0, false);
+    final double? goldEE = ev(94.0, false);
+    final double? blueMS = ev(98.0, true);
+    final double? blueEE = ev(98.0, false);
+    final bool ok = sunrise != null &&
+        sunset != null &&
+        goldMS != null &&
+        goldME != null &&
+        goldES != null &&
+        goldEE != null &&
+        blueMS != null &&
+        blueEE != null;
+
+    Widget content;
+    if (!ok) {
+      content = labNote(env.tr('ghNoSun'));
+    } else {
+      final double sr = sunrise!;
+      final double ss = sunset!;
+      final double gms = goldMS!;
+      final double gme = goldME!;
+      final double ges = goldES!;
+      final double gee = goldEE!;
+      final double bms = blueMS!;
+      final double bee = blueEE!;
+
+      final List<_LabSeg> segs = <_LabSeg>[
+        _LabSeg(0, bms, _night),
+        _LabSeg(bms, gms, _blue),
+        _LabSeg(gms, gme, _gold),
+        _LabSeg(gme, ges, _sky),
+        _LabSeg(ges, gee, _gold),
+        _LabSeg(gee, bee, _blue),
+        _LabSeg(bee, 24, _night),
+      ];
+
+      final double nowH = now.hour + now.minute / 60.0;
+      String advice;
+      Color adviceColor = _gold;
+      if (_day == 0) {
+        if ((nowH >= gms && nowH <= gme) || (nowH >= ges && nowH <= gee)) {
+          advice = env.tr('ghNowIn');
+          adviceColor = const Color(0xFF34D399);
+        } else if (nowH < gms) {
+          advice = labTpl(env.tr('ghNext'), a: LabGeo.hm(gms), b: LabGeo.dur(gms - nowH));
+        } else if (nowH < ges) {
+          advice = labTpl(env.tr('ghNext'), a: LabGeo.hm(ges), b: LabGeo.dur(ges - nowH));
+        } else {
+          advice = labTpl(env.tr('ghGone'), a: LabGeo.hm(gms));
+          adviceColor = ModernTheme.textMuted;
+        }
+      } else {
+        advice = env.tr('ghTip');
+      }
+
+      content = Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            height: 64,
+            child: CustomPaint(
+              size: Size.infinite,
+              painter: _LabDayBarPainter(segs: segs, nowHour: _day == 0 ? nowH : null),
+            ),
+          ),
+          const SizedBox(height: 14),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              color: adviceColor.withOpacity(0.14),
+              border: Border.all(color: adviceColor.withOpacity(0.5)),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.camera_alt_rounded, color: adviceColor, size: 20),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: LuxText(
+                    advice,
+                    style: TextStyle(
+                      color: adviceColor == ModernTheme.textMuted
+                          ? ModernTheme.textLight
+                          : adviceColor,
+                      fontSize: 13.5,
+                      height: 1.4,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          _row(Icons.wb_twilight_rounded, _gold, env.tr('ghSunrise'), LabGeo.hm(sr)),
+          _row(Icons.wb_sunny_rounded, _gold, env.tr('ghGoldAm'), '${LabGeo.hm(gms)} – ${LabGeo.hm(gme)}'),
+          _row(Icons.wb_sunny_rounded, _gold, env.tr('ghGoldPm'), '${LabGeo.hm(ges)} – ${LabGeo.hm(gee)}'),
+          _row(Icons.nightlight_round, _gold, env.tr('ghSunset'), LabGeo.hm(ss)),
+          _row(Icons.nights_stay_rounded, _blue, env.tr('ghBlueAm'), '${LabGeo.hm(bms)} – ${LabGeo.hm(gms)}'),
+          _row(Icons.nights_stay_rounded, _blue, env.tr('ghBluePm'), '${LabGeo.hm(gee)} – ${LabGeo.hm(bee)}'),
+          _row(Icons.timelapse_rounded, _sky, env.tr('ghLength'), LabGeo.dur(ss - sr)),
+        ],
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        LuxText(
+          env.tr('ghIntro'),
+          style: const TextStyle(color: ModernTheme.textMuted, fontSize: 13, height: 1.5),
+        ),
+        const SizedBox(height: 14),
+        LabPlaceRow(
+          env: env,
+          place: place,
+          subtitle: env.tr('ghChange'),
+          trailing: const Icon(Icons.swap_horiz_rounded, color: ModernTheme.textMuted, size: 20),
+          onTap: _pick,
+        ),
+        const SizedBox(height: 14),
+        Row(
+          children: [
+            _navButton(
+              env.rtl ? Icons.chevron_right_rounded : Icons.chevron_left_rounded,
+                  () => setState(() => _day--),
+            ),
+            Expanded(
+              child: Column(
+                children: [
+                  LuxText(
+                    labFmtDate(date),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: ModernTheme.textLight,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  GestureDetector(
+                    onTap: _day == 0 ? null : () => setState(() => _day = 0),
+                    child: LuxText(
+                      _day == 0 ? env.tr('ghToday') : env.tr('ghBack'),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: _day == 0 ? ModernTheme.textMuted : env.color,
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            _navButton(
+              env.rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+                  () => setState(() => _day++),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        content,
+      ],
+    );
+  }
+}
+
+class _LabDayBarPainter extends CustomPainter {
+  final List<_LabSeg> segs;
+  final double? nowHour;
+
+  const _LabDayBarPainter({required this.segs, required this.nowHour});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double w = size.width;
+    const double top = 8.0;
+    const double bottom = 34.0;
+
+    canvas.save();
+    canvas.clipRRect(
+      RRect.fromRectAndRadius(Rect.fromLTRB(0, top, w, bottom), const Radius.circular(13)),
+    );
+    for (final _LabSeg s in segs) {
+      if (s.to <= s.from) continue;
+      canvas.drawRect(
+        Rect.fromLTRB(s.from / 24.0 * w, top, s.to / 24.0 * w, bottom),
+        Paint()..color = s.color,
+      );
+    }
+    canvas.restore();
+
+    for (final int h in const <int>[0, 6, 12, 18, 24]) {
+      final TextPainter tp = TextPainter(
+        text: TextSpan(
+          text: '${h}h',
+          style: const TextStyle(
+            color: ModernTheme.textMuted,
+            fontSize: 11,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      final double x = (h / 24.0 * w - tp.width / 2).clamp(0.0, w - tp.width).toDouble();
+      tp.paint(canvas, Offset(x, 42));
+      tp.dispose();
+    }
+
+    final double? nh = nowHour;
+    if (nh != null) {
+      final double x = nh / 24.0 * w;
+      canvas.drawLine(
+        Offset(x, 3),
+        Offset(x, bottom + 4),
+        Paint()
+          ..color = Colors.white
+          ..strokeWidth = 2,
+      );
+      canvas.drawCircle(Offset(x, 3), 3.5, Paint()..color = Colors.white);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _LabDayBarPainter old) =>
+      old.nowHour != nowHour || old.segs != segs;
+}
+
+// ---------------------------------------------------------------------------
+//  43  CONSTELLATION DE FRANCE
+// ---------------------------------------------------------------------------
+const double _kLabMinLat = 41.0;
+const double _kLabMaxLat = 51.5;
+const double _kLabMinLng = -5.8;
+const double _kLabMaxLng = 10.0;
+
+// Contour très simplifié de la France (latitude, longitude).
+const List<List<double>> _kLabFranceOutline = [
+  [51.05, 2.45], [50.75, 3.15], [50.35, 4.20], [49.95, 4.85], [49.55, 5.85],
+  [49.20, 6.40], [49.05, 8.15], [48.60, 7.80], [47.60, 7.55], [47.40, 7.00],
+  [46.30, 6.10], [45.90, 6.85], [45.10, 7.10], [44.15, 7.60], [43.78, 7.52],
+  [43.30, 6.60], [43.10, 5.90], [43.30, 5.30], [43.45, 4.50], [43.40, 3.40],
+  [42.75, 3.05], [42.45, 2.50], [42.80, 1.40], [42.80, 0.20], [43.30, -1.40],
+  [43.55, -1.50], [44.65, -1.25], [45.60, -1.10], [46.20, -1.30], [47.20, -2.20],
+  [47.60, -3.10], [47.85, -4.30], [48.45, -4.80], [48.75, -3.50], [48.65, -2.00],
+  [48.80, -1.50], [49.65, -1.65], [49.40, -0.20], [49.75, 0.20], [50.20, 1.60],
+  [50.95, 1.85],
+];
+
+const List<List<double>> _kLabCorsicaOutline = [
+  [43.00, 9.40], [42.60, 9.50], [41.95, 9.40], [41.40, 9.15],
+  [41.45, 8.70], [42.00, 8.60], [42.55, 8.60], [42.95, 9.10],
+];
+
+Offset _labProj(double lat, double lng, Size s) {
+  final double x = (lng - _kLabMinLng) / (_kLabMaxLng - _kLabMinLng) * s.width;
+  final double y = (_kLabMaxLat - lat) / (_kLabMaxLat - _kLabMinLat) * s.height;
+  return Offset(x, y);
+}
+
+class _LabStar {
+  final String key;
+  final double lat;
+  final double lng;
+  final bool visited;
+  const _LabStar(this.key, this.lat, this.lng, this.visited);
+}
+
+class _LabStars extends StatefulWidget {
+  final LabEnv env;
+  const _LabStars({required this.env});
+
+  @override
+  State<_LabStars> createState() => _LabStarsState();
+}
+
+class _LabStarsState extends State<_LabStars> with TickerProviderStateMixin {
+  late final AnimationController _draw;
+  late final AnimationController _pulse;
+  late final List<_LabStar> _stars;
+  late final List<String> _route;
+  String? _selected;
+
+  @override
+  void initState() {
+    super.initState();
+    final LabEnv env = widget.env;
+    final Set<String> seen = env.store.visited.toSet();
+    final List<String> keys = <String>[];
+    for (final String k in env.favorites) {
+      if (!keys.contains(k) && LabGeo.coords.containsKey(k) && env.place(k) != null) {
+        keys.add(k);
+      }
+    }
+    _stars = <_LabStar>[
+      for (final String k in keys)
+        _LabStar(k, LabGeo.coords[k]![0], LabGeo.coords[k]![1], seen.contains(k)),
+    ];
+    final List<String> mainland = <String>[
+      for (final String k in keys) if (!LabGeo.islands.contains(k)) k,
+    ];
+    _route = mainland.length >= 2 ? LabGeo.optimize(mainland) : mainland;
+    _draw = AnimationController(vsync: this, duration: const Duration(milliseconds: 2800))
+      ..forward();
+    _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 1800))
+      ..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _draw.dispose();
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  void _onTap(Offset p, Size size) {
+    String? best;
+    double bestD = 30.0;
+    for (final _LabStar s in _stars) {
+      final double d = (_labProj(s.lat, s.lng, size) - p).distance;
+      if (d < bestD) {
+        bestD = d;
+        best = s.key;
+      }
+    }
+    if (best != null) HapticFeedback.selectionClick();
+    setState(() => _selected = best);
+  }
+
+  Widget _pill(IconData icon, String text, Color color) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        color: color.withOpacity(0.16),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: color),
+          const SizedBox(width: 5),
+          Flexible(
+            child: LuxText(
+              text,
+              style: TextStyle(color: color, fontSize: 12.5, fontWeight: FontWeight.w800),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final LabEnv env = widget.env;
+    if (_stars.isEmpty) return labNote(env.tr('stEmpty'));
+
+    final int lit = _stars.where((s) => s.visited).length;
+    final String? sel = _selected;
+    final LabPlace? selPlace = sel == null ? null : env.place(sel);
+    final bool selVisited = sel != null && _stars.any((s) => s.key == sel && s.visited);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        LuxText(
+          env.tr('stIntro'),
+          style: const TextStyle(color: ModernTheme.textMuted, fontSize: 13, height: 1.5),
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            _pill(Icons.star_rounded, labTpl(env.tr('stLit'), n: lit), ModernTheme.gold),
+            _pill(
+              Icons.star_border_rounded,
+              labTpl(env.tr('stDim'), n: _stars.length - lit),
+              ModernTheme.textMuted,
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        AspectRatio(
+          aspectRatio: 1.04,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(30),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(
+                  center: const Alignment(0.0, -0.2),
+                  radius: 1.0,
+                  colors: [env.color.withOpacity(0.18), const Color(0xFF070A18)],
+                ),
+                border: Border.all(color: Colors.white.withOpacity(0.1)),
+                borderRadius: BorderRadius.circular(30),
+              ),
+              child: LayoutBuilder(
+                builder: (context, c) {
+                  final Size size = Size(c.maxWidth, c.maxHeight);
+                  return GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTapDown: (d) => _onTap(d.localPosition, size),
+                    child: AnimatedBuilder(
+                      animation: Listenable.merge(<Listenable>[_draw, _pulse]),
+                      builder: (context, _) => CustomPaint(
+                        size: size,
+                        painter: _LabStarsPainter(
+                          progress: _draw.value,
+                          pulse: _pulse.value,
+                          stars: _stars,
+                          route: _route,
+                          color: env.color,
+                          selected: _selected,
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        if (selPlace == null)
+          labNote(env.tr('stTap'))
+        else
+          LabPlaceRow(
+            env: env,
+            place: selPlace,
+            subtitle: selVisited ? env.tr('stOn') : env.tr('stOff'),
+            trailing: labArrow(env),
+            onTap: () => env.open(context, selPlace.key),
+          ),
+        const SizedBox(height: 10),
+        Center(
+          child: LabButton(
+            label: env.tr('stReplay'),
+            icon: Icons.replay_rounded,
+            color: env.color,
+            onTap: () => _draw.forward(from: 0.0),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _LabStarsPainter extends CustomPainter {
+  final double progress;
+  final double pulse;
+  final List<_LabStar> stars;
+  final List<String> route;
+  final Color color;
+  final String? selected;
+
+  const _LabStarsPainter({
+    required this.progress,
+    required this.pulse,
+    required this.stars,
+    required this.route,
+    required this.color,
+    required this.selected,
+  });
+
+  Path _starPath(Offset c, double outer, double inner) {
+    final Path p = Path();
+    for (int i = 0; i < 10; i++) {
+      final double r = i.isEven ? outer : inner;
+      final double a = -math.pi / 2 + i * math.pi / 5;
+      final Offset o = Offset(c.dx + r * math.cos(a), c.dy + r * math.sin(a));
+      if (i == 0) {
+        p.moveTo(o.dx, o.dy);
+      } else {
+        p.lineTo(o.dx, o.dy);
+      }
+    }
+    p.close();
+    return p;
+  }
+
+  void _outline(Canvas canvas, Size size, List<List<double>> pts) {
+    final Path path = Path();
+    for (int i = 0; i < pts.length; i++) {
+      final Offset o = _labProj(pts[i][0], pts[i][1], size);
+      if (i == 0) {
+        path.moveTo(o.dx, o.dy);
+      } else {
+        path.lineTo(o.dx, o.dy);
+      }
+    }
+    path.close();
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = Colors.white.withOpacity(0.04)
+        ..style = PaintingStyle.fill,
+    );
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = Colors.white.withOpacity(0.16)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..strokeJoin = StrokeJoin.round,
+    );
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // Fond étoilé (positions fixes : même graine à chaque dessin).
+    final math.Random rng = math.Random(7);
+    final Paint dot = Paint();
+    for (int i = 0; i < 70; i++) {
+      final double x = rng.nextDouble() * size.width;
+      final double y = rng.nextDouble() * size.height;
+      final double r = 0.5 + rng.nextDouble() * 1.1;
+      dot.color = Colors.white.withOpacity(0.08 + rng.nextDouble() * 0.22);
+      canvas.drawCircle(Offset(x, y), r, dot);
+    }
+
+    _outline(canvas, size, _kLabFranceOutline);
+    _outline(canvas, size, _kLabCorsicaOutline);
+
+    // Tracé du road-trip, dessiné progressivement.
+    final Map<String, _LabStar> byKey = <String, _LabStar>{
+      for (final _LabStar s in stars) s.key: s,
+    };
+    final int segs = route.length - 1;
+    if (segs > 0) {
+      final Paint glow = Paint()
+        ..color = color.withOpacity(0.35)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 5
+        ..strokeCap = StrokeCap.round
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4);
+      final Paint line = Paint()
+        ..color = color.withOpacity(0.9)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.6
+        ..strokeCap = StrokeCap.round;
+      for (int i = 0; i < segs; i++) {
+        final _LabStar? a = byKey[route[i]];
+        final _LabStar? b = byKey[route[i + 1]];
+        if (a == null || b == null) continue;
+        final double t = (progress * segs - i).clamp(0.0, 1.0).toDouble();
+        if (t <= 0) continue;
+        final Offset pa = _labProj(a.lat, a.lng, size);
+        final Offset pb = _labProj(b.lat, b.lng, size);
+        final Offset end = Offset.lerp(pa, pb, t)!;
+        canvas.drawLine(pa, end, glow);
+        canvas.drawLine(pa, end, line);
+      }
+    }
+
+    // Étoiles : allumées si le lieu est visité.
+    final double appear = (progress * 3.0).clamp(0.0, 1.0).toDouble();
+    for (final _LabStar s in stars) {
+      final Offset o = _labProj(s.lat, s.lng, size);
+      if (s.visited) {
+        canvas.drawCircle(
+          o,
+          12 + 5 * pulse,
+          Paint()
+            ..color = color.withOpacity(0.28 * appear)
+            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
+        );
+        canvas.drawPath(
+          _starPath(o, 8.5 * appear, 3.6 * appear),
+          Paint()..color = Colors.white.withOpacity(appear),
+        );
+      } else {
+        canvas.drawCircle(
+          o,
+          4.2 * appear,
+          Paint()
+            ..color = Colors.white.withOpacity(0.5 * appear)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.4,
+        );
+        canvas.drawCircle(
+          o,
+          1.6 * appear,
+          Paint()..color = Colors.white.withOpacity(0.5 * appear),
+        );
+      }
+      if (s.key == selected) {
+        canvas.drawCircle(
+          o,
+          17,
+          Paint()
+            ..color = color
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.8,
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _LabStarsPainter old) => true;
 }
