@@ -3698,6 +3698,12 @@ class LabText {
     'mon1': ['juin – août', 'June – August', 'يونيو – أغسطس'],
     'mon2': ['septembre – novembre', 'September – November', 'سبتمبر – نوفمبر'],
     'mon3': ['décembre – février', 'December – February', 'ديسمبر – فبراير'],
+    'monthInfoTitle': ['Comment ça marche ?', 'How does this work?', 'كيف يعمل هذا؟'],
+    'monthInfoBody': [
+      'Chaque saison de l’année regroupe 3 mois. On regarde le nombre de lieux enregistrés qui sont idéaux pour chacune, et on te montre celle qui en couvre le plus.',
+      'Each season of the year groups 3 months. We look at how many of your saved places are ideal for each one, and show you the one that covers the most.',
+      'يضم كل موسم من السنة 3 أشهر. ننظر إلى عدد الأماكن المحفوظة المثالية لكل موسم، ونعرض لك الموسم الذي يغطي أكبر عدد منها.',
+    ],
 
     // Capsule temporelle
     'capWrite': ['Écris à ton futur toi', 'Write to your future self', 'اكتب إلى نفسك المستقبلية'],
@@ -4079,12 +4085,22 @@ class LabEnv {
   }
 }
 
+/// Convertit le mois calendaire actuel en saison.
+///
+/// `DateTime.now().month` renvoie un simple numéro de 1 (janvier) à
+/// 12 (décembre) : ce sont CES numéros qui apparaissent ci-dessous,
+/// pas des identifiants mystérieux. Par exemple 6 = juin, 7 = juillet,
+/// 8 = août → ces trois mois forment l'« été ».
+///
+/// Saisons renvoyées (voir LabData.seasonKeys) :
+///   0 = printemps (mars–mai)   · 1 = été (juin–août)
+///   2 = automne (sept.–nov.)   · 3 = hiver (déc.–févr.)
 int labCurrentSeason() {
-  final int m = DateTime.now().month;
-  if (m >= 3 && m <= 5) return 0;
-  if (m >= 6 && m <= 8) return 1;
-  if (m >= 9 && m <= 11) return 2;
-  return 3;
+  final int m = DateTime.now().month; // 1 (janvier) … 12 (décembre)
+  if (m >= 3 && m <= 5) return 0; // mars, avril, mai          → printemps
+  if (m >= 6 && m <= 8) return 1; // juin, juillet, août       → été
+  if (m >= 9 && m <= 11) return 2; // septembre à novembre     → automne
+  return 3; // décembre, janvier, février                       → hiver
 }
 
 int labDurationBucket(double h) => h <= 2 ? 1 : (h <= 4 ? 2 : 3);
@@ -4201,12 +4217,21 @@ class LabStore extends ChangeNotifier {
   int effortFilter = 0; // 0 = tous
   int durationFilter = 0; // 0 = tous
 
+  // Nombre total de fois où l'application a été ouverte (incrémenté à
+  // chaque appel de load(), donc une fois par lancement).
+  int appOpenCount = 0;
+
   bool _disposed = false;
 
   int get activeFilters =>
       (seasonFilter != null ? 1 : 0) + (effortFilter != 0 ? 1 : 0) + (durationFilter != 0 ? 1 : 0);
 
   bool get hasCustomDisplay => activeFilters > 0 || sort != 'default' || layout != 'bento' || zen;
+
+  /// Les badges « Nouveau » ne s'affichent que lors du tout premier
+  /// lancement de l'appli. Dès la deuxième ouverture, ils disparaissent
+  /// définitivement (même si l'utilisateur n'a jamais ouvert ces outils).
+  bool get showNewBadges => appOpenCount <= 1;
 
   @override
   void notifyListeners() {
@@ -4297,6 +4322,11 @@ class LabStore extends ChangeNotifier {
     await p.setString('lab_last_open', today);
     await p.setInt('lab_streak', streak);
     await p.setInt('lab_best_streak', bestStreak);
+
+    // Compteur d'ouvertures : sert uniquement à savoir si on doit encore
+    // afficher les badges « Nouveau » (voir showNewBadges ci-dessus).
+    appOpenCount = (p.getInt('lab_open_count') ?? 0) + 1;
+    await p.setInt('lab_open_count', appOpenCount);
 
     notifyListeners();
   }
@@ -4997,6 +5027,9 @@ class LabToolCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Le badge ne doit apparaître qu'au tout premier lancement de l'appli ;
+    // dès la deuxième ouverture, env.store.showNewBadges devient false.
+    final bool showNew = def.isNew && env.store.showNewBadges;
     return LuxPress(
       onTap: () {
         HapticFeedback.selectionClick();
@@ -5023,7 +5056,7 @@ class LabToolCard extends StatelessWidget {
                   ),
                   child: Icon(def.icon, color: def.color, size: 21),
                 ),
-                if (def.isNew)
+                if (showNew)
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
@@ -7924,6 +7957,46 @@ class _LabMonth extends StatelessWidget {
     Color(0xFF8AB4FF),
   ];
 
+  /// Petite feuille d'aide : rappelle que chaque saison correspond à
+  /// 3 mois précis de l'année, pour que « été », « hiver »… ne soient
+  /// pas des notions vagues pour quelqu'un qui découvre la fonctionnalité.
+  void _showInfo(BuildContext context) {
+    labShowFrame<void>(
+      context,
+      env,
+      icon: Icons.info_outline_rounded,
+      color: ModernTheme.primaryAccent,
+      title: env.tr('monthInfoTitle'),
+      subtitle: env.tr('monthInfoBody'),
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (int i = 0; i < 4; i++)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Row(
+                  children: [
+                    Icon(_icons[i], color: _colors[i], size: 20),
+                    const SizedBox(width: 10),
+                    LuxText(
+                      '${env.tr(LabData.seasonKeys[i])} · ${env.tr('mon$i')}',
+                      style: const TextStyle(
+                        color: ModernTheme.textLight,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final LabStore s = env.store;
@@ -7986,6 +8059,18 @@ class _LabMonth extends StatelessWidget {
                               ),
                             ],
                           ),
+                        ),
+                        // Bouton d'aide : explique ce qu'est une « saison »
+                        // et comment elle est calculée, pour que ce ne soit
+                        // pas juste des chiffres incompréhensibles.
+                        IconButton(
+                          onPressed: () => _showInfo(context),
+                          icon: const Icon(Icons.info_outline_rounded, size: 20),
+                          color: ModernTheme.textMuted,
+                          tooltip: env.tr('monthInfoTitle'),
+                          splashRadius: 20,
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
                         ),
                       ],
                     ),
