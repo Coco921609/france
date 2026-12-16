@@ -2661,6 +2661,8 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       {'i': 0, 'icon': Icons.fort_rounded, 'label': t['chateaux']!},
       {'i': 1, 'icon': Icons.explore_rounded, 'label': t['home']!},
       {'i': 2, 'icon': Icons.terrain_rounded, 'label': t['paysages']!},
+      // i == 3 : pas un onglet, ouvre la page « Carte de France ».
+      {'i': 3, 'icon': Icons.map_rounded, 'label': ''},
     ];
 
     return DecoratedBox(
@@ -2702,15 +2704,16 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: tabs.map((tab) {
                 final int i = tab['i'] as int;
-                final bool selected = _currentIndex == i;
+                final bool isMap = i == 3;
+                final bool selected = !isMap && _currentIndex == i;
                 return GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTap: () => _selectTab(i),
+                  onTap: () => isMap ? _openMapPage() : _selectTab(i),
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 340),
                     curve: Curves.easeOutCubic,
                     height: 54,
-                    padding: EdgeInsets.symmetric(horizontal: selected ? 20 : 18),
+                    padding: EdgeInsets.symmetric(horizontal: selected ? 18 : 14),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(28),
                       gradient: selected ? luxGradient(_themeColor) : null,
@@ -2993,6 +2996,30 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     labOpenTool(context, _labEnv(), tool);
   }
 
+  /// Navbar → page plein écran « Carte de France » avec tous les lieux.
+  void _openMapPage({bool showTrip = false}) {
+    HapticFeedback.selectionClick();
+    FocusScope.of(context).unfocus();
+    Navigator.of(context).push(
+      PageRouteBuilder<void>(
+        transitionDuration: const Duration(milliseconds: 320),
+        reverseTransitionDuration: const Duration(milliseconds: 240),
+        pageBuilder: (ctx, anim, secAnim) => _LabMapPage(
+          env: _labEnv(),
+          showTrip: showTrip,
+        ),
+        transitionsBuilder: (ctx, anim, secAnim, child) => FadeTransition(
+          opacity: CurvedAnimation(parent: anim, curve: Curves.easeOutCubic),
+          child: SlideTransition(
+            position: Tween<Offset>(begin: const Offset(0, 0.04), end: Offset.zero)
+                .animate(CurvedAnimation(parent: anim, curve: Curves.easeOutCubic)),
+            child: child,
+          ),
+        ),
+      ),
+    );
+  }
+
   void _openQuickMenu(String key) {
     final LabEnv env = _labEnv();
     final LabPlace? p = env.place(key);
@@ -3135,6 +3162,17 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
                   ModernTheme.gold,
                   '${_lab.visited.length}/${env.places.length}',
                       () => _openLab('passport'),
+                ),
+              if (_lab.trip.isNotEmpty)
+                _labStatusChip(
+                  Icons.route_rounded,
+                  const Color(0xFFFF9F1C),
+                  _currentLang == 'en'
+                      ? 'My trip (${_lab.trip.length})'
+                      : (_currentLang == 'ar'
+                      ? 'رحلتي (${_lab.trip.length})'
+                      : 'Mon voyage (${_lab.trip.length})'),
+                      () => _openMapPage(showTrip: true),
                 ),
             ],
           ),
@@ -3369,7 +3407,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
 
 
 // ===========================================================================
-//  ATELIER VOYAGE — 43 FONCTIONNALITÉS (20 + 10 + 10 inédites + 3, voir les blocs 21→30, 31→40 et 41→43 en bas)
+//  ATELIER VOYAGE — 44 FONCTIONNALITÉS (20 + 10 + 10 inédites + 3 + 1, voir les blocs 21→30, 31→40, 41→43 et 44 en bas)
 //
 //   1  Recherche tolérante aux fautes        11  Humeur du jour
 //   2  Historique de recherche               12  Quiz « Devine le lieu »
@@ -3403,7 +3441,7 @@ class LabText {
   static const Map<String, List<String>> _s = {
     // Hub
     'labTitle': ['Atelier Voyage', 'Travel Lab', 'ورشة السفر'],
-    'labSub': ['43 fonctionnalités pour explorer autrement', '43 features to explore differently', '43 ميزة لاستكشاف مختلف'],
+    'labSub': ['44 fonctionnalités pour explorer autrement', '44 features to explore differently', '44 ميزة لاستكشاف مختلف'],
     'seeAll': ['Tout voir', 'See all', 'عرض الكل'],
     'close': ['Fermer', 'Close', 'إغلاق'],
     'tool_roulette': ['Surprends-moi', 'Surprise me', 'فاجئني'],
@@ -3640,6 +3678,22 @@ class LabText {
     'stOff': ['Étoile éteinte : pas encore visité', 'Star unlit: not visited yet', 'نجمة مطفأة: لم تتم زيارته بعد'],
     'stReplay': ['Rejouer le tracé', 'Replay the drawing', 'أعد الرسم'],
     'stEmpty': ['Ajoute des favoris pour allumer ta constellation.', 'Add favorites to light up your constellation.', 'أضف مفضلات لتضيء كوكبتك.'],
+
+    // ===== Carte de France (44) =====
+    'tool_map': ['Carte de France', 'Map of France', 'خريطة فرنسا'],
+    'tool_map_d': ['Tous tes lieux placés sur la carte.', 'All your places pinned on the map.', 'كل أماكنك على الخريطة.'],
+    'mpIntro': ['Tous les lieux de l’appli sur la carte de France. Touche un repère pour le découvrir, zoome pour séparer les lieux voisins.', 'Every place in the app on the map of France. Tap a pin to discover it, zoom in to separate nearby places.', 'كل أماكن التطبيق على خريطة فرنسا. المس علامة لاكتشافها، وقرّب لفصل الأماكن المتقاربة.'],
+    'mpAll': ['Tous', 'All', 'الكل'],
+    'mpVisited': ['{n} visités', '{n} visited', '{n} مزارة'],
+    'mpFav': ['{n} favoris', '{n} favorites', '{n} مفضلة'],
+    'mpTap': ['Touche un repère pour voir le lieu.', 'Tap a pin to see the place.', 'المس علامة لرؤية المكان.'],
+    'mpOn': ['Lieu visité', 'Place visited', 'مكان تمت زيارته'],
+    'mpOff': ['Pas encore visité', 'Not visited yet', 'لم تتم زيارته بعد'],
+    'mpLegVisited': ['Visité', 'Visited', 'تمت زيارته'],
+    'mpLegTodo': ['À découvrir', 'To discover', 'للاكتشاف'],
+    'mpLegFav': ['Favori', 'Favorite', 'مفضلة'],
+    'mpList': ['Tous les lieux ({n})', 'All places ({n})', 'كل الأماكن ({n})'],
+    'mpEmpty': ['Aucun lieu à afficher.', 'No place to show.', 'لا توجد أماكن للعرض.'],
 
     'tool_dna': ['ADN du voyageur', 'Traveler DNA', 'الحمض النووي للمسافر'],
     'tool_dna_d': ['Ton profil de voyage dessiné à partir de tes choix.', 'Your travel profile drawn from your choices.', 'ملفك السفري مرسوم من اختياراتك.'],
@@ -4007,6 +4061,8 @@ class LabToolDef {
 }
 
 const List<LabToolDef> kLabTools = [
+  // ---- Carte de France (43 → 44) ----
+  LabToolDef('map', Icons.map_rounded, Color(0xFF2DD4BF), isNew: true),
   // ---- 3 fonctionnalités de plus (41 → 43) ----
   LabToolDef('roadtrip', Icons.alt_route_rounded, Color(0xFF22D3EE), isNew: true),
   LabToolDef('golden', Icons.wb_twilight_rounded, Color(0xFFFF9F43), isNew: true),
@@ -5361,6 +5417,9 @@ Future<void> labOpenTool(BuildContext context, LabEnv env, String tool) async {
       break;
     case 'stars':
       builder = (ctx) => _LabStars(env: env);
+      break;
+    case 'map':
+      builder = (ctx) => _LabMap(env: env, initialTrip: env.store.trip.isNotEmpty);
       break;
     case 'display':
     default:
@@ -11832,3 +11891,2901 @@ class _LabStarsPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _LabStarsPainter old) => true;
 }
+
+// ===========================================================================
+//  ATELIER VOYAGE — FONCTIONNALITÉ 44
+//  44  Carte de France  tous les lieux de l'appli placés sur la carte
+// ===========================================================================
+
+// Projection : plan équirectangulaire corrigé par cos(46,5°), pour que la
+// France garde ses vraies proportions (pas d'étirement horizontal).
+const double _kMapLngScale = 0.6884;
+const double _kMapMinLat = 41.2;
+const double _kMapMaxLat = 51.3;
+const double _kMapMinLng = -5.4;
+const double _kMapMaxLng = 9.9;
+const double _kMapWorldW = (_kMapMaxLng - _kMapMinLng) * _kMapLngScale;
+const double _kMapWorldH = _kMapMaxLat - _kMapMinLat;
+const double _kMapMaxZoom = 12.0;
+const double _kMapPad = 14.0;
+
+// ===========================================================================
+//  NOUVEAUTÉS DE LA CARTE (10 outils)
+//  1 Saisons vivantes · 2 Rayon d'escapade · 3 Boucle éclair · 4 Voisins
+//  5 Règle magique · 6 Vol cinématique · 7 Relief 3D · 8 Humeur & effort
+//  9 Défi « Place-le ! » · 10 Mon voyage + notes sur la carte
+// ===========================================================================
+const Map<String, List<String>> _kFx = <String, List<String>>{
+  // Libellés courts des boutons
+  'fxSeason': ['Saisons', 'Seasons', 'المواسم'],
+  'fxRadius': ['Rayon', 'Radius', 'النطاق'],
+  'fxLoop': ['Boucle', 'Loop', 'حلقة'],
+  'fxNear': ['Voisins', 'Nearby', 'الجيران'],
+  'fxRuler': ['Règle', 'Ruler', 'المسطرة'],
+  'fxTour': ['Vol', 'Fly-over', 'تحليق'],
+  'fxRelief': ['Relief 3D', '3D relief', 'مجسّم'],
+  'fxMood': ['Humeur', 'Mood', 'المزاج'],
+  'fxGame': ['Défi', 'Challenge', 'تحدٍّ'],
+  'fxTrip': ['Mon voyage', 'My trip', 'رحلتي'],
+  'fxToday': ['Aujourd’hui', 'Today', 'اليوم'],
+  'fxStart': ['Départ', 'Start', 'الانطلاق'],
+  'fxTripAdd': ['Ajouter sur la carte', 'Add on map', 'أضف من الخريطة'],
+  'fxTripRemove': ['Retirer sur la carte', 'Remove on map', 'احذف من الخريطة'],
+  'fxMapFav': ['Favoris seuls', 'Favorites only', 'المفضلة فقط'],
+  'fxMapVisited': ['Tous / visités / à voir', 'All / visited / to see', 'الكل / تمت زيارتها / للزيارة'],
+  'fxTripFit': ['Voir le parcours', 'Fit route', 'اعرض المسار'],
+  'fxTripOptimize': ['Optimiser l’ordre', 'Optimize order', 'حسّن الترتيب'],
+  'fxTripReverse': ['Inverser le trajet', 'Reverse route', 'اعكس المسار'],
+  'fxTripClear': ['Vider le voyage', 'Clear trip', 'امسح الرحلة'],
+  'fxTripNext': ['Prochain arrêt', 'Next stop', 'المحطة التالية'],
+  'fxTripDays': ['Étapes par jour', 'Stops by day', 'محطات كل يوم'],
+  'fxTripAddHint': ['Mode actif : touche un repère pour l’ajouter à Mon voyage.', 'Active: tap a marker to add it to My trip.', 'نشط: المس علامة لإضافتها إلى رحلتي.'],
+  'fxTripRemoveHint': ['Mode actif : touche un repère pour le retirer du voyage.', 'Active: tap a marker to remove it from the trip.', 'نشط: المس علامة لإزالتها من الرحلة.'],
+  'fxMapAll': ['Tous les lieux', 'All places', 'كل الأماكن'],
+  'fxMapVisitedOnly': ['Lieux visités', 'Visited places', 'الأماكن التي تمت زيارتها'],
+  'fxMapToSee': ['Lieux à découvrir', 'Places to discover', 'أماكن لاكتشافها'],
+  'fxTripDuration': ['Durée estimée en voiture : {a}', 'Estimated driving time: {a}', 'مدة القيادة التقديرية: {a}'],
+  'fxTripDayCount': ['Jour {a} · {n} étapes', 'Day {a} · {n} stops', 'اليوم {a} · {n} محطات'],
+  'fxClearTitle': ['Vider Mon voyage ?', 'Clear My trip?', 'مسح رحلتي؟'],
+  'fxClearAsk': ['Toutes les étapes enregistrées seront retirées. Cette action ne supprime ni les favoris ni les notes.', 'All saved stops will be removed. Favorites and notes will remain.', 'ستتم إزالة جميع المحطات المحفوظة. ستبقى المفضلة والملاحظات.'],
+  'fxCancel': ['Annuler', 'Cancel', 'إلغاء'],
+  'fxClear': ['Vider', 'Clear', 'مسح'],
+
+  // 1 · Saisons
+  'fxSeasonCount': ['{n} lieux au top en {a}', '{n} places at their best in {a}', '{n} أماكن في أفضل حالاتها في {a}'],
+  'fxSeasonHint': [
+    'Fais glisser le mois : les lieux hors saison s’éteignent et la carte prend les couleurs de la saison.',
+    'Slide the month: off-season places fade out and the map takes on the mood of the season.',
+    'حرّك الشهر: تخفت الأماكن خارج موسمها وتتلوّن الخريطة بألوان الموسم.',
+  ],
+
+  // 2 · Rayon
+  'fxRadiusCount': ['{n} lieux à moins de {a} km', '{n} places within {a} km', '{n} أماكن ضمن {a} كم'],
+  'fxRadiusHint': [
+    'Touche la carte pour poser ton départ, puis ajuste le rayon.',
+    'Tap the map to set your starting point, then adjust the radius.',
+    'المس الخريطة لتحديد نقطة انطلاقك ثم اضبط النطاق.',
+  ],
+  'fxNearest': ['Le plus proche : {a} · {b} de route', 'Closest: {a} · {b} by road', 'الأقرب: {a} · {b} بالسيارة'],
+  'fxNoneIn': ['Aucun lieu dans ce rayon : agrandis-le.', 'No place within this radius: widen it.', 'لا مكان ضمن هذا النطاق: وسّعه.'],
+
+  // 3 · Boucle
+  'fxLoopInfo': [
+    'Boucle de {a} km · environ {b} de route',
+    'Loop of {a} km · about {b} of driving',
+    'حلقة بطول {a} كم · نحو {b} بالسيارة',
+  ],
+  'fxLoopNone': [
+    'Il faut au moins 2 lieux dans le rayon pour tracer une boucle.',
+    'You need at least 2 places in the radius to draw a loop.',
+    'تحتاج إلى مكانين على الأقل ضمن النطاق لرسم حلقة.',
+  ],
+  'fxLoopIsland': ['Les îles sont exclues de la boucle.', 'Islands are left out of the loop.', 'الجزر مستثناة من الحلقة.'],
+  'fxLoopHint': [
+    'Touche la carte pour déplacer le départ : la meilleure boucle est recalculée.',
+    'Tap the map to move the start: the best loop is recomputed.',
+    'المس الخريطة لنقل الانطلاق: تُعاد حساب أفضل حلقة.',
+  ],
+
+  // 4 · Voisins
+  'fxNbTitle': ['Autour de {a}', 'Around {a}', 'حول {a}'],
+  'fxNbHint': [
+    'Choisis un lieu : ses 3 plus proches voisins s’illuminent.',
+    'Pick a place: its 3 nearest neighbors light up.',
+    'اختر مكانًا: يضيء أقرب 3 جيران له.',
+  ],
+
+  // 5 · Règle
+  'fxRulerHint0': ['Touche deux lieux pour mesurer la distance.', 'Tap two places to measure the distance.', 'المس مكانين لقياس المسافة.'],
+  'fxRulerHint1': ['Touche un second lieu.', 'Tap a second place.', 'المس مكانًا ثانيًا.'],
+  'fxCar': ['Voiture', 'Car', 'سيارة'],
+  'fxTrain': ['Train', 'Train', 'قطار'],
+  'fxBike': ['Vélo', 'Bike', 'دراجة'],
+  'fxWalk': ['À pied', 'On foot', 'مشيًا'],
+  'fxAsCrow': ['à vol d’oiseau', 'as the crow flies', 'على خط مستقيم'],
+  'fxIsland': [
+    'Une île est concernée : prévois un bateau ou un vol.',
+    'An island is involved: plan for a boat or a flight.',
+    'تتضمن الرحلة جزيرة: خطّط لقارب أو رحلة جوية.',
+  ],
+
+  // 6 · Vol
+  'fxTourStep': ['Étape {a} / {b}', 'Stop {a} / {b}', 'المحطة {a} / {b}'],
+  'fxTourHint': [
+    'La caméra survole tous les lieux, de proche en proche.',
+    'The camera flies over every place, one after the other.',
+    'تحلّق الكاميرا فوق كل الأماكن، واحدًا تلو الآخر.',
+  ],
+
+  // 7 · Relief
+  'fxReliefHint': ['Hauteur du pilier = durée de la visite.', 'Pillar height = visit duration.', 'ارتفاع العمود = مدة الزيارة.'],
+
+  // 8 · Humeur
+  'fxMoodHint': [
+    'Choisis une ambiance et un effort : les lieux qui collent se mettent à pulser.',
+    'Pick a mood and an effort level: matching places start to pulse.',
+    'اختر مزاجًا ومستوى جهد: تبدأ الأماكن المناسبة بالنبض.',
+  ],
+  'fxMoodCount': ['{n} lieux correspondent', '{n} places match', '{n} أماكن مطابقة'],
+  'fxEffortAll': ['Tout effort', 'Any effort', 'أي جهد'],
+
+  // 9 · Défi
+  'fxGameTap': ['Touche la carte pour placer le lieu.', 'Tap the map to place the spot.', 'المس الخريطة لوضع المكان.'],
+  'fxGameWhere': ['Où se trouve {a} ?', 'Where is {a}?', 'أين يقع {a}؟'],
+  'fxGameRound': ['Manche {a} / {b}', 'Round {a} / {b}', 'الجولة {a} / {b}'],
+  'fxGameKm': ['À {a} km de la bonne réponse', '{a} km from the right answer', 'على بُعد {a} كم من الإجابة الصحيحة'],
+  'fxGamePts': ['+{a} pts', '+{a} pts', '+{a} نقطة'],
+  'fxGameNext': ['Manche suivante', 'Next round', 'الجولة التالية'],
+  'fxGameFinish': ['Voir mon score', 'See my score', 'عرض نتيجتي'],
+  'fxGameEnd': ['Score final : {a} / {b}', 'Final score: {a} / {b}', 'النتيجة النهائية: {a} / {b}'],
+  'fxGameAgain': ['Rejouer', 'Play again', 'العب مجددًا'],
+  'fxRank0': ['Cartographe légendaire', 'Legendary cartographer', 'رسّام خرائط أسطوري'],
+  'fxRank1': ['Grand explorateur', 'Great explorer', 'مستكشف كبير'],
+  'fxRank2': ['Randonneur averti', 'Seasoned hiker', 'متجوّل متمرّس'],
+  'fxRank3': ['Touriste égaré', 'Lost tourist', 'سائح تائه'],
+
+  // 10 · Mon voyage + notes
+  'fxTripInfo': ['{n} étapes · {a} km à vol d’oiseau', '{n} stops · {a} km as the crow flies', '{n} محطات · {a} كم على خط مستقيم'],
+  'fxTripEmpty': [
+    'Aucune étape pour l’instant : ajoute des lieux à ton voyage depuis leur menu (appui long).',
+    'No stops yet: add places to your trip from their menu (long press).',
+    'لا محطات بعد: أضف أماكن إلى رحلتك من قائمتها (ضغط مطوّل).',
+  ],
+  'fxNotesCount': ['{n} notes sur la carte', '{n} notes on the map', '{n} ملاحظات على الخريطة'],
+};
+
+const List<List<String>> _kMonths = <List<String>>[
+  ['Janvier', 'January', 'يناير'],
+  ['Février', 'February', 'فبراير'],
+  ['Mars', 'March', 'مارس'],
+  ['Avril', 'April', 'أبريل'],
+  ['Mai', 'May', 'مايو'],
+  ['Juin', 'June', 'يونيو'],
+  ['Juillet', 'July', 'يوليو'],
+  ['Août', 'August', 'أغسطس'],
+  ['Septembre', 'September', 'سبتمبر'],
+  ['Octobre', 'October', 'أكتوبر'],
+  ['Novembre', 'November', 'نوفمبر'],
+  ['Décembre', 'December', 'ديسمبر'],
+];
+
+const List<List<String>> _kDirs = <List<String>>[
+  ['nord', 'north', 'شمال'],
+  ['nord-est', 'north-east', 'شمال شرق'],
+  ['est', 'east', 'شرق'],
+  ['sud-est', 'south-east', 'جنوب شرق'],
+  ['sud', 'south', 'جنوب'],
+  ['sud-ouest', 'south-west', 'جنوب غرب'],
+  ['ouest', 'west', 'غرب'],
+  ['nord-ouest', 'north-west', 'شمال غرب'],
+];
+
+// Printemps · été · automne · hiver
+const List<Color> _kSeasonColors = <Color>[
+  Color(0xFF4ADE80),
+  Color(0xFFFFC857),
+  Color(0xFFFF8A4C),
+  Color(0xFF8AB4FF),
+];
+const List<IconData> _kSeasonIcons = <IconData>[
+  Icons.local_florist_rounded,
+  Icons.wb_sunny_rounded,
+  Icons.eco_rounded,
+  Icons.ac_unit_rounded,
+];
+
+int _mapLangIdx(LabEnv env) => env.lang == 'en' ? 1 : (env.lang == 'ar' ? 2 : 0);
+
+String _fx(LabEnv env, String key, {Object? n, Object? a, Object? b}) {
+  final List<String>? v = _kFx[key];
+  if (v == null) return key;
+  return labTpl(v[_mapLangIdx(env)], n: n, a: a, b: b);
+}
+
+/// Mois (1-12) → saison (0 printemps · 1 été · 2 automne · 3 hiver).
+int _mapSeasonOfMonth(int m) {
+  if (m >= 3 && m <= 5) return 0;
+  if (m >= 6 && m <= 8) return 1;
+  if (m >= 9 && m <= 11) return 2;
+  return 3;
+}
+
+/// Distance à vol d'oiseau (haversine) entre deux points, en km.
+double _mapKm(double la1, double lo1, double la2, double lo2) {
+  const double r = 6371.0;
+  final double dLat = (la2 - la1) * math.pi / 180;
+  final double dLng = (lo2 - lo1) * math.pi / 180;
+  final double h = math.sin(dLat / 2) * math.sin(dLat / 2) +
+      math.cos(la1 * math.pi / 180) *
+          math.cos(la2 * math.pi / 180) *
+          math.sin(dLng / 2) *
+          math.sin(dLng / 2);
+  return 2 * r * math.asin(math.sqrt(h));
+}
+
+/// Cap (0° = nord, 90° = est) du point 1 vers le point 2.
+double _mapBearing(double la1, double lo1, double la2, double lo2) {
+  final double p1 = la1 * math.pi / 180;
+  final double p2 = la2 * math.pi / 180;
+  final double dl = (lo2 - lo1) * math.pi / 180;
+  final double y = math.sin(dl) * math.cos(p2);
+  final double x = math.cos(p1) * math.sin(p2) - math.sin(p1) * math.cos(p2) * math.cos(dl);
+  return (math.atan2(y, x) * 180 / math.pi + 360) % 360;
+}
+
+/// 75 → « 1 h 15 », 40 min → « 40 min ».
+String _mapFmtDur(double hours) {
+  final int m = (hours * 60).round();
+  if (m < 60) return '$m min';
+  final int h = m ~/ 60;
+  final int r = m % 60;
+  return r == 0 ? '$h h' : '$h h ${r.toString().padLeft(2, '0')}';
+}
+
+/// Meilleure boucle fermée : plus proche voisin, puis amélioration 2-opt.
+List<String> _mapLoop(List<String> keys) {
+  if (keys.length <= 3) return List<String>.from(keys);
+  final List<String> left = List<String>.from(keys);
+  final List<String> r = <String>[left.removeAt(0)];
+  while (left.isNotEmpty) {
+    final String last = r.last;
+    int bi = 0;
+    double bd = double.infinity;
+    for (int i = 0; i < left.length; i++) {
+      final double d = LabGeo.km(last, left[i]);
+      if (d < bd) {
+        bd = d;
+        bi = i;
+      }
+    }
+    r.add(left.removeAt(bi));
+  }
+  bool improved = true;
+  int guard = 0;
+  while (improved && guard < 40) {
+    improved = false;
+    guard++;
+    for (int i = 0; i < r.length - 1; i++) {
+      for (int j = i + 2; j < r.length; j++) {
+        final String a = r[i];
+        final String b = r[i + 1];
+        final String c = r[j];
+        final String d = r[(j + 1) % r.length];
+        if (a == d) continue;
+        final double delta =
+            LabGeo.km(a, c) + LabGeo.km(b, d) - LabGeo.km(a, b) - LabGeo.km(c, d);
+        if (delta < -1e-6) {
+          final List<String> mid = r.sublist(i + 1, j + 1).reversed.toList();
+          r.replaceRange(i + 1, j + 1, mid);
+          improved = true;
+        }
+      }
+    }
+  }
+  return r;
+}
+
+/// Un trait entre deux points de la carte (avec une étiquette au milieu).
+class _MapLine {
+  final double la1;
+  final double lo1;
+  final double la2;
+  final double lo2;
+  final Color color;
+  final String? label;
+  final bool dashed;
+  const _MapLine(this.la1, this.lo1, this.la2, this.lo2, this.color, {this.label, this.dashed = false});
+}
+
+/// Une épingle libre (départ, réponse du défi…).
+class _MapPin {
+  final double lat;
+  final double lng;
+  final Color color;
+  final String label;
+  const _MapPin(this.lat, this.lng, this.color, this.label);
+}
+
+/// Tout ce que les nouveaux outils ajoutent par-dessus la carte.
+class _MapFx {
+  final Map<String, double> alpha; // opacité par lieu (1 = normal)
+  final Set<String> halo; // lieux qui pulsent
+  final Map<String, int> numbers; // étapes du voyage
+  final Set<String> notes; // lieux avec une note
+  final List<_MapLine> lines;
+  final List<_MapPin> pins;
+  final List<List<double>> route; // boucle : [lat, lng] à la suite
+  final List<double>? origin; // [lat, lng] du départ
+  final double ringKm;
+  final Color? ambient; // teinte de la saison
+  final int season; // -1 = aucune
+  final bool hideDots; // défi : on cache les repères
+  const _MapFx({
+    this.alpha = const <String, double>{},
+    this.halo = const <String>{},
+    this.numbers = const <String, int>{},
+    this.notes = const <String>{},
+    this.lines = const <_MapLine>[],
+    this.pins = const <_MapPin>[],
+    this.route = const <List<double>>[],
+    this.origin,
+    this.ringKm = 0,
+    this.ambient,
+    this.season = -1,
+    this.hideDots = false,
+  });
+}
+
+/// Caméra : niveau de zoom + point du « monde » placé au centre de l'écran.
+class _MapCam {
+  final double z;
+  final double x;
+  final double y;
+  const _MapCam(this.z, this.x, this.y);
+
+  static _MapCam lerp(_MapCam a, _MapCam b, double t) => _MapCam(
+    a.z + (b.z - a.z) * t,
+    a.x + (b.x - a.x) * t,
+    a.y + (b.y - a.y) * t,
+  );
+}
+
+const _MapCam _kMapHome = _MapCam(1.0, _kMapWorldW / 2, _kMapWorldH / 2);
+
+/// Passage latitude/longitude → pixels, selon la taille de la carte et la caméra.
+/// `tilt` (en radians, 0 = à plat) incline la carte pour le relief 3D.
+class _MapView {
+  final Size size;
+  final _MapCam cam;
+  final double tilt;
+  const _MapView(this.size, this.cam, [this.tilt = 0.0]);
+
+  static const double _maxTilt = 0.85;
+  static const double _depth = 2.2;
+
+  double get base => math.min(
+    (size.width - 2 * _kMapPad) / _kMapWorldW,
+    (size.height - 2 * _kMapPad) / _kMapWorldH,
+  );
+
+  double get scale => base * cam.z;
+
+  Offset project(double lat, double lng) {
+    final double wx = (lng - _kMapMinLng) * _kMapLngScale;
+    final double wy = _kMapMaxLat - lat;
+    final double fx = (wx - cam.x) * scale;
+    final double fy = (wy - cam.y) * scale;
+    if (tilt <= 0.0005) {
+      return Offset(fx + size.width / 2, fy + size.height / 2);
+    }
+    final double t = tilt / _maxTilt;
+    final double shrink = 1.0 - 0.1 * t;
+    final double d = size.height * _depth;
+    final double den = math.max(0.25, 1.0 - fy * math.sin(tilt) / d);
+    final double k = 1.0 / den;
+    return Offset(
+      size.width / 2 + fx * k * shrink,
+      size.height / 2 + fy * math.cos(tilt) * k * shrink - size.height * 0.02 * t,
+    );
+  }
+
+  Offset toWorld(Offset p) {
+    double sx = p.dx - size.width / 2;
+    double sy = p.dy - size.height / 2;
+    if (tilt > 0.0005) {
+      final double t = tilt / _maxTilt;
+      final double shrink = 1.0 - 0.1 * t;
+      sy = (sy + size.height * 0.02 * t) / shrink;
+      sx = sx / shrink;
+      final double d = size.height * _depth;
+      final double den = math.max(0.05, math.cos(tilt) + sy * math.sin(tilt) / d);
+      final double fy = sy / den;
+      final double k = 1.0 / math.max(0.25, 1.0 - fy * math.sin(tilt) / d);
+      sx = sx / k;
+      sy = fy;
+    }
+    return Offset(sx / scale + cam.x, sy / scale + cam.y);
+  }
+
+  /// Point touché → [latitude, longitude].
+  List<double> toLatLng(Offset p) {
+    final Offset w = toWorld(p);
+    return <double>[_kMapMaxLat - w.dy, w.dx / _kMapLngScale + _kMapMinLng];
+  }
+}
+
+/// Garde la carte dans le cadre (zoom 1 → France entière, centrée).
+_MapCam _mapClamp(_MapCam c, Size size) {
+  final double z = c.z.clamp(1.0, _kMapMaxZoom).toDouble();
+  final double s = _MapView(size, _MapCam(z, 0, 0)).scale;
+  final double hw = size.width / 2 / s;
+  final double hh = size.height / 2 / s;
+  final double x = hw * 2 >= _kMapWorldW
+      ? _kMapWorldW / 2
+      : c.x.clamp(hw, _kMapWorldW - hw).toDouble();
+  final double y = hh * 2 >= _kMapWorldH
+      ? _kMapWorldH / 2
+      : c.y.clamp(hh, _kMapWorldH - hh).toDouble();
+  return _MapCam(z, x, y);
+}
+
+/// Un repère sur la carte.
+class _MapDot {
+  final String key;
+  final String name;
+  final double lat;
+  final double lng;
+  final Color color;
+  final bool visited;
+  final bool fav;
+  const _MapDot(this.key, this.name, this.lat, this.lng, this.color, this.visited, this.fav);
+}
+
+/// Page plein écran « Carte de France » (ouverte depuis la navbar).
+class _LabMapPage extends StatelessWidget {
+  final LabEnv env;
+  final bool showTrip;
+  const _LabMapPage({required this.env, this.showTrip = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final MediaQueryData mq = MediaQuery.of(context);
+    const Color color = Color(0xFF2DD4BF); // couleur de l'outil « map »
+    return Directionality(
+      textDirection: env.rtl ? TextDirection.rtl : TextDirection.ltr,
+      child: Scaffold(
+        backgroundColor: ModernTheme.background,
+        body: Stack(
+          children: [
+            const Positioned.fill(child: ColoredBox(color: ModernTheme.background)),
+            Positioned(
+              top: -120,
+              left: -80,
+              right: -80,
+              height: 360,
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: RadialGradient(
+                      colors: [color.withOpacity(0.20), Colors.transparent],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              padding: EdgeInsets.fromLTRB(22, mq.padding.top + 14, 22, mq.padding.bottom + 32),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      LuxPress(
+                        onTap: () => Navigator.of(context).pop(),
+                        child: Container(
+                          width: 42,
+                          height: 42,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.white.withOpacity(0.10),
+                          ),
+                          child: Icon(
+                            env.rtl
+                                ? Icons.arrow_forward_ios_rounded
+                                : Icons.arrow_back_ios_new_rounded,
+                            color: ModernTheme.textLight,
+                            size: 18,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      Container(
+                        width: 46,
+                        height: 46,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          color: color.withOpacity(0.16),
+                          border: Border.all(color: color.withOpacity(0.45), width: 1),
+                        ),
+                        child: Icon(Icons.map_rounded, color: color, size: 24),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            LuxText(
+                              env.tr('tool_map'),
+                              style: luxDisplay(24, rtl: env.rtl, letterSpacing: -0.4),
+                            ),
+                            const SizedBox(height: 3),
+                            LuxText(
+                              env.tr('tool_map_d'),
+                              style: const TextStyle(
+                                color: ModernTheme.textMuted,
+                                fontSize: 12.5,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 22),
+                  // Se met à jour quand on marque un lieu « visité » ailleurs.
+                  AnimatedBuilder(
+                    animation: env.store,
+                    builder: (context, _) => _LabMap(
+                      env: env,
+                      initialTrip: showTrip || env.store.trip.isNotEmpty,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _LabMap extends StatefulWidget {
+  final LabEnv env;
+  final bool initialTrip;
+  const _LabMap({required this.env, this.initialTrip = false});
+
+  @override
+  State<_LabMap> createState() => _LabMapState();
+}
+
+class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
+  late final AnimationController _fly;
+  late final AnimationController _pulse;
+  late final AnimationController _trace;
+  late final AnimationController _tiltCtl;
+  Timer? _tourTimer;
+  final ValueNotifier<_MapCam> _cam = ValueNotifier<_MapCam>(_kMapHome);
+  final GlobalKey _mapKey = GlobalKey();
+  late final List<LabPlace> _all;
+  _MapCam _from = _kMapHome;
+  _MapCam _to = _kMapHome;
+  Size _size = const Size(340, 327);
+  String _filter = 'all';
+  String? _selected;
+  int _pointers = 0;
+
+  // Nouveautés
+  String _tool = 'none'; // season · radius · loop · ruler · tour · mood · game
+  bool _relief = false;
+  bool _neighbors = false;
+  bool _trip = false;
+  String _tripEditMode = ''; // '' · add · remove
+  bool _mapFavOnly = false;
+  int _mapVisitFilter = 0; // 0 tous · 1 visités · 2 à découvrir
+  bool _tripDaysMode = false;
+  int _tripDays = 2;
+  int _month = DateTime.now().month;
+  List<double> _origin = <double>[48.8566, 2.3522];
+  double _radiusKm = 150;
+  List<String> _ruler = <String>[];
+  List<String> _tourOrder = <String>[];
+  int _tourIdx = -1;
+  bool _tourPlay = true;
+  String? _moodSel;
+  int _effortSel = 0;
+  final math.Random _rng = math.Random();
+  List<String> _gTargets = <String>[];
+  int _gRound = 0;
+  int _gScore = 0;
+  List<double>? _gGuess;
+  double _gKm = 0;
+  int _gPts = 0;
+  bool _gDone = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _trip = widget.initialTrip || widget.env.store.trip.isNotEmpty;
+    _all = <LabPlace>[
+      for (final LabPlace p in widget.env.places)
+        if (LabGeo.coords.containsKey(p.key)) p,
+    ];
+    _fly = AnimationController(vsync: this, duration: const Duration(milliseconds: 450))
+      ..addListener(() {
+        _cam.value = _MapCam.lerp(_from, _to, Curves.easeOutCubic.transform(_fly.value));
+      });
+    _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 1800))
+      ..repeat(reverse: true);
+    _trace = AnimationController(vsync: this, duration: const Duration(seconds: 10))..repeat();
+    _tiltCtl = AnimationController(vsync: this, duration: const Duration(milliseconds: 650));
+    if (_trip) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && widget.env.store.trip.isNotEmpty) _fitTrip();
+      });
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant _LabMap oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Si un lieu est ajouté depuis une autre page pendant que la carte
+    // reste ouverte, le parcours s'active sans devoir fermer/réouvrir la carte.
+    if (!oldWidget.initialTrip && widget.initialTrip) {
+      _trip = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && widget.env.store.trip.isNotEmpty) _fitTrip();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _tourTimer?.cancel();
+    _trace.dispose();
+    _tiltCtl.dispose();
+    _fly.dispose();
+    _pulse.dispose();
+    _cam.dispose();
+    super.dispose();
+  }
+
+  List<String> get _cats {
+    final List<String> out = <String>[];
+    for (final LabPlace p in _all) {
+      if (!out.contains(p.cat)) out.add(p.cat);
+    }
+    return out;
+  }
+
+  List<LabPlace> get _visible => <LabPlace>[
+    for (final LabPlace p in _all)
+      if ((_filter == 'all' || p.cat == _filter) &&
+          (!_mapFavOnly || widget.env.favorites.contains(p.key)) &&
+          (_mapVisitFilter == 0 ||
+              (_mapVisitFilter == 1 && widget.env.store.visited.contains(p.key)) ||
+              (_mapVisitFilter == 2 && !widget.env.store.visited.contains(p.key))))
+        p,
+  ];
+
+  Offset _worldOf(String key) {
+    final List<double> c = LabGeo.coords[key]!;
+    return Offset((c[1] - _kMapMinLng) * _kMapLngScale, _kMapMaxLat - c[0]);
+  }
+
+  void _flyTo(_MapCam target) {
+    _from = _cam.value;
+    _to = _mapClamp(target, _size);
+    _fly.forward(from: 0.0);
+  }
+
+  void _zoomBy(double factor) {
+    final _MapCam c = _cam.value;
+    final double z = (c.z * factor).clamp(1.0, _kMapMaxZoom).toDouble();
+    if (z <= 1.0001) {
+      _flyTo(_kMapHome);
+      return;
+    }
+    Offset center = Offset(c.x, c.y);
+    final String? sel = _selected;
+    if (sel != null && factor > 1) center = _worldOf(sel);
+    _flyTo(_MapCam(z, center.dx, center.dy));
+  }
+
+  void _setFilter(String f) {
+    setState(() {
+      _filter = f;
+      final String? s = _selected;
+      if (s != null && f != 'all') {
+        final LabPlace? p = widget.env.place(s);
+        if (p == null || p.cat != f) _selected = null;
+      }
+    });
+  }
+
+  /// Depuis la liste : sélectionne le lieu, remonte vers la carte et zoome dessus.
+  void _focus(String key) {
+    HapticFeedback.selectionClick();
+    setState(() => _selected = key);
+    final Offset w = _worldOf(key);
+    _flyTo(_MapCam(math.max(_cam.value.z, 5.0), w.dx, w.dy));
+    final BuildContext? ctx = _mapKey.currentContext;
+    if (ctx != null) {
+      Scrollable.ensureVisible(
+        ctx,
+        duration: const Duration(milliseconds: 380),
+        curve: Curves.easeOutCubic,
+        alignment: 0.02,
+      );
+    }
+  }
+
+  void _onTap(Offset p) {
+    final _MapView v = _view();
+    if (_tool == 'game') {
+      _gameTap(v, p);
+      return;
+    }
+    final List<String> near = <String>[];
+    String? best;
+    double bestD = 22.0;
+    for (final LabPlace pl in _visible) {
+      final List<double> c = LabGeo.coords[pl.key]!;
+      final double d = (v.project(c[0], c[1]) - p).distance;
+      if (d <= 22.0) near.add(pl.key);
+      if (d < bestD) {
+        bestD = d;
+        best = pl.key;
+      }
+    }
+    // Rayon / boucle : toucher une zone vide pose le point de départ.
+    if ((_tool == 'radius' || _tool == 'loop') && best == null) {
+      HapticFeedback.selectionClick();
+      setState(() => _origin = v.toLatLng(p));
+      return;
+    }
+    // Plusieurs repères collés l'un à l'autre (ex. Paris) : on zoome dessus
+    // pour pouvoir les séparer, au lieu de choisir au hasard.
+    if (near.length > 1 && _cam.value.z < _kMapMaxZoom - 0.05) {
+      double maxGap = 0;
+      for (int i = 0; i < near.length; i++) {
+        for (int j = i + 1; j < near.length; j++) {
+          final List<double> a = LabGeo.coords[near[i]]!;
+          final List<double> b = LabGeo.coords[near[j]]!;
+          final double gap = (v.project(a[0], a[1]) - v.project(b[0], b[1])).distance;
+          if (gap > maxGap) maxGap = gap;
+        }
+      }
+      if (maxGap < 16.0) {
+        double cx = 0;
+        double cy = 0;
+        for (final String k in near) {
+          final Offset w = _worldOf(k);
+          cx += w.dx;
+          cy += w.dy;
+        }
+        HapticFeedback.selectionClick();
+        _flyTo(_MapCam(
+          math.min(_kMapMaxZoom, _cam.value.z * 3.2),
+          cx / near.length,
+          cy / near.length,
+        ));
+        return;
+      }
+    }
+    if (_tripEditMode.isNotEmpty && best != null) {
+      HapticFeedback.mediumImpact();
+      setState(() => _selected = best);
+      if (_tripEditMode == 'add') {
+        widget.env.store.addTrip(best);
+      } else {
+        widget.env.store.removeTrip(best);
+      }
+      return;
+    }
+    if (_tool == 'ruler' && best != null) {
+      _rulerTap(best);
+      return;
+    }
+    if (best != null) HapticFeedback.selectionClick();
+    setState(() => _selected = best);
+  }
+
+  /// Carte zoomée : un doigt qui glisse la déplace (suivi direct des doigts,
+  /// sans passer par l'arène de gestes pour ne pas être volé par le défilement).
+  void _onPointerMove(PointerMoveEvent e) {
+    if (_pointers != 1) return;
+    final _MapCam c = _cam.value;
+    if (c.z <= 1.001) return;
+    _fly.stop();
+    final double s = _MapView(_size, c).scale;
+    final double ky = math.max(0.5, math.cos(_tiltAngle));
+    _cam.value = _mapClamp(
+      _MapCam(c.z, c.x - e.delta.dx / s, c.y - e.delta.dy / (s * ky)),
+      _size,
+    );
+  }
+
+  Widget _pill(IconData icon, String text, Color color) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        color: color.withOpacity(0.16),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: color),
+          const SizedBox(width: 5),
+          Flexible(
+            child: LuxText(
+              text,
+              style: TextStyle(color: color, fontSize: 12.5, fontWeight: FontWeight.w800),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _ctl(IconData icon, VoidCallback onTap) {
+    return LuxPress(
+      onTap: () {
+        HapticFeedback.selectionClick();
+        onTap();
+      },
+      child: Container(
+        width: 46,
+        height: 46,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: ModernTheme.surfaceCard,
+          border: Border.all(color: Colors.white.withOpacity(0.16)),
+        ),
+        child: Icon(icon, color: ModernTheme.textLight, size: 22),
+      ),
+    );
+  }
+
+  // =========================================================================
+  //  NOUVEAUTÉS : état, calculs, interface
+  // =========================================================================
+  double get _tiltAngle => Curves.easeInOutCubic.transform(_tiltCtl.value) * 0.85;
+
+  _MapView _view() => _MapView(_size, _cam.value, _tiltAngle);
+
+  void _setTool(String id) {
+    HapticFeedback.selectionClick();
+    final String prev = _tool;
+    final String next = prev == id ? 'none' : id;
+    _stopTour();
+    setState(() {
+      _tool = next;
+      _ruler = <String>[];
+      if (next == 'game') _gameStart();
+      if (prev == 'game' && next != 'game') _gGuess = null;
+    });
+    if (next == 'tour') {
+      _tourStart();
+    } else if (prev == 'tour') {
+      _flyTo(_kMapHome);
+    }
+  }
+
+  void _toggleRelief() {
+    HapticFeedback.selectionClick();
+    setState(() => _relief = !_relief);
+    if (_relief) {
+      _tiltCtl.forward();
+    } else {
+      _tiltCtl.reverse();
+    }
+  }
+
+  void _onToolChip(String id) {
+    if (id == 'tripAdd') {
+      setState(() { _tripEditMode = _tripEditMode == 'add' ? '' : 'add'; _trip = true; });
+    } else if (id == 'tripRemove') {
+      setState(() { _tripEditMode = _tripEditMode == 'remove' ? '' : 'remove'; _trip = true; });
+    } else if (id == 'mapFav') {
+      setState(() => _mapFavOnly = !_mapFavOnly);
+    } else if (id == 'mapVisited') {
+      setState(() => _mapVisitFilter = (_mapVisitFilter + 1) % 3);
+    } else if (id == 'tripFit') {
+      _fitTrip();
+    } else if (id == 'tripOptimize') {
+      _optimizeTrip();
+    } else if (id == 'tripReverse') {
+      _reverseTrip();
+    } else if (id == 'tripClear') {
+      _confirmClearTrip();
+    } else if (id == 'tripNext') {
+      _focusNextTripStop();
+    } else if (id == 'tripDays') {
+      setState(() { _tripDaysMode = !_tripDaysMode; _trip = true; });
+    } else if (id == 'relief') {
+      _toggleRelief();
+    } else if (id == 'neighbors') {
+      HapticFeedback.selectionClick();
+      setState(() => _neighbors = !_neighbors);
+    } else if (id == 'trip') {
+      HapticFeedback.selectionClick();
+      setState(() => _trip = !_trip);
+    } else {
+      _setTool(id);
+    }
+  }
+
+  // ---- 10 nouveaux outils de voyage --------------------------------------
+  void _fitTrip() {
+    final List<String> keys = <String>[
+      for (final String k in widget.env.store.trip)
+        if (LabGeo.coords.containsKey(k)) k,
+    ];
+    if (keys.isEmpty) return;
+    double minX = double.infinity, maxX = -double.infinity;
+    double minY = double.infinity, maxY = -double.infinity;
+    for (final String k in keys) {
+      final Offset w = _worldOf(k);
+      minX = math.min(minX, w.dx); maxX = math.max(maxX, w.dx);
+      minY = math.min(minY, w.dy); maxY = math.max(maxY, w.dy);
+    }
+    final double dx = math.max(1.0, maxX - minX);
+    final double dy = math.max(1.0, maxY - minY);
+    final double base = _MapView(_size, _cam.value).base;
+    final double z = math.min(_size.width / (dx * base), _size.height / (dy * base)) * 0.68;
+    _flyTo(_MapCam(z.clamp(1.0, _kMapMaxZoom).toDouble(), (minX + maxX) / 2, (minY + maxY) / 2));
+    setState(() => _trip = true);
+  }
+
+  Future<void> _optimizeTrip() async {
+    final List<String> remaining = <String>[
+      for (final String k in widget.env.store.trip)
+        if (LabGeo.coords.containsKey(k)) k,
+    ];
+    if (remaining.length < 3) return;
+    final List<String> ordered = <String>[remaining.removeAt(0)];
+    while (remaining.isNotEmpty) {
+      final String last = ordered.last;
+      remaining.sort((a, b) => LabGeo.km(last, a).compareTo(LabGeo.km(last, b)));
+      ordered.add(remaining.removeAt(0));
+    }
+    await widget.env.store.clearTrip();
+    await widget.env.store.addManyTrip(ordered);
+    setState(() { _trip = true; _tripEditMode = ''; });
+    _fitTrip();
+  }
+
+  Future<void> _reverseTrip() async {
+    final List<String> keys = widget.env.store.trip.reversed.toList();
+    if (keys.length < 2) return;
+    await widget.env.store.clearTrip();
+    await widget.env.store.addManyTrip(keys);
+    setState(() { _trip = true; _tripEditMode = ''; });
+  }
+
+  Future<void> _confirmClearTrip() async {
+    if (widget.env.store.trip.isEmpty) return;
+    final bool? ok = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext dialogContext) => AlertDialog(
+        backgroundColor: ModernTheme.surface,
+        title: Text(_fx(widget.env, 'fxClearTitle'), style: const TextStyle(color: ModernTheme.textLight)),
+        content: Text(_fx(widget.env, 'fxClearAsk'), style: const TextStyle(color: ModernTheme.textMuted)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: Text(_fx(widget.env, 'fxCancel'))),
+          TextButton(onPressed: () => Navigator.pop(dialogContext, true), child: Text(_fx(widget.env, 'fxClear'), style: const TextStyle(color: Color(0xFFFF9F1C)))),
+        ],
+      ),
+    );
+    if (ok == true) {
+      await widget.env.store.clearTrip();
+      setState(() { _trip = true; _tripEditMode = ''; });
+    }
+  }
+
+  void _focusNextTripStop() {
+    final List<String> keys = <String>[
+      for (final String k in widget.env.store.trip)
+        if (LabGeo.coords.containsKey(k)) k,
+    ];
+    if (keys.isEmpty) return;
+    String target = keys.first;
+    if (_selected != null) {
+      final List<String> candidates = keys.where((k) => k != _selected).toList();
+      if (candidates.isNotEmpty) {
+        candidates.sort((a, b) => LabGeo.km(_selected!, a).compareTo(LabGeo.km(_selected!, b)));
+        target = candidates.first;
+      }
+    }
+    setState(() { _selected = target; _trip = true; });
+    final Offset w = _worldOf(target);
+    _flyTo(_MapCam(math.max(_cam.value.z, 4.5), w.dx, w.dy));
+  }
+
+  // ---- Calculs ------------------------------------------------------------
+  List<LabPlace> _inRadiusOf(List<LabPlace> vis) {
+    return <LabPlace>[
+      for (final LabPlace p in vis)
+        if (_mapKm(_origin[0], _origin[1], LabGeo.coords[p.key]![0], LabGeo.coords[p.key]![1]) <= _radiusKm) p,
+    ];
+  }
+
+  List<String> _loopOf(List<LabPlace> inR) {
+    final List<String> keys = <String>[
+      for (final LabPlace p in inR)
+        if (!LabGeo.islands.contains(p.key)) p.key,
+    ];
+    if (keys.length < 2) return <String>[];
+    return _mapLoop(keys);
+  }
+
+  List<String> _nearestOf(String key, List<LabPlace> vis, int n) {
+    final List<String> keys = <String>[
+      for (final LabPlace p in vis)
+        if (p.key != key) p.key,
+    ];
+    keys.sort((a, b) => LabGeo.km(key, a).compareTo(LabGeo.km(key, b)));
+    return keys.take(n).toList();
+  }
+
+  bool _matchesMood(String key) {
+    final PlaceMeta m = LabData.of(key);
+    if (_moodSel != null && !m.moods.contains(_moodSel)) return false;
+    if (_effortSel != 0 && m.effort != _effortSel) return false;
+    return true;
+  }
+
+  // ---- Règle magique ------------------------------------------------------
+  void _rulerTap(String key) {
+    HapticFeedback.selectionClick();
+    setState(() {
+      if (_ruler.length >= 2) {
+        _ruler = <String>[key];
+      } else if (_ruler.contains(key)) {
+        _ruler = <String>[];
+      } else {
+        _ruler = <String>[..._ruler, key];
+      }
+      _selected = key;
+    });
+  }
+
+  // ---- Vol cinématique ----------------------------------------------------
+  void _stopTour() {
+    _tourTimer?.cancel();
+    _tourTimer = null;
+  }
+
+  void _tourStart() {
+    final List<String> keys = <String>[for (final LabPlace p in _visible) p.key];
+    _tourOrder = _mapLoop(keys);
+    _tourPlay = true;
+    _tourGo(0);
+    _tourSchedule();
+  }
+
+  void _tourGo(int i) {
+    final int n = _tourOrder.length;
+    if (n == 0) return;
+    final int idx = ((i % n) + n) % n;
+    final String k = _tourOrder[idx];
+    final Offset w = _worldOf(k);
+    setState(() {
+      _tourIdx = idx;
+      _selected = k;
+    });
+    _flyTo(_MapCam(5.5, w.dx, w.dy));
+  }
+
+  void _tourSchedule() {
+    _tourTimer?.cancel();
+    _tourTimer = null;
+    if (!_tourPlay) return;
+    _tourTimer = Timer.periodic(const Duration(milliseconds: 3600), (_) {
+      if (!mounted || _tool != 'tour' || !_tourPlay) return;
+      _tourGo(_tourIdx + 1);
+    });
+  }
+
+  void _tourStep(int d) {
+    HapticFeedback.selectionClick();
+    _tourGo(_tourIdx + d);
+    _tourSchedule();
+  }
+
+  void _tourToggle() {
+    HapticFeedback.selectionClick();
+    setState(() => _tourPlay = !_tourPlay);
+    _tourSchedule();
+  }
+
+  // ---- Défi « Place-le ! » ------------------------------------------------
+  void _gameStart() {
+    final List<String> pool = <String>[for (final LabPlace p in _all) p.key]..shuffle(_rng);
+    _gTargets = pool.take(5).toList();
+    _gRound = 0;
+    _gScore = 0;
+    _gGuess = null;
+    _gDone = false;
+    _gKm = 0;
+    _gPts = 0;
+    _selected = null;
+    _flyTo(_kMapHome);
+  }
+
+  void _gameTap(_MapView v, Offset p) {
+    if (_gDone || _gGuess != null || _gTargets.isEmpty) return;
+    final List<double> ll = v.toLatLng(p);
+    final List<double> t = LabGeo.coords[_gTargets[_gRound]]!;
+    final double km = _mapKm(ll[0], ll[1], t[0], t[1]);
+    final int pts = (1000 - km * 3.2).round().clamp(0, 1000).toInt();
+    HapticFeedback.mediumImpact();
+    setState(() {
+      _gGuess = ll;
+      _gKm = km;
+      _gPts = pts;
+      _gScore += pts;
+    });
+  }
+
+  void _gameNext() {
+    HapticFeedback.selectionClick();
+    if (_gRound >= _gTargets.length - 1) {
+      setState(() {
+        _gDone = true;
+        _gGuess = null;
+      });
+      return;
+    }
+    setState(() {
+      _gRound++;
+      _gGuess = null;
+    });
+  }
+
+  // ---- Effets dessinés sur la carte --------------------------------------
+  _MapFx _buildFx(LabEnv env, List<LabPlace> vis, String? sel) {
+    final Map<String, double> alpha = <String, double>{};
+    final Set<String> halo = <String>{};
+    final Map<String, int> numbers = <String, int>{};
+    final Set<String> notes = <String>{};
+    final List<_MapLine> lines = <_MapLine>[];
+    final List<_MapPin> pins = <_MapPin>[];
+    List<List<double>> route = <List<double>>[];
+    List<double>? origin;
+    double ringKm = 0;
+    Color? ambient;
+    int season = -1;
+    bool hide = false;
+
+    if (_tool == 'season') {
+      season = _mapSeasonOfMonth(_month);
+      ambient = _kSeasonColors[season];
+      for (final LabPlace p in vis) {
+        alpha[p.key] = LabData.of(p.key).seasons.contains(season) ? 1.0 : 0.2;
+      }
+    } else if (_tool == 'radius' || _tool == 'loop') {
+      origin = _origin;
+      ringKm = _radiusKm;
+      final List<LabPlace> inR = _inRadiusOf(vis);
+      final Set<String> inside = <String>{for (final LabPlace p in inR) p.key};
+      for (final LabPlace p in vis) {
+        alpha[p.key] = inside.contains(p.key) ? 1.0 : 0.2;
+      }
+      pins.add(_MapPin(_origin[0], _origin[1], const Color(0xFF22D3EE), _fx(env, 'fxStart')));
+      if (_tool == 'loop') {
+        final List<String> r = _loopOf(inR);
+        route = <List<double>>[for (final String k in r) LabGeo.coords[k]!];
+      }
+    } else if (_tool == 'ruler') {
+      for (final LabPlace p in vis) {
+        alpha[p.key] = _ruler.contains(p.key) ? 1.0 : 0.45;
+      }
+      if (_ruler.length == 2) {
+        final List<double> a = LabGeo.coords[_ruler[0]]!;
+        final List<double> b = LabGeo.coords[_ruler[1]]!;
+        lines.add(_MapLine(
+          a[0],
+          a[1],
+          b[0],
+          b[1],
+          const Color(0xFF4ADE80),
+          label: '${LabGeo.km(_ruler[0], _ruler[1]).round()} km',
+        ));
+      }
+    } else if (_tool == 'mood') {
+      final bool active = _moodSel != null || _effortSel != 0;
+      for (final LabPlace p in vis) {
+        final bool ok = _matchesMood(p.key);
+        alpha[p.key] = (!active || ok) ? 1.0 : 0.2;
+        if (active && ok) halo.add(p.key);
+      }
+    } else if (_tool == 'game') {
+      hide = true;
+      final List<double>? g = _gGuess;
+      if (g != null && _gTargets.isNotEmpty && !_gDone) {
+        final String t = _gTargets[_gRound];
+        final List<double> c = LabGeo.coords[t]!;
+        lines.add(_MapLine(
+          g[0],
+          g[1],
+          c[0],
+          c[1],
+          const Color(0xFFFFC857),
+          label: '${_gKm.round()} km',
+          dashed: true,
+        ));
+        pins.add(_MapPin(g[0], g[1], Colors.white, ''));
+        final LabPlace? tp = env.place(t);
+        pins.add(_MapPin(c[0], c[1], tp == null ? env.color : LuxCategory.color(tp.cat), tp?.name ?? ''));
+      }
+    }
+
+    if (_neighbors && sel != null && _tool != 'game' && LabGeo.coords.containsKey(sel)) {
+      final List<double> a = LabGeo.coords[sel]!;
+      for (final String k in _nearestOf(sel, vis, 3)) {
+        final List<double> b = LabGeo.coords[k]!;
+        lines.add(_MapLine(a[0], a[1], b[0], b[1], env.color, label: '${LabGeo.km(sel, k).round()} km'));
+      }
+    }
+
+    if (_trip && _tool != 'game') {
+      final List<String> t = <String>[
+        for (final String k in env.store.trip)
+          if (LabGeo.coords.containsKey(k)) k,
+      ];
+      for (int i = 0; i < t.length; i++) {
+        numbers[t[i]] = i + 1;
+        if (i > 0) {
+          final List<double> a = LabGeo.coords[t[i - 1]]!;
+          final List<double> b = LabGeo.coords[t[i]]!;
+          lines.add(_MapLine(a[0], a[1], b[0], b[1], const Color(0xFFFF9F1C), dashed: true));
+        }
+      }
+      for (final MapEntry<String, String> e in env.store.notes.entries) {
+        if (LabGeo.coords.containsKey(e.key) && e.value.trim().isNotEmpty) notes.add(e.key);
+      }
+    }
+
+    return _MapFx(
+      alpha: alpha,
+      halo: halo,
+      numbers: numbers,
+      notes: notes,
+      lines: lines,
+      pins: pins,
+      route: route,
+      origin: origin,
+      ringKm: ringKm,
+      ambient: ambient,
+      season: season,
+      hideDots: hide,
+    );
+  }
+
+  // ---- Interface : barre d'outils ----------------------------------------
+  Widget _fxChip(IconData? icon, String label, bool selected, Color color, VoidCallback onTap) {
+    return LuxPress(
+      onTap: () {
+        HapticFeedback.selectionClick();
+        onTap();
+      },
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 220),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(18),
+          color: selected ? color.withOpacity(0.2) : Colors.white.withOpacity(0.05),
+          border: Border.all(
+            color: selected ? color : Colors.white.withOpacity(0.1),
+            width: selected ? 1.5 : 1,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (icon != null) ...[
+              Icon(icon, size: 16, color: selected ? color : ModernTheme.textMuted),
+              const SizedBox(width: 6),
+            ],
+            Text(
+              label,
+              style: TextStyle(
+                color: selected ? Colors.white : ModernTheme.textMuted,
+                fontSize: 12.5,
+                fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _toolBar(LabEnv env) {
+    final List<Map<String, Object>> items = <Map<String, Object>>[
+      {'id': 'season', 'label': 'fxSeason', 'icon': Icons.wb_sunny_rounded, 'color': const Color(0xFFFFC857), 'on': _tool == 'season'},
+      {'id': 'radius', 'label': 'fxRadius', 'icon': Icons.radar_rounded, 'color': const Color(0xFF22D3EE), 'on': _tool == 'radius'},
+      {'id': 'loop', 'label': 'fxLoop', 'icon': Icons.loop_rounded, 'color': const Color(0xFFFF8A4C), 'on': _tool == 'loop'},
+      {'id': 'neighbors', 'label': 'fxNear', 'icon': Icons.hub_rounded, 'color': const Color(0xFFB69CFF), 'on': _neighbors},
+      {'id': 'ruler', 'label': 'fxRuler', 'icon': Icons.straighten_rounded, 'color': const Color(0xFF4ADE80), 'on': _tool == 'ruler'},
+      {'id': 'tour', 'label': 'fxTour', 'icon': Icons.flight_rounded, 'color': const Color(0xFFFF5C8A), 'on': _tool == 'tour'},
+      {'id': 'relief', 'label': 'fxRelief', 'icon': Icons.view_in_ar_rounded, 'color': const Color(0xFF2DD4BF), 'on': _relief},
+      {'id': 'mood', 'label': 'fxMood', 'icon': Icons.mood_rounded, 'color': const Color(0xFFF472B6), 'on': _tool == 'mood'},
+      {'id': 'game', 'label': 'fxGame', 'icon': Icons.emoji_events_rounded, 'color': const Color(0xFF8AB4FF), 'on': _tool == 'game'},
+      {'id': 'trip', 'label': 'fxTrip', 'icon': Icons.route_rounded, 'color': const Color(0xFFFF9F1C), 'on': _trip},
+      // 10 nouveaux outils complémentaires
+      {'id': 'tripAdd', 'label': 'fxTripAdd', 'icon': Icons.add_location_alt_rounded, 'color': const Color(0xFF4ADE80), 'on': _tripEditMode == 'add'},
+      {'id': 'tripRemove', 'label': 'fxTripRemove', 'icon': Icons.remove_circle_outline_rounded, 'color': const Color(0xFFFF7A7A), 'on': _tripEditMode == 'remove'},
+      {'id': 'mapFav', 'label': 'fxMapFav', 'icon': Icons.favorite_rounded, 'color': const Color(0xFFF472B6), 'on': _mapFavOnly},
+      {'id': 'mapVisited', 'label': _mapVisitFilter == 1 ? 'fxMapVisitedOnly' : (_mapVisitFilter == 2 ? 'fxMapToSee' : 'fxMapAll'), 'icon': Icons.filter_alt_rounded, 'color': const Color(0xFF8AB4FF), 'on': _mapVisitFilter != 0},
+      {'id': 'tripFit', 'label': 'fxTripFit', 'icon': Icons.fit_screen_rounded, 'color': const Color(0xFF22D3EE), 'on': false},
+      {'id': 'tripOptimize', 'label': 'fxTripOptimize', 'icon': Icons.auto_awesome_rounded, 'color': const Color(0xFFFFC857), 'on': false},
+      {'id': 'tripReverse', 'label': 'fxTripReverse', 'icon': Icons.swap_vert_rounded, 'color': const Color(0xFFB69CFF), 'on': false},
+      {'id': 'tripClear', 'label': 'fxTripClear', 'icon': Icons.delete_sweep_rounded, 'color': const Color(0xFFFF7A7A), 'on': false},
+      {'id': 'tripNext', 'label': 'fxTripNext', 'icon': Icons.near_me_rounded, 'color': const Color(0xFF2DD4BF), 'on': false},
+      {'id': 'tripDays', 'label': 'fxTripDays', 'icon': Icons.calendar_view_day_rounded, 'color': const Color(0xFFFF9F1C), 'on': _tripDaysMode},
+    ];
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      physics: const BouncingScrollPhysics(),
+      child: Row(
+        children: [
+          for (final Map<String, Object> it in items)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 8),
+              child: _fxChip(
+                it['icon'] as IconData,
+                _fx(env, it['label'] as String),
+                it['on'] as bool,
+                it['color'] as Color,
+                    () => _onToolChip(it['id'] as String),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  // ---- Interface : panneaux ----------------------------------------------
+  Widget _fxBox(Color c, List<Widget> children) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(22),
+        color: c.withOpacity(0.08),
+        border: Border.all(color: c.withOpacity(0.30)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: children,
+      ),
+    );
+  }
+
+  Widget _fxTitle(IconData icon, Color c, String text) {
+    return Row(
+      children: [
+        Icon(icon, size: 18, color: c),
+        const SizedBox(width: 8),
+        Expanded(
+          child: LuxText(
+            text,
+            style: const TextStyle(
+              color: ModernTheme.textLight,
+              fontSize: 14.5,
+              fontWeight: FontWeight.w800,
+              height: 1.3,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _fxHint(String text) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: LuxText(
+        text,
+        style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5, height: 1.45),
+      ),
+    );
+  }
+
+  Widget _fxSlider(Color c, double value, double min, double max, int divisions, String label, ValueChanged<double> onChanged) {
+    return SliderTheme(
+      data: SliderTheme.of(context).copyWith(
+        activeTrackColor: c,
+        inactiveTrackColor: Colors.white.withOpacity(0.12),
+        thumbColor: c,
+        overlayColor: c.withOpacity(0.16),
+        valueIndicatorColor: c,
+        trackHeight: 4,
+      ),
+      child: Slider(
+        value: value,
+        min: min,
+        max: max,
+        divisions: divisions,
+        label: label,
+        onChanged: onChanged,
+      ),
+    );
+  }
+
+  Widget _fxButton(IconData icon, String label, Color c, VoidCallback onTap) {
+    return LuxPress(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(18),
+          gradient: luxGradient(c),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 18, color: Colors.white),
+            const SizedBox(width: 8),
+            Text(
+              label,
+              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 13.5),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _fxMode(IconData icon, String label, String value, Color c) {
+    return Expanded(
+      child: Column(
+        children: [
+          Icon(icon, size: 20, color: c),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: ModernTheme.textLight, fontSize: 13, fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: ModernTheme.textMuted, fontSize: 11, fontWeight: FontWeight.w600),
+          ),
+        ],
+      ),
+    );
+  }
+
+  List<Widget> _fxPanels(LabEnv env, List<LabPlace> vis, String? sel) {
+    final List<Widget> out = <Widget>[];
+    if (_tool == 'season') {
+      out.add(_panelSeason(env, vis));
+    } else if (_tool == 'radius' || _tool == 'loop') {
+      out.add(_panelRadius(env, vis));
+    } else if (_tool == 'ruler') {
+      out.add(_panelRuler(env));
+    } else if (_tool == 'tour') {
+      out.add(_panelTour(env));
+    } else if (_tool == 'mood') {
+      out.add(_panelMood(env, vis));
+    } else if (_tool == 'game') {
+      out.add(_panelGame(env));
+    }
+    if (_neighbors && _tool != 'game') out.add(_panelNeighbors(env, vis, sel));
+    if (_trip && _tool != 'game') out.add(_panelTrip(env));
+    if (_relief) {
+      const Color c = Color(0xFF2DD4BF);
+      out.add(_fxBox(c, [_fxTitle(Icons.view_in_ar_rounded, c, _fx(env, 'fxReliefHint'))]));
+    }
+    return out;
+  }
+
+  Widget _panelSeason(LabEnv env, List<LabPlace> vis) {
+    final int s = _mapSeasonOfMonth(_month);
+    final Color c = _kSeasonColors[s];
+    final int n = vis.where((p) => LabData.of(p.key).seasons.contains(s)).length;
+    final String mname = _kMonths[_month - 1][_mapLangIdx(env)];
+    return _fxBox(c, [
+      Row(
+        children: [
+          Expanded(child: _fxTitle(_kSeasonIcons[s], c, mname)),
+          LuxPress(
+            onTap: () {
+              HapticFeedback.selectionClick();
+              setState(() => _month = DateTime.now().month);
+            },
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(14),
+                color: c.withOpacity(0.18),
+              ),
+              child: Text(
+                _fx(env, 'fxToday'),
+                style: TextStyle(color: c, fontSize: 12, fontWeight: FontWeight.w800),
+              ),
+            ),
+          ),
+        ],
+      ),
+      _fxSlider(c, _month.toDouble(), 1, 12, 11, mname, (v) => setState(() => _month = v.round())),
+      LuxText(
+        _fx(env, 'fxSeasonCount', n: n, a: mname.toLowerCase()),
+        style: const TextStyle(color: ModernTheme.textLight, fontSize: 13.5, fontWeight: FontWeight.w700),
+      ),
+      _fxHint(_fx(env, 'fxSeasonHint')),
+    ]);
+  }
+
+  Widget _panelRadius(LabEnv env, List<LabPlace> vis) {
+    final bool loop = _tool == 'loop';
+    final Color c = loop ? const Color(0xFFFF8A4C) : const Color(0xFF22D3EE);
+    final List<LabPlace> inR = _inRadiusOf(vis);
+    final List<Widget> kids = <Widget>[
+      _fxTitle(
+        loop ? Icons.loop_rounded : Icons.radar_rounded,
+        c,
+        _fx(env, 'fxRadiusCount', n: inR.length, a: _radiusKm.round()),
+      ),
+      _fxSlider(
+        c,
+        _radiusKm,
+        25,
+        700,
+        135,
+        '${_radiusKm.round()} km',
+            (v) => setState(() => _radiusKm = (v / 5).round() * 5.0),
+      ),
+    ];
+    if (loop) {
+      final List<String> route = _loopOf(inR);
+      if (route.length >= 2) {
+        final double road = LabGeo.length(route, loop: true) * LabGeo.roadFactor;
+        kids.add(LuxText(
+          _fx(env, 'fxLoopInfo', a: road.round(), b: _mapFmtDur(road / LabGeo.avgSpeed)),
+          style: const TextStyle(color: ModernTheme.textLight, fontSize: 13.5, fontWeight: FontWeight.w700),
+        ));
+        if (inR.any((p) => LabGeo.islands.contains(p.key))) {
+          kids.add(_fxHint(_fx(env, 'fxLoopIsland')));
+        }
+      } else {
+        kids.add(_fxHint(_fx(env, 'fxLoopNone')));
+      }
+      kids.add(_fxHint(_fx(env, 'fxLoopHint')));
+    } else {
+      LabPlace? nearest;
+      double nd = double.infinity;
+      for (final LabPlace p in inR) {
+        final List<double> cc = LabGeo.coords[p.key]!;
+        final double d = _mapKm(_origin[0], _origin[1], cc[0], cc[1]);
+        if (d < nd) {
+          nd = d;
+          nearest = p;
+        }
+      }
+      if (nearest != null) {
+        kids.add(LuxText(
+          _fx(env, 'fxNearest', a: nearest.name, b: _mapFmtDur(nd * LabGeo.roadFactor / LabGeo.avgSpeed)),
+          style: const TextStyle(color: ModernTheme.textLight, fontSize: 13.5, fontWeight: FontWeight.w700),
+        ));
+      } else {
+        kids.add(_fxHint(_fx(env, 'fxNoneIn')));
+      }
+      kids.add(_fxHint(_fx(env, 'fxRadiusHint')));
+    }
+    return _fxBox(c, kids);
+  }
+
+  Widget _panelRuler(LabEnv env) {
+    const Color c = Color(0xFF4ADE80);
+    if (_ruler.length < 2) {
+      return _fxBox(c, [
+        _fxTitle(Icons.straighten_rounded, c, _fx(env, _ruler.isEmpty ? 'fxRulerHint0' : 'fxRulerHint1')),
+      ]);
+    }
+    final String ka = _ruler[0];
+    final String kb = _ruler[1];
+    final double km = LabGeo.km(ka, kb);
+    final double road = km * LabGeo.roadFactor;
+    final List<double> pa = LabGeo.coords[ka]!;
+    final List<double> pb = LabGeo.coords[kb]!;
+    final double brg = _mapBearing(pa[0], pa[1], pb[0], pb[1]);
+    final String dir = _kDirs[((brg + 22.5) / 45).floor() % 8][_mapLangIdx(env)];
+    final LabPlace? placeA = env.place(ka);
+    final LabPlace? placeB = env.place(kb);
+    final bool island = LabGeo.islands.contains(ka) || LabGeo.islands.contains(kb);
+    return _fxBox(c, [
+      _fxTitle(Icons.straighten_rounded, c, '${placeA?.name ?? ka} → ${placeB?.name ?? kb}'),
+      const SizedBox(height: 10),
+      Row(
+        children: [
+          Text(
+            '${km.round()} km',
+            style: const TextStyle(color: ModernTheme.textLight, fontSize: 22, fontWeight: FontWeight.w900),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: LuxText(
+              _fx(env, 'fxAsCrow'),
+              style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12),
+            ),
+          ),
+          Transform.rotate(
+            angle: brg * math.pi / 180,
+            child: const Icon(Icons.navigation_rounded, size: 18, color: c),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            dir,
+            style: const TextStyle(color: c, fontSize: 12.5, fontWeight: FontWeight.w800),
+          ),
+        ],
+      ),
+      const SizedBox(height: 12),
+      Row(
+        children: [
+          _fxMode(Icons.directions_car_rounded, _fx(env, 'fxCar'), _mapFmtDur(road / LabGeo.avgSpeed), c),
+          _fxMode(Icons.train_rounded, _fx(env, 'fxTrain'), _mapFmtDur(road / 105), c),
+          _fxMode(Icons.directions_bike_rounded, _fx(env, 'fxBike'), _mapFmtDur(road / 18), c),
+          _fxMode(Icons.directions_walk_rounded, _fx(env, 'fxWalk'), _mapFmtDur(road / 4.8), c),
+        ],
+      ),
+      if (island) _fxHint(_fx(env, 'fxIsland')),
+    ]);
+  }
+
+  Widget _panelTour(LabEnv env) {
+    const Color c = Color(0xFFFF5C8A);
+    final int n = _tourOrder.length;
+    final String? k = (_tourIdx >= 0 && _tourIdx < n) ? _tourOrder[_tourIdx] : null;
+    final LabPlace? p = k == null ? null : env.place(k);
+    return _fxBox(c, [
+      _fxTitle(Icons.flight_rounded, c, p?.name ?? _fx(env, 'fxTour')),
+      const SizedBox(height: 4),
+      LuxText(
+        _fx(env, 'fxTourStep', a: _tourIdx + 1, b: n),
+        style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5, fontWeight: FontWeight.w600),
+      ),
+      const SizedBox(height: 10),
+      labBar(n == 0 ? 0.0 : (_tourIdx + 1) / n, c),
+      const SizedBox(height: 14),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          _ctl(Icons.skip_previous_rounded, () => _tourStep(-1)),
+          const SizedBox(width: 14),
+          _ctl(_tourPlay ? Icons.pause_rounded : Icons.play_arrow_rounded, _tourToggle),
+          const SizedBox(width: 14),
+          _ctl(Icons.skip_next_rounded, () => _tourStep(1)),
+        ],
+      ),
+      _fxHint(_fx(env, 'fxTourHint')),
+    ]);
+  }
+
+  Widget _panelMood(LabEnv env, List<LabPlace> vis) {
+    const Color c = Color(0xFFF472B6);
+    const List<String> moods = <String>['calm', 'romance', 'family', 'adventure', 'mystery'];
+    final int n = vis.where((p) => _matchesMood(p.key)).length;
+    return _fxBox(c, [
+      _fxTitle(Icons.mood_rounded, c, _fx(env, 'fxMoodCount', n: n)),
+      const SizedBox(height: 12),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final String m in moods)
+            _fxChip(null, env.tr('mood_$m'), _moodSel == m, c, () => setState(() => _moodSel = _moodSel == m ? null : m)),
+        ],
+      ),
+      const SizedBox(height: 10),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          _fxChip(null, _fx(env, 'fxEffortAll'), _effortSel == 0, c, () => setState(() => _effortSel = 0)),
+          for (int e = 1; e <= 3; e++)
+            _fxChip(null, env.tr('effort$e'), _effortSel == e, c, () => setState(() => _effortSel = e)),
+        ],
+      ),
+      _fxHint(_fx(env, 'fxMoodHint')),
+    ]);
+  }
+
+  Widget _panelGame(LabEnv env) {
+    const Color c = Color(0xFF8AB4FF);
+    if (_gTargets.isEmpty) return const SizedBox.shrink();
+    if (_gDone) {
+      final int rank = _gScore >= 4000 ? 0 : (_gScore >= 3000 ? 1 : (_gScore >= 1800 ? 2 : 3));
+      return _fxBox(c, [
+        _fxTitle(Icons.emoji_events_rounded, c, _fx(env, 'fxRank$rank')),
+        const SizedBox(height: 6),
+        LuxText(
+          _fx(env, 'fxGameEnd', a: _gScore, b: _gTargets.length * 1000),
+          style: const TextStyle(color: ModernTheme.textLight, fontSize: 15, fontWeight: FontWeight.w800),
+        ),
+        const SizedBox(height: 14),
+        _fxButton(Icons.replay_rounded, _fx(env, 'fxGameAgain'), c, () {
+          HapticFeedback.selectionClick();
+          setState(_gameStart);
+        }),
+      ]);
+    }
+    final LabPlace? p = env.place(_gTargets[_gRound]);
+    final bool revealed = _gGuess != null;
+    final bool last = _gRound >= _gTargets.length - 1;
+    return _fxBox(c, [
+      Row(
+        children: [
+          Expanded(
+            child: LuxText(
+              _fx(env, 'fxGameRound', a: _gRound + 1, b: _gTargets.length),
+              style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5, fontWeight: FontWeight.w700),
+            ),
+          ),
+          Text(
+            '$_gScore pts',
+            style: const TextStyle(color: c, fontSize: 13, fontWeight: FontWeight.w800),
+          ),
+        ],
+      ),
+      const SizedBox(height: 8),
+      _fxTitle(Icons.place_rounded, c, _fx(env, 'fxGameWhere', a: p?.name ?? '')),
+      if (!revealed)
+        _fxHint(_fx(env, 'fxGameTap'))
+      else ...[
+        const SizedBox(height: 10),
+        LuxText(
+          _fx(env, 'fxGameKm', a: _gKm.round()),
+          style: const TextStyle(color: ModernTheme.textLight, fontSize: 13.5, fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          _fx(env, 'fxGamePts', a: _gPts),
+          style: const TextStyle(color: c, fontSize: 18, fontWeight: FontWeight.w900),
+        ),
+        const SizedBox(height: 12),
+        _fxButton(
+          Icons.arrow_forward_rounded,
+          _fx(env, last ? 'fxGameFinish' : 'fxGameNext'),
+          c,
+          _gameNext,
+        ),
+      ],
+    ]);
+  }
+
+  Widget _panelNeighbors(LabEnv env, List<LabPlace> vis, String? sel) {
+    const Color c = Color(0xFFB69CFF);
+    final LabPlace? sp = sel == null ? null : env.place(sel);
+    if (sel == null || sp == null) {
+      return _fxBox(c, [
+        _fxTitle(Icons.hub_rounded, c, _fx(env, 'fxNear')),
+        _fxHint(_fx(env, 'fxNbHint')),
+      ]);
+    }
+    final List<String> near = _nearestOf(sel, vis, 3);
+    return _fxBox(c, [
+      _fxTitle(Icons.hub_rounded, c, _fx(env, 'fxNbTitle', a: sp.name)),
+      const SizedBox(height: 10),
+      for (final String k in near)
+        if (env.place(k) != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: LabPlaceRow(
+              env: env,
+              place: env.place(k)!,
+              subtitle:
+              '${LabGeo.km(sel, k).round()} km · ${_mapFmtDur(LabGeo.km(sel, k) * LabGeo.roadFactor / LabGeo.avgSpeed)}',
+              trailing: const Icon(Icons.my_location_rounded, size: 18, color: ModernTheme.textMuted),
+              onTap: () => _focus(k),
+            ),
+          ),
+    ]);
+  }
+
+  Widget _panelTrip(LabEnv env) {
+    const Color c = Color(0xFFFF9F1C);
+    final List<String> t = <String>[
+      for (final String k in env.store.trip)
+        if (LabGeo.coords.containsKey(k)) k,
+    ];
+    double km = 0;
+    for (int i = 0; i < t.length - 1; i++) {
+      km += LabGeo.km(t[i], t[i + 1]);
+    }
+    int notes = 0;
+    for (final MapEntry<String, String> e in env.store.notes.entries) {
+      if (LabGeo.coords.containsKey(e.key) && e.value.trim().isNotEmpty) notes++;
+    }
+    final double hours = km * LabGeo.roadFactor / LabGeo.avgSpeed;
+    final int dayCount = t.isEmpty ? 1 : _tripDays.clamp(1, t.length).toInt();
+    final List<Widget> children = <Widget>[
+      _fxTitle(
+        Icons.route_rounded,
+        c,
+        t.isEmpty ? _fx(env, 'fxTrip') : _fx(env, 'fxTripInfo', n: t.length, a: km.round()),
+      ),
+      if (t.isEmpty) _fxHint(_fx(env, 'fxTripEmpty')),
+      if (_tripEditMode == 'add') _fxHint(_fx(env, 'fxTripAddHint')),
+      if (_tripEditMode == 'remove') _fxHint(_fx(env, 'fxTripRemoveHint')),
+      if (t.length > 1) _fxHint(_fx(env, 'fxTripDuration', a: _mapFmtDur(hours))),
+      if (notes > 0) _fxHint(_fx(env, 'fxNotesCount', n: notes)),
+      if (t.isNotEmpty) ...[
+        const SizedBox(height: 10),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          _fxButton(Icons.fit_screen_rounded, _fx(env, 'fxTripFit'), c, _fitTrip),
+          _fxButton(Icons.auto_awesome_rounded, _fx(env, 'fxTripOptimize'), c, _optimizeTrip),
+          _fxButton(Icons.swap_vert_rounded, _fx(env, 'fxTripReverse'), c, _reverseTrip),
+          _fxButton(Icons.near_me_rounded, _fx(env, 'fxTripNext'), c, _focusNextTripStop),
+        ]),
+        if (_tripDaysMode && t.length > 1) ...[
+          const SizedBox(height: 12),
+          _fxSlider(c, dayCount.toDouble(), 1, t.length.toDouble(), t.length - 1, '$dayCount', (v) => setState(() => _tripDays = v.round().clamp(1, t.length).toInt())),
+          for (int day = 0; day < dayCount; day++)
+            Padding(
+              padding: const EdgeInsets.only(top: 7),
+              child: Text(
+                _fx(
+                  env,
+                  'fxTripDayCount',
+                  a: day + 1,
+                  n: ((day + 1) * t.length ~/ dayCount) - (day * t.length ~/ dayCount),
+                ),
+                style: const TextStyle(color: ModernTheme.textLight, fontSize: 12.5, fontWeight: FontWeight.w700),
+              ),
+            ),
+        ],
+      ],
+    ];
+    return _fxBox(c, children);
+  }
+
+  Widget _legendMark({required bool visited}) {
+    return Container(
+      width: 15,
+      height: 15,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: ModernTheme.textMuted,
+        border: Border.all(color: Colors.white.withOpacity(0.9), width: 1.2),
+      ),
+      child: Center(
+        child: visited
+            ? const Icon(Icons.check_rounded, size: 9, color: Colors.white)
+            : Container(
+          width: 4,
+          height: 4,
+          decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.white),
+        ),
+      ),
+    );
+  }
+
+  Widget _legendFav() {
+    return Container(
+      width: 11,
+      height: 11,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: ModernTheme.secondaryAccent,
+        border: Border.all(color: Colors.white, width: 1),
+      ),
+    );
+  }
+
+  Widget _legendItem(Widget mark, String text) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        mark,
+        const SizedBox(width: 6),
+        Flexible(
+          child: LuxText(
+            text,
+            style: const TextStyle(
+              color: ModernTheme.textMuted,
+              fontSize: 11.5,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final LabEnv env = widget.env;
+    if (_all.isEmpty) return labNote(env.tr('mpEmpty'));
+
+    final Set<String> favs = env.favorites.toSet();
+    final List<LabPlace> vis = _visible;
+    final int nFav = vis.where((p) => favs.contains(p.key)).length;
+    final String? sel = _selected;
+    final LabPlace? selPlace = sel == null ? null : env.place(sel);
+    final List<_MapDot> dots = <_MapDot>[
+      for (final LabPlace p in vis)
+        _MapDot(
+          p.key,
+          p.name,
+          LabGeo.coords[p.key]![0],
+          LabGeo.coords[p.key]![1],
+          LuxCategory.color(p.cat),
+          env.store.visited.contains(p.key),
+          favs.contains(p.key),
+        ),
+    ];
+    final _MapFx fx = _buildFx(env, vis, sel);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        LuxText(
+          env.tr('mpIntro'),
+          style: const TextStyle(color: ModernTheme.textMuted, fontSize: 13, height: 1.5),
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            _pill(Icons.place_rounded, luxPlaces(vis.length, env.lang), env.color),
+            _pill(
+              Icons.favorite_rounded,
+              labTpl(env.tr('mpFav'), n: nFav),
+              ModernTheme.secondaryAccent,
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            LabChip(
+              label: env.tr('mpAll'),
+              selected: _filter == 'all',
+              color: env.color,
+              icon: Icons.apps_rounded,
+              onTap: () => _setFilter('all'),
+            ),
+            for (final String cat in _cats)
+              LabChip(
+                label: env.catLabel(cat),
+                selected: _filter == cat,
+                color: LuxCategory.color(cat),
+                icon: LuxCategory.icon(cat),
+                onTap: () => _setFilter(cat),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        _toolBar(env),
+        const SizedBox(height: 14),
+        Stack(
+          key: _mapKey,
+          children: [
+            AspectRatio(
+              aspectRatio: 1.04,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(30),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: RadialGradient(
+                      center: const Alignment(0.0, -0.2),
+                      radius: 1.0,
+                      colors: [env.color.withOpacity(0.18), const Color(0xFF070A18)],
+                    ),
+                    border: Border.all(color: Colors.white.withOpacity(0.1)),
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                  child: LayoutBuilder(
+                    builder: (context, c) {
+                      _size = Size(c.maxWidth, c.maxHeight);
+                      return AnimatedBuilder(
+                        animation: Listenable.merge(<Listenable>[_cam, _pulse, _trace, _tiltCtl]),
+                        builder: (context, _) {
+                          final _MapCam cam = _cam.value;
+                          final bool zoomed = cam.z > 1.001;
+                          // Déplacement au doigt seulement une fois zoomé : à zoom 1,
+                          // le doigt continue de faire défiler la feuille.
+                          return Listener(
+                            onPointerDown: (_) => _pointers++,
+                            onPointerUp: (_) => _pointers = math.max(0, _pointers - 1),
+                            onPointerCancel: (_) => _pointers = math.max(0, _pointers - 1),
+                            onPointerMove: zoomed ? _onPointerMove : null,
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTapUp: (d) => _onTap(d.localPosition),
+                              // Réclame le glissement vertical pour que la feuille
+                              // ne défile pas pendant qu'on déplace la carte.
+                              onVerticalDragStart: zoomed ? (_) {} : null,
+                              child: CustomPaint(
+                                size: _size,
+                                painter: _LabMapPainter(
+                                  cam: cam,
+                                  pulse: _pulse.value,
+                                  trace: _trace.value,
+                                  tilt: _tiltAngle,
+                                  dots: dots,
+                                  selected: sel,
+                                  color: env.color,
+                                  rtl: env.rtl,
+                                  fx: fx,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        // Boutons de zoom placés sous la carte : ils ne cachent plus aucun repère.
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            _ctl(Icons.remove_rounded, () => _zoomBy(1 / 1.8)),
+            const SizedBox(width: 14),
+            _ctl(Icons.zoom_out_map_rounded, () => _flyTo(_kMapHome)),
+            const SizedBox(width: 14),
+            _ctl(Icons.add_rounded, () => _zoomBy(1.8)),
+          ],
+        ),
+        const SizedBox(height: 14),
+        SizedBox(
+          width: double.infinity,
+          child: AnimatedSize(
+            duration: const Duration(milliseconds: 260),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: _fxPanels(env, vis, sel),
+            ),
+          ),
+        ),
+        Wrap(
+          spacing: 16,
+          runSpacing: 8,
+          children: [
+            _legendItem(_legendFav(), env.tr('mpLegFav')),
+          ],
+        ),
+        const SizedBox(height: 14),
+        if (_tool == 'game')
+          const SizedBox.shrink()
+        else if (selPlace == null)
+          labNote(env.tr('mpTap'))
+        else
+          LabPlaceRow(
+            env: env,
+            place: selPlace,
+            subtitle: env.catLabel(selPlace.cat),
+            trailing: labArrow(env),
+            onTap: () => env.open(context, selPlace.key),
+          ),
+        if (_tool != 'game') ...[
+          const SizedBox(height: 18),
+          labLabel(
+            Icons.format_list_bulleted_rounded,
+            labTpl(env.tr('mpList'), n: vis.length),
+            env.color,
+          ),
+          for (final LabPlace p in vis)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: LabPlaceRow(
+                env: env,
+                place: p,
+                trailing: Icon(
+                  Icons.my_location_rounded,
+                  size: 18,
+                  color: p.key == sel ? env.color : ModernTheme.textMuted,
+                ),
+                onTap: () => _focus(p.key),
+              ),
+            ),
+        ],
+      ],
+    );
+  }
+}
+
+class _LabMapPainter extends CustomPainter {
+  final _MapCam cam;
+  final double pulse;
+  final double trace;
+  final double tilt;
+  final List<_MapDot> dots;
+  final String? selected;
+  final Color color;
+  final bool rtl;
+  final _MapFx fx;
+
+  const _LabMapPainter({
+    required this.cam,
+    required this.pulse,
+    required this.trace,
+    required this.tilt,
+    required this.dots,
+    required this.selected,
+    required this.color,
+    required this.rtl,
+    required this.fx,
+  });
+
+  Path _ring(_MapView v, List<double> flat) {
+    final Path p = Path();
+    for (int i = 0; i + 1 < flat.length; i += 2) {
+      final Offset o = v.project(flat[i], flat[i + 1]);
+      if (i == 0) {
+        p.moveTo(o.dx, o.dy);
+      } else {
+        p.lineTo(o.dx, o.dy);
+      }
+    }
+    p.close();
+    return p;
+  }
+
+  /// Cercle de [km] kilomètres autour d'un point (reste juste même incliné).
+  Path _circle(_MapView v, double la, double lo, double km) {
+    final Path p = Path();
+    const int n = 72;
+    final double dLat = km / 111.19;
+    final double dLng = km / (111.19 * math.cos(la * math.pi / 180));
+    for (int i = 0; i <= n; i++) {
+      final double a = i * 2 * math.pi / n;
+      final Offset o = v.project(la + dLat * math.cos(a), lo + dLng * math.sin(a));
+      if (i == 0) {
+        p.moveTo(o.dx, o.dy);
+      } else {
+        p.lineTo(o.dx, o.dy);
+      }
+    }
+    p.close();
+    return p;
+  }
+
+  void _marker(Canvas canvas, Offset o, _MapDot d, bool isSel, double alpha, bool halo) {
+    final Color c = d.color;
+    canvas.drawCircle(
+      o,
+      12,
+      Paint()
+        ..color = c.withOpacity((isSel ? 0.40 : 0.26) * alpha)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 7),
+    );
+    final double r = d.visited ? 7.5 : 6.0;
+    canvas.drawCircle(o, r, Paint()..color = c.withOpacity(alpha));
+    canvas.drawCircle(
+      o,
+      r,
+      Paint()
+        ..color = Colors.white.withOpacity(0.95 * alpha)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5,
+    );
+    if (d.visited) {
+      final Path tick = Path()
+        ..moveTo(o.dx - 3.2, o.dy + 0.2)
+        ..lineTo(o.dx - 0.8, o.dy + 2.6)
+        ..lineTo(o.dx + 3.2, o.dy - 2.4);
+      canvas.drawPath(
+        tick,
+        Paint()
+          ..color = Colors.white.withOpacity(alpha)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.8
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round,
+      );
+    } else {
+      canvas.drawCircle(o, 2.1, Paint()..color = Colors.white.withOpacity(alpha));
+    }
+    if (d.fav) {
+      final Offset f = o + const Offset(6.5, -6.5);
+      canvas.drawCircle(f, 3.6, Paint()..color = ModernTheme.secondaryAccent.withOpacity(alpha));
+      canvas.drawCircle(
+        f,
+        3.6,
+        Paint()
+          ..color = Colors.white.withOpacity(alpha)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1,
+      );
+    }
+    if (halo) {
+      canvas.drawCircle(
+        o,
+        14 + 12 * pulse,
+        Paint()
+          ..color = c.withOpacity(0.55 * (1 - pulse))
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2,
+      );
+      canvas.drawCircle(
+        o,
+        11,
+        Paint()
+          ..color = c
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.4,
+      );
+    }
+    if (isSel) {
+      canvas.drawCircle(
+        o,
+        16,
+        Paint()
+          ..color = color
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.8,
+      );
+      canvas.drawCircle(
+        o,
+        16 + 5 * pulse,
+        Paint()
+          ..color = color.withOpacity(0.35 * (1 - pulse))
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.2,
+      );
+    }
+  }
+
+  void _glyph(Canvas canvas, IconData icon, Offset center, double size, Color c) {
+    final TextPainter tp = TextPainter(
+      text: TextSpan(
+        text: String.fromCharCode(icon.codePoint),
+        style: TextStyle(
+          fontSize: size,
+          fontFamily: icon.fontFamily,
+          package: icon.fontPackage,
+          color: c,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(canvas, center - Offset(tp.width / 2, tp.height / 2));
+    tp.dispose();
+  }
+
+  void _badge(Canvas canvas, Offset c, String text, Color bg) {
+    canvas.drawCircle(c, 8.5, Paint()..color = bg);
+    canvas.drawCircle(
+      c,
+      8.5,
+      Paint()
+        ..color = Colors.white
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.3,
+    );
+    final TextPainter tp = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: const TextStyle(color: Colors.white, fontSize: 10.5, fontWeight: FontWeight.w900),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(canvas, c - Offset(tp.width / 2, tp.height / 2));
+    tp.dispose();
+  }
+
+  void _extras(Canvas canvas, Offset o, String key) {
+    final int? step = fx.numbers[key];
+    if (step != null) {
+      _badge(canvas, o + const Offset(-10, -11), '$step', const Color(0xFFFF9F1C));
+    }
+    if (fx.notes.contains(key)) {
+      final Offset c = o + const Offset(10, 10);
+      canvas.drawCircle(c, 7.5, Paint()..color = ModernTheme.gold);
+      canvas.drawCircle(
+        c,
+        7.5,
+        Paint()
+          ..color = Colors.white
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.2,
+      );
+      _glyph(canvas, Icons.edit_rounded, c, 9.5, const Color(0xFF10121F));
+    }
+  }
+
+  void _label(Canvas canvas, Size size, Offset o, String text, Color c) {
+    final TextPainter tp = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800),
+      ),
+      textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+      maxLines: 1,
+      ellipsis: '…',
+    )..layout(maxWidth: 190);
+    final double w = tp.width + 18;
+    final double h = tp.height + 10;
+    final double left = (o.dx - w / 2).clamp(4.0, math.max(4.0, size.width - w - 4)).toDouble();
+    double top = o.dy - 24 - h;
+    if (top < 4) top = o.dy + 20;
+    final RRect rr = RRect.fromRectAndRadius(
+      Rect.fromLTWH(left, top, w, h),
+      Radius.circular(h / 2),
+    );
+    canvas.drawRRect(rr, Paint()..color = const Color(0xFF10121F).withOpacity(0.94));
+    canvas.drawRRect(
+      rr,
+      Paint()
+        ..color = c
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2,
+    );
+    tp.paint(canvas, Offset(left + 9, top + 5));
+    tp.dispose();
+  }
+
+  /// Petite étiquette centrée (distance au milieu d'un trait).
+  void _lineTag(Canvas canvas, Offset mid, String text, Color c) {
+    final TextPainter tp = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w800),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    final double w = tp.width + 14;
+    final double h = tp.height + 6;
+    final RRect rr = RRect.fromRectAndRadius(
+      Rect.fromCenter(center: mid, width: w, height: h),
+      Radius.circular(h / 2),
+    );
+    canvas.drawRRect(rr, Paint()..color = const Color(0xFF10121F).withOpacity(0.92));
+    canvas.drawRRect(
+      rr,
+      Paint()
+        ..color = c
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.1,
+    );
+    tp.paint(canvas, mid - Offset(tp.width / 2, tp.height / 2));
+    tp.dispose();
+  }
+
+  void _dashed(Canvas canvas, Offset a, Offset b, Paint p) {
+    final double len = (b - a).distance;
+    if (len < 1) return;
+    if (len > 6000) {
+      canvas.drawLine(a, b, p);
+      return;
+    }
+    final Offset dir = (b - a) / len;
+    double s = 0;
+    while (s < len) {
+      final double e = math.min(s + 7, len);
+      canvas.drawLine(a + dir * s, a + dir * e, p);
+      s += 12;
+    }
+  }
+
+  /// Saisons vivantes : neige, pétales, feuilles ou lucioles.
+  void _particles(Canvas canvas, Size size) {
+    final Color? amb = fx.ambient;
+    if (amb == null || fx.season < 0) return;
+    for (int i = 0; i < 44; i++) {
+      final double a = (i * 0.61803398875) % 1.0;
+      final double b = (i * 0.38196601125 + 0.17) % 1.0;
+      final int sp = 1 + (i % 3);
+      final double ph = (trace * sp + a) % 1.0;
+      final double sway = math.sin((trace * sp + b) * 2 * math.pi) * 10;
+      if (fx.season == 1) {
+        final double x = a * size.width + sway;
+        final double y = b * size.height + math.cos((trace * sp + a) * 2 * math.pi) * 8;
+        final double tw = 0.25 + 0.75 * math.sin((trace * sp + a) * math.pi).abs();
+        canvas.drawCircle(Offset(x, y), 6, Paint()..color = const Color(0xFFFFC857).withOpacity(0.18 * tw));
+        canvas.drawCircle(Offset(x, y), 1.7, Paint()..color = const Color(0xFFFFE08A).withOpacity(tw));
+        continue;
+      }
+      final double x = a * size.width + sway;
+      final double y = ph * (size.height + 20) - 10;
+      if (fx.season == 3) {
+        canvas.drawCircle(
+          Offset(x, y),
+          1.1 + b * 1.6,
+          Paint()..color = Colors.white.withOpacity(0.55),
+        );
+      } else if (fx.season == 0) {
+        canvas.drawCircle(
+          Offset(x, y),
+          1.8 + b * 1.4,
+          Paint()..color = const Color(0xFFFF9EC7).withOpacity(0.5),
+        );
+      } else {
+        canvas.save();
+        canvas.translate(x, y);
+        canvas.rotate((trace * sp + b) * 2 * math.pi);
+        canvas.drawOval(
+          Rect.fromCenter(center: Offset.zero, width: 7, height: 3.4),
+          Paint()..color = (i.isEven ? const Color(0xFFFF8A4C) : const Color(0xFFE5533D)).withOpacity(0.6),
+        );
+        canvas.restore();
+      }
+    }
+  }
+
+  /// Rayon d'escapade : anneaux + balayage radar.
+  void _ringFx(Canvas canvas, _MapView v) {
+    final List<double>? o = fx.origin;
+    if (o == null || fx.ringKm <= 0) return;
+    const Color rc = Color(0xFF22D3EE);
+    for (int k = 3; k >= 1; k--) {
+      final Path ring = _circle(v, o[0], o[1], fx.ringKm * k / 3);
+      if (k == 3) {
+        canvas.drawPath(ring, Paint()..color = rc.withOpacity(0.10));
+      }
+      canvas.drawPath(
+        ring,
+        Paint()
+          ..color = rc.withOpacity(k == 3 ? 0.9 : 0.32)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = k == 3 ? 1.8 : 1.0,
+      );
+    }
+    final Offset c = v.project(o[0], o[1]);
+    final double a0 = ((trace * 4) % 1.0) * 2 * math.pi;
+    final double dLat = fx.ringKm / 111.19;
+    final double dLng = fx.ringKm / (111.19 * math.cos(o[0] * math.pi / 180));
+    for (int i = 0; i < 8; i++) {
+      final double a = a0 - i * 0.08;
+      final Offset e = v.project(o[0] + dLat * math.cos(a), o[1] + dLng * math.sin(a));
+      canvas.drawLine(
+        c,
+        e,
+        Paint()
+          ..color = rc.withOpacity(0.5 - i * 0.06)
+          ..strokeWidth = 1.6
+          ..strokeCap = StrokeCap.round,
+      );
+    }
+  }
+
+  /// Boucle éclair : tracé fermé + point lumineux qui la parcourt.
+  void _routeFx(Canvas canvas, _MapView v) {
+    if (fx.route.length < 2) return;
+    final List<Offset> pts = <Offset>[
+      for (final List<double> r in fx.route) v.project(r[0], r[1]),
+    ];
+    const Color rc = Color(0xFFFF8A4C);
+    final Path path = Path()..moveTo(pts[0].dx, pts[0].dy);
+    for (int i = 1; i < pts.length; i++) {
+      path.lineTo(pts[i].dx, pts[i].dy);
+    }
+    path.close();
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = rc.withOpacity(0.22)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 7
+        ..strokeJoin = StrokeJoin.round,
+    );
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = rc
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..strokeJoin = StrokeJoin.round,
+    );
+    final List<Offset> loop = <Offset>[...pts, pts.first];
+    double total = 0;
+    for (int i = 0; i < loop.length - 1; i++) {
+      total += (loop[i + 1] - loop[i]).distance;
+    }
+    if (total < 1) return;
+    double target = ((trace * 3) % 1.0) * total;
+    for (int i = 0; i < loop.length - 1; i++) {
+      final double seg = (loop[i + 1] - loop[i]).distance;
+      if (target <= seg || i == loop.length - 2) {
+        final double f = seg < 0.001 ? 0 : (target / seg).clamp(0.0, 1.0).toDouble();
+        final Offset p = Offset.lerp(loop[i], loop[i + 1], f)!;
+        canvas.drawCircle(p, 10, Paint()..color = rc.withOpacity(0.35));
+        canvas.drawCircle(p, 4.5, Paint()..color = Colors.white);
+        break;
+      }
+      target -= seg;
+    }
+  }
+
+  void _lineFx(Canvas canvas, _MapView v, _MapLine l) {
+    final Offset a = v.project(l.la1, l.lo1);
+    final Offset b = v.project(l.la2, l.lo2);
+    canvas.drawLine(
+      a,
+      b,
+      Paint()
+        ..color = l.color.withOpacity(0.16)
+        ..strokeWidth = 6
+        ..strokeCap = StrokeCap.round,
+    );
+    final Paint p = Paint()
+      ..color = l.color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.8
+      ..strokeCap = StrokeCap.round;
+    if (l.dashed) {
+      _dashed(canvas, a, b, p);
+    } else {
+      canvas.drawLine(a, b, p);
+    }
+  }
+
+  void _pin(Canvas canvas, Size size, _MapView v, _MapPin p) {
+    final Offset o = v.project(p.lat, p.lng);
+    canvas.drawCircle(
+      o,
+      13,
+      Paint()
+        ..color = p.color.withOpacity(0.30)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
+    );
+    canvas.drawCircle(o, 7, Paint()..color = Colors.white);
+    canvas.drawCircle(
+      o,
+      7,
+      Paint()
+        ..color = p.color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.6,
+    );
+    canvas.drawCircle(
+      o,
+      10 + 5 * pulse,
+      Paint()
+        ..color = p.color.withOpacity(0.5 * (1 - pulse))
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.4,
+    );
+    if (p.label.isNotEmpty) _label(canvas, size, o, p.label, p.color);
+  }
+
+  /// Relief 3D : un pilier lumineux dont la hauteur suit la durée de visite.
+  void _beam(Canvas canvas, Offset o, _MapDot d, double alpha) {
+    final double t = (tilt / 0.85).clamp(0.0, 1.0).toDouble();
+    final double h = (LabData.of(d.key).hours * 9.0 + 8.0) * t;
+    if (h < 2) return;
+    final Offset top = Offset(o.dx, o.dy - h);
+    canvas.drawOval(
+      Rect.fromCenter(center: o, width: 22, height: 8),
+      Paint()..color = Colors.black.withOpacity(0.35 * alpha),
+    );
+    canvas.drawLine(
+      o,
+      top,
+      Paint()
+        ..shader = ui.Gradient.linear(
+          o,
+          top,
+          <Color>[d.color.withOpacity(0.9 * alpha), d.color.withOpacity(0.0)],
+        )
+        ..strokeWidth = 5
+        ..strokeCap = StrokeCap.round,
+    );
+    canvas.drawCircle(top, 2.6, Paint()..color = d.color.withOpacity(0.9 * alpha));
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.clipRect(Offset.zero & size);
+    final _MapView v = _MapView(size, cam, tilt);
+    final Color glow = fx.ambient ?? color;
+
+    // Fond de carte : France métropolitaine, Corse et îles.
+    final Path land = Path()
+      ..addPath(_ring(v, _kMapFrance), Offset.zero)
+      ..addPath(_ring(v, _kMapCorsica), Offset.zero);
+    for (final List<double> isle in _kMapIslands) {
+      land.addPath(_ring(v, isle), Offset.zero);
+    }
+    if (cam.z < 4) {
+      canvas.drawPath(
+        land,
+        Paint()
+          ..color = glow.withOpacity(0.20)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 6
+          ..strokeJoin = StrokeJoin.round
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
+      );
+    }
+    canvas.drawPath(land, Paint()..color = Colors.white.withOpacity(0.055));
+    final Color? amb = fx.ambient;
+    if (amb != null) {
+      canvas.drawPath(land, Paint()..color = amb.withOpacity(0.10));
+    }
+    canvas.drawPath(
+      land,
+      Paint()
+        ..color = Colors.white.withOpacity(0.2)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..strokeJoin = StrokeJoin.round,
+    );
+
+    _particles(canvas, size);
+    _ringFx(canvas, v);
+    for (final _MapLine l in fx.lines) {
+      _lineFx(canvas, v, l);
+    }
+    _routeFx(canvas, v);
+
+    // Repères : le lieu sélectionné est dessiné en dernier, par-dessus les autres.
+    if (!fx.hideDots) {
+      final Rect view = (Offset.zero & size).inflate(30);
+      _MapDot? sel;
+      final List<MapEntry<_MapDot, Offset>> shown = <MapEntry<_MapDot, Offset>>[];
+      for (final _MapDot d in dots) {
+        if (d.key == selected) {
+          sel = d;
+          continue;
+        }
+        final Offset o = v.project(d.lat, d.lng);
+        if (!view.contains(o)) continue;
+        shown.add(MapEntry<_MapDot, Offset>(d, o));
+      }
+      if (tilt > 0.02) {
+        shown.sort((x, y) => x.value.dy.compareTo(y.value.dy));
+        for (final MapEntry<_MapDot, Offset> e in shown) {
+          _beam(canvas, e.value, e.key, fx.alpha[e.key.key] ?? 1.0);
+        }
+        if (sel != null) _beam(canvas, v.project(sel.lat, sel.lng), sel, 1.0);
+      }
+      for (final MapEntry<_MapDot, Offset> e in shown) {
+        _marker(canvas, e.value, e.key, false, fx.alpha[e.key.key] ?? 1.0, fx.halo.contains(e.key.key));
+        _extras(canvas, e.value, e.key.key);
+      }
+      if (sel != null) {
+        final Offset o = v.project(sel.lat, sel.lng);
+        _marker(canvas, o, sel, true, 1.0, fx.halo.contains(sel.key));
+        _extras(canvas, o, sel.key);
+      }
+    }
+
+    for (final _MapLine l in fx.lines) {
+      final String? text = l.label;
+      if (text == null) continue;
+      final Offset a = v.project(l.la1, l.lo1);
+      final Offset b = v.project(l.la2, l.lo2);
+      _lineTag(canvas, Offset((a.dx + b.dx) / 2, (a.dy + b.dy) / 2), text, l.color);
+    }
+    for (final _MapPin p in fx.pins) {
+      _pin(canvas, size, v, p);
+    }
+
+    if (!fx.hideDots && selected != null) {
+      for (final _MapDot d in dots) {
+        if (d.key == selected) {
+          _label(canvas, size, v.project(d.lat, d.lng), d.name, d.color);
+          break;
+        }
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _LabMapPainter old) => true;
+}
+
+// Contour de la France métropolitaine : latitude, longitude, à plat (une paire = un point).
+// Données ouvertes simplifiées à ≈ 1 km. Pour changer de fond de carte, remplace ces listes.
+const List<double> _kMapFrance = <double>[
+  47.503, 7.130, 47.493, 6.983, 47.454, 7.002, 47.433, 6.941, 47.352, 6.879, 47.373, 7.016, 47.335, 7.057, 47.324, 7.010,
+  47.296, 6.997, 47.287, 6.941, 47.243, 6.955, 47.171, 6.841, 47.157, 6.850, 47.082, 6.703, 47.067, 6.692, 47.051, 6.719,
+  46.992, 6.617, 46.974, 6.497, 46.929, 6.433, 46.890, 6.465, 46.812, 6.431, 46.774, 6.452, 46.578, 6.112, 46.545, 6.156,
+  46.466, 6.073, 46.416, 6.064, 46.366, 6.170, 46.285, 6.102, 46.251, 6.124, 46.215, 5.975, 46.197, 5.964, 46.183, 5.995,
+  46.132, 5.956, 46.151, 6.052, 46.142, 6.136, 46.225, 6.294, 46.256, 6.310, 46.247, 6.267, 46.278, 6.238, 46.367, 6.305,
+  46.370, 6.345, 46.340, 6.389, 46.405, 6.513, 46.394, 6.805, 46.350, 6.772, 46.280, 6.864, 46.204, 6.804, 46.139, 6.797,
+  46.124, 6.900, 46.048, 6.876, 46.063, 6.938, 45.997, 7.010, 45.922, 7.045, 45.847, 6.941, 45.849, 6.879, 45.824, 6.867,
+  45.836, 6.819, 45.725, 6.808, 45.686, 6.856, 45.681, 6.903, 45.652, 6.915, 45.640, 7.001, 45.587, 6.978, 45.504, 7.000,
+  45.495, 7.055, 45.473, 7.048, 45.468, 7.103, 45.433, 7.114, 45.403, 7.186, 45.327, 7.111, 45.256, 7.138, 45.213, 7.080,
+  45.226, 7.047, 45.208, 6.966, 45.171, 6.947, 45.167, 6.892, 45.137, 6.892, 45.127, 6.848, 45.160, 6.768, 45.137, 6.740,
+  45.140, 6.680, 45.104, 6.627, 45.020, 6.674, 45.014, 6.745, 44.906, 6.751, 44.851, 6.863, 44.845, 6.913, 44.864, 6.931,
+  44.823, 7.024, 44.790, 6.999, 44.681, 7.077, 44.678, 6.963, 44.654, 6.948, 44.620, 6.968, 44.559, 6.915, 44.529, 6.853,
+  44.481, 6.877, 44.430, 6.948, 44.421, 6.893, 44.361, 6.887, 44.280, 6.996, 44.235, 7.009, 44.201, 7.186, 44.141, 7.281,
+  44.145, 7.345, 44.116, 7.358, 44.112, 7.425, 44.130, 7.430, 44.150, 7.620, 44.177, 7.637, 44.174, 7.685, 44.131, 7.667,
+  44.061, 7.714, 44.028, 7.662, 43.974, 7.652, 43.947, 7.569, 43.900, 7.562, 43.872, 7.498, 43.784, 7.529, 43.749, 7.487,
+  43.758, 7.453, 43.719, 7.406, 43.712, 7.338, 43.675, 7.331, 43.707, 7.315, 43.685, 7.304, 43.698, 7.284, 43.688, 7.241,
+  43.647, 7.212, 43.653, 7.157, 43.587, 7.122, 43.545, 7.136, 43.571, 7.096, 43.535, 7.038, 43.551, 7.017, 43.542, 6.963,
+  43.450, 6.924, 43.428, 6.892, 43.433, 6.860, 43.412, 6.856, 43.418, 6.745, 43.347, 6.717, 43.277, 6.584, 43.262, 6.593,
+  43.278, 6.676, 43.266, 6.698, 43.241, 6.664, 43.200, 6.681, 43.187, 6.643, 43.168, 6.647, 43.159, 6.618, 43.189, 6.562,
+  43.151, 6.497, 43.144, 6.384, 43.086, 6.364, 43.121, 6.275, 43.116, 6.201, 43.080, 6.155, 43.037, 6.152, 43.033, 6.173,
+  43.026, 6.149, 43.035, 6.091, 43.048, 6.132, 43.084, 6.114, 43.078, 6.022, 43.104, 6.005, 43.102, 5.926, 43.124, 5.921,
+  43.105, 5.881, 43.068, 5.947, 43.078, 5.890, 43.048, 5.859, 43.049, 5.829, 43.069, 5.792, 43.115, 5.808, 43.116, 5.767,
+  43.139, 5.771, 43.144, 5.695, 43.180, 5.687, 43.187, 5.624, 43.160, 5.604, 43.214, 5.536, 43.197, 5.500, 43.213, 5.342,
+  43.255, 5.376, 43.282, 5.345, 43.294, 5.373, 43.360, 5.314, 43.329, 5.229, 43.325, 5.050, 43.425, 4.970, 43.431, 4.919,
+  43.404, 4.894, 43.430, 4.903, 43.419, 4.882, 43.454, 4.861, 43.411, 4.877, 43.424, 4.824, 43.401, 4.861, 43.395, 4.839,
+  43.390, 4.872, 43.376, 4.829, 43.356, 4.883, 43.380, 4.918, 43.333, 4.855, 43.346, 4.659, 43.374, 4.561, 43.410, 4.593,
+  43.446, 4.555, 43.468, 4.184, 43.494, 4.123, 43.547, 4.122, 43.552, 4.007, 43.507, 3.886, 43.401, 3.726, 43.383, 3.643,
+  43.272, 3.510, 43.289, 3.409, 43.242, 3.287, 43.089, 3.107, 42.959, 3.043, 42.917, 3.061, 42.704, 3.024, 42.544, 3.052,
+  42.515, 3.141, 42.487, 3.128, 42.436, 3.174, 42.425, 3.086, 42.474, 3.040, 42.465, 2.967, 42.482, 2.947, 42.456, 2.918,
+  42.459, 2.840, 42.412, 2.777, 42.424, 2.733, 42.405, 2.674, 42.386, 2.651, 42.342, 2.675, 42.358, 2.571, 42.333, 2.533,
+  42.341, 2.481, 42.393, 2.432, 42.438, 2.257, 42.416, 2.202, 42.421, 2.151, 42.362, 2.085, 42.347, 2.015, 42.382, 1.965,
+  42.454, 1.937, 42.448, 1.891, 42.486, 1.824, 42.493, 1.731, 42.549, 1.735, 42.574, 1.787, 42.590, 1.726, 42.617, 1.736,
+  42.653, 1.494, 42.611, 1.474, 42.603, 1.438, 42.719, 1.357, 42.728, 1.229, 42.709, 1.166, 42.788, 1.079, 42.787, 0.986,
+  42.806, 0.960, 42.789, 0.926, 42.826, 0.858, 42.861, 0.708, 42.839, 0.659, 42.805, 0.671, 42.784, 0.645, 42.775, 0.667,
+  42.755, 0.642, 42.723, 0.680, 42.689, 0.668, 42.706, 0.597, 42.691, 0.423, 42.724, 0.360, 42.673, 0.295, 42.716, 0.260,
+  42.737, 0.176, 42.685, -0.017, 42.721, -0.107, 42.798, -0.161, 42.787, -0.189, 42.849, -0.313, 42.799, -0.395, 42.796, -0.443,
+  42.827, -0.505, 42.781, -0.567, 42.833, -0.604, 42.884, -0.678, 42.896, -0.732, 42.968, -0.753, 42.953, -0.944, 43.024, -1.115,
+  43.008, -1.142, 43.035, -1.164, 43.055, -1.230, 43.043, -1.263, 43.069, -1.309, 43.119, -1.270, 43.094, -1.345, 43.028, -1.354,
+  43.046, -1.441, 43.087, -1.473, 43.128, -1.415, 43.190, -1.382, 43.259, -1.389, 43.295, -1.535, 43.288, -1.565, 43.250, -1.577,
+  43.252, -1.609, 43.306, -1.624, 43.315, -1.669, 43.296, -1.730, 43.378, -1.789, 43.388, -1.670, 43.430, -1.605, 43.646, -1.447,
+  44.171, -1.306, 44.547, -1.259, 44.661, -1.192, 44.659, -1.142, 44.640, -1.149, 44.648, -1.004, 44.678, -1.019, 44.696, -1.069,
+  44.692, -1.037, 44.706, -1.051, 44.776, -1.168, 44.693, -1.233, 44.623, -1.245, 44.632, -1.262, 45.476, -1.156, 45.562, -1.091,
+  45.581, -0.989, 45.623, -1.022, 45.697, -1.209, 45.689, -1.230, 45.674, -1.196, 45.675, -1.228, 45.706, -1.237, 45.782, -1.243,
+  45.803, -1.134, 45.856, -1.170, 45.859, -1.114, 45.914, -1.074, 45.944, -1.100, 45.950, -1.064, 46.003, -1.121, 45.994, -1.063,
+  46.034, -1.056, 46.094, -1.101, 46.106, -1.143, 46.127, -1.128, 46.138, -1.173, 46.155, -1.161, 46.157, -1.242, 46.213, -1.199,
+  46.261, -1.111, 46.292, -1.115, 46.324, -1.163, 46.316, -1.203, 46.267, -1.207, 46.324, -1.296, 46.289, -1.272, 46.289, -1.294,
+  46.343, -1.343, 46.342, -1.466, 46.404, -1.515, 46.420, -1.648, 46.493, -1.777, 46.493, -1.812, 46.610, -1.857, 46.693, -1.943,
+  46.819, -2.142, 46.890, -2.155, 46.896, -2.113, 47.010, -2.029, 47.029, -1.980, 47.114, -2.103, 47.132, -2.247, 47.166, -2.167,
+  47.268, -2.170, 47.281, -2.187, 47.233, -2.298, 47.279, -2.375, 47.276, -2.420, 47.258, -2.432, 47.291, -2.546, 47.300, -2.512,
+  47.329, -2.503, 47.376, -2.558, 47.421, -2.468, 47.416, -2.432, 47.424, -2.459, 47.447, -2.455, 47.448, -2.493, 47.493, -2.501,
+  47.495, -2.421, 47.528, -2.534, 47.505, -2.632, 47.527, -2.609, 47.522, -2.576, 47.559, -2.574, 47.531, -2.604, 47.568, -2.611,
+  47.531, -2.626, 47.549, -2.664, 47.533, -2.667, 47.525, -2.621, 47.519, -2.664, 47.492, -2.675, 47.506, -2.725, 47.484, -2.794,
+  47.548, -2.920, 47.564, -2.879, 47.537, -2.853, 47.550, -2.827, 47.536, -2.824, 47.557, -2.824, 47.537, -2.800, 47.553, -2.788,
+  47.536, -2.768, 47.542, -2.731, 47.587, -2.719, 47.577, -2.707, 47.605, -2.684, 47.648, -2.711, 47.593, -2.711, 47.619, -2.778,
+  47.613, -2.734, 47.638, -2.755, 47.628, -2.778, 47.645, -2.794, 47.621, -2.783, 47.622, -2.863, 47.574, -2.890, 47.586, -2.926,
+  47.603, -2.918, 47.586, -2.937, 47.626, -2.936, 47.659, -2.978, 47.612, -2.954, 47.588, -2.970, 47.555, -2.929, 47.559, -2.976,
+  47.591, -2.994, 47.567, -2.989, 47.592, -3.025, 47.567, -3.019, 47.587, -3.045, 47.564, -3.095, 47.597, -3.129, 47.522, -3.130,
+  47.469, -3.084, 47.484, -3.146, 47.580, -3.140, 47.643, -3.211, 47.670, -3.209, 47.702, -3.132, 47.697, -3.169, 47.716, -3.149,
+  47.704, -3.131, 47.724, -3.106, 47.719, -3.153, 47.752, -3.147, 47.729, -3.160, 47.745, -3.201, 47.705, -3.166, 47.696, -3.216,
+  47.645, -3.215, 47.689, -3.300, 47.686, -3.358, 47.702, -3.325, 47.690, -3.278, 47.710, -3.365, 47.794, -3.278, 47.742, -3.344,
+  47.828, -3.389, 47.732, -3.356, 47.702, -3.387, 47.695, -3.453, 47.765, -3.529, 47.863, -3.542, 47.799, -3.521, 47.763, -3.539,
+  47.775, -3.646, 47.789, -3.644, 47.777, -3.681, 47.803, -3.723, 47.828, -3.641, 47.831, -3.696, 47.803, -3.733, 47.847, -3.752,
+  47.797, -3.742, 47.790, -3.856, 47.836, -3.902, 47.859, -3.881, 47.850, -3.909, 47.910, -3.977, 47.854, -3.977, 47.845, -4.040,
+  47.862, -4.088, 47.852, -4.047, 47.877, -4.079, 47.862, -4.099, 47.909, -4.145, 47.942, -4.109, 47.937, -4.078, 47.952, -4.084,
+  47.943, -4.109, 47.967, -4.095, 47.983, -4.117, 47.936, -4.111, 47.926, -4.141, 47.897, -4.146, 47.907, -4.176, 47.862, -4.113,
+  47.839, -4.170, 47.879, -4.179, 47.859, -4.198, 47.866, -4.216, 47.832, -4.159, 47.800, -4.183, 47.812, -4.217, 47.792, -4.219,
+  47.798, -4.374, 47.820, -4.381, 47.840, -4.346, 47.921, -4.384, 47.981, -4.451, 48.012, -4.537, 48.035, -4.531, 48.038, -4.488,
+  48.038, -4.540, 48.000, -4.565, 48.029, -4.633, 48.041, -4.741, 48.044, -4.708, 48.064, -4.714, 48.107, -4.416, 48.089, -4.304,
+  48.154, -4.273, 48.204, -4.316, 48.239, -4.464, 48.230, -4.502, 48.168, -4.554, 48.231, -4.572, 48.249, -4.543, 48.253, -4.623,
+  48.281, -4.629, 48.282, -4.570, 48.319, -4.583, 48.342, -4.534, 48.306, -4.560, 48.284, -4.536, 48.311, -4.499, 48.281, -4.503,
+  48.293, -4.419, 48.275, -4.385, 48.296, -4.272, 48.274, -4.289, 48.257, -4.266, 48.245, -4.114, 48.218, -4.117, 48.256, -4.097,
+  48.249, -4.204, 48.278, -4.279, 48.295, -4.187, 48.312, -4.282, 48.327, -4.249, 48.313, -4.333, 48.358, -4.265, 48.339, -4.330,
+  48.362, -4.318, 48.355, -4.347, 48.325, -4.378, 48.324, -4.415, 48.342, -4.397, 48.327, -4.457, 48.381, -4.408, 48.445, -4.270,
+  48.390, -4.402, 48.397, -4.431, 48.338, -4.609, 48.356, -4.681, 48.331, -4.711, 48.330, -4.774, 48.359, -4.781, 48.366, -4.746,
+  48.361, -4.786, 48.378, -4.761, 48.415, -4.795, 48.467, -4.765, 48.476, -4.720, 48.470, -4.759, 48.489, -4.776, 48.544, -4.753,
+  48.579, -4.628, 48.555, -4.591, 48.546, -4.505, 48.578, -4.612, 48.608, -4.598, 48.593, -4.595, 48.598, -4.544, 48.573, -4.478,
+  48.609, -4.568, 48.636, -4.544, 48.621, -4.501, 48.636, -4.399, 48.655, -4.437, 48.677, -4.330, 48.662, -4.294, 48.646, -4.318,
+  48.633, -4.297, 48.650, -4.274, 48.652, -4.196, 48.658, -4.222, 48.683, -4.193, 48.697, -4.129, 48.693, -4.081, 48.671, -4.057,
+  48.701, -4.057, 48.726, -4.007, 48.712, -4.001, 48.722, -3.965, 48.601, -3.939, 48.650, -3.951, 48.676, -3.922, 48.671, -3.891,
+  48.657, -3.905, 48.607, -3.852, 48.627, -3.846, 48.629, -3.817, 48.629, -3.845, 48.671, -3.864, 48.660, -3.846, 48.689, -3.854,
+  48.718, -3.821, 48.687, -3.680, 48.696, -3.643, 48.659, -3.659, 48.686, -3.624, 48.670, -3.610, 48.675, -3.573, 48.719, -3.584,
+  48.747, -3.550, 48.757, -3.585, 48.777, -3.586, 48.839, -3.504, 48.824, -3.503, 48.838, -3.481, 48.817, -3.460, 48.820, -3.428,
+  48.798, -3.441, 48.801, -3.398, 48.838, -3.322, 48.834, -3.264, 48.870, -3.224, 48.835, -3.203, 48.789, -3.237, 48.784, -3.220,
+  48.844, -3.183, 48.882, -3.074, 48.867, -3.101, 48.858, -3.076, 48.832, -3.098, 48.831, -3.072, 48.760, -3.123, 48.820, -3.073,
+  48.820, -3.009, 48.799, -3.005, 48.786, -3.046, 48.755, -2.928, 48.721, -2.945, 48.655, -2.827, 48.597, -2.824, 48.556, -2.714,
+  48.531, -2.721, 48.492, -2.682, 48.532, -2.682, 48.526, -2.630, 48.600, -2.553, 48.623, -2.473, 48.645, -2.488, 48.653, -2.438,
+  48.633, -2.417, 48.689, -2.318, 48.664, -2.285, 48.620, -2.336, 48.610, -2.315, 48.646, -2.247, 48.573, -2.213, 48.609, -2.195,
+  48.576, -2.177, 48.619, -2.149, 48.604, -2.124, 48.635, -2.151, 48.638, -2.047, 48.544, -1.974, 48.492, -2.002, 48.526, -1.965,
+  48.519, -1.948, 48.585, -1.987, 48.579, -1.954, 48.600, -2.013, 48.650, -2.029, 48.665, -1.989, 48.684, -1.988, 48.684, -1.938,
+  48.691, -1.959, 48.702, -1.937, 48.690, -1.905, 48.712, -1.845, 48.680, -1.836, 48.638, -1.869, 48.614, -1.841, 48.602, -1.768,
+  48.631, -1.544, 48.613, -1.512, 48.644, -1.425, 48.631, -1.352, 48.656, -1.400, 48.690, -1.376, 48.655, -1.446, 48.744, -1.571,
+  48.822, -1.574, 48.834, -1.614, 48.854, -1.582, 48.932, -1.557, 48.896, -1.550, 49.027, -1.557, 49.020, -1.506, 49.037, -1.560,
+  49.000, -1.576, 49.037, -1.599, 49.106, -1.609, 49.132, -1.581, 49.219, -1.614, 49.222, -1.569, 49.238, -1.615, 49.210, -1.626,
+  49.280, -1.678, 49.282, -1.657, 49.325, -1.711, 49.332, -1.675, 49.325, -1.719, 49.375, -1.787, 49.373, -1.759, 49.372, -1.809,
+  49.504, -1.848, 49.526, -1.887, 49.576, -1.839, 49.622, -1.846, 49.657, -1.872, 49.675, -1.947, 49.726, -1.942, 49.706, -1.883,
+  49.718, -1.852, 49.690, -1.823, 49.658, -1.615, 49.643, -1.615, 49.661, -1.600, 49.669, -1.487, 49.697, -1.473, 49.695, -1.266,
+  49.606, -1.229, 49.613, -1.254, 49.571, -1.272, 49.583, -1.296, 49.542, -1.307, 49.413, -1.171, 49.365, -1.178, 49.354, -1.136,
+  49.390, -1.073, 49.396, -0.947, 49.349, -0.755, 49.333, -0.397, 49.282, -0.226, 49.298, -0.087, 49.403, 0.130, 49.434, 0.341,
+  49.450, 0.339, 49.463, 0.121, 49.510, 0.067, 49.686, 0.164, 49.714, 0.206, 49.747, 0.337, 49.853, 0.584, 49.876, 0.791,
+  49.920, 0.959, 49.917, 1.029, 49.968, 1.195, 50.100, 1.443, 50.184, 1.492, 50.215, 1.548, 50.185, 1.596, 50.181, 1.682,
+  50.214, 1.663, 50.214, 1.623, 50.256, 1.592, 50.259, 1.551, 50.279, 1.538, 50.361, 1.556, 50.366, 1.624, 50.352, 1.642,
+  50.398, 1.556, 50.535, 1.583, 50.508, 1.659, 50.572, 1.577, 50.724, 1.562, 50.722, 1.603, 50.768, 1.606, 50.871, 1.582,
+  50.879, 1.642, 50.955, 1.781, 51.008, 2.078, 50.990, 2.122, 51.004, 2.108, 51.034, 2.150, 51.007, 2.180, 51.036, 2.196,
+  51.044, 2.171, 51.032, 2.214, 51.061, 2.350, 51.050, 2.395, 51.089, 2.546, 51.004, 2.574, 50.946, 2.633, 50.919, 2.590,
+  50.849, 2.599, 50.813, 2.635, 50.810, 2.724, 50.726, 2.790, 50.723, 2.848, 50.692, 2.906, 50.751, 2.950, 50.790, 3.151,
+  50.712, 3.205, 50.701, 3.261, 50.659, 3.240, 50.526, 3.289, 50.491, 3.376, 50.507, 3.450, 50.534, 3.474, 50.523, 3.520,
+  50.487, 3.501, 50.497, 3.608, 50.456, 3.662, 50.369, 3.657, 50.303, 3.710, 50.351, 3.747, 50.353, 3.847, 50.327, 3.900,
+  50.359, 4.024, 50.310, 4.079, 50.304, 4.117, 50.257, 4.135, 50.260, 4.168, 50.289, 4.163, 50.273, 4.208, 50.252, 4.221,
+  50.213, 4.152, 50.164, 4.156, 50.135, 4.127, 50.135, 4.197, 50.073, 4.231, 50.019, 4.136, 49.995, 4.163, 49.979, 4.141,
+  49.955, 4.196, 49.970, 4.309, 49.938, 4.447, 49.984, 4.582, 49.996, 4.694, 50.085, 4.693, 50.169, 4.825, 50.138, 4.897,
+  50.119, 4.867, 50.088, 4.872, 50.101, 4.851, 50.066, 4.819, 50.040, 4.841, 49.970, 4.790, 49.909, 4.890, 49.865, 4.851,
+  49.819, 4.877, 49.794, 4.851, 49.801, 4.995, 49.780, 5.014, 49.764, 5.093, 49.693, 5.166, 49.695, 5.271, 49.655, 5.332,
+  49.612, 5.312, 49.631, 5.352, 49.596, 5.429, 49.499, 5.465, 49.529, 5.556, 49.506, 5.611, 49.550, 5.643, 49.539, 5.747,
+  49.563, 5.771, 49.542, 5.837, 49.501, 5.864, 49.500, 5.943, 49.491, 5.972, 49.453, 5.979, 49.448, 6.042, 49.466, 6.058,
+  49.453, 6.101, 49.504, 6.155, 49.515, 6.241, 49.467, 6.334, 49.477, 6.428, 49.432, 6.542, 49.401, 6.541, 49.366, 6.602,
+  49.347, 6.566, 49.280, 6.670, 49.257, 6.662, 49.250, 6.690, 49.215, 6.696, 49.219, 6.723, 49.189, 6.711, 49.164, 6.739,
+  49.151, 6.835, 49.179, 6.862, 49.213, 6.838, 49.224, 6.925, 49.191, 7.035, 49.113, 7.054, 49.156, 7.101, 49.121, 7.159,
+  49.130, 7.245, 49.115, 7.294, 49.143, 7.324, 49.145, 7.363, 49.172, 7.366, 49.184, 7.445, 49.164, 7.436, 49.170, 7.494,
+  49.137, 7.490, 49.097, 7.529, 49.074, 7.629, 49.054, 7.635, 49.045, 7.758, 49.066, 7.795, 49.033, 7.866, 49.058, 7.934,
+  48.989, 8.091, 48.975, 8.225, 48.898, 8.143, 48.806, 8.092, 48.758, 7.972, 48.721, 7.963, 48.641, 7.840, 48.585, 7.800,
+  48.514, 7.805, 48.490, 7.768, 48.399, 7.734, 48.328, 7.745, 48.302, 7.693, 48.221, 7.666, 48.120, 7.577, 48.034, 7.569,
+  47.972, 7.622, 47.880, 7.557, 47.779, 7.530, 47.730, 7.548, 47.697, 7.512, 47.605, 7.591, 47.576, 7.585, 47.540, 7.500,
+  47.527, 7.531, 47.521, 7.498, 47.497, 7.511, 47.482, 7.487, 47.496, 7.432, 47.480, 7.421, 47.471, 7.456, 47.432, 7.386,
+  47.442, 7.331, 47.420, 7.246, 47.439, 7.233, 47.443, 7.171, 47.494, 7.201, 47.502, 7.138,
+];
+
+const List<double> _kMapCorsica = <double>[
+  41.859, 9.402, 41.646, 9.385, 41.638, 9.349, 41.617, 9.355, 41.628, 9.308, 41.597, 9.281, 41.591, 9.368, 41.531, 9.274,
+  41.484, 9.288, 41.442, 9.224, 41.405, 9.220, 41.428, 9.265, 41.367, 9.220, 41.366, 9.180, 41.400, 9.133, 41.394, 9.094,
+  41.441, 9.122, 41.445, 9.070, 41.477, 9.080, 41.457, 9.042, 41.485, 8.996, 41.474, 8.984, 41.489, 8.920, 41.524, 8.878,
+  41.520, 8.841, 41.547, 8.853, 41.557, 8.789, 41.633, 8.794, 41.647, 8.872, 41.691, 8.914, 41.714, 8.813, 41.699, 8.783,
+  41.741, 8.775, 41.722, 8.707, 41.739, 8.705, 41.740, 8.659, 41.774, 8.728, 41.801, 8.711, 41.811, 8.771, 41.831, 8.785,
+  41.845, 8.751, 41.850, 8.788, 41.884, 8.779, 41.893, 8.803, 41.933, 8.752, 41.908, 8.719, 41.895, 8.607, 41.935, 8.623,
+  41.964, 8.592, 41.968, 8.648, 42.012, 8.660, 42.049, 8.747, 42.112, 8.700, 42.101, 8.659, 42.135, 8.612, 42.129, 8.580,
+  42.152, 8.585, 42.146, 8.559, 42.168, 8.593, 42.172, 8.561, 42.179, 8.585, 42.206, 8.581, 42.237, 8.540, 42.268, 8.693,
+  42.302, 8.660, 42.309, 8.602, 42.332, 8.628, 42.350, 8.615, 42.333, 8.554, 42.375, 8.545, 42.386, 8.608, 42.416, 8.606,
+  42.417, 8.657, 42.442, 8.648, 42.470, 8.680, 42.479, 8.650, 42.516, 8.667, 42.525, 8.720, 42.584, 8.725, 42.562, 8.727,
+  42.571, 8.756, 42.557, 8.781, 42.603, 8.803, 42.608, 8.867, 42.645, 8.931, 42.641, 9.015, 42.660, 9.059, 42.695, 9.057,
+  42.732, 9.125, 42.736, 9.221, 42.678, 9.301, 42.736, 9.345, 42.798, 9.342, 42.834, 9.310, 42.866, 9.340, 42.900, 9.322,
+  42.925, 9.361, 42.993, 9.340, 43.007, 9.358, 43.011, 9.423, 42.986, 9.464, 42.806, 9.493, 42.674, 9.446, 42.548, 9.533,
+  42.372, 9.532, 42.282, 9.560, 42.104, 9.550, 41.961, 9.417, 41.860, 9.402,
+];
+
+// Îles principales (Ouessant, Belle-Île, Groix, Noirmoutier, Yeu, Ré, Oléron, îles d'Hyères…).
+const List<List<double>> _kMapIslands = <List<double>>[
+  <double>[
+    46.709, -2.305, 46.688, -2.284, 46.696, -2.312, 46.687, -2.331, 46.699, -2.379, 46.716, -2.399, 46.726, -2.400, 46.734, -2.374,
+    46.711, -2.306,
+  ],
+  <double>[
+    46.951, -2.198, 46.965, -2.223, 46.959, -2.262, 46.991, -2.302, 47.011, -2.292, 47.025, -2.308, 47.028, -2.254, 47.017, -2.226,
+    46.992, -2.219, 46.996, -2.240, 46.974, -2.232, 46.955, -2.168, 46.938, -2.148, 46.894, -2.149, 46.946, -2.191,
+  ],
+  <double>[
+    48.836, -3.002, 48.850, -3.014, 48.852, -2.999, 48.859, -3.012, 48.863, -2.985, 48.837, -3.001,
+  ],
+  <double>[
+    48.436, -5.103, 48.439, -5.117, 48.450, -5.092, 48.456, -5.099, 48.448, -5.140, 48.472, -5.107, 48.482, -5.066, 48.476, -5.050,
+    48.467, -5.059, 48.461, -5.035, 48.439, -5.101,
+  ],
+  <double>[
+    47.620, -3.422, 47.629, -3.439, 47.620, -3.463, 47.647, -3.515, 47.653, -3.494, 47.643, -3.430, 47.632, -3.415, 47.622, -3.421,
+  ],
+  <double>[
+    47.324, -3.235, 47.352, -3.264, 47.388, -3.247, 47.380, -3.220, 47.371, -3.219, 47.365, -3.157, 47.329, -3.139, 47.312, -3.058,
+    47.286, -3.076, 47.278, -3.092, 47.290, -3.121, 47.286, -3.140, 47.302, -3.168, 47.292, -3.218, 47.313, -3.248, 47.325, -3.238,
+  ],
+  <double>[
+    47.373, -2.948, 47.393, -2.994, 47.402, -2.990, 47.393, -2.968, 47.395, -2.939, 47.380, -2.950,
+  ],
+  <double>[
+    47.560, -2.860, 47.601, -2.854, 47.607, -2.839, 47.594, -2.841, 47.589, -2.824, 47.590, -2.847, 47.561, -2.858,
+  ],
+  <double>[
+    46.210, -1.481, 46.229, -1.458, 46.230, -1.413, 46.210, -1.439, 46.203, -1.404, 46.208, -1.365, 46.187, -1.321, 46.187, -1.293,
+    46.163, -1.280, 46.164, -1.255, 46.144, -1.280, 46.155, -1.353, 46.202, -1.462, 46.194, -1.504, 46.202, -1.534, 46.244, -1.563,
+    46.258, -1.501, 46.233, -1.475, 46.232, -1.514, 46.223, -1.513, 46.205, -1.494, 46.202, -1.484, 46.210, -1.483,
+  ],
+  <double>[
+    45.846, -1.250, 45.882, -1.270, 45.952, -1.386, 45.977, -1.396, 46.000, -1.388, 46.047, -1.413, 46.039, -1.370, 45.994, -1.315,
+    45.984, -1.238, 45.927, -1.234, 45.887, -1.187, 45.850, -1.208, 45.829, -1.195, 45.804, -1.226, 45.808, -1.239, 45.840, -1.249,
+  ],
+  <double>[
+    43.277, 5.306, 43.261, 5.288, 43.276, 5.304, 43.280, 5.292, 43.286, 5.324, 43.277, 5.304,
+  ],
+  <double>[
+    43.016, 6.435, 43.047, 6.473, 43.054, 6.505, 43.047, 6.511, 43.043, 6.488, 43.017, 6.471, 43.017, 6.450, 43.004, 6.438,
+    43.015, 6.434,
+  ],
+  <double>[
+    42.993, 6.397, 42.996, 6.374, 43.003, 6.372, 43.019, 6.409, 43.012, 6.420, 42.994, 6.398,
+  ],
+  <double>[
+    43.020, 6.244, 43.000, 6.251, 42.982, 6.206, 42.999, 6.161, 43.009, 6.180, 43.003, 6.212, 43.023, 6.242,
+  ],
+];
