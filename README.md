@@ -15,7 +15,7 @@
   &nbsp;·&nbsp;
   <a href="https://play.google.com/store/apps/details?id=com.france_secrete.france_secrete"><strong>▶ Télécharger sur Android</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://coco921609.github.io/france/"><strong> Découvrir sur iOS / Web</strong></a>
+  <a href="https://coco921609.github.io/france/"><strong> Utiliser sur iPhone / iPad (version Web)</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/Coco921609/france"><strong>Code source</strong></a>
 </p>
@@ -30,28 +30,33 @@
 
 ## ✦ L’esprit France Secrète
 
-**France Secrète** est une application Flutter dédiée à celles et ceux qui souhaitent découvrir une autre facette de la France. Des châteaux majestueux aux calanques confidentielles, des gorges spectaculaires aux panoramas grandioses, elle rassemble des lieux qui méritent le détour.
+**France Secrète** est une application Flutter consacrée aux lieux qui donnent envie de prendre la route et de regarder la France autrement. Des châteaux de la Renaissance aux calanques méditerranéennes, des gorges sculptées par l’eau aux forêts légendaires, elle rassemble des destinations variées, entre patrimoine, nature et curiosités.
 
-Son interface immersive, son univers sombre et ses accents lumineux accompagnent une exploration pensée comme un beau carnet de voyage numérique. L’application invite à découvrir des lieux emblématiques et des sites naturels moins connus, à son propre rythme.
+L’expérience s’articule autour d’une interface sombre et immersive, de grandes images, de transitions animées et d’une navigation pensée pour laisser la place à la découverte. L’application est disponible en français, anglais et arabe.
 
-## ✦ Trois univers à explorer
+## ✦ Six univers à explorer
 
 | UNIVERS | CE QUI VOUS ATTEND |
 |:--|:--|
-| 🏰 **Châteaux & patrimoine** | Domaines historiques, architectures remarquables et lieux chargés d’histoire |
-| 🌊 **Calanques & littoral** | Criques, falaises, eaux turquoise et paysages côtiers |
-| 🏞️ **Nature & grands paysages** | Canyons, gorges, cascades, lacs, forêts et panoramas |
+| 🏰 **Châteaux & patrimoine historique** | Château de Versailles, château de Chambord et lieux marqués par l’histoire |
+| 🏜️ **Canyons & paysages minéraux** | Sentier des Ocres, Orgues d’Ille, Rougier de Camarès, Altschlossfelsen et dune du Pilat |
+| 🛶 **Gorges & eaux turquoise** | Gorges du Verdon, gorges du Fier, cascades des Tufs, lacs et paysages d’eau |
+| 🌳 **Parcs & monuments insolites** | Buttes-Chaumont, Palais Idéal, parc Monceau, forêts, Mont-Saint-Michel et gouffre de Padirac |
+| 🌋 **Panoramas uniques** | Puy de Dôme, Pont du Gard, marais d’Aigues-Mortes et falaises d’Étretat |
+| 🌊 **Calanques de France** | Calanque de Sugiton, calanques de Cassis et calanques de Piana |
 
 ## ✦ Un parcours pensé pour la découverte
 
 | ÉTAPE | EXPÉRIENCE |
 |:---:|:--|
-| **01** | **Bienvenue** — découvrez l’univers de France Secrète |
-| **02** | **Personnalisation** — choisissez vos préférences et créez votre profil |
-| **03** | **Exploration** — parcourez les châteaux et les paysages |
-| **04** | **Fiches de lieux** — approfondissez chaque découverte |
-| **05** | **Favoris** — retrouvez les lieux que vous souhaitez garder |
-| **06** | **Paramètres** — adaptez l’application et ses préférences |
+| **01** | **Bienvenue** — choisissez votre langue et entrez dans l’univers de France Secrète |
+| **02** | **Présentation** — découvrez l’esprit de l’application avant de commencer |
+| **03** | **Profil** — créez votre espace et personnalisez votre avatar |
+| **04** | **Accueil** — retrouvez les lieux mis en avant et les accès aux univers |
+| **05** | **Exploration** — parcourez les six catégories et recherchez une destination |
+| **06** | **Fiches de lieux** — ouvrez les pages consacrées aux sites et à leurs particularités |
+| **07** | **Favoris** — gardez vos découvertes préférées à portée de main |
+| **08** | **Paramètres** — adaptez la langue, le profil et l’apparence de l’application |
 
 ## ✦ Le parcours de l’application
 
@@ -98,14 +103,16 @@ Son interface immersive, son univers sombre et ses accents lumineux accompagnent
 
 ## ✦ Fonctionnalités
 
-- Découverte de lieux classés par grandes catégories.
-- Sections dédiées aux châteaux, au patrimoine et aux paysages.
-- Fiches détaillées pour les lieux présentés.
-- Recherche et navigation dans les contenus.
-- Gestion des favoris.
-- Profil utilisateur et personnalisation.
-- Interface disponible en français, anglais et arabe.
-- Paramètres et préférences de l’application.
+- Découverte de destinations réparties dans six univers : châteaux et patrimoine, canyons, gorges et eaux, parcs et monuments insolites, panoramas et calanques.
+- Accueil avec lieux mis en avant et navigation entre les espaces Châteaux, Évasion et Paysages.
+- Recherche de lieux et filtrage par catégorie, avec indication lorsqu’aucun résultat ne correspond.
+- Fiches dédiées à chaque destination, accessibles depuis les listes de découverte.
+- Gestion des favoris, avec conservation des lieux sélectionnés.
+- Profil personnalisable avec nom, avatar et couleur de thème.
+- Interface trilingue : français, anglais et arabe.
+- Préférences et données utilisateur conservées localement.
+- Interface animée, transitions, visuels immersifs et navigation adaptée à une utilisation mobile.
+- Atelier Voyage intégré à l’accueil, avec un ensemble d’outils et d’expériences complémentaires.
 
 ## ✦ Technologies
 
@@ -115,9 +122,13 @@ Son interface immersive, son univers sombre et ses accents lumineux accompagnent
 | **Material Design** | Composants et interface |
 | **Google Fonts** | Typographie |
 | **Flutter Map / Latlong2** | Cartographie |
-| **Geolocator** | Localisation |
-| **Shared Preferences** | Préférences locales |
-| **Firebase** | Services Firebase et notifications |
+| **Geolocator** | Accès à la localisation de l’appareil |
+| **Shared Preferences** | Préférences et données locales |
+| **Firebase Core / Messaging** | Services Firebase et notifications |
+| **Google Mobile Ads** | Intégration publicitaire |
+| **Home Widget** | Prise en charge des widgets d’accueil |
+| **Share Plus** | Partage de contenus |
+| **In App Review** | Demande d’avis dans l’application |
 | **GitHub Actions** | Déploiement Web et captures automatisées |
 | **Playwright / Chromium** | Captures des écrans de l’application |
 
@@ -141,7 +152,7 @@ flutter build web --base-href "/france/"
 ## ✦ Retrouver France Secrète
 
 - **Android — Google Play :** https://play.google.com/store/apps/details?id=com.france_secrete.france_secrete
-- **iOS / Web :** https://coco921609.github.io/france/
+- **iPhone / iPad — version Web :** https://coco921609.github.io/france/
 - **Dépôt GitHub :** https://github.com/Coco921609/france
 - **Documentation Flutter :** https://docs.flutter.dev/
 
@@ -273,4 +284,3 @@ flutter build web --base-href "/france/"
 - Dans le dossier du projet, relancez `flutter pub get`.
 - Si aucun appareil n’apparaît, vérifiez l’émulateur, le câble USB et le débogage USB avec `flutter devices`.
 - Consultez la documentation officielle : https://docs.flutter.dev/
-
