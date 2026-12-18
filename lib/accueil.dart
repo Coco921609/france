@@ -8,6 +8,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:http/http.dart' as http;
 
 import 'chateaux/chateau_de_verseilles.dart';
 import 'chateaux/chateau_de_chambord.dart';
@@ -48,6 +49,19 @@ import 'paysages/parcs/parc_monceau.dart' as parc_monceau;
 import 'parametres.dart';
 import 'favoris.dart';
 
+
+// ===========================================================================
+//  CONFIGURATION DE L'ASSISTANT IA
+//  (GitHub Models a été retiré le 30/07/2026 : on utilise ici une API
+//  compatible OpenAI. Google AI Studio (Gemini) est gratuite sans carte
+//  bancaire : https://aistudio.google.com/apikey
+//  Pour changer de fournisseur (Groq, OpenRouter…), il suffit de remplacer
+//  les 3 constantes ci-dessous par celles du nouveau fournisseur.
+// ===========================================================================
+const String kAiBaseUrl =
+    'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions';
+const String kAiApiKey = '***REMOVED***';
+const String kAiModel = 'gemini-3.5-flash-lite';
 
 // ===========================================================================
 //  SYSTÈME DE DESIGN
@@ -3441,7 +3455,7 @@ class LabText {
   static const Map<String, List<String>> _s = {
     // Hub
     'labTitle': ['Atelier Voyage', 'Travel Lab', 'ورشة السفر'],
-    'labSub': ['44 fonctionnalités pour explorer autrement', '44 features to explore differently', '44 ميزة لاستكشاف مختلف'],
+    'labSub': ['45 fonctionnalités pour explorer autrement', '45 features to explore differently', '45 ميزة لاستكشاف مختلف'],
     'seeAll': ['Tout voir', 'See all', 'عرض الكل'],
     'close': ['Fermer', 'Close', 'إغلاق'],
     'tool_roulette': ['Surprends-moi', 'Surprise me', 'فاجئني'],
@@ -3468,6 +3482,28 @@ class LabText {
     'tool_export_d': ['Un texte prêt à envoyer à tes proches.', 'A ready-to-send text for your friends.', 'نص جاهز للإرسال لأحبائك.'],
     'tool_display': ['Affichage & filtres', 'Display & filters', 'العرض والتصفية'],
     'tool_display_d': ['Tri, disposition, saison, effort, mode Zen…', 'Sorting, layout, season, effort, Zen mode…', 'الترتيب والتخطيط والموسم والجهد ووضع الهدوء…'],
+    'tool_ia': ['Assistant IA', 'AI assistant', 'مساعد الذكاء الاصطناعي'],
+    'tool_ia_d': ['Choisis des options, l’IA te conseille un lieu.', 'Pick a few options, the AI suggests a place.', 'اختر خيارات، وسيقترح الذكاء الاصطناعي مكانًا.'],
+    'aiIntro': ['Choisis un type de lieu puis une ambiance : l’IA te conseille un lieu précis parmi ceux de l’appli.', 'Pick a place type then a mood: the AI suggests one exact place from the app.', 'اختر نوع مكان ثم مزاجًا: سيقترح الذكاء الاصطناعي مكانًا محددًا من التطبيق.'],
+    'aiStep1': ['1. Quel type de lieu ?', '1. What type of place?', '١. أي نوع من الأماكن؟'],
+    'aiStep2': ['2. Quelle ambiance ?', '2. What mood?', '٢. أي أجواء؟'],
+    'aiBack': ['Changer le type de lieu', 'Change place type', 'تغيير نوع المكان'],
+    'aiHeaderSub': ['Conseils personnalisés : lieu, saisons, meilleurs jours', 'Tailored advice: place, seasons, best days', 'نصائح مخصصة: المكان والفصول وأفضل الأيام'],
+    'aiPlaceLabel': ['Lieu conseillé', 'Suggested place', 'المكان المقترح'],
+    'aiSeasonsBest': ['Saisons recommandées', 'Best seasons', 'أفضل الفصول'],
+    'aiSeasonsAvoid': ['Saisons à éviter', 'Seasons to avoid', 'فصول يُفضّل تجنّبها'],
+    'aiNormalDays': ['Hors vacances scolaires', 'Outside school holidays', 'خارج العطل المدرسية'],
+    'aiHolidays': ['Vacances scolaires', 'School holidays', 'العطل المدرسية'],
+    'aiNoneSeason': ['Aucune en particulier', 'None in particular', 'لا شيء محدد'],
+    'season_spring': ['Printemps', 'Spring', 'الربيع'],
+    'season_summer': ['Été', 'Summer', 'الصيف'],
+    'season_autumn': ['Automne', 'Autumn', 'الخريف'],
+    'season_winter': ['Hiver', 'Winter', 'الشتاء'],
+    'when_weekday': ['En semaine', 'Weekday', 'خلال الأسبوع'],
+    'when_weekend': ['Le week-end', 'Weekend', 'في عطلة نهاية الأسبوع'],
+    'when_any': ['Indifférent', 'Either works', 'لا فرق'],
+    'when_avoid': ['À éviter', 'Best avoided', 'يُفضّل تجنّبها'],
+    'aiError': ['Impossible de contacter l’IA. Vérifie ta connexion et ta clé API (kAiApiKey).', 'Could not reach the AI. Check your connection and your API key (kAiApiKey).', 'تعذر الاتصال بالذكاء الاصطناعي. تحقق من اتصالك ومفتاح API الخاص بك.'],
 
     // Affichage & filtres
     'zen': ['Mode Zen', 'Zen mode', 'وضع الهدوء'],
@@ -4061,6 +4097,8 @@ class LabToolDef {
 }
 
 const List<LabToolDef> kLabTools = [
+  // ---- Assistant IA (44 → 45) ----
+  LabToolDef('ia', Icons.auto_awesome_rounded, Color(0xFF7C5CFF), isNew: true),
   // ---- Carte de France (43 → 44) ----
   LabToolDef('map', Icons.map_rounded, Color(0xFF2DD4BF), isNew: true),
   // ---- 3 fonctionnalités de plus (41 → 43) ----
@@ -5421,6 +5459,9 @@ Future<void> labOpenTool(BuildContext context, LabEnv env, String tool) async {
     case 'map':
       builder = (ctx) => _LabMap(env: env, initialTrip: env.store.trip.isNotEmpty);
       break;
+    case 'ia':
+      builder = (ctx) => _LabIA(env: env);
+      break;
     case 'display':
     default:
       builder = (ctx) => _LabDisplay(env: env);
@@ -5598,6 +5639,554 @@ class _LabNoteDialogState extends State<_LabNoteDialog> {
           ),
         ),
       ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+//  45  ASSISTANT IA (mode QCM : aucune saisie clavier, uniquement des choix)
+// ---------------------------------------------------------------------------
+class _LabIAAnswer {
+  final String place;
+  final String why;
+  final List<String> seasonsBest; // spring | summer | autumn | winter
+  final List<String> seasonsAvoid;
+  final String normalWhen; // weekday | weekend | any | avoid
+  final String normalNote;
+  final String holidaysWhen;
+  final String holidaysNote;
+  const _LabIAAnswer({
+    required this.place,
+    required this.why,
+    required this.seasonsBest,
+    required this.seasonsAvoid,
+    required this.normalWhen,
+    required this.normalNote,
+    required this.holidaysWhen,
+    required this.holidaysNote,
+  });
+}
+
+class _LabIAMsg {
+  final bool isUser;
+  final String text;
+  final _LabIAAnswer? answer; // réponse structurée de l'IA (null = simple texte)
+  const _LabIAMsg({required this.isUser, required this.text, this.answer});
+}
+
+/// Retire toute mise en forme Markdown (astérisques, #, `, __) du texte de l'IA.
+String _labCleanAiText(String s) {
+  return s
+      .replaceAll(RegExp(r'[*#`]+'), '')
+      .replaceAll('__', '')
+      .replaceAll(RegExp(r'^\s*[-•]\s+', multiLine: true), '')
+      .replaceAll(RegExp(r'[ \t]{2,}'), ' ')
+      .trim();
+}
+
+const List<String> _kLabSeasons = <String>['spring', 'summer', 'autumn', 'winter'];
+const List<String> _kLabWhens = <String>['weekday', 'weekend', 'any', 'avoid'];
+
+/// Tente de lire la réponse JSON de l'IA. Renvoie null si le format est inattendu
+/// (on affiche alors simplement le texte nettoyé).
+_LabIAAnswer? _labParseAiAnswer(String raw) {
+  try {
+    final int a = raw.indexOf('{');
+    final int b = raw.lastIndexOf('}');
+    if (a < 0 || b <= a) return null;
+    final Map<String, dynamic> j = jsonDecode(raw.substring(a, b + 1)) as Map<String, dynamic>;
+    List<String> seasons(dynamic v) {
+      if (v is! List) return <String>[];
+      final List<String> out = <String>[];
+      for (final dynamic x in v) {
+        final String k = x.toString().toLowerCase().trim();
+        if (_kLabSeasons.contains(k) && !out.contains(k)) out.add(k);
+      }
+      return out;
+    }
+
+    String when(dynamic v) {
+      final String k = (v ?? '').toString().toLowerCase().trim();
+      return _kLabWhens.contains(k) ? k : 'any';
+    }
+
+    final Map<String, dynamic> n = (j['normal'] is Map) ? Map<String, dynamic>.from(j['normal'] as Map) : <String, dynamic>{};
+    final Map<String, dynamic> h = (j['holidays'] is Map) ? Map<String, dynamic>.from(j['holidays'] as Map) : <String, dynamic>{};
+    final String place = _labCleanAiText((j['place'] ?? '').toString());
+    final String why = _labCleanAiText((j['why'] ?? '').toString());
+    if (place.isEmpty && why.isEmpty) return null;
+    return _LabIAAnswer(
+      place: place,
+      why: why,
+      seasonsBest: seasons(j['seasons_best']),
+      seasonsAvoid: seasons(j['seasons_avoid']),
+      normalWhen: when(n['when']),
+      normalNote: _labCleanAiText((n['note'] ?? '').toString()),
+      holidaysWhen: when(h['when']),
+      holidaysNote: _labCleanAiText((h['note'] ?? '').toString()),
+    );
+  } catch (_) {
+    return null;
+  }
+}
+
+/// Appelle une API de chat compatible OpenAI (Gemini, Groq, OpenRouter…).
+/// Le fournisseur se règle tout en haut du fichier via kAiBaseUrl / kAiApiKey / kAiModel.
+/// `cat` et `mood` viennent des boutons du QCM : on ne construit la question
+/// qu'à partir des lieux réellement présents dans l'appli pour cette catégorie.
+Future<String> _labCallAi(LabEnv env, String cat, String mood) async {
+  final List<String> placeNames = [
+    for (final LabPlace p in env.places) if (p.cat == cat) p.name,
+  ];
+  final String langName = env.lang == 'en' ? 'anglais' : (env.lang == 'ar' ? 'arabe' : 'français');
+  final String catLabel = env.catLabel(cat);
+  final String moodLabel = env.tr('mood_$mood');
+  final String system =
+      "Tu es l'assistant voyage intégré à une application mobile. Voici les lieux "
+      "disponibles dans la catégorie \"$catLabel\" : ${placeNames.join(', ')}. "
+      "Choisis UN SEUL lieu précis parmi cette liste, celui qui correspond le mieux "
+      "à une ambiance \"$moodLabel\". "
+      "Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour, sans Markdown "
+      "et sans aucun caractère * ou #, avec exactement cette structure : "
+      "{\"place\": \"nom exact du lieu choisi\", "
+      "\"why\": \"2 à 3 phrases courtes en $langName expliquant pourquoi ce lieu convient\", "
+      "\"seasons_best\": [saisons recommandées], "
+      "\"seasons_avoid\": [saisons à éviter, liste vide si aucune], "
+      "\"normal\": {\"when\": \"weekday\" ou \"weekend\" ou \"any\", \"note\": \"une phrase courte en $langName\"}, "
+      "\"holidays\": {\"when\": \"weekday\" ou \"weekend\" ou \"any\" ou \"avoid\", \"note\": \"une phrase courte en $langName\"}}. "
+      "Les saisons autorisées sont uniquement : spring, summer, autumn, winter. "
+      "\"normal\" = conseil pour la période hors vacances scolaires (semaine ou week-end ?). "
+      "\"holidays\" = conseil pendant les vacances scolaires (semaine ou week-end ? ou à éviter ?), "
+      "en tenant compte de l'affluence, du climat et de l'ambiance du lieu.";
+  final String question = "Je cherche un lieu de type \"$catLabel\" avec une ambiance \"$moodLabel\".";
+
+  final http.Response resp = await http
+      .post(
+    Uri.parse(kAiBaseUrl),
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer $kAiApiKey',
+    },
+    body: jsonEncode({
+      'model': kAiModel,
+      'response_format': {'type': 'json_object'},
+      'messages': [
+        {'role': 'system', 'content': system},
+        {'role': 'user', 'content': question},
+      ],
+    }),
+  )
+      .timeout(const Duration(seconds: 25));
+
+  if (resp.statusCode != 200) {
+    throw Exception('AI HTTP ${resp.statusCode}: ${resp.body}');
+  }
+  final Map<String, dynamic> data = jsonDecode(utf8.decode(resp.bodyBytes)) as Map<String, dynamic>;
+  final List<dynamic> choices = data['choices'] as List<dynamic>;
+  final Map<String, dynamic> message = choices.first['message'] as Map<String, dynamic>;
+  return (message['content'] as String).trim();
+}
+
+class _LabIA extends StatefulWidget {
+  final LabEnv env;
+  const _LabIA({required this.env});
+
+  @override
+  State<_LabIA> createState() => _LabIAState();
+}
+
+class _LabIAState extends State<_LabIA> {
+  final List<_LabIAMsg> _messages = <_LabIAMsg>[];
+  String? _cat; // catégorie choisie à l'étape 1 ; null = pas encore choisie
+  bool _loading = false;
+
+  /// Catégories réellement présentes parmi les lieux ajoutés dans l'appli.
+  List<String> get _cats {
+    final List<String> out = <String>[];
+    for (final LabPlace p in widget.env.places) {
+      if (!out.contains(p.cat)) out.add(p.cat);
+    }
+    return out;
+  }
+
+  Future<void> _pickMood(String mood) async {
+    final LabEnv env = widget.env;
+    final String cat = _cat!;
+    final String summary = '${env.catLabel(cat)} · ${env.tr('mood_$mood')}';
+    setState(() {
+      _messages.add(_LabIAMsg(isUser: true, text: summary));
+      _loading = true;
+      _cat = null; // on revient au choix de catégorie pour la question suivante
+    });
+
+    try {
+      final String reply = await _labCallAi(env, cat, mood);
+      if (!mounted) return;
+      final _LabIAAnswer? parsed = _labParseAiAnswer(reply);
+      setState(() => _messages.add(
+        _LabIAMsg(isUser: false, text: _labCleanAiText(reply), answer: parsed),
+      ));
+    } catch (e) {
+      if (!mounted) return;
+      debugPrint('AI error: $e');
+      setState(() => _messages.add(_LabIAMsg(isUser: false, text: env.tr('aiError'))));
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Widget _chip({required IconData icon, required Color color, required String label, required VoidCallback onTap}) {
+    return LuxPress(
+      onTap: () {
+        HapticFeedback.selectionClick();
+        onTap();
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          color: color.withOpacity(0.14),
+          border: Border.all(color: color.withOpacity(0.4)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 17, color: color),
+            const SizedBox(width: 8),
+            LuxText(
+              label,
+              style: const TextStyle(color: ModernTheme.textLight, fontSize: 13.5, fontWeight: FontWeight.w700),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  static const Map<String, IconData> _seasonIcons = <String, IconData>{
+    'spring': Icons.local_florist_rounded,
+    'summer': Icons.wb_sunny_rounded,
+    'autumn': Icons.eco_rounded,
+    'winter': Icons.ac_unit_rounded,
+  };
+  static const Map<String, Color> _seasonColors = <String, Color>{
+    'spring': Color(0xFF4ADE80),
+    'summer': Color(0xFFFFC857),
+    'autumn': Color(0xFFFB923C),
+    'winter': Color(0xFF60A5FA),
+  };
+  static const Map<String, IconData> _whenIcons = <String, IconData>{
+    'weekday': Icons.work_outline_rounded,
+    'weekend': Icons.weekend_rounded,
+    'any': Icons.all_inclusive_rounded,
+    'avoid': Icons.block_rounded,
+  };
+  static const Map<String, Color> _whenColors = <String, Color>{
+    'weekday': Color(0xFF60A5FA),
+    'weekend': Color(0xFFA78BFA),
+    'any': Color(0xFF94A3B8),
+    'avoid': Color(0xFFF87171),
+  };
+
+  Widget _pill({required IconData icon, required Color color, required String label}) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        color: color.withOpacity(0.15),
+        border: Border.all(color: color.withOpacity(0.45)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: color),
+          const SizedBox(width: 6),
+          LuxText(
+            label,
+            style: const TextStyle(color: ModernTheme.textLight, fontSize: 12.5, fontWeight: FontWeight.w700),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _sectionTitle(IconData icon, Color color, String label) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 7),
+      child: Row(
+        children: [
+          Icon(icon, size: 15, color: color),
+          const SizedBox(width: 7),
+          Expanded(
+            child: LuxText(
+              label,
+              style: const TextStyle(color: ModernTheme.textMuted, fontSize: 11.5, fontWeight: FontWeight.w800, letterSpacing: 0.4),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _seasonsBlock(LabEnv env, String titleKey, IconData icon, Color color, List<String> list, bool good) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _sectionTitle(icon, color, env.tr(titleKey)),
+        if (list.isEmpty)
+          LuxText(
+            env.tr('aiNoneSeason'),
+            style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5),
+          )
+        else
+          Wrap(
+            spacing: 7,
+            runSpacing: 7,
+            children: [
+              for (final String k in list)
+                _pill(
+                  icon: _seasonIcons[k]!,
+                  color: good ? _seasonColors[k]! : const Color(0xFFF87171),
+                  label: env.tr('season_$k'),
+                ),
+            ],
+          ),
+      ],
+    );
+  }
+
+  Widget _whenBlock(LabEnv env, String titleKey, IconData icon, String when, String note) {
+    final Color c = _whenColors[when] ?? _whenColors['any']!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _sectionTitle(icon, env.color, env.tr(titleKey)),
+        _pill(icon: _whenIcons[when] ?? Icons.all_inclusive_rounded, color: c, label: env.tr('when_$when')),
+        if (note.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: LuxText(
+              note,
+              style: const TextStyle(color: ModernTheme.textLight, fontSize: 12.5, height: 1.4),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _divider() => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 12),
+    child: Container(height: 1, color: Colors.white.withOpacity(0.07)),
+  );
+
+  Widget _answerCard(LabEnv env, _LabIAAnswer a) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(14),
+      constraints: const BoxConstraints(maxWidth: 360),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        color: Colors.white.withOpacity(0.05),
+        border: Border.all(color: env.color.withOpacity(0.35)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: env.color.withOpacity(0.2),
+                ),
+                child: Icon(Icons.place_rounded, size: 19, color: env.color),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    LuxText(
+                      env.tr('aiPlaceLabel'),
+                      style: const TextStyle(color: ModernTheme.textMuted, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 0.4),
+                    ),
+                    LuxText(
+                      a.place,
+                      style: const TextStyle(color: ModernTheme.textLight, fontSize: 16, fontWeight: FontWeight.w800, height: 1.25),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (a.why.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            LuxText(
+              a.why,
+              style: const TextStyle(color: ModernTheme.textLight, fontSize: 13.5, height: 1.45),
+            ),
+          ],
+          _divider(),
+          _seasonsBlock(env, 'aiSeasonsBest', Icons.thumb_up_alt_rounded, const Color(0xFF4ADE80), a.seasonsBest, true),
+          const SizedBox(height: 12),
+          _seasonsBlock(env, 'aiSeasonsAvoid', Icons.thumb_down_alt_rounded, const Color(0xFFF87171), a.seasonsAvoid, false),
+          _divider(),
+          _whenBlock(env, 'aiNormalDays', Icons.calendar_month_rounded, a.normalWhen, a.normalNote),
+          const SizedBox(height: 12),
+          _whenBlock(env, 'aiHolidays', Icons.beach_access_rounded, a.holidaysWhen, a.holidaysNote),
+        ],
+      ),
+    );
+  }
+
+  Widget _header(LabEnv env) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [env.color.withOpacity(0.28), env.color.withOpacity(0.06)],
+        ),
+        border: Border.all(color: env.color.withOpacity(0.35)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: env.color.withOpacity(0.25),
+            ),
+            child: Icon(Icons.auto_awesome_rounded, size: 22, color: env.color),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                LuxText(
+                  env.tr('tool_ia'),
+                  style: const TextStyle(color: ModernTheme.textLight, fontSize: 16, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 2),
+                LuxText(
+                  env.tr('aiHeaderSub'),
+                  style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5, height: 1.3),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final LabEnv env = widget.env;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _header(env),
+        if (_messages.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 14),
+            child: LuxText(
+              env.tr('aiIntro'),
+              style: const TextStyle(color: ModernTheme.textMuted, fontSize: 13, height: 1.4),
+            ),
+          ),
+        for (final _LabIAMsg m in _messages)
+          if (m.answer != null)
+            Align(
+              alignment: env.rtl ? Alignment.centerRight : Alignment.centerLeft,
+              child: _answerCard(env, m.answer!),
+            )
+          else
+            Align(
+              alignment: m.isUser
+                  ? (env.rtl ? Alignment.centerLeft : Alignment.centerRight)
+                  : (env.rtl ? Alignment.centerRight : Alignment.centerLeft),
+              child: Container(
+                margin: const EdgeInsets.only(bottom: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                constraints: const BoxConstraints(maxWidth: 320),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
+                  color: m.isUser ? env.color.withOpacity(0.22) : Colors.white.withOpacity(0.05),
+                ),
+                child: LuxText(
+                  m.text,
+                  style: const TextStyle(color: ModernTheme.textLight, fontSize: 13.5, height: 1.4),
+                ),
+              ),
+            ),
+        if (_loading)
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 8),
+            child: SizedBox(
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(strokeWidth: 2, color: ModernTheme.textMuted),
+            ),
+          ),
+        if (!_loading) ...[
+          const SizedBox(height: 4),
+          if (_cat == null) ...[
+            LuxText(
+              env.tr('aiStep1'),
+              style: const TextStyle(color: ModernTheme.textLight, fontSize: 13.5, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final String c in _cats)
+                  _chip(
+                    icon: LuxCategory.icon(c),
+                    color: LuxCategory.color(c),
+                    label: env.catLabel(c),
+                    onTap: () => setState(() => _cat = c),
+                  ),
+              ],
+            ),
+          ] else ...[
+            LuxText(
+              env.tr('aiStep2'),
+              style: const TextStyle(color: ModernTheme.textLight, fontSize: 13.5, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final String m in kLabMoods)
+                  _chip(
+                    icon: kLabMoodIcons[m]!,
+                    color: env.color,
+                    label: env.tr('mood_$m'),
+                    onTap: () => _pickMood(m),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            LabButton(
+              label: env.tr('aiBack'),
+              icon: Icons.arrow_back_rounded,
+              color: ModernTheme.textMuted,
+              filled: false,
+              onTap: () => setState(() => _cat = null),
+            ),
+          ],
+        ],
+      ],
     );
   }
 }
