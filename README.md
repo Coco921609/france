@@ -109,9 +109,7 @@ L’expérience s’articule autour d’une interface sombre et immersive, de gr
 </p>
 
 <p align="center">
-  <a href="docs/images/carte-france-30-merveilles.webp">
-    <img src="docs/images/carte-france-30-merveilles.webp" alt="Carte de France Secrète — 30 merveilles à découvrir dans les régions françaises" width="100%">
-  </a>
+  <img src="https://raw.githubusercontent.com/Coco921609/france/main/docs/images/carte-france-30-merveilles.webp" alt="Carte de France Secrète — 30 merveilles à découvrir dans les régions françaises" width="100%">
 </p>
 
 Cette carte rassemble **30 destinations** réparties sur le territoire français, avec leur emplacement géographique et un index pour retrouver facilement chaque lieu. Elle met en regard châteaux, gorges et lacs, parcs, canyons, panoramas et calanques, de la Bretagne à la Corse.
