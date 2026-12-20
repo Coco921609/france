@@ -101,24 +101,20 @@ L’expérience s’articule autour d’une interface sombre et immersive, de gr
 
 <sub>Cliquez sur une image pour consulter la capture originale en grand format. Les captures sont générées depuis les véritables écrans Flutter, et non à partir de photographies promotionnelles.</sub>
 
-## ✦ Carte de France — 30 merveilles à découvrir
+## ✦ Carte de France — 55 lieux qui ressemblent à l’étranger
 
 <p align="center">
-  <strong>13 RÉGIONS · 96 DÉPARTEMENTS · 30 LIEUX À EXPLORER</strong><br>
-  <em>Une carte de France pour repérer les trésors du patrimoine, les paysages naturels et les sites insolites.</em>
+  <strong>55 LIEUX · 7 PAGES · LEUR ÉQUIVALENT À L’ÉTRANGER</strong><br>
+  <em>Une carte illustrée pour découvrir des paysages et des sites français qui rappellent des destinations du monde entier.</em>
 </p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/Coco921609/france/main/docs/images/carte-france-30-merveilles.webp">
-    <img src="https://raw.githubusercontent.com/Coco921609/france/main/docs/images/carte-france-30-merveilles.webp" alt="Carte de France Secrète — 30 merveilles à découvrir dans les régions françaises" width="600">
-  </a>
+  <a href="docs/55-merveilles-a-decouvrir-en-france.pdf"><strong>📄 Ouvrir la carte complète en PDF (7 pages)</strong></a>
 </p>
 
-Cette carte rassemble **30 destinations** réparties sur le territoire français, avec leur emplacement géographique et un index pour retrouver facilement chaque lieu. Elle met en regard châteaux, gorges et lacs, parcs, canyons, panoramas et calanques, de la Bretagne à la Corse.
+Le document présente **55 lieux répartis en France**, chacun associé au pays ou au paysage étranger qu’il évoque. Il comprend une carte générale, un zoom sur Paris et les listes détaillées des 55 destinations.
 
-**L’objectif :** visualiser les lieux avant de préparer une découverte et explorer la diversité des paysages français en un seul coup d’œil.
-
-<sub>Cliquez sur la carte pour ouvrir l’image dans sa taille disponible.</sub>
+<sub>Le PDF s’ouvre dans le navigateur et peut être consulté ou téléchargé.</sub>
 
 ## ✦ Fonctionnalités
 
