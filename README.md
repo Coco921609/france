@@ -101,6 +101,25 @@ L’expérience s’articule autour d’une interface sombre et immersive, de gr
 
 <sub>Cliquez sur une image pour consulter la capture originale en grand format. Les captures sont générées depuis les véritables écrans Flutter, et non à partir de photographies promotionnelles.</sub>
 
+## ✦ Carte de France — 30 merveilles à découvrir
+
+<p align="center">
+  <strong>13 RÉGIONS · 96 DÉPARTEMENTS · 30 LIEUX À EXPLORER</strong><br>
+  <em>Une carte de France pour repérer les trésors du patrimoine, les paysages naturels et les sites insolites.</em>
+</p>
+
+<p align="center">
+  <a href="docs/images/carte-france-30-merveilles.webp">
+    <img src="docs/images/carte-france-30-merveilles.webp" alt="Carte de France Secrète — 30 merveilles à découvrir dans les régions françaises" width="100%">
+  </a>
+</p>
+
+Cette carte rassemble **30 destinations** réparties sur le territoire français, avec leur emplacement géographique et un index pour retrouver facilement chaque lieu. Elle met en regard châteaux, gorges et lacs, parcs, canyons, panoramas et calanques, de la Bretagne à la Corse.
+
+**L’objectif :** visualiser les lieux avant de préparer une découverte et explorer la diversité des paysages français en un seul coup d’œil.
+
+<sub>Cliquez sur la carte pour ouvrir l’image dans sa taille disponible.</sub>
+
 ## ✦ Fonctionnalités
 
 - Découverte de destinations réparties dans six univers : châteaux et patrimoine, canyons, gorges et eaux, parcs et monuments insolites, panoramas et calanques.
