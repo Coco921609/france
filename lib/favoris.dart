@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'accueil.dart' show ModernTheme, LuxBackdrop, LuxGlass, LuxPress, LuxCategory, luxClean, luxDisplay, luxGradient, luxPlaces;
+import 'accueil.dart' show ModernTheme, LuxBackdrop, LuxGlass, LuxPress, LuxCategory, luxClean, luxDisplay, luxGradient, luxPlaces, LabStore;
 
 import 'chateaux/chateau_de_verseilles.dart';
 import 'chateaux/chateau_de_chambord.dart';
@@ -61,9 +61,10 @@ class FavorisPage extends StatefulWidget {
 class _FavorisPageState extends State<FavorisPage> {
   List<String> _favoriteKeys = [];
   bool _isLoading = true;
+  final LabStore _labStore = LabStore();
 
   // --- Nouvelles fonctionnalités ---
-  Map<String, String> _visited = {}; // clé du lieu -> date de visite (ISO)
+  Map<String, List<String>> _visited = {}; // clé du lieu -> historique des dates de visite (ISO)
   String? _mood; // humeur active (filtre)
   bool _seasonOnly = false; // filtre « au top ce mois-ci »
   String? _stampedNow; // dernier lieu tamponné (pour l'animation)
@@ -94,21 +95,21 @@ class _FavorisPageState extends State<FavorisPage> {
       'key': 'orgues_d_ille',
       'categoryKey': 'catCanyons',
       'image': 'assets/images/108ff4_bbb7dcb34a5d4da58a2da3b0ff554797~mv2.jpg',
-      'title': {'fr': '⛰️ Les orgues d’Ille', 'en': '⛰️ Orgues d’Ille', 'ar': '⛰️ أورغ إيل'},
+      'title': {'fr': '⛰️ Les orgues d’Ille', 'en': '⛰️ Ille-sur-Têt Organ Pipes', 'ar': '⛰️ أعمدة إيل سور تيت الصخرية'},
       'subtitle': {'fr': 'Pyrénées-Orientales', 'en': 'Pyrénées-Orientales', 'ar': 'بايرنيس أوريينتالس'},
     },
     {
       'key': 'rougier_de_camares',
       'categoryKey': 'catCanyons',
       'image': 'assets/images/45.jpg',
-      'title': {'fr': '🤠 Rougier de Camarès', 'en': '🤠 Rougier de Camarès', 'ar': '🤠 روجيه دي كاماريس'},
+      'title': {'fr': '🤠 Rougier de Camarès', 'en': '🤠 Camarès Redlands', 'ar': '🤠 الأراضي الحمراء في كاماريس'},
       'subtitle': {'fr': 'Aveyron', 'en': 'Aveyron', 'ar': 'أافيرون'},
     },
     {
       'key': 'altschlossfelsen',
       'categoryKey': 'catCanyons',
       'image': 'assets/images/_MG_8016_bearb_Andere_080e7196a8b9e1f41bbd39c0768d7f94.jpg',
-      'title': {'fr': '🧗 Altschlossfelsen', 'en': '🧗 Altschlossfelsen', 'ar': '🧗 ألتشلوسفيلسن'},
+      'title': {'fr': '🧗 Altschlossfelsen', 'en': '🧗 Altschloss Rock Formations', 'ar': '🧗 التكوينات الصخرية ألتشلوس'},
       'subtitle': {'fr': 'Moselle', 'en': 'Moselle', 'ar': 'موزيل'},
     },
     {
@@ -213,7 +214,7 @@ class _FavorisPageState extends State<FavorisPage> {
       'key': 'mont_saint_michel',
       'categoryKey': 'catParks',
       'image': 'assets/image/24.webp',
-      'title': {'fr': '🏰 Mont Saint-Michel', 'en': '🏰 Mont Saint-Michel', 'ar': '🏰 مون سان ميشل'},
+      'title': {'fr': '🏰 Mont Saint-Michel', 'en': '🏰 Mont-Saint-Michel Abbey', 'ar': '🏰 دير مون سان ميشيل'},
       'subtitle': {'fr': 'Normandie', 'en': 'Normandy', 'ar': 'نورماندي'},
     },
     {
@@ -234,14 +235,14 @@ class _FavorisPageState extends State<FavorisPage> {
       'key': 'puy_de_dome',
       'categoryKey': 'catPanoramas',
       'image': 'assets/images/dome.webp',
-      'title': {'fr': '🌋 Puy de Dôme', 'en': '🌋 Puy de Dôme', 'ar': '🌋 بوي دي دوم'},
+      'title': {'fr': '🌋 Puy de Dôme', 'en': '🌋 Puy de Dôme Volcano', 'ar': '🌋 بركان بوي دو دوم'},
       'subtitle': {'fr': 'Massif Central', 'en': 'Massif Central', 'ar': 'ماسيف سنترال'},
     },
     {
       'key': 'pont_du_gard',
       'categoryKey': 'catPanoramas',
       'image': 'assets/images/pont.webp',
-      'title': {'fr': '🏛️ Pont du Gard', 'en': '🏛️ Pont du Gard', 'ar': '🏛️ بونت du غار'},
+      'title': {'fr': '🏛️ Pont du Gard', 'en': '🏛️ Gard Roman Aqueduct', 'ar': '🏛️ جسر غار الروماني'},
       'subtitle': {'fr': 'Gard, Occitanie', 'en': 'Gard, Occitanie', 'ar': 'غار، أوكسيتاني'},
     },
     {
@@ -279,6 +280,305 @@ class _FavorisPageState extends State<FavorisPage> {
       'title': {'fr': '🌋 Calanques de Piana', 'en': '🌋 Piana Coves', 'ar': '🌋 خلجان بيانا'},
       'subtitle': {'fr': 'Corse', 'en': 'Corsica', 'ar': 'كورسيكا'},
     },
+    // --- 34 nouveaux lieux synchronisés avec l'accueil et l'Atelier Voyage ---
+    {
+      'key': 'chateau_du_haut_koenigsbourg',
+      'categoryKey': 'catChateauxHeritage',
+      'image': 'assets/chateaux/haut_koenigsbourg/1.jpg',
+      'title': {'fr': '🏰 Château du Haut-Koenigsbourg', 'en': '🏰 Haut-Koenigsbourg Castle', 'ar': '🏰 قلعة أوت كونيغسبورغ'},
+      'subtitle': {'fr': 'Alsace', 'en': 'Alsace', 'ar': 'Alsace'},
+    },
+    {
+      'key': 'chateau_de_chantilly',
+      'categoryKey': 'catChateauxHeritage',
+      'image': 'assets/chateaux/chantilly/1.jpg',
+      'title': {'fr': '🏰 Château de Chantilly', 'en': '🏰 Chantilly Castle', 'ar': '🏰 قلعة شانتيي'},
+      'subtitle': {'fr': 'Oise, Hauts-de-France', 'en': 'Oise, Hauts-de-France', 'ar': 'Oise, Hauts-de-France'},
+    },
+    {
+      'key': 'chateau_de_pierrefonds',
+      'categoryKey': 'catChateauxHeritage',
+      'image': 'assets/chateaux/pierrefonds/1.jpg',
+      'title': {'fr': '🏰 Château de Pierrefonds', 'en': '🏰 Pierrefonds Castle', 'ar': '🏰 قلعة بييرفون'},
+      'subtitle': {'fr': 'Oise, Hauts-de-France', 'en': 'Oise, Hauts-de-France', 'ar': 'Oise, Hauts-de-France'},
+    },
+    {
+      'key': 'chateau_de_marcilly',
+      'categoryKey': 'catChateauxHeritage',
+      'image': 'assets/chateaux/marcilly/1.jpg',
+      'title': {'fr': '🏰 Château de Marcilly', 'en': '🏰 Marcilly Castle', 'ar': '🏰 قلعة مارسِيّي'},
+      'subtitle': {'fr': 'Auvergne-Rhône-Alpes', 'en': 'Auvergne-Rhône-Alpes', 'ar': 'Auvergne-Rhône-Alpes'},
+    },
+    {
+      'key': 'chateau_de_menthon_saint_bernard',
+      'categoryKey': 'catChateauxHeritage',
+      'image': 'assets/chateaux/menthon/1.jpg',
+      'title': {'fr': '🏰 Château de Menthon-Saint-Bernard', 'en': '🏰 Menthon-Saint-Bernard Castle', 'ar': '🏰 قلعة منتون سان برنار'},
+      'subtitle': {'fr': 'Haute-Savoie', 'en': 'Haute-Savoie', 'ar': 'Haute-Savoie'},
+    },
+    {
+      'key': 'chateau_de_duingt',
+      'categoryKey': 'catChateauxHeritage',
+      'image': 'assets/chateaux/duingt/1.jpg',
+      'title': {'fr': '🏰 Château de Duingt', 'en': '🏰 Duingt Castle', 'ar': '🏰 قلعة دوان'},
+      'subtitle': {'fr': 'Haute-Savoie', 'en': 'Haute-Savoie', 'ar': 'Haute-Savoie'},
+    },
+    {
+      'key': 'chateau_de_foix',
+      'categoryKey': 'catChateauxHeritage',
+      'image': 'assets/chateaux/foix/1.jpg',
+      'title': {'fr': '🏰 Château de Foix', 'en': '🏰 Foix Castle', 'ar': '🏰 قلعة فوا'},
+      'subtitle': {'fr': 'Ariège, Occitanie', 'en': 'Ariège, Occitanie', 'ar': 'Ariège, Occitanie'},
+    },
+    {
+      'key': 'chateau_de_vincennes',
+      'categoryKey': 'catChateauxHeritage',
+      'image': 'assets/chateaux/vincennes/1.jpg',
+      'title': {'fr': '🏰 Château de Vincennes', 'en': '🏰 Vincennes Castle', 'ar': '🏰 قلعة فانسين'},
+      'subtitle': {'fr': 'Val-de-Marne', 'en': 'Val-de-Marne', 'ar': 'Val-de-Marne'},
+    },
+    {
+      'key': 'pic_du_canigou',
+      'categoryKey': 'catPanoramas',
+      'image': 'assets/images/pic_du_canigou.jpg',
+      'title': {'fr': '⛰️ Pic du Canigou', 'en': '⛰️ Canigou Peak', 'ar': '⛰️ قمة كانيغو'},
+      'subtitle': {'fr': 'Pyrénées-Orientales', 'en': 'Pyrénées-Orientales', 'ar': 'Pyrénées-Orientales'},
+    },
+    {
+      'key': 'gorges_du_tarn',
+      'categoryKey': 'catGorges',
+      'image': 'assets/images/gorges_du_tarn.jpg',
+      'title': {'fr': '🛶 Gorges du Tarn', 'en': '🛶 Tarn Gorges', 'ar': '🛶 مضيق تارن'},
+      'subtitle': {'fr': 'Lozère, Occitanie', 'en': 'Lozère, Occitanie', 'ar': 'Lozère, Occitanie'},
+    },
+    {
+      'key': 'camargue',
+      'categoryKey': 'catCuriosites',
+      'image': 'assets/images/camargue.jpg',
+      'title': {'fr': '🦩 Camargue', 'en': '🦩 Camargue Wetlands', 'ar': '🦩 أراضي كامارغ الرطبة'},
+      'subtitle': {'fr': 'Bouches-du-Rhône / Gard', 'en': 'Bouches-du-Rhône / Gard', 'ar': 'Bouches-du-Rhône / Gard'},
+    },
+    {
+      'key': 'cote_de_granit_rose',
+      'categoryKey': 'catPanoramas',
+      'image': 'assets/images/cote_de_granit_rose.jpg',
+      'title': {'fr': '🌸 Côte de Granit Rose', 'en': '🌸 Pink Granite Coast', 'ar': '🌸 ساحل الغرانيت الوردي'},
+      'subtitle': {'fr': 'Côtes-d’Armor, Bretagne', 'en': 'Côtes-d’Armor, Bretagne', 'ar': 'Côtes-d’Armor, Bretagne'},
+    },
+    {
+      'key': 'lac_de_capitello',
+      'categoryKey': 'catGorges',
+      'image': 'assets/images/lac_de_capitello.jpg',
+      'title': {'fr': '💙 Lac de Capitello', 'en': '💙 Capitello Lake', 'ar': '💙 بحيرة كابيتيلو'},
+      'subtitle': {'fr': 'Corse', 'en': 'Corse', 'ar': 'Corse'},
+    },
+    {
+      'key': 'lac_d_annecy',
+      'categoryKey': 'catGorges',
+      'image': 'assets/images/lac_d_annecy.jpg',
+      'title': {'fr': '💎 Lac d’Annecy', 'en': '💎 Lake Annecy', 'ar': '💎 بحيرة أنسي'},
+      'subtitle': {'fr': 'Haute-Savoie', 'en': 'Haute-Savoie', 'ar': 'Haute-Savoie'},
+    },
+    {
+      'key': 'region_des_4_lacs',
+      'categoryKey': 'catGorges',
+      'image': 'assets/images/region_des_4_lacs.jpg',
+      'title': {'fr': '🏔️ Région des 4 Lacs', 'en': '🏔️ Region of the 4 Lakes', 'ar': '🏔️ منطقة البحيرات الأربع'},
+      'subtitle': {'fr': 'Jura', 'en': 'Jura', 'ar': 'Jura'},
+    },
+    {
+      'key': 'massif_de_l_esterel',
+      'categoryKey': 'catPanoramas',
+      'image': 'assets/images/massif_de_l_esterel.jpg',
+      'title': {'fr': '🔥 Massif de l’Estérel', 'en': '🔥 Estérel Massif', 'ar': '🔥 كتلة إستيريل'},
+      'subtitle': {'fr': 'Var, Provence', 'en': 'Var, Provence', 'ar': 'Var, Provence'},
+    },
+    {
+      'key': 'montagne_sainte_victoire',
+      'categoryKey': 'catPanoramas',
+      'image': 'assets/images/montagne_sainte_victoire.jpg',
+      'title': {'fr': '🎨 Montagne Sainte-Victoire', 'en': '🎨 Sainte-Victoire Mountain', 'ar': '🎨 جبل سانت فيكتوار'},
+      'subtitle': {'fr': 'Bouches-du-Rhône', 'en': 'Bouches-du-Rhône', 'ar': 'Bouches-du-Rhône'},
+    },
+    {
+      'key': 'pont_d_arc',
+      'categoryKey': 'catCuriosites',
+      'image': 'assets/images/pont_d_arc.jpg',
+      'title': {'fr': '🌉 Pont d’Arc', 'en': '🌉 Arc Natural Bridge', 'ar': '🌉 القوس الصخري الطبيعي'},
+      'subtitle': {'fr': 'Ardèche', 'en': 'Ardèche', 'ar': 'Ardèche'},
+    },
+    {
+      'key': 'sillans_la_cascade',
+      'categoryKey': 'catGorges',
+      'image': 'assets/images/sillans_la_cascade.jpg',
+      'title': {'fr': '💧 Sillans-la-Cascade', 'en': '💧 Sillans Waterfall', 'ar': '💧 شلال سيان'},
+      'subtitle': {'fr': 'Var, Provence', 'en': 'Var, Provence', 'ar': 'Var, Provence'},
+    },
+    {
+      'key': 'reserve_de_scandola',
+      'categoryKey': 'catCuriosites',
+      'image': 'assets/images/reserve_de_scandola.jpg',
+      'title': {'fr': '🪨 Réserve de Scandola', 'en': '🪨 Scandola Reserve', 'ar': '🪨 محمية سكاندولا'},
+      'subtitle': {'fr': 'Corse', 'en': 'Corse', 'ar': 'Corse'},
+    },
+    {
+      'key': 'aiguilles_de_bavella',
+      'categoryKey': 'catPanoramas',
+      'image': 'assets/images/aiguilles_de_bavella.jpg',
+      'title': {'fr': '🗻 Aiguilles de Bavella', 'en': '🗻 Bavella Needles', 'ar': '🗻 إبر بافيلا'},
+      'subtitle': {'fr': 'Corse-du-Sud', 'en': 'Corse-du-Sud', 'ar': 'Corse-du-Sud'},
+    },
+    {
+      'key': 'cascades_du_herisson',
+      'categoryKey': 'catGorges',
+      'image': 'assets/images/cascades_du_herisson.jpg',
+      'title': {'fr': '💦 Cascades du Hérisson', 'en': '💦 Hérisson Waterfalls', 'ar': '💦 شلالات هيريسون'},
+      'subtitle': {'fr': 'Jura', 'en': 'Jura', 'ar': 'Jura'},
+    },
+    {
+      'key': 'eglise_saint_joseph_du_havre',
+      'categoryKey': 'catMonuments',
+      'image': 'assets/images/eglise_saint_joseph_du_havre.jpg',
+      'title': {'fr': '⛪ Église Saint-Joseph du Havre', 'en': '⛪ St. Joseph’s Church, Le Havre', 'ar': '⛪ كنيسة القديس يوسف في لوهافر'},
+      'subtitle': {'fr': 'Le Havre, Normandie', 'en': 'Le Havre, Normandie', 'ar': 'Le Havre, Normandie'},
+    },
+    {
+      'key': 'terrils_jumeaux_haillicourt',
+      'categoryKey': 'catCuriosites',
+      'image': 'assets/images/terrils_jumeaux_haillicourt.jpg',
+      'title': {'fr': '⛰️ Les Terrils jumeaux – Haillicourt', 'en': '⛰️ Twin Slag Heaps – Haillicourt', 'ar': '⛰️ التلال التوأم – هاييكور'},
+      'subtitle': {'fr': 'Pas-de-Calais', 'en': 'Pas-de-Calais', 'ar': 'Pas-de-Calais'},
+    },
+    {
+      'key': 'puits_tournants_frechencourt',
+      'categoryKey': 'catCuriosites',
+      'image': 'assets/images/puits_tournants_frechencourt.jpg',
+      'title': {'fr': '🌀 Les Puits Tournants – Fréchencourt', 'en': '🌀 Spinning Wells – Fréchencourt', 'ar': '🌀 الآبار الدوارة – فريشنكور'},
+      'subtitle': {'fr': 'Somme', 'en': 'Somme', 'ar': 'Somme'},
+    },
+    {
+      'key': 'hottee_du_diable_coincy',
+      'categoryKey': 'catCuriosites',
+      'image': 'assets/images/hottee_du_diable_coincy.jpg',
+      'title': {'fr': '🪨 La Hottée du Diable – Coincy', 'en': '🪨 The Devil’s Load – Coincy', 'ar': '🪨 حمولة الشيطان – كوانسي'},
+      'subtitle': {'fr': 'Aisne', 'en': 'Aisne', 'ar': 'Aisne'},
+    },
+    {
+      'key': 'anse_castalia_anse_bertrand',
+      'categoryKey': 'catCalanques',
+      'image': 'assets/images/anse_castalia_anse_bertrand.jpg',
+      'title': {'fr': '🏝️ Anse Castalia – Anse-Bertrand', 'en': '🏝️ Castalia Cove – Anse-Bertrand', 'ar': '🏝️ خليج كاستاليا – آنس برتران'},
+      'subtitle': {'fr': 'Guadeloupe', 'en': 'Guadeloupe', 'ar': 'Guadeloupe'},
+    },
+    {
+      'key': 'canyon_riviere_moustique_petit_bourg',
+      'categoryKey': 'catGorges',
+      'image': 'assets/images/canyon_riviere_moustique_petit_bourg.jpg',
+      'title': {'fr': '🌿 Canyon de la rivière Moustique – Petit-Bourg', 'en': '🌿 Moustique River Canyon – Petit-Bourg', 'ar': '🌿 وادي نهر موستيك – بوتي بورغ'},
+      'subtitle': {'fr': 'Guadeloupe', 'en': 'Guadeloupe', 'ar': 'Guadeloupe'},
+    },
+    {
+      'key': 'anse_a_la_fontaine_capesterre',
+      'categoryKey': 'catCalanques',
+      'image': 'assets/images/anse_a_la_fontaine_capesterre.jpg',
+      'title': {'fr': '🌊 Anse à la Fontaine – Capesterre-Belle-Eau', 'en': '🌊 Fountain Cove – Capesterre-Belle-Eau', 'ar': '🌊 خليج النافورة – كابستير بيل أو'},
+      'subtitle': {'fr': 'Guadeloupe', 'en': 'Guadeloupe', 'ar': 'Guadeloupe'},
+    },
+    {
+      'key': 'foret_des_volcans_montagne_pelee',
+      'categoryKey': 'catParks',
+      'image': 'assets/images/foret_des_volcans_montagne_pelee.jpg',
+      'title': {'fr': '🌋 Forêt des Volcans – Montagne Pelée', 'en': '🌋 Forest of Volcanoes – Mount Pelée', 'ar': '🌋 غابة البراكين – جبل بيليه'},
+      'subtitle': {'fr': 'Martinique', 'en': 'Martinique', 'ar': 'Martinique'},
+    },
+    {
+      'key': 'roche_verre_bouteille_dos_dane',
+      'categoryKey': 'catPanoramas',
+      'image': 'assets/images/roche_verre_bouteille_dos_dane.jpg',
+      'title': {'fr': '🟢 Roche Verre Bouteille – Dos-d’Âne', 'en': '🟢 Bottle-Glass Rock – Dos-d’Âne', 'ar': '🟢 صخرة زجاج الزجاجة – دو دان'},
+      'subtitle': {'fr': 'La Réunion', 'en': 'La Réunion', 'ar': 'La Réunion'},
+    },
+    {
+      'key': 'foret_des_makes',
+      'categoryKey': 'catParks',
+      'image': 'assets/images/foret_des_makes.jpg',
+      'title': {'fr': '🌳 Forêt des Makes', 'en': '🌳 Makes Forest', 'ar': '🌳 غابة ماك'},
+      'subtitle': {'fr': 'La Réunion', 'en': 'La Réunion', 'ar': 'La Réunion'},
+    },
+    {
+      'key': 'trou_de_bone_mare',
+      'categoryKey': 'catCuriosites',
+      'image': 'assets/images/trou_de_bone_mare.jpg',
+      'title': {'fr': '🕳️ Trou de Bone – Maré', 'en': '🕳️ Bone Sinkhole – Maré', 'ar': '🕳️ حفرة بون – ماري'},
+      'subtitle': {'fr': 'Nouvelle-Calédonie', 'en': 'Nouvelle-Calédonie', 'ar': 'Nouvelle-Calédonie'},
+    },
+    {
+      'key': 'parc_grandes_fougeres_farino',
+      'categoryKey': 'catParks',
+      'image': 'assets/images/parc_grandes_fougeres_farino.jpg',
+      'title': {'fr': '🌿 Parc des Grandes Fougères – Farino', 'en': '🌿 Grandes Fougères Park – Farino', 'ar': '🌿 حديقة غراند فوجير – فارينو'},
+      'subtitle': {'fr': 'Nouvelle-Calédonie', 'en': 'Nouvelle-Calédonie', 'ar': 'Nouvelle-Calédonie'},
+    },
+    {
+      'key': 'dragon_des_marees',
+      'categoryKey': 'catMonuments',
+      'image': 'assets/images/dragon_des_marees.jpg',
+      'title': {'fr': '🐉 Le Dragon des Marées', 'en': '🐉 The Tide Dragon', 'ar': '🐉 تنين المد والجزر'},
+      'subtitle': {
+        'fr': 'Saint-Brevin-les-Pins, Loire-Atlantique (Pays de la Loire)',
+        'en': 'Saint-Brevin-les-Pins, Loire-Atlantique (Pays de la Loire)',
+        'ar': 'سان بريفان لي بان، لوار أتلانتيك (بايي دو لا لوار)',
+      },
+    },
+    {
+      'key': 'gorges_de_nouailles',
+      'categoryKey': 'catGorges',
+      'image': 'assets/images/gorges_de_nouailles.jpg',
+      'title': {'fr': '🛶 Gorges de Nouailles', 'en': '🛶 Nouailles Gorges', 'ar': '🛶 مضيق نواي'},
+      'subtitle': {'fr': 'Doubs', 'en': 'Doubs', 'ar': 'دو'},
+    },
+    {
+      'key': 'lac_bleu',
+      'categoryKey': 'catGorges',
+      'image': 'assets/images/lac_bleu.jpg',
+      'title': {'fr': '💧 Lac Bleu', 'en': '💧 Blue Lake (Lac Bleu)', 'ar': '💧 البحيرة الزرقاء'},
+      'subtitle': {'fr': 'Hautes-Pyrénées', 'en': 'Hautes-Pyrénées', 'ar': 'البرانس العليا'},
+    },
+    {
+      'key': 'lac_d_oo',
+      'categoryKey': 'catGorges',
+      'image': 'assets/images/lac_d_oo.jpg',
+      'title': {'fr': '🏞️ Lac d’Oô', 'en': '🏞️ Lake Oô', 'ar': '🏞️ بحيرة أوو'},
+      'subtitle': {'fr': 'Haute-Garonne', 'en': 'Haute-Garonne', 'ar': 'غارون العليا'},
+    },
+    {
+      'key': 'marais_poitevin',
+      'categoryKey': 'catGorges',
+      'image': 'assets/images/marais_poitevin.jpg',
+      'title': {'fr': '🚣 Marais poitevin', 'en': '🚣 Poitevin Marsh', 'ar': '🚣 مستنقع بواتو'},
+      'subtitle': {'fr': 'Nouvelle-Aquitaine', 'en': 'Nouvelle-Aquitaine', 'ar': 'أكيتين الجديدة'},
+    },
+    {
+      'key': 'cirque_de_navacelles',
+      'categoryKey': 'catPanoramas',
+      'image': 'assets/images/cirque_de_navacelles.jpg',
+      'title': {'fr': '🏞️ Cirque de Navacelles', 'en': '🏞️ Cirque de Navacelles', 'ar': '🏞️ حلبة نافاسيل'},
+      'subtitle': {'fr': 'Hérault et Gard', 'en': 'Hérault and Gard', 'ar': 'إيرو وغار'},
+    },
+    {
+      'key': 'dentelles_de_montmirail',
+      'categoryKey': 'catPanoramas',
+      'image': 'assets/images/dentelles_de_montmirail.jpg',
+      'title': {'fr': '⛰️ Dentelles de Montmirail', 'en': '⛰️ Dentelles de Montmirail', 'ar': '⛰️ قمم دنتيل دو مونميراي'},
+      'subtitle': {'fr': 'Vaucluse', 'en': 'Vaucluse', 'ar': 'فوكلوز'},
+    },
+    {
+      'key': 'mont_blanc',
+      'categoryKey': 'catPanoramas',
+      'image': 'assets/images/mont_blanc.jpg',
+      'title': {'fr': '🏔️ Mont Blanc', 'en': '🏔️ Mont Blanc', 'ar': '🏔️ مون بلان'},
+      'subtitle': {'fr': 'Haute-Savoie', 'en': 'Haute-Savoie', 'ar': 'سافوا العليا'},
+    },
   ];
 
   final Map<String, Map<String, String>> _categoryNames = {
@@ -288,6 +588,8 @@ class _FavorisPageState extends State<FavorisPage> {
     'catParks': {'fr': '🏛️ Parcs & Monuments Insolites', 'en': '🏛️ Unusual Parks', 'ar': '🏛️ الحدائق والآثار'},
     'catPanoramas': {'fr': '🌋 Panoramas Uniques', 'en': '🌋 Unique Panoramas', 'ar': '🌋 المناظر الطبيعية الفريدة'},
     'catCalanques': {'fr': '🌊 Les Calanques', 'en': '🌊 The Coves', 'ar': '🌊 خلجان فرنسا'},
+    'catCuriosites': {'fr': '✨ Curiosités naturelles & nouveaux lieux', 'en': '✨ Natural wonders & new places', 'ar': '✨ عجائب طبيعية وأماكن جديدة'},
+    'catMonuments': {'fr': '⛪ Monuments & lieux historiques', 'en': '⛪ Monuments & historic sites', 'ar': '⛪ المعالم والمواقع التاريخية'},
   };
 
   // ==========================================================================
@@ -296,12 +598,29 @@ class _FavorisPageState extends State<FavorisPage> {
   // ==========================================================================
   static const double _roadFactor = 1.3; // vol d'oiseau -> route (estimation)
   static const double _avgSpeed = 75.0; // km/h moyen
-  static const Set<String> _islands = {'calanques_de_piana'};
+  static const Set<String> _islands = {'aiguilles_de_bavella', 'anse_a_la_fontaine_capesterre', 'anse_castalia_anse_bertrand', 'calanques_de_piana', 'canyon_riviere_moustique_petit_bourg', 'foret_des_makes', 'foret_des_volcans_montagne_pelee', 'lac_de_capitello', 'parc_grandes_fougeres_farino', 'reserve_de_scandola', 'roche_verre_bouteille_dos_dane', 'trou_de_bone_mare'};
+  static const Set<String> _overseasKeys = {
+    'anse_castalia_anse_bertrand',
+    'canyon_riviere_moustique_petit_bourg',
+    'anse_a_la_fontaine_capesterre',
+    'foret_des_volcans_montagne_pelee',
+    'roche_verre_bouteille_dos_dane',
+    'foret_des_makes',
+    'trou_de_bone_mare',
+    'parc_grandes_fougeres_farino',
+  };
   static const List<String> _moodOrder = ['adventure', 'relax', 'romance', 'photo', 'family'];
 
   final Map<String, double> _kmCache = {};
 
   static const Map<String, List<double>> _coords = {
+    'gorges_de_nouailles': [47.0400, 6.2900],
+    'lac_bleu': [42.9700, 0.0800],
+    'lac_d_oo': [42.6830, 0.4940],
+    'marais_poitevin': [46.3240, -0.5860],
+    'cirque_de_navacelles': [43.8940, 3.5130],
+    'dentelles_de_montmirail': [44.1700, 5.0300],
+    'mont_blanc': [45.8326, 6.8652],
     'chateau_de_verseilles': [48.8049, 2.1204],
     'chateau_de_chambord': [47.6162, 1.5170],
     'sentier_des_ocres': [43.9020, 5.2930],
@@ -332,6 +651,42 @@ class _FavorisPageState extends State<FavorisPage> {
     'calanque_de_sugiton': [43.2100, 5.4400],
     'calanques_de_cassis': [43.2150, 5.5390],
     'calanques_de_piana': [42.2560, 8.6370],
+    // --- 34 nouveaux lieux de l'accueil ---
+    'chateau_du_haut_koenigsbourg': [48.2495, 7.3444],
+    'chateau_de_chantilly': [49.1934, 2.4874],
+    'chateau_de_pierrefonds': [49.3465, 2.9765],
+    'chateau_de_marcilly': [45.77, 3.97],
+    'chateau_de_menthon_saint_bernard': [45.8601, 6.2126],
+    'chateau_de_duingt': [45.8217, 6.2168],
+    'chateau_de_foix': [42.9656, 1.605],
+    'chateau_de_vincennes': [48.8431, 2.4335],
+    'pic_du_canigou': [42.519, 2.456],
+    'gorges_du_tarn': [44.3167, 3.2],
+    'camargue': [43.4522, 4.4283],
+    'cote_de_granit_rose': [48.8333, -3.4667],
+    'lac_de_capitello': [42.1167, 9.1333],
+    'lac_d_annecy': [45.8492, 6.155],
+    'region_des_4_lacs': [46.6333, 5.8167],
+    'massif_de_l_esterel': [43.45, 6.8333],
+    'montagne_sainte_victoire': [43.5333, 5.6167],
+    'pont_d_arc': [44.3998, 4.3978],
+    'sillans_la_cascade': [43.5853, 6.1119],
+    'reserve_de_scandola': [42.366, 8.546],
+    'aiguilles_de_bavella': [41.7833, 9.2167],
+    'cascades_du_herisson': [46.6333, 5.8333],
+    'eglise_saint_joseph_du_havre': [49.4905, 0.1065],
+    'terrils_jumeaux_haillicourt': [50.4667, 2.5833],
+    'puits_tournants_frechencourt': [49.9833, 2.3667],
+    'hottee_du_diable_coincy': [49.2333, 3.3167],
+    'anse_castalia_anse_bertrand': [16.4833, -61.5],
+    'canyon_riviere_moustique_petit_bourg': [16.1942, -61.5967],
+    'anse_a_la_fontaine_capesterre': [16.0447, -61.5664],
+    'foret_des_volcans_montagne_pelee': [14.8086, -61.1652],
+    'roche_verre_bouteille_dos_dane': [-21.0333, 55.3833],
+    'foret_des_makes': [-21.1833, 55.3833],
+    'trou_de_bone_mare': [-21.5167, 168.0167],
+    'parc_grandes_fougeres_farino': [-21.7167, 165.8],
+    'dragon_des_marees': [47.2678, -2.1708],
   };
 
   static const Map<String, List<int>> _bestMonths = {
@@ -362,13 +717,63 @@ class _FavorisPageState extends State<FavorisPage> {
     'pont_du_gard': [4, 5, 6, 9, 10],
     'marais_d_aigues_mortes': [4, 5, 6, 9, 10],
     'etretat': [4, 5, 6, 7, 8, 9, 10],
+    'gorges_de_nouailles': [4, 5, 6, 7, 8, 9, 10],
+    'lac_bleu': [7, 8, 9],
+    'lac_d_oo': [6, 7, 8, 9],
+    'marais_poitevin': [4, 5, 6, 7, 8, 9, 10],
+    'cirque_de_navacelles': [4, 5, 6, 9, 10],
+    'dentelles_de_montmirail': [3, 4, 5, 6, 9, 10],
+    'mont_blanc': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     'calanque_de_sugiton': [4, 5, 6, 9, 10],
     'calanques_de_cassis': [5, 6, 9, 10],
     'calanques_de_piana': [5, 6, 9, 10],
+    // Saisons indicatives des 34 nouveaux lieux.
+    'chateau_du_haut_koenigsbourg': [4, 5, 6, 7, 8, 9, 10],
+    'chateau_de_chantilly': [4, 5, 6, 7, 8, 9, 10],
+    'chateau_de_pierrefonds': [4, 5, 6, 7, 8, 9, 10],
+    'chateau_de_marcilly': [4, 5, 6, 7, 8, 9],
+    'chateau_de_menthon_saint_bernard': [5, 6, 7, 8, 9],
+    'chateau_de_duingt': [5, 6, 7, 8, 9],
+    'chateau_de_foix': [4, 5, 6, 7, 8, 9, 10],
+    'chateau_de_vincennes': [4, 5, 6, 7, 8, 9, 10],
+    'pic_du_canigou': [6, 7, 8, 9],
+    'gorges_du_tarn': [5, 6, 7, 8, 9],
+    'camargue': [3, 4, 5, 9, 10],
+    'cote_de_granit_rose': [5, 6, 7, 8, 9],
+    'lac_de_capitello': [7, 8, 9],
+    'lac_d_annecy': [5, 6, 7, 8, 9],
+    'region_des_4_lacs': [5, 6, 7, 8, 9],
+    'massif_de_l_esterel': [3, 4, 5, 9, 10],
+    'montagne_sainte_victoire': [3, 4, 5, 9, 10],
+    'pont_d_arc': [5, 6, 7, 8, 9],
+    'sillans_la_cascade': [5, 6, 7, 8, 9],
+    'reserve_de_scandola': [5, 6, 7, 8, 9],
+    'aiguilles_de_bavella': [5, 6, 7, 8, 9],
+    'cascades_du_herisson': [5, 6, 7, 8, 9],
+    'eglise_saint_joseph_du_havre': [4, 5, 6, 7, 8, 9, 10],
+    'terrils_jumeaux_haillicourt': [4, 5, 6, 7, 8, 9],
+    'puits_tournants_frechencourt': [4, 5, 6, 7, 8, 9],
+    'hottee_du_diable_coincy': [4, 5, 6, 9, 10],
+    'anse_castalia_anse_bertrand': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    'canyon_riviere_moustique_petit_bourg': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    'anse_a_la_fontaine_capesterre': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    'foret_des_volcans_montagne_pelee': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    'roche_verre_bouteille_dos_dane': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    'foret_des_makes': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    'trou_de_bone_mare': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    'parc_grandes_fougeres_farino': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    'dragon_des_marees': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
   };
 
   // Humeurs classées de la plus forte à la plus faible affinité.
   static const Map<String, List<String>> _moodTags = {
+    'gorges_de_nouailles': ['adventure', 'relax', 'photo'],
+    'lac_bleu': ['adventure', 'photo', 'relax'],
+    'lac_d_oo': ['adventure', 'photo', 'family'],
+    'marais_poitevin': ['relax', 'family', 'photo'],
+    'cirque_de_navacelles': ['photo', 'adventure', 'relax'],
+    'dentelles_de_montmirail': ['adventure', 'photo', 'relax'],
+    'mont_blanc': ['photo', 'adventure', 'romance'],
     'chateau_de_verseilles': ['photo', 'family', 'romance'],
     'chateau_de_chambord': ['romance', 'photo', 'family'],
     'sentier_des_ocres': ['photo', 'family', 'relax'],
@@ -399,23 +804,68 @@ class _FavorisPageState extends State<FavorisPage> {
     'calanque_de_sugiton': ['adventure', 'relax', 'photo'],
     'calanques_de_cassis': ['romance', 'relax', 'photo'],
     'calanques_de_piana': ['adventure', 'romance', 'photo'],
+    // Affinités indicatives des 34 nouveaux lieux.
+    'chateau_du_haut_koenigsbourg': ['photo', 'family', 'romance'],
+    'chateau_de_chantilly': ['photo', 'family', 'romance'],
+    'chateau_de_pierrefonds': ['photo', 'family', 'romance'],
+    'chateau_de_marcilly': ['photo', 'family', 'romance'],
+    'chateau_de_menthon_saint_bernard': ['photo', 'family', 'romance'],
+    'chateau_de_duingt': ['photo', 'family', 'romance'],
+    'chateau_de_foix': ['photo', 'family', 'romance'],
+    'chateau_de_vincennes': ['photo', 'family', 'romance'],
+    'pic_du_canigou': ['photo', 'adventure', 'relax'],
+    'gorges_du_tarn': ['adventure', 'relax', 'photo'],
+    'camargue': ['photo', 'adventure', 'relax'],
+    'cote_de_granit_rose': ['photo', 'adventure', 'relax'],
+    'lac_de_capitello': ['adventure', 'photo', 'relax'],
+    'lac_d_annecy': ['adventure', 'relax', 'photo'],
+    'region_des_4_lacs': ['adventure', 'relax', 'photo'],
+    'massif_de_l_esterel': ['photo', 'adventure', 'relax'],
+    'montagne_sainte_victoire': ['photo', 'adventure', 'relax'],
+    'pont_d_arc': ['photo', 'adventure', 'relax'],
+    'sillans_la_cascade': ['adventure', 'relax', 'photo'],
+    'reserve_de_scandola': ['adventure', 'photo', 'relax'],
+    'aiguilles_de_bavella': ['adventure', 'photo', 'relax'],
+    'cascades_du_herisson': ['adventure', 'relax', 'photo'],
+    'eglise_saint_joseph_du_havre': ['culture', 'photo', 'family'],
+    'terrils_jumeaux_haillicourt': ['photo', 'adventure', 'relax'],
+    'puits_tournants_frechencourt': ['photo', 'adventure', 'relax'],
+    'hottee_du_diable_coincy': ['photo', 'adventure', 'relax'],
+    'anse_castalia_anse_bertrand': ['relax', 'photo', 'romance'],
+    'canyon_riviere_moustique_petit_bourg': ['adventure', 'photo', 'relax'],
+    'anse_a_la_fontaine_capesterre': ['relax', 'photo', 'romance'],
+    'foret_des_volcans_montagne_pelee': ['adventure', 'photo', 'relax'],
+    'roche_verre_bouteille_dos_dane': ['adventure', 'photo', 'relax'],
+    'foret_des_makes': ['adventure', 'photo', 'relax'],
+    'trou_de_bone_mare': ['adventure', 'photo', 'relax'],
+    'parc_grandes_fougeres_farino': ['adventure', 'photo', 'relax'],
+    'dragon_des_marees': ['photo', 'family', 'adventure'],
   };
 
   @override
   void initState() {
     super.initState();
     _loadFavorites();
+    _labStore.load();
   }
 
   Future<void> _loadFavorites() async {
     final prefs = await SharedPreferences.getInstance();
-    final Map<String, String> visited = {};
+    final Map<String, List<String>> visited = {};
     final String? rawVisited = prefs.getString('user_visited');
     if (rawVisited != null) {
       try {
         final dynamic decoded = jsonDecode(rawVisited);
         if (decoded is Map) {
-          decoded.forEach((k, v) => visited[k.toString()] = v.toString());
+          decoded.forEach((k, v) {
+            if (v is List) {
+              final dates = v.map((e) => e.toString()).where((e) => e.isNotEmpty).toList();
+              if (dates.isNotEmpty) visited[k.toString()] = dates;
+            } else if (v != null) {
+              // Compatibilité avec l'ancien format qui ne gardait qu'une date.
+              visited[k.toString()] = [v.toString()];
+            }
+          });
         }
       } catch (_) {}
     }
@@ -541,6 +991,7 @@ class _FavorisPageState extends State<FavorisPage> {
         page = sentier_des_ocres.SentierDesOcresPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
         break;
       default:
+        await _showNewPlaceInfo(key);
         return;
     }
 
@@ -554,6 +1005,88 @@ class _FavorisPageState extends State<FavorisPage> {
   // ==========================================================================
   //  TEXTES
   // ==========================================================================
+
+  Future<void> _showNewPlaceInfo(String key) async {
+    final Map<String, dynamic> item = _masterCatalog.firstWhere((e) => e['key'] == key);
+    final List<double> c = _coords[key] ?? const <double>[46.6, 2.4];
+    final String coordinates = '${c[0].toStringAsFixed(5)}, ${c[1].toStringAsFixed(5)}';
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (ctx) => SafeArea(
+        child: Container(
+          decoration: const BoxDecoration(
+            color: ModernTheme.surface,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Center(child: Container(width: 42, height: 4, decoration: BoxDecoration(
+                  color: Colors.white24, borderRadius: BorderRadius.circular(4),
+                ))),
+                const SizedBox(height: 16),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(20),
+                  child: _image(item['image'] as String, 220),
+                ),
+                const SizedBox(height: 16),
+                Text(_titleOf(item), style: luxDisplay(25, rtl: widget.languageCode == 'ar')),
+                const SizedBox(height: 6),
+                Text(_subtitleOf(item), style: const TextStyle(color: ModernTheme.textMuted, fontSize: 14)),
+                const SizedBox(height: 16),
+                LuxGlass(
+                  radius: 16,
+                  padding: const EdgeInsets.all(14),
+                  child: Row(children: [
+                    const Icon(Icons.location_on_rounded, color: ModernTheme.gold),
+                    const SizedBox(width: 10),
+                    Expanded(child: Text(coordinates, style: const TextStyle(color: ModernTheme.textLight, fontWeight: FontWeight.w700))),
+                    IconButton(
+                      tooltip: _tr('Copier les coordonnées', 'Copy coordinates', 'نسخ الإحداثيات'),
+                      onPressed: () async {
+                        await Clipboard.setData(ClipboardData(text: coordinates));
+                        if (ctx.mounted) Navigator.pop(ctx);
+                        _toast(_tr('Coordonnées copiées', 'Coordinates copied', 'تم نسخ الإحداثيات'));
+                      },
+                      icon: const Icon(Icons.copy_rounded, color: ModernTheme.gold),
+                    ),
+                  ]),
+                ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: LuxPress(
+                    onTap: () async {
+                      await _labStore.toggleTrip(key);
+                      if (ctx.mounted) Navigator.pop(ctx);
+                      _toast(_tr('Lieu ajouté au parcours', 'Place added to your trip', 'تمت إضافة المكان إلى رحلتك'));
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(15),
+                        gradient: luxGradient(widget.themeColor),
+                      ),
+                      child: Center(child: Text(
+                        _tr('Ajouter à mon parcours', 'Add to my trip', 'أضف إلى رحلتي'),
+                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
+                      )),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   String _tr(String fr, String en, String ar) {
     if (widget.languageCode == 'ar') return ar;
     if (widget.languageCode == 'en') return en;
@@ -568,6 +1101,7 @@ class _FavorisPageState extends State<FavorisPage> {
   @override
   void dispose() {
     _undoTimer?.cancel();
+    _labStore.dispose();
     super.dispose();
   }
 
@@ -698,23 +1232,232 @@ class _FavorisPageState extends State<FavorisPage> {
   //  1. PASSEPORT À TAMPONS
   // --------------------------------------------------------------------------
   Future<void> _toggleVisited(String key) async {
-    final bool wasVisited = _visited.containsKey(key);
-    if (wasVisited) {
-      HapticFeedback.selectionClick();
-    } else {
-      HapticFeedback.heavyImpact();
-    }
+    // Chaque appui ajoute une nouvelle visite au lieu d'écraser la précédente.
+    HapticFeedback.heavyImpact();
     final prefs = await SharedPreferences.getInstance();
+    final String visitDate = DateTime.now().toIso8601String();
     setState(() {
-      if (wasVisited) {
-        _visited.remove(key);
-        _stampedNow = null;
-      } else {
-        _visited[key] = DateTime.now().toIso8601String();
-        _stampedNow = key;
-      }
+      _visited.putIfAbsent(key, () => <String>[]).add(visitDate);
+      _stampedNow = key;
     });
     await prefs.setString('user_visited', jsonEncode(_visited));
+    if (mounted) {
+      _toast(_tr('Date de visite ajoutée.', 'Visit date added.', 'تمت إضافة تاريخ الزيارة.'));
+    }
+  }
+
+  String _visitDatesLabel(String key) {
+    final dates = _visited[key] ?? const <String>[];
+    return dates.map((iso) {
+      final d = DateTime.tryParse(iso);
+      if (d == null) return iso;
+      return '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}';
+    }).join(' · ');
+  }
+
+  Future<void> _removeVisitDate(String key, int index) async {
+    final dates = _visited[key];
+    if (dates == null || index < 0 || index >= dates.length) return;
+    final updated = List<String>.from(dates)..removeAt(index);
+    setState(() {
+      if (updated.isEmpty) {
+        _visited.remove(key);
+        if (_stampedNow == key) _stampedNow = null;
+      } else {
+        _visited[key] = updated;
+      }
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('user_visited', jsonEncode(_visited));
+    if (mounted) {
+      _toast(_tr('Date de visite retirée.', 'Visit date removed.', 'تم حذف تاريخ الزيارة.'));
+    }
+  }
+
+  Future<void> _confirmClearVisitDates(String key, String placeTitle) async {
+    final bool? confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: const EdgeInsets.symmetric(horizontal: 28),
+        child: Container(
+          padding: const EdgeInsets.all(22),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(28),
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF292943), Color(0xFF171827)],
+            ),
+            border: Border.all(color: const Color(0xFFE88B91).withOpacity(0.42)),
+            boxShadow: [
+              BoxShadow(color: Colors.black.withOpacity(0.35), blurRadius: 28, offset: const Offset(0, 14)),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 66,
+                height: 66,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color(0xFFE88B91).withOpacity(0.14),
+                  border: Border.all(color: const Color(0xFFE88B91).withOpacity(0.45)),
+                ),
+                child: const Icon(Icons.auto_delete_rounded, color: Color(0xFFFFA0A5), size: 30),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                _tr('Effacer toutes les visites ?', 'Delete all visits?', 'حذف جميع الزيارات؟'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w900),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                _tr('L’historique de « $placeTitle » sera vidé. Le lieu redeviendra non visité.',
+                    'The visit history for “$placeTitle” will be cleared. The place will become unvisited again.',
+                    'سيتم مسح سجل زيارات « $placeTitle » وسيعود المكان إلى حالة غير مُزار.'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white70, fontSize: 13.5, height: 1.45),
+              ),
+              const SizedBox(height: 22),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextButton(
+                      onPressed: () => Navigator.of(dialogContext).pop(false),
+                      style: TextButton.styleFrom(
+                        foregroundColor: Colors.white70,
+                        padding: const EdgeInsets.symmetric(vertical: 13),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: Colors.white.withOpacity(0.14))),
+                      ),
+                      child: Text(_tr('Annuler', 'Cancel', 'إلغاء'), style: const TextStyle(fontWeight: FontWeight.w800)),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: ElevatedButton.icon(
+                      onPressed: () => Navigator.of(dialogContext).pop(true),
+                      icon: const Icon(Icons.delete_forever_rounded, size: 18),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFE16F78),
+                        foregroundColor: Colors.white,
+                        elevation: 0,
+                        padding: const EdgeInsets.symmetric(vertical: 13),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      ),
+                      label: Text(_tr('Tout effacer', 'Clear all', 'حذف الكل'), style: const TextStyle(fontWeight: FontWeight.w900)),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (confirmed == true) {
+      final int count = (_visited[key] ?? const <String>[]).length;
+      if (count == 0) return;
+      await _removeAllVisitDates(key);
+    }
+  }
+
+  Future<void> _removeAllVisitDates(String key) async {
+    setState(() {
+      _visited.remove(key);
+      if (_stampedNow == key) _stampedNow = null;
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('user_visited', jsonEncode(_visited));
+    if (mounted) {
+      _toast(_tr('Historique effacé : ce lieu est maintenant non visité.',
+          'Visit history cleared: this place is now unvisited.',
+          'تم مسح سجل الزيارات وأصبح المكان غير مُزار.'));
+    }
+  }
+
+  Future<void> _showVisitHistoryDialog(String key, String placeTitle) async {
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, refreshDialog) {
+          final dates = List<String>.from(_visited[key] ?? const <String>[]);
+          String formatDate(String iso) {
+            final d = DateTime.tryParse(iso);
+            if (d == null) return iso;
+            return '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}';
+          }
+
+          return AlertDialog(
+            backgroundColor: const Color(0xFF202238),
+            title: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _tr('Historique des visites', 'Visit history', 'سجل الزيارات'),
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  placeTitle,
+                  style: const TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.w500),
+                ),
+              ],
+            ),
+            content: SizedBox(
+              width: 360,
+              child: dates.isEmpty
+                  ? Text(_tr('Aucune visite enregistrée.', 'No visits recorded.', 'لا توجد زيارات مسجلة.'),
+                  style: const TextStyle(color: Colors.white70))
+                  : ListView.separated(
+                shrinkWrap: true,
+                itemCount: dates.length,
+                separatorBuilder: (_, __) => Divider(color: Colors.white.withOpacity(0.10)),
+                itemBuilder: (context, index) => Row(
+                  children: [
+                    const Icon(Icons.event_available_rounded, color: Color(0xFFE88B91), size: 19),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        formatDate(dates[index]),
+                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: _tr('Retirer cette date', 'Remove this date', 'حذف هذا التاريخ'),
+                      visualDensity: VisualDensity.compact,
+                      onPressed: () async {
+                        await _removeVisitDate(key, index);
+                        refreshDialog(() {});
+                      },
+                      icon: const Icon(Icons.delete_outline_rounded, color: Color(0xFFFF8B91)),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            actions: [
+              if (dates.isNotEmpty)
+                TextButton.icon(
+                  onPressed: () async {
+                    await _confirmClearVisitDates(key, placeTitle);
+                    refreshDialog(() {});
+                  },
+                  icon: const Icon(Icons.delete_sweep_rounded, size: 18),
+                  style: TextButton.styleFrom(foregroundColor: const Color(0xFFFF9AA0)),
+                  label: Text(_tr('Tout supprimer', 'Clear all', 'حذف الكل'), style: const TextStyle(fontWeight: FontWeight.w800)),
+                ),
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(),
+                child: Text(_tr('Fermer', 'Close', 'إغلاق'), style: const TextStyle(color: Color(0xFFE7B96A))),
+              ),
+            ],
+          );
+        },
+      ),
+    );
   }
 
   String _rankLabel(int visitedCount) {
@@ -1679,17 +2422,15 @@ class _FavorisPageState extends State<FavorisPage> {
   }
 
   // ==========================================================================
-  //  LE LABO : 5 NOUVEAUTÉS
-  //  1. Capsule temporelle   2. Duel des favoris   3. Constellation de France
-  //  4. ADN de voyageur      5. Heure dorée
+  //  LE LABO : 4 FONCTIONNALITÉS
+  //  1. Capsule temporelle   2. Duel des favoris
+  //  3. ADN de voyageur      4. Heure dorée
   // ==========================================================================
+  /// Chaque outil du Labo s'ouvre comme une page web : tout défile.
   void _openLab(Widget Function(BuildContext) builder) {
     HapticFeedback.mediumImpact();
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: builder,
+    Navigator.of(context, rootNavigator: true).push(
+      MaterialPageRoute<void>(builder: builder),
     );
   }
 
@@ -1723,29 +2464,12 @@ class _FavorisPageState extends State<FavorisPage> {
     );
   }
 
-  void _openConstellation(List<Map<String, dynamic>> allFav) {
-    final List<String> mainland = [
-      for (final Map<String, dynamic> i in allFav)
-        if (_coords.containsKey(i['key']) && !_islands.contains(i['key'])) i['key'] as String,
-    ];
-    final List<String> route = mainland.length >= 2 ? _optimizeRoute(mainland) : mainland;
-    _openLab(
-          (ctx) => _ConstellationSheet(
-        favorites: allFav,
-        route: route,
-        visited: Map<String, String>.from(_visited),
-        languageCode: widget.languageCode,
-        themeColor: widget.themeColor,
-      ),
-    );
-  }
-
   void _openDna(List<Map<String, dynamic>> allFav) {
     _openLab(
           (ctx) => _DnaSheet(
         favorites: allFav,
         catalog: _masterCatalog,
-        visited: Map<String, String>.from(_visited),
+        visited: _visited.map((key, dates) => MapEntry(key, dates.isEmpty ? '' : dates.last)),
         languageCode: widget.languageCode,
         themeColor: widget.themeColor,
         imageBuilder: _image,
@@ -1774,47 +2498,45 @@ class _FavorisPageState extends State<FavorisPage> {
     return LuxPress(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(14),
+        constraints: const BoxConstraints(minHeight: 60),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(26),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [color.withOpacity(0.2), Colors.white.withOpacity(0.04)],
-          ),
-          border: Border.all(color: color.withOpacity(0.35)),
+          borderRadius: BorderRadius.circular(18),
+          color: Colors.white.withOpacity(0.035),
+          border: Border.all(color: color.withOpacity(0.28), width: 1),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Container(
-              width: 40,
-              height: 40,
+              width: 32,
+              height: 32,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
-                color: color.withOpacity(0.2),
+                borderRadius: BorderRadius.circular(11),
+                color: color.withOpacity(0.15),
               ),
-              child: Icon(icon, color: color, size: 22),
+              child: Icon(icon, color: color, size: 19),
             ),
-            const SizedBox(height: 12),
-            _WholeWordText(
-              title,
-              style: const TextStyle(
-                color: ModernTheme.textLight,
-                fontSize: 15,
-                fontWeight: FontWeight.w800,
-                height: 1.15,
+            const SizedBox(width: 9),
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _WholeWordText(
+                    title,
+                    style: const TextStyle(
+                      color: ModernTheme.textLight,
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w800,
+                      height: 1.2,
+                    ),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 6),
-            Text(
-              desc,
-              style: const TextStyle(
-                color: ModernTheme.textMuted,
-                fontSize: 12,
-                height: 1.4,
-              ),
-            ),
+            const SizedBox(width: 4),
+            Icon(Icons.chevron_right_rounded, color: color.withOpacity(0.8), size: 18),
           ],
         ),
       ),
@@ -1844,17 +2566,6 @@ class _FavorisPageState extends State<FavorisPage> {
           'اختر بين مكانين: يُبنى ترتيبك الشخصي تلقائياً.',
         ),
         onTap: () => _openDuel(allFav),
-      ),
-      _labTile(
-        icon: Icons.auto_awesome_rounded,
-        color: const Color(0xFF60A5FA),
-        title: _tr('Constellation de France', 'France constellation', 'كوكبة فرنسا'),
-        desc: _tr(
-          'Vos lieux deviennent des étoiles reliées par votre road-trip.',
-          'Your places become stars linked by your road trip.',
-          'أماكنك تتحول إلى نجوم يربطها مسار رحلتك.',
-        ),
-        onTap: () => _openConstellation(allFav),
       ),
       _labTile(
         icon: Icons.fingerprint_rounded,
@@ -1894,23 +2605,23 @@ class _FavorisPageState extends State<FavorisPage> {
         const SizedBox(height: 4),
         Text(
           _tr(
-            '5 nouvelles façons de vivre vos favoris.',
-            '5 new ways to live your favorites.',
-            '5 طرق جديدة لتعيش مفضلتك.',
+            '4 outils pour mieux préparer vos escapades.',
+            '4 tools to prepare your getaways.',
+            '4 أدوات للتحضير لرحلاتك.',
           ),
           style: const TextStyle(color: ModernTheme.textMuted, fontSize: 13, height: 1.4),
         ),
         const SizedBox(height: 14),
         LayoutBuilder(
           builder: (context, c) {
-            final double w = (c.maxWidth - 12) / 2;
+            final double w = (c.maxWidth - 8) / 2;
             return Wrap(
-              spacing: 12,
-              runSpacing: 12,
+              spacing: 8,
+              runSpacing: 8,
               children: [
                 for (int i = 0; i < tiles.length; i++)
                   SizedBox(
-                    width: i == tiles.length - 1 ? c.maxWidth : w,
+                    width: w,
                     child: tiles[i],
                   ),
               ],
@@ -2126,7 +2837,7 @@ class _FavorisPageState extends State<FavorisPage> {
                       PositionedDirectional(
                         end: 3,
                         bottom: 3,
-                        child: _buildStamp(_visited[key]!, animate: key == _stampedNow),
+                        child: _buildStamp(_visited[key]!.last, animate: key == _stampedNow),
                       ),
                   ],
                 ),
@@ -2163,6 +2874,40 @@ class _FavorisPageState extends State<FavorisPage> {
                         ),
                       ],
                     ),
+                    if (visited) ...[
+                      const SizedBox(height: 5),
+                      Text(
+                        _tr(
+                          'Visites (${_visited[key]!.length}) : ${_visitDatesLabel(key)}',
+                          'Visits (${_visited[key]!.length}): ${_visitDatesLabel(key)}',
+                          'الزيارات (${_visited[key]!.length}) : ${_visitDatesLabel(key)}',
+                        ),
+                        softWrap: true,
+                        style: const TextStyle(
+                          color: Color(0xFFE88B91),
+                          fontSize: 10.5,
+                          height: 1.3,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      Align(
+                        alignment: isRtl ? Alignment.centerRight : Alignment.centerLeft,
+                        child: TextButton.icon(
+                          style: TextButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+                            minimumSize: const Size(0, 28),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            foregroundColor: const Color(0xFFFF9AA0),
+                          ),
+                          onPressed: () => _showVisitHistoryDialog(key, title),
+                          icon: const Icon(Icons.edit_calendar_rounded, size: 14),
+                          label: Text(
+                            _tr('Gérer / retirer une date', 'Manage / remove a date', 'إدارة / حذف تاريخ'),
+                            style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 8),
                     Wrap(
                       spacing: 6,
@@ -2208,8 +2953,8 @@ class _FavorisPageState extends State<FavorisPage> {
                   const SizedBox(height: 6),
                   Tooltip(
                     message: visited
-                        ? _tr('Retirer le tampon', 'Remove stamp', 'إزالة الختم')
-                        : _tr('Tamponner : j’y suis allé', 'Stamp: I’ve been here', 'اختم: زرت هذا المكان'),
+                        ? _tr('Ajouter une nouvelle date de visite', 'Add another visit date', 'إضافة تاريخ زيارة جديد')
+                        : _tr('Enregistrer ma visite', 'Record my visit', 'تسجيل زيارتي'),
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,
                       onTap: () => _toggleVisited(key),
@@ -2449,8 +3194,12 @@ class _FavorisPageState extends State<FavorisPage> {
                   ),
                 ),
                 const SizedBox(height: 26),
-                if (allFav.isEmpty)
-                  _buildEmpty(isRtl, emptyText)
+                if (allFav.isEmpty) ...[
+                  _buildEmpty(isRtl, emptyText),
+                  const SizedBox(height: 24),
+                  _buildLab(allFav),
+                  const SizedBox(height: 24),
+                ]
                 else ...[
                   _buildSummary(allFav, total, isRtl),
                   const SizedBox(height: 16),
@@ -2818,7 +3567,108 @@ String _itemTitle(Map<String, dynamic> item, String lang) {
 
 String _itemSubtitle(Map<String, dynamic> item, String lang) {
   final Map<String, String> m = item['subtitle'] as Map<String, String>;
-  return m[lang] ?? m['fr']!;
+  final String fr = m['fr'] ?? '';
+  const Map<String, String> enRegions = {
+    'Île-de-France': 'Paris Region',
+    'Centre-Val de Loire': 'Centre-Val de Loire',
+    'Roussillon, Provence': 'Roussillon, Provence',
+    'Pyrénées-Orientales': 'Eastern Pyrenees',
+    'Aveyron': 'Aveyron',
+    'Moselle': 'Moselle',
+    'Crozon, Bretagne': 'Crozon, Brittany',
+    'Haute-Savoie': 'Upper Savoy',
+    'Jura': 'Jura',
+    'Auvergne': 'Auvergne',
+    'Hautes-Alpes': 'High Alps',
+    'Mercantour': 'Mercantour',
+    "Bassin d'Arcachon": 'Arcachon Bay',
+    "Provence-Alpes-Côte d'Azur": 'Provence-Alpes-Côte d’Azur',
+    'Haute-Saône': 'Haute-Saône',
+    'Paris': 'Paris',
+    'Drôme': 'Drôme',
+    'Seine-et-Marne': 'Seine-et-Marne',
+    'Alsace': 'Alsace',
+    'Normandie': 'Normandy',
+    'Bretagne': 'Brittany',
+    'Lot': 'Lot',
+    'Massif Central': 'Massif Central',
+    'Gard, Occitanie': 'Gard, Occitania',
+    'Camargue': 'Camargue',
+    'Marseille': 'Marseille',
+    'Cassis': 'Cassis',
+    'Corse': 'Corsica',
+    'Oise, Hauts-de-France': 'Oise, Northern France',
+    'Auvergne-Rhône-Alpes': 'Auvergne-Rhône-Alpes',
+    'Ariège, Occitanie': 'Ariège, Occitania',
+    'Val-de-Marne': 'Val-de-Marne',
+    'Lozère, Occitanie': 'Lozère, Occitania',
+    'Bouches-du-Rhône / Gard': 'Bouches-du-Rhône / Gard',
+    'Côtes-d’Armor, Bretagne': 'Côtes-d’Armor, Brittany',
+    'Var, Provence': 'Var, Provence',
+    'Bouches-du-Rhône': 'Bouches-du-Rhône',
+    'Ardèche': 'Ardèche',
+    'Corse-du-Sud': 'Southern Corsica',
+    'Le Havre, Normandie': 'Le Havre, Normandy',
+    'Pas-de-Calais': 'Pas-de-Calais',
+    'Somme': 'Somme',
+    'Aisne': 'Aisne',
+    'Guadeloupe': 'Guadeloupe',
+    'Martinique': 'Martinique',
+    'La Réunion': 'Réunion Island',
+    'Nouvelle-Calédonie': 'New Caledonia',
+  };
+  const Map<String, String> arRegions = {
+    'Île-de-France': 'إيل دو فرانس',
+    'Centre-Val de Loire': 'سانتر فال دو لوار',
+    'Roussillon, Provence': 'روسيون، بروفانس',
+    'Pyrénées-Orientales': 'البرانس الشرقية',
+    'Aveyron': 'أفيرون',
+    'Moselle': 'موزيل',
+    'Crozon, Bretagne': 'كروزون، بريتاني',
+    'Haute-Savoie': 'سافوا العليا',
+    'Jura': 'جورا',
+    'Auvergne': 'أوفيرني',
+    'Hautes-Alpes': 'الألب العليا',
+    'Mercantour': 'ميركانتور',
+    "Bassin d'Arcachon": 'خليج أركاشون',
+    "Provence-Alpes-Côte d'Azur": 'بروفانس ألب كوت دازور',
+    'Haute-Saône': 'هوت سون',
+    'Paris': 'باريس',
+    'Drôme': 'دروم',
+    'Seine-et-Marne': 'سين ومارن',
+    'Alsace': 'الألزاس',
+    'Normandie': 'نورماندي',
+    'Bretagne': 'بريتاني',
+    'Lot': 'لو',
+    'Massif Central': 'الكتلة الوسطى',
+    'Gard, Occitanie': 'غار، أوكسيتانيا',
+    'Camargue': 'كامارغ',
+    'Marseille': 'مارسيليا',
+    'Cassis': 'كاسيس',
+    'Corse': 'كورسيكا',
+    'Oise, Hauts-de-France': 'واز، شمال فرنسا',
+    'Auvergne-Rhône-Alpes': 'أوفيرني رون ألب',
+    'Ariège, Occitanie': 'أرييج، أوكسيتانيا',
+    'Val-de-Marne': 'فال دو مارن',
+    'Lozère, Occitanie': 'لوزير، أوكسيتانيا',
+    'Bouches-du-Rhône / Gard': 'بوش دو رون / غار',
+    'Côtes-d’Armor, Bretagne': 'كوت دارمور، بريتاني',
+    'Var, Provence': 'فار، بروفانس',
+    'Bouches-du-Rhône': 'بوش دو رون',
+    'Ardèche': 'أرديش',
+    'Corse-du-Sud': 'كورسيكا الجنوبية',
+    'Le Havre, Normandie': 'لوهافر، نورماندي',
+    'Pas-de-Calais': 'با دو كاليه',
+    'Somme': 'سوم',
+    'Aisne': 'إين',
+    'Guadeloupe': 'غوادلوب',
+    'Martinique': 'مارتينيك',
+    'La Réunion': 'ريونيون',
+    'Nouvelle-Calédonie': 'كاليدونيا الجديدة',
+  };
+  if (lang == 'en') return enRegions[fr] ?? m['en'] ?? fr;
+  if (lang == 'ar') return arRegions[fr] ?? m['ar'] ?? fr;
+  return fr;
 }
 
 String _fmtDate(DateTime d) =>
@@ -2873,59 +3723,115 @@ class _SheetShell extends StatelessWidget {
   final Color themeColor;
   final IconData icon;
   final String title;
-  final Widget child;
+  final String intro;
+  final List<Widget> children;
 
   const _SheetShell({
     required this.languageCode,
     required this.themeColor,
     required this.icon,
     required this.title,
-    required this.child,
+    required this.intro,
+    required this.children,
   });
 
   @override
   Widget build(BuildContext context) {
     final bool isRtl = languageCode == 'ar';
+    final MediaQueryData media = MediaQuery.of(context);
     return Directionality(
       textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
-      child: Container(
-        height: MediaQuery.of(context).size.height * 0.88,
-        decoration: BoxDecoration(
-          color: ModernTheme.background,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(36)),
-          border: Border.all(color: Colors.white.withOpacity(0.1)),
-        ),
-        child: Column(
-          children: [
-            const SizedBox(height: 12),
-            Container(
-              width: 44,
-              height: 5,
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.25),
-                borderRadius: BorderRadius.circular(3),
-              ),
+      child: Scaffold(
+        backgroundColor: ModernTheme.background,
+        body: LuxBackdrop(
+          color: themeColor,
+          // Un seul défilement : retour, en-tête et contenu montent ensemble.
+          child: SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
+            padding: EdgeInsets.fromLTRB(
+              20,
+              media.padding.top + 12,
+              20,
+              media.padding.bottom + 40,
             ),
-            const SizedBox(height: 18),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Row(
-                children: [
-                  Icon(icon, color: themeColor, size: 26),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: _WholeWordText(
-                      title,
-                      style: luxDisplay(26, rtl: isRtl, letterSpacing: -0.6),
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 720),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: LuxPress(
+                        onTap: () => Navigator.pop(context),
+                        child: LuxGlass(
+                          radius: 22,
+                          width: 44,
+                          height: 44,
+                          alignment: Alignment.center,
+                          child: Icon(
+                            isRtl
+                                ? Icons.arrow_forward_ios_rounded
+                                : Icons.arrow_back_ios_new_rounded,
+                            textDirection: TextDirection.ltr,
+                            color: ModernTheme.textLight,
+                            size: 20,
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 16),
+                    _header(isRtl),
+                    const SizedBox(height: 24),
+                    ...children,
+                  ],
+                ),
               ),
             ),
-            const SizedBox(height: 14),
-            Expanded(child: child),
-          ],
+          ),
         ),
+      ),
+    );
+  }
+
+  Widget _header(bool isRtl) {
+    return LuxGlass(
+      radius: 32,
+      padding: const EdgeInsets.all(24),
+      borderOpacity: 0.14,
+      gradient: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [themeColor.withOpacity(0.26), themeColor.withOpacity(0.04)],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 56,
+            height: 56,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: luxGradient(themeColor),
+            ),
+            child: Icon(icon, color: Colors.white, size: 28),
+          ),
+          const SizedBox(height: 18),
+          _WholeWordText(
+            title,
+            style: luxDisplay(32, rtl: isRtl, height: 1.1, letterSpacing: -0.8),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            intro,
+            style: const TextStyle(
+              color: ModernTheme.textMuted,
+              fontSize: 14,
+              height: 1.5,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -3329,50 +4235,33 @@ class _CapsuleSheetState extends State<_CapsuleSheet> {
       themeColor: widget.themeColor,
       icon: Icons.hourglass_top_rounded,
       title: _tr('Capsule temporelle', 'Time capsule', 'كبسولة الزمن'),
-      child: _loading
-          ? Center(child: CircularProgressIndicator(color: widget.themeColor))
-          : ListView(
-        physics: const BouncingScrollPhysics(),
-        padding: EdgeInsets.fromLTRB(
-          24,
-          4,
-          24,
-          MediaQuery.of(context).padding.bottom + 24,
-        ),
-        children: [
-          Text(
-            _tr(
-              'Écrivez à votre futur vous. Le message reste scellé jusqu’à l’ouverture de la meilleure saison du lieu, puis il s’ouvre.',
-              'Write to your future self. The message stays sealed until the best season of the place begins, then it opens.',
-              'اكتب لنفسك في المستقبل. تبقى الرسالة مختومة حتى يبدأ أفضل موسم للمكان، ثم تُفتح.',
-            ),
-            style: const TextStyle(
-              color: ModernTheme.textMuted,
-              fontSize: 13.5,
-              height: 1.5,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              _pillStatic(
-                Icons.lock_rounded,
-                '$sealedCount ${_tr('scellées', 'sealed', 'مختومة')}',
-                const Color(0xFFFBBF24),
-              ),
-              _pillStatic(
-                Icons.mark_email_unread_rounded,
-                '$readyCount ${_tr('prêtes', 'ready', 'جاهزة')}',
-                const Color(0xFF34D399),
-              ),
-            ],
-          ),
-          const SizedBox(height: 18),
-          for (final Map<String, dynamic> item in widget.favorites) _card(item),
-        ],
+      intro: _tr(
+        'Écrivez à votre futur vous. Le message reste scellé jusqu’à l’ouverture de la meilleure saison du lieu, puis il s’ouvre.',
+        'Write to your future self. The message stays sealed until the best season of the place begins, then it opens.',
+        'اكتب لنفسك في المستقبل. تبقى الرسالة مختومة حتى يبدأ أفضل موسم للمكان، ثم تُفتح.',
       ),
+      children: _loading
+          ? [Center(child: CircularProgressIndicator(color: widget.themeColor))]
+          : [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            _pillStatic(
+              Icons.lock_rounded,
+              '$sealedCount ${_tr('scellées', 'sealed', 'مختومة')}',
+              const Color(0xFFFBBF24),
+            ),
+            _pillStatic(
+              Icons.mark_email_unread_rounded,
+              '$readyCount ${_tr('prêtes', 'ready', 'جاهزة')}',
+              const Color(0xFF34D399),
+            ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        for (final Map<String, dynamic> item in widget.favorites) _card(item),
+      ],
     );
   }
 }
@@ -3714,6 +4603,7 @@ class _DuelSheet extends StatefulWidget {
 class _DuelSheetState extends State<_DuelSheet> {
   final Random _rng = Random();
   Map<String, double> _elo = {};
+  Map<String, int> _wins = {};
   int _duels = 0;
   bool _loading = true;
   bool _showRank = false;
@@ -3737,6 +4627,7 @@ class _DuelSheetState extends State<_DuelSheet> {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     final String? raw = prefs.getString('user_elo');
     final Map<String, double> elo = {};
+    final Map<String, int> wins = {};
     int duels = 0;
     if (raw != null) {
       try {
@@ -3749,6 +4640,13 @@ class _DuelSheetState extends State<_DuelSheet> {
               if (x != null) elo[k.toString()] = x;
             });
           }
+          final dynamic w = d['wins'];
+          if (w is Map) {
+            w.forEach((k, v) {
+              final int? count = int.tryParse(v.toString());
+              if (count != null) wins[k.toString()] = count;
+            });
+          }
           duels = int.tryParse(d['duels'].toString()) ?? 0;
         }
       } catch (_) {}
@@ -3756,6 +4654,7 @@ class _DuelSheetState extends State<_DuelSheet> {
     if (!mounted) return;
     setState(() {
       _elo = elo;
+      _wins = wins;
       _duels = duels;
       _loading = false;
     });
@@ -3764,7 +4663,7 @@ class _DuelSheetState extends State<_DuelSheet> {
 
   Future<void> _save() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString('user_elo', jsonEncode(<String, dynamic>{'elo': _elo, 'duels': _duels}));
+    await prefs.setString('user_elo', jsonEncode(<String, dynamic>{'elo': _elo, 'wins': _wins, 'duels': _duels}));
   }
 
   double _eloOf(String k) => _elo[k] ?? 1000.0;
@@ -3806,6 +4705,7 @@ class _DuelSheetState extends State<_DuelSheet> {
     const double k = 32.0;
     setState(() {
       _picked = winner;
+      _wins[winner] = (_wins[winner] ?? 0) + 1;
       _elo[winner] = rw + k * (1.0 - expected);
       _elo[loser] = rl - k * (1.0 - expected);
       _duels++;
@@ -3820,6 +4720,7 @@ class _DuelSheetState extends State<_DuelSheet> {
     HapticFeedback.selectionClick();
     setState(() {
       _elo = {};
+      _wins = {};
       _duels = 0;
     });
     await _save();
@@ -3864,49 +4765,114 @@ class _DuelSheetState extends State<_DuelSheet> {
     final bool isRtl = widget.languageCode == 'ar';
     return Expanded(
       child: AnimatedScale(
-        scale: chosen ? 1.04 : (lost ? 0.94 : 1.0),
-        duration: const Duration(milliseconds: 220),
+        scale: chosen ? 1.035 : (lost ? 0.96 : 1.0),
+        duration: const Duration(milliseconds: 260),
+        curve: Curves.easeOutBack,
         child: AnimatedOpacity(
-          opacity: lost ? 0.45 : 1.0,
+          opacity: lost ? 0.48 : 1.0,
           duration: const Duration(milliseconds: 220),
           child: LuxPress(
             onTap: _picked == null ? () => _vote(key, otherKey) : null,
             child: LayoutBuilder(
               builder: (context, c) {
-                final double w = c.maxWidth - 20;
+                final double imageWidth = c.maxWidth;
                 return Container(
-                  padding: const EdgeInsets.all(10),
+                  clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(28),
-                    color: Colors.white.withOpacity(0.06),
+                    borderRadius: BorderRadius.circular(25),
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: chosen
+                          ? [widget.themeColor.withOpacity(0.30), const Color(0xFF202238)]
+                          : [Colors.white.withOpacity(0.12), const Color(0xFF171827)],
+                    ),
                     border: Border.all(
-                      color: chosen ? widget.themeColor : Colors.white.withOpacity(0.12),
-                      width: chosen ? 2.4 : 1,
+                      color: chosen ? widget.themeColor : Colors.white.withOpacity(0.16),
+                      width: chosen ? 2.2 : 1.0,
                     ),
                     boxShadow: chosen
-                        ? [BoxShadow(color: widget.themeColor.withOpacity(0.5), blurRadius: 24)]
-                        : const [],
+                        ? [BoxShadow(color: widget.themeColor.withOpacity(0.32), blurRadius: 22, offset: const Offset(0, 8))]
+                        : [BoxShadow(color: Colors.black.withOpacity(0.16), blurRadius: 12, offset: const Offset(0, 6))],
                   ),
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(20),
-                        child: widget.imageBuilder(item['image'].toString(), w),
+                      SizedBox(
+                        height: 142,
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            widget.imageBuilder(item['image'].toString(), imageWidth),
+                            DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [Colors.black.withOpacity(0.02), Colors.black.withOpacity(0.62)],
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              top: 10,
+                              left: 10,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
+                                decoration: BoxDecoration(
+                                  color: Colors.black.withOpacity(0.38),
+                                  borderRadius: BorderRadius.circular(20),
+                                  border: Border.all(color: Colors.white.withOpacity(0.22)),
+                                ),
+                                child: Text(
+                                  chosen ? _tr('Votre choix', 'Your pick', 'اختيارك') : _tr('Choisir', 'Choose', 'اختر'),
+                                  style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w900),
+                                ),
+                              ),
+                            ),
+                            if (chosen)
+                              const Positioned(
+                                top: 9, right: 9,
+                                child: CircleAvatar(radius: 13, backgroundColor: Color(0xFF35B88A), child: Icon(Icons.check_rounded, color: Colors.white, size: 17)),
+                              ),
+                            Positioned(
+                              left: 10, right: 10, bottom: 10,
+                              child: _WholeWordText(
+                                _itemTitle(item, widget.languageCode),
+                                textAlign: TextAlign.start,
+                                style: luxDisplay(15, rtl: isRtl, height: 1.12, letterSpacing: -0.15),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                      const SizedBox(height: 10),
-                      _WholeWordText(
-                        _itemTitle(item, widget.languageCode),
-                        textAlign: TextAlign.center,
-                        style: luxDisplay(15, rtl: isRtl, height: 1.15, letterSpacing: -0.2),
-                      ),
-                      const SizedBox(height: 4),
-                      _WholeWordText(
-                        _itemSubtitle(item, widget.languageCode),
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: ModernTheme.textMuted,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(11, 10, 11, 12),
+                        child: Column(
+                          children: [
+                            _WholeWordText(
+                              _itemSubtitle(item, widget.languageCode),
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(color: ModernTheme.textMuted, fontSize: 11.5, fontWeight: FontWeight.w600, height: 1.25),
+                            ),
+                            const SizedBox(height: 9),
+                            Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.symmetric(vertical: 9),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(14),
+                                color: chosen ? widget.themeColor.withOpacity(0.25) : Colors.white.withOpacity(0.07),
+                                border: Border.all(color: chosen ? widget.themeColor.withOpacity(0.7) : Colors.white.withOpacity(0.10)),
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(chosen ? Icons.check_circle_rounded : Icons.touch_app_rounded, size: 15, color: chosen ? widget.themeColor : Colors.white70),
+                                  const SizedBox(width: 5),
+                                  Flexible(child: Text(chosen ? _tr('Sélectionné', 'Selected', 'تم الاختيار') : _tr('Je préfère ce lieu', 'I prefer this place', 'أفضل هذا المكان'), textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 10.5, fontWeight: FontWeight.w800))),
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
@@ -4029,6 +4995,15 @@ class _DuelSheetState extends State<_DuelSheet> {
             height: 1.35,
           ),
         ),
+        const SizedBox(height: 6),
+        Text(
+          _tr('Score de départ : chaque lieu commence à égalité. Vos choix déterminent ensuite le classement.', 'Starting score: every place begins equally. Your choices shape the ranking.', 'نقطة البداية: تبدأ جميع الأماكن بالتساوي، واختياراتك تحدد الترتيب.'),
+          style: const TextStyle(
+            color: ModernTheme.textMuted,
+            fontSize: 12,
+            height: 1.4,
+          ),
+        ),
         const SizedBox(height: 14),
         for (int i = 0; i < keys.length; i++)
           Padding(
@@ -4090,13 +5065,27 @@ class _DuelSheetState extends State<_DuelSheet> {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  Text(
-                    '${_eloOf(keys[i]).round()}',
-                    style: const TextStyle(
-                      color: ModernTheme.textLight,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w900,
-                    ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        _tr('Rang ${i + 1}', 'Rank ${i + 1}', 'المرتبة ${i + 1}'),
+                        style: const TextStyle(
+                          color: ModernTheme.textLight,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        _tr('${_wins[keys[i]] ?? 0} victoire(s)', '${_wins[keys[i]] ?? 0} win(s)', '${_wins[keys[i]] ?? 0} فوز'),
+                        style: const TextStyle(
+                          color: ModernTheme.textMuted,
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -4142,17 +5131,15 @@ class _DuelSheetState extends State<_DuelSheet> {
       themeColor: widget.themeColor,
       icon: Icons.sports_kabaddi_rounded,
       title: _tr('Duel des favoris', 'Favorites duel', 'مواجهة المفضلة'),
-      child: _loading
-          ? Center(child: CircularProgressIndicator(color: widget.themeColor))
-          : SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        padding: EdgeInsets.fromLTRB(
-          24,
-          4,
-          24,
-          MediaQuery.of(context).padding.bottom + 24,
-        ),
-        child: Column(
+      intro: _tr(
+        'Choisissez entre deux lieux : votre classement se construit tout seul.',
+        'Pick between two places: your ranking builds itself.',
+        'اختر بين مكانين: يُبنى ترتيبك تلقائياً.',
+      ),
+      children: _loading
+          ? [Center(child: CircularProgressIndicator(color: widget.themeColor))]
+          : [
+        Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
@@ -4166,463 +5153,13 @@ class _DuelSheetState extends State<_DuelSheet> {
             if (_showRank) _buildRank() else _buildDuel(),
           ],
         ),
-      ),
+      ],
     );
   }
 }
 
 // ============================================================================
-//  NOUVEAUTÉ 3 : CONSTELLATION DE FRANCE
-//  Chaque favori devient une étoile placée à sa vraie position. Les lieux
-//  déjà visités brillent, et votre road-trip les relie comme une constellation.
-// ============================================================================
-const double _cMinLat = 41.0;
-const double _cMaxLat = 51.5;
-const double _cMinLng = -5.8;
-const double _cMaxLng = 10.0;
-
-// Contour très simplifié de la France (latitude, longitude).
-const List<List<double>> _franceOutline = [
-  [51.05, 2.45], [50.75, 3.15], [50.35, 4.20], [49.95, 4.85], [49.55, 5.85],
-  [49.20, 6.40], [49.05, 8.15], [48.60, 7.80], [47.60, 7.55], [47.40, 7.00],
-  [46.30, 6.10], [45.90, 6.85], [45.10, 7.10], [44.15, 7.60], [43.78, 7.52],
-  [43.30, 6.60], [43.10, 5.90], [43.30, 5.30], [43.45, 4.50], [43.40, 3.40],
-  [42.75, 3.05], [42.45, 2.50], [42.80, 1.40], [42.80, 0.20], [43.30, -1.40],
-  [43.55, -1.50], [44.65, -1.25], [45.60, -1.10], [46.20, -1.30], [47.20, -2.20],
-  [47.60, -3.10], [47.85, -4.30], [48.45, -4.80], [48.75, -3.50], [48.65, -2.00],
-  [48.80, -1.50], [49.65, -1.65], [49.40, -0.20], [49.75, 0.20], [50.20, 1.60],
-  [50.95, 1.85],
-];
-
-const List<List<double>> _corsicaOutline = [
-  [43.00, 9.40], [42.60, 9.50], [41.95, 9.40], [41.40, 9.15],
-  [41.45, 8.70], [42.00, 8.60], [42.55, 8.60], [42.95, 9.10],
-];
-
-Offset _cProj(double lat, double lng, Size s) {
-  final double x = (lng - _cMinLng) / (_cMaxLng - _cMinLng) * s.width;
-  final double y = (_cMaxLat - lat) / (_cMaxLat - _cMinLat) * s.height;
-  return Offset(x, y);
-}
-
-class _Star {
-  final String key;
-  final double lat;
-  final double lng;
-  final bool visited;
-
-  const _Star(this.key, this.lat, this.lng, this.visited);
-}
-
-class _ConstellationSheet extends StatefulWidget {
-  final List<Map<String, dynamic>> favorites;
-  final List<String> route;
-  final Map<String, String> visited;
-  final String languageCode;
-  final Color themeColor;
-
-  const _ConstellationSheet({
-    required this.favorites,
-    required this.route,
-    required this.visited,
-    required this.languageCode,
-    required this.themeColor,
-  });
-
-  @override
-  State<_ConstellationSheet> createState() => _ConstellationSheetState();
-}
-
-class _ConstellationSheetState extends State<_ConstellationSheet>
-    with TickerProviderStateMixin {
-  late final AnimationController _draw;
-  late final AnimationController _pulse;
-  late final List<_Star> _stars;
-  late final Map<String, Map<String, dynamic>> _byKey;
-  String? _selected;
-
-  String _tr(String fr, String en, String ar) => _trL(widget.languageCode, fr, en, ar);
-
-  @override
-  void initState() {
-    super.initState();
-    _byKey = {
-      for (final Map<String, dynamic> i in widget.favorites) i['key'] as String: i,
-    };
-    _stars = [
-      for (final Map<String, dynamic> i in widget.favorites)
-        if (_FavorisPageState._coords.containsKey(i['key']))
-          _Star(
-            i['key'] as String,
-            _FavorisPageState._coords[i['key']]![0],
-            _FavorisPageState._coords[i['key']]![1],
-            widget.visited.containsKey(i['key']),
-          ),
-    ];
-    _draw = AnimationController(vsync: this, duration: const Duration(milliseconds: 2800))
-      ..forward();
-    _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 1800))
-      ..repeat(reverse: true);
-  }
-
-  @override
-  void dispose() {
-    _draw.dispose();
-    _pulse.dispose();
-    super.dispose();
-  }
-
-  void _onTap(Offset p, Size size) {
-    String? best;
-    double bestD = 30.0;
-    for (final _Star s in _stars) {
-      final double d = (_cProj(s.lat, s.lng, size) - p).distance;
-      if (d < bestD) {
-        bestD = d;
-        best = s.key;
-      }
-    }
-    if (best != null) HapticFeedback.selectionClick();
-    setState(() => _selected = best);
-  }
-
-  Widget _selectedCard() {
-    final bool isRtl = widget.languageCode == 'ar';
-    final String? key = _selected;
-    if (key == null) {
-      return Text(
-        _tr(
-          'Touchez une étoile pour voir le lieu.',
-          'Tap a star to see the place.',
-          'المس نجمة لرؤية المكان.',
-        ),
-        textAlign: TextAlign.center,
-        style: const TextStyle(color: ModernTheme.textMuted, fontSize: 13.5, height: 1.4),
-      );
-    }
-    final Map<String, dynamic> item = _byKey[key]!;
-    final String? iso = widget.visited[key];
-    final DateTime? d = iso == null ? null : DateTime.tryParse(iso);
-    return LuxGlass(
-      radius: 24,
-      padding: const EdgeInsets.all(14),
-      borderOpacity: 0.14,
-      child: Row(
-        children: [
-          Icon(
-            iso != null ? Icons.star_rounded : Icons.star_border_rounded,
-            color: iso != null ? const Color(0xFFFBBF24) : ModernTheme.textMuted,
-            size: 30,
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _WholeWordText(
-                  _itemTitle(item, widget.languageCode),
-                  style: luxDisplay(17, rtl: isRtl, height: 1.15, letterSpacing: -0.2),
-                ),
-                const SizedBox(height: 4),
-                _WholeWordText(
-                  _itemSubtitle(item, widget.languageCode),
-                  style: const TextStyle(
-                    color: ModernTheme.textMuted,
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  iso != null
-                      ? _tr(
-                    'Étoile allumée · visité le ${_fmtDate(d ?? DateTime.now())}',
-                    'Star lit · visited on ${_fmtDate(d ?? DateTime.now())}',
-                    'نجمة مضيئة · زرته في ${_fmtDate(d ?? DateTime.now())}',
-                  )
-                      : _tr(
-                    'Étoile éteinte · pas encore visité',
-                    'Star unlit · not visited yet',
-                    'نجمة مطفأة · لم تزره بعد',
-                  ),
-                  style: TextStyle(
-                    color: iso != null ? const Color(0xFFFBBF24) : ModernTheme.textMuted,
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final int lit = _stars.where((s) => s.visited).length;
-    return _SheetShell(
-      languageCode: widget.languageCode,
-      themeColor: widget.themeColor,
-      icon: Icons.auto_awesome_rounded,
-      title: _tr('Constellation de France', 'France constellation', 'كوكبة فرنسا'),
-      child: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        padding: EdgeInsets.fromLTRB(
-          24,
-          4,
-          24,
-          MediaQuery.of(context).padding.bottom + 24,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              _tr(
-                'Vos favoris deviennent des étoiles. Celles que vous avez visitées brillent, et votre road-trip les relie.',
-                'Your favorites become stars. The ones you visited shine, and your road trip links them together.',
-                'تتحول مفضلتك إلى نجوم. التي زرتها تلمع، ويربط مسار رحلتك بينها.',
-              ),
-              style: const TextStyle(color: ModernTheme.textMuted, fontSize: 13.5, height: 1.5),
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                _pillStatic(
-                  Icons.star_rounded,
-                  '$lit ${_tr('allumées', 'lit', 'مضيئة')}',
-                  const Color(0xFFFBBF24),
-                ),
-                _pillStatic(
-                  Icons.star_border_rounded,
-                  '${_stars.length - lit} ${_tr('à allumer', 'to light up', 'لتضيء')}',
-                  ModernTheme.textMuted,
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            AspectRatio(
-              aspectRatio: 1.04,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(30),
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: RadialGradient(
-                      center: const Alignment(0.0, -0.2),
-                      radius: 1.0,
-                      colors: [
-                        widget.themeColor.withOpacity(0.18),
-                        const Color(0xFF070A18),
-                      ],
-                    ),
-                    border: Border.all(color: Colors.white.withOpacity(0.1)),
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                  child: LayoutBuilder(
-                    builder: (context, c) {
-                      final Size size = Size(c.maxWidth, c.maxHeight);
-                      return GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTapDown: (d) => _onTap(d.localPosition, size),
-                        child: AnimatedBuilder(
-                          animation: Listenable.merge(<Listenable>[_draw, _pulse]),
-                          builder: (context, _) => CustomPaint(
-                            size: size,
-                            painter: _ConstellationPainter(
-                              progress: _draw.value,
-                              pulse: _pulse.value,
-                              stars: _stars,
-                              route: widget.route,
-                              color: widget.themeColor,
-                              selected: _selected,
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-            _selectedCard(),
-            const SizedBox(height: 16),
-            Center(
-              child: _gradButton(
-                color: widget.themeColor,
-                icon: Icons.replay_rounded,
-                label: _tr('Rejouer le tracé', 'Replay the drawing', 'أعد الرسم'),
-                onTap: () {
-                  HapticFeedback.selectionClick();
-                  _draw.forward(from: 0.0);
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ConstellationPainter extends CustomPainter {
-  final double progress;
-  final double pulse;
-  final List<_Star> stars;
-  final List<String> route;
-  final Color color;
-  final String? selected;
-
-  const _ConstellationPainter({
-    required this.progress,
-    required this.pulse,
-    required this.stars,
-    required this.route,
-    required this.color,
-    required this.selected,
-  });
-
-  Path _starPath(Offset c, double outer, double inner) {
-    final Path p = Path();
-    for (int i = 0; i < 10; i++) {
-      final double r = i.isEven ? outer : inner;
-      final double a = -pi / 2 + i * pi / 5;
-      final Offset o = Offset(c.dx + r * cos(a), c.dy + r * sin(a));
-      if (i == 0) {
-        p.moveTo(o.dx, o.dy);
-      } else {
-        p.lineTo(o.dx, o.dy);
-      }
-    }
-    p.close();
-    return p;
-  }
-
-  void _outline(Canvas canvas, Size size, List<List<double>> pts) {
-    final Path path = Path();
-    for (int i = 0; i < pts.length; i++) {
-      final Offset o = _cProj(pts[i][0], pts[i][1], size);
-      if (i == 0) {
-        path.moveTo(o.dx, o.dy);
-      } else {
-        path.lineTo(o.dx, o.dy);
-      }
-    }
-    path.close();
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = Colors.white.withOpacity(0.04)
-        ..style = PaintingStyle.fill,
-    );
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = Colors.white.withOpacity(0.16)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2
-        ..strokeJoin = StrokeJoin.round,
-    );
-  }
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    // Fond étoilé (positions fixes : même graine à chaque dessin).
-    final Random rng = Random(7);
-    final Paint dot = Paint();
-    for (int i = 0; i < 70; i++) {
-      final double x = rng.nextDouble() * size.width;
-      final double y = rng.nextDouble() * size.height;
-      final double r = 0.5 + rng.nextDouble() * 1.1;
-      dot.color = Colors.white.withOpacity(0.08 + rng.nextDouble() * 0.22);
-      canvas.drawCircle(Offset(x, y), r, dot);
-    }
-
-    _outline(canvas, size, _franceOutline);
-    _outline(canvas, size, _corsicaOutline);
-
-    // Tracé du road-trip, dessiné progressivement.
-    final Map<String, _Star> byKey = {for (final _Star s in stars) s.key: s};
-    final int segs = route.length - 1;
-    if (segs > 0) {
-      final Paint glow = Paint()
-        ..color = color.withOpacity(0.35)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 5
-        ..strokeCap = StrokeCap.round
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4);
-      final Paint line = Paint()
-        ..color = color.withOpacity(0.9)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.6
-        ..strokeCap = StrokeCap.round;
-      for (int i = 0; i < segs; i++) {
-        final _Star? a = byKey[route[i]];
-        final _Star? b = byKey[route[i + 1]];
-        if (a == null || b == null) continue;
-        final double t = (progress * segs - i).clamp(0.0, 1.0).toDouble();
-        if (t <= 0) continue;
-        final Offset pa = _cProj(a.lat, a.lng, size);
-        final Offset pb = _cProj(b.lat, b.lng, size);
-        final Offset end = Offset.lerp(pa, pb, t)!;
-        canvas.drawLine(pa, end, glow);
-        canvas.drawLine(pa, end, line);
-      }
-    }
-
-    // Étoiles.
-    final double appear = (progress * 3.0).clamp(0.0, 1.0).toDouble();
-    for (final _Star s in stars) {
-      final Offset o = _cProj(s.lat, s.lng, size);
-      if (s.visited) {
-        canvas.drawCircle(
-          o,
-          12 + 5 * pulse,
-          Paint()
-            ..color = color.withOpacity(0.28 * appear)
-            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
-        );
-        canvas.drawPath(
-          _starPath(o, 8.5 * appear, 3.6 * appear),
-          Paint()..color = Colors.white.withOpacity(appear),
-        );
-      } else {
-        canvas.drawCircle(
-          o,
-          4.2 * appear,
-          Paint()
-            ..color = Colors.white.withOpacity(0.5 * appear)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 1.4,
-        );
-        canvas.drawCircle(
-          o,
-          1.6 * appear,
-          Paint()..color = Colors.white.withOpacity(0.5 * appear),
-        );
-      }
-      if (s.key == selected) {
-        canvas.drawCircle(
-          o,
-          17,
-          Paint()
-            ..color = color
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 1.8,
-        );
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _ConstellationPainter old) => true;
-}
-
-// ============================================================================
-//  NOUVEAUTÉ 4 : ADN DE VOYAGEUR
+//  NOUVEAUTÉ 3 : ADN DE VOYAGEUR
 //  Un profil calculé à partir de vos favoris (les lieux visités comptent
 //  davantage), un radar à 5 axes et des lieux faits pour vous.
 // ============================================================================
@@ -4865,146 +5402,142 @@ class _DnaSheet extends StatelessWidget {
       themeColor: themeColor,
       icon: Icons.fingerprint_rounded,
       title: _tr('ADN de voyageur', 'Traveler DNA', 'بصمة المسافر'),
-      child: ListView(
-        physics: const BouncingScrollPhysics(),
-        padding: EdgeInsets.fromLTRB(
-          24,
-          4,
-          24,
-          MediaQuery.of(context).padding.bottom + 24,
+      intro: _tr(
+        'Votre profil, calculé depuis vos favoris, et les lieux faits pour vous.',
+        'Your profile from your favorites, plus places made for you.',
+        'ملفك من مفضلتك، وأماكن صُنعت لك.',
+      ),
+      children: [
+        LuxGlass(
+          radius: 28,
+          padding: const EdgeInsets.all(18),
+          borderOpacity: 0.16,
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [themeColor.withOpacity(0.28), themeColor.withOpacity(0.06)],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                _tr('Votre profil de voyageur', 'Your traveler profile', 'ملفك كمسافر'),
+                style: const TextStyle(
+                  color: ModernTheme.textMuted,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 6),
+              _WholeWordText(
+                profile,
+                style: luxDisplay(28, rtl: isRtl, height: 1.1, letterSpacing: -0.6),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                _tr(
+                  'Calculé à partir de ${favorites.length} favoris. Les lieux visités comptent davantage.',
+                  'Computed from ${favorites.length} favorites. Visited places count more.',
+                  'محسوب من ${favorites.length} مفضلة. الأماكن التي زرتها تُحسب أكثر.',
+                ),
+                style: const TextStyle(
+                  color: ModernTheme.textMuted,
+                  fontSize: 12.5,
+                  height: 1.45,
+                ),
+              ),
+            ],
+          ),
         ),
-        children: [
-          LuxGlass(
-            radius: 28,
-            padding: const EdgeInsets.all(18),
-            borderOpacity: 0.16,
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [themeColor.withOpacity(0.28), themeColor.withOpacity(0.06)],
+        const SizedBox(height: 18),
+        SizedBox(
+          height: 280,
+          child: TweenAnimationBuilder<double>(
+            tween: Tween<double>(begin: 0.0, end: 1.0),
+            duration: const Duration(milliseconds: 900),
+            curve: Curves.easeOutCubic,
+            builder: (context, t, _) => CustomPaint(
+              size: Size.infinite,
+              painter: _RadarPainter(
+                values: radar,
+                t: t,
+                labels: [for (final String m in moods) _moodLabelL(languageCode, m)],
+                colors: [for (final String m in moods) _moodColorL(m)],
+                color: themeColor,
+                dir: Directionality.of(context),
+              ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          ),
+        ),
+        const SizedBox(height: 10),
+        for (final int i in order)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Row(
               children: [
-                Text(
-                  _tr('Votre profil de voyageur', 'Your traveler profile', 'ملفك كمسافر'),
-                  style: const TextStyle(
-                    color: ModernTheme.textMuted,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                _WholeWordText(
-                  profile,
-                  style: luxDisplay(28, rtl: isRtl, height: 1.1, letterSpacing: -0.6),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  _tr(
-                    'Calculé à partir de ${favorites.length} favoris. Les lieux visités comptent davantage.',
-                    'Computed from ${favorites.length} favorites. Visited places count more.',
-                    'محسوب من ${favorites.length} مفضلة. الأماكن التي زرتها تُحسب أكثر.',
-                  ),
-                  style: const TextStyle(
-                    color: ModernTheme.textMuted,
-                    fontSize: 12.5,
-                    height: 1.45,
+                Icon(_moodIconL(moods[i]), size: 20, color: _moodColorL(moods[i])),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              _moodLabelL(languageCode, moods[i]),
+                              style: const TextStyle(
+                                color: ModernTheme.textLight,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            '${sumV <= 0 ? 0 : (v[i] / sumV * 100).round()}%',
+                            style: const TextStyle(
+                              color: ModernTheme.textLight,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 5),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(4),
+                        child: LinearProgressIndicator(
+                          minHeight: 6,
+                          value: radar[i].clamp(0.0, 1.0).toDouble(),
+                          backgroundColor: Colors.white.withOpacity(0.08),
+                          valueColor: AlwaysStoppedAnimation<Color>(_moodColorL(moods[i])),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 18),
-          SizedBox(
-            height: 280,
-            child: TweenAnimationBuilder<double>(
-              tween: Tween<double>(begin: 0.0, end: 1.0),
-              duration: const Duration(milliseconds: 900),
-              curve: Curves.easeOutCubic,
-              builder: (context, t, _) => CustomPaint(
-                size: Size.infinite,
-                painter: _RadarPainter(
-                  values: radar,
-                  t: t,
-                  labels: [for (final String m in moods) _moodLabelL(languageCode, m)],
-                  colors: [for (final String m in moods) _moodColorL(m)],
-                  color: themeColor,
-                  dir: Directionality.of(context),
-                ),
-              ),
-            ),
+        const SizedBox(height: 12),
+        if (top.isNotEmpty) ...[
+          Text(
+            _tr('Faits pour vous', 'Made for you', 'مصنوعة لأجلك'),
+            style: luxDisplay(21, rtl: isRtl, letterSpacing: -0.4),
           ),
-          const SizedBox(height: 10),
-          for (final int i in order)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Row(
-                children: [
-                  Icon(_moodIconL(moods[i]), size: 20, color: _moodColorL(moods[i])),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                _moodLabelL(languageCode, moods[i]),
-                                style: const TextStyle(
-                                  color: ModernTheme.textLight,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ),
-                            Text(
-                              '${sumV <= 0 ? 0 : (v[i] / sumV * 100).round()}%',
-                              style: const TextStyle(
-                                color: ModernTheme.textLight,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w900,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 5),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(4),
-                          child: LinearProgressIndicator(
-                            minHeight: 6,
-                            value: radar[i].clamp(0.0, 1.0).toDouble(),
-                            backgroundColor: Colors.white.withOpacity(0.08),
-                            valueColor: AlwaysStoppedAnimation<Color>(_moodColorL(moods[i])),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+          const SizedBox(height: 4),
+          Text(
+            _tr(
+              'Des lieux pas encore dans vos favoris, proches de votre ADN.',
+              'Places not yet in your favorites, close to your DNA.',
+              'أماكن ليست بعد في مفضلتك وقريبة من بصمتك.',
             ),
-          const SizedBox(height: 12),
-          if (top.isNotEmpty) ...[
-            Text(
-              _tr('Faits pour vous', 'Made for you', 'مصنوعة لأجلك'),
-              style: luxDisplay(21, rtl: isRtl, letterSpacing: -0.4),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              _tr(
-                'Des lieux pas encore dans vos favoris, proches de votre ADN.',
-                'Places not yet in your favorites, close to your DNA.',
-                'أماكن ليست بعد في مفضلتك وقريبة من بصمتك.',
-              ),
-              style: const TextStyle(color: ModernTheme.textMuted, fontSize: 13, height: 1.4),
-            ),
-            const SizedBox(height: 14),
-            for (final MapEntry<Map<String, dynamic>, int> e in top) _recCard(context, e.key, e.value),
-          ],
+            style: const TextStyle(color: ModernTheme.textMuted, fontSize: 13, height: 1.4),
+          ),
+          const SizedBox(height: 14),
+          for (final MapEntry<Map<String, dynamic>, int> e in top) _recCard(context, e.key, e.value),
         ],
-      ),
+      ],
     );
   }
 }
@@ -5109,7 +5642,7 @@ class _RadarPainter extends CustomPainter {
 }
 
 // ============================================================================
-//  NOUVEAUTÉ 5 : HEURE DORÉE
+//  NOUVEAUTÉ 4 : HEURE DORÉE
 //  Lever / coucher du soleil, heure dorée et heure bleue calculés sur place
 //  pour chaque favori, sans connexion (formule astronomique).
 // ============================================================================
@@ -5252,8 +5785,8 @@ class _GoldenSheetState extends State<_GoldenSheet> {
         child: Row(
           children: [
             Container(
-              width: 34,
-              height: 34,
+              width: 32,
+              height: 32,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: color.withOpacity(0.2),
@@ -5462,107 +5995,94 @@ class _GoldenSheetState extends State<_GoldenSheet> {
       themeColor: widget.themeColor,
       icon: Icons.wb_twilight_rounded,
       title: _tr('Heure dorée', 'Golden hour', 'الساعة الذهبية'),
-      child: ListView(
-        physics: const BouncingScrollPhysics(),
-        padding: EdgeInsets.fromLTRB(
-          24,
-          4,
-          24,
-          MediaQuery.of(context).padding.bottom + 24,
+      intro: _tr(
+        'La meilleure lumière pour photographier, calculée sur place pour chacun de vos favoris.',
+        'The best light for photos, computed on the spot for each of your favorites.',
+        'أفضل إضاءة للتصوير، محسوبة في المكان نفسه لكل مفضلة لديك.',
+      ),
+      children: [
+        SizedBox(
+          height: 44,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            physics: const BouncingScrollPhysics(),
+            children: [for (final Map<String, dynamic> i in widget.favorites) _placeChip(i)],
+          ),
         ),
-        children: [
-          Text(
-            _tr(
-              'La meilleure lumière pour photographier, calculée sur place pour chacun de vos favoris.',
-              'The best light for photos, computed on the spot for each of your favorites.',
-              'أفضل إضاءة للتصوير، محسوبة في المكان نفسه لكل مفضلة لديك.',
-            ),
-            style: const TextStyle(color: ModernTheme.textMuted, fontSize: 13.5, height: 1.5),
-          ),
-          const SizedBox(height: 14),
-          SizedBox(
-            height: 44,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              physics: const BouncingScrollPhysics(),
-              children: [for (final Map<String, dynamic> i in widget.favorites) _placeChip(i)],
-            ),
-          ),
-          const SizedBox(height: 16),
-          _WholeWordText(
-            '${_itemTitle(item, widget.languageCode)} · ${_itemSubtitle(item, widget.languageCode)}',
-            style: luxDisplay(18, rtl: isRtl, height: 1.2, letterSpacing: -0.2),
-          ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              LuxPress(
-                onTap: () => setState(() => _dayOffset--),
-                child: LuxGlass(
-                  radius: 20,
-                  width: 40,
-                  height: 40,
-                  alignment: Alignment.center,
-                  child: const Icon(Icons.chevron_left_rounded, color: ModernTheme.textLight),
-                ),
+        const SizedBox(height: 16),
+        _WholeWordText(
+          '${_itemTitle(item, widget.languageCode)} · ${_itemSubtitle(item, widget.languageCode)}',
+          style: luxDisplay(18, rtl: isRtl, height: 1.2, letterSpacing: -0.2),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            LuxPress(
+              onTap: () => setState(() => _dayOffset--),
+              child: LuxGlass(
+                radius: 20,
+                width: 40,
+                height: 40,
+                alignment: Alignment.center,
+                child: const Icon(Icons.chevron_left_rounded, color: ModernTheme.textLight),
               ),
-              Expanded(
-                child: Column(
-                  children: [
-                    Text(
-                      _fmtDate(date),
-                      style: const TextStyle(
-                        color: ModernTheme.textLight,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                      ),
+            ),
+            Expanded(
+              child: Column(
+                children: [
+                  Text(
+                    _fmtDate(date),
+                    style: const TextStyle(
+                      color: ModernTheme.textLight,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
                     ),
-                    if (_dayOffset != 0)
-                      GestureDetector(
-                        onTap: () => setState(() => _dayOffset = 0),
-                        child: Padding(
-                          padding: const EdgeInsets.only(top: 3),
-                          child: Text(
-                            _tr('Revenir à aujourd’hui', 'Back to today', 'العودة إلى اليوم'),
-                            style: TextStyle(
-                              color: widget.themeColor,
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      )
-                    else
-                      Padding(
+                  ),
+                  if (_dayOffset != 0)
+                    GestureDetector(
+                      onTap: () => setState(() => _dayOffset = 0),
+                      child: Padding(
                         padding: const EdgeInsets.only(top: 3),
                         child: Text(
-                          _tr('Aujourd’hui', 'Today', 'اليوم'),
-                          style: const TextStyle(
-                            color: ModernTheme.textMuted,
+                          _tr('Revenir à aujourd’hui', 'Back to today', 'العودة إلى اليوم'),
+                          style: TextStyle(
+                            color: widget.themeColor,
                             fontSize: 12.5,
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
-                  ],
-                ),
+                    )
+                  else
+                    Padding(
+                      padding: const EdgeInsets.only(top: 3),
+                      child: Text(
+                        _tr('Aujourd’hui', 'Today', 'اليوم'),
+                        style: const TextStyle(
+                          color: ModernTheme.textMuted,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                ],
               ),
-              LuxPress(
-                onTap: () => setState(() => _dayOffset++),
-                child: LuxGlass(
-                  radius: 20,
-                  width: 40,
-                  height: 40,
-                  alignment: Alignment.center,
-                  child: const Icon(Icons.chevron_right_rounded, color: ModernTheme.textLight),
-                ),
+            ),
+            LuxPress(
+              onTap: () => setState(() => _dayOffset++),
+              child: LuxGlass(
+                radius: 20,
+                width: 40,
+                height: 40,
+                alignment: Alignment.center,
+                child: const Icon(Icons.chevron_right_rounded, color: ModernTheme.textLight),
               ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          content,
-        ],
-      ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        content,
+      ],
     );
   }
 }
