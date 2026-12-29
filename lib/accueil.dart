@@ -11392,15 +11392,6 @@ class _PcStripeFramePainter extends CustomPainter {
   }
 }
 
-  @override
-  bool shouldRepaint(covariant _PcStripeFramePainter oldDelegate) =>
-      oldDelegate.width != width ||
-          oldDelegate.radius != radius ||
-          oldDelegate.red != red ||
-          oldDelegate.blue != blue ||
-          oldDelegate.gap != gap;
-}
-
 /// Cachet de la poste : deux cercles, petit motif central et (optionnel)
 /// quatre lignes ondulées d'oblitération vers la droite. Aucun texte.
 class _PcPostmarkPainter extends CustomPainter {
