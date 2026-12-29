@@ -6,6 +6,8 @@ import 'dart:ui' as ui;
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter_tts/flutter_tts.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -729,6 +731,8 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocus = FocusNode();
   final LabStore _lab = LabStore(); // Atelier Voyage (20 fonctionnalités)
+  final FlutterTts _voice = FlutterTts();
+  bool _webVoicePending = true;
 
   final Map<String, Map<String, String>> _translations = {
     'fr': {
@@ -1521,6 +1525,11 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     _userName = widget.userName;
     _selectedAvatar = widget.selectedAvatar;
     _themeColor = widget.themeColor;
+    unawaited(_configureVoice());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (!kIsWeb) unawaited(_speakVoice(_homeVoiceText()));
+    });
     _loadFavorites();
     _entryAnimController.forward();
     _startHeroTimer();
@@ -1546,6 +1555,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     _searchFocus.dispose();
     _lab.removeListener(_onLabChanged);
     _lab.dispose();
+    unawaited(_voice.stop());
     _entryAnimController.dispose();
     _ambientController.dispose();
     super.dispose();
@@ -1571,6 +1581,42 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
   // ==========================================================================
   //  DONNÉES UTILISATEUR / FAVORIS
   // ==========================================================================
+
+  String get _voiceLocale =>
+      _currentLang == 'en' ? 'en-US' : (_currentLang == 'ar' ? 'ar-SA' : 'fr-FR');
+
+  Future<void> _configureVoice() async {
+    try {
+      await _voice.awaitSpeakCompletion(false);
+      await _voice.setSpeechRate(0.48);
+      await _voice.setPitch(1.0);
+      await _voice.setVolume(1.0);
+      await _voice.setLanguage(_voiceLocale);
+    } catch (_) {}
+  }
+
+  String _homeVoiceText() => _tr(
+    'Bienvenue dans France Secrète. Partez à la découverte des trésors de la France et de ses territoires d’outre-mer. Explorez les châteaux, les monuments, les paysages, les montagnes, les lacs, les cascades, les forêts et les curiosités naturelles. Utilisez la recherche pour trouver un endroit, puis ouvrez sa fiche pour découvrir son histoire et ses particularités. Les cartes de France et d’outre-mer vous aident à repérer les destinations. Avec l’Atelier Voyage, préparez vos itinéraires, créez votre carnet de voyage, organisez votre valise et profitez des quiz et des autres activités. Ajoutez vos découvertes à vos favoris et personnalisez votre profil et vos paramètres. France Secrète vous accompagne pour explorer à votre rythme. Bonne découverte !',
+    'Welcome to France Secrète. Set out to discover the treasures of France and its overseas territories. Explore castles, monuments, landscapes, mountains, lakes, waterfalls, forests and natural wonders. Use the search to find a place, then open its page to learn about its history and special features. The maps of France and the overseas territories help you locate destinations. With the Travel Lab, plan itineraries, create your travel journal, organize your luggage and enjoy quizzes and other activities. Save your discoveries to Favorites and personalize your profile and settings. France Secrète helps you explore at your own pace. Enjoy your journey!',
+    'مرحبًا بك في فرنسا السرية. انطلق لاكتشاف كنوز فرنسا وأقاليمها وراء البحار. اكتشف القلاع والمعالم والمناظر الطبيعية والجبال والبحيرات والشلالات والغابات والعجائب الطبيعية. استخدم البحث للعثور على مكان، ثم افتح صفحته للتعرف على تاريخه وميزاته. تساعدك خرائط فرنسا والأقاليم وراء البحار على تحديد الوجهات. ومن خلال ورشة السفر، يمكنك إعداد المسارات وإنشاء دفتر رحلاتك وتنظيم أمتعتك والاستمتاع بالاختبارات والأنشطة الأخرى. أضف اكتشافاتك إلى المفضلة وخصص ملفك الشخصي والإعدادات. ترافقك فرنسا السرية لاكتشاف الأماكن على راحتك. رحلة ممتعة!',
+  );
+
+  Future<void> _speakVoice(String text) async {
+    if (text.trim().isEmpty) return;
+    try {
+      await _voice.stop();
+      await _voice.setLanguage(_voiceLocale);
+      await _voice.setSpeechRate(0.48);
+      await _voice.speak(text);
+    } catch (_) {}
+  }
+
+  void _unlockWebVoice() {
+    if (!kIsWeb || !_webVoicePending) return;
+    _webVoicePending = false;
+    unawaited(_speakVoice(_homeVoiceText()));
+  }
+
   Future<void> _loadFavorites() async {
     final prefs = await SharedPreferences.getInstance();
     if (!mounted) return;
@@ -1920,72 +1966,18 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
         }
     }
 
-    final Map<String, dynamic>? guideItem = _findItemByKey(key);
-    if (guideItem != null) {
-      final String placeName = guideItem['name'] as String;
+    final Map<String, dynamic>? voiceItem = _findItemByKey(key);
+    if (voiceItem != null) {
+      final String placeName = luxClean(voiceItem['name'] as String);
       final String placeDescription = _currentLang == 'fr'
-          ? (_kLongDescFr[key] ?? guideItem['desc'] as String)
-          : guideItem['desc'] as String;
-      page = Stack(
-        fit: StackFit.expand,
-        children: [
-          page,
-          Positioned(
-            right: 16,
-            bottom: 22,
-            child: SafeArea(
-              child: FloatingActionButton.extended(
-                heroTag: 'place-guide-$key',
-                backgroundColor: _themeColor,
-                foregroundColor: Colors.white,
-                elevation: 5,
-                onPressed: () => showDialog<void>(
-                  context: context,
-                  builder: (dialogContext) => Directionality(
-                    textDirection: _currentLang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
-                    child: AlertDialog(
-                      backgroundColor: ModernTheme.surface,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-                      title: Text(
-                        _tr('Présentation du lieu', 'About this place', 'نبذة عن هذا المكان'),
-                        style: const TextStyle(color: ModernTheme.textLight, fontWeight: FontWeight.w800),
-                      ),
-                      content: SingleChildScrollView(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              luxClean(placeName),
-                              style: luxDisplay(23, color: ModernTheme.textLight, rtl: _currentLang == 'ar'),
-                            ),
-                            const SizedBox(height: 12),
-                            Text(
-                              placeDescription,
-                              style: const TextStyle(color: ModernTheme.textMuted, height: 1.55, fontSize: 14),
-                            ),
-                          ],
-                        ),
-                      ),
-                      actions: [
-                        TextButton(
-                          onPressed: () => Navigator.pop(dialogContext),
-                          child: Text(
-                            _tr('Fermer', 'Close', 'إغلاق'),
-                            style: TextStyle(color: _themeColor, fontWeight: FontWeight.w800),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                icon: const Icon(Icons.info_outline_rounded),
-                label: Text(_tr('Présentation du lieu', 'About this place', 'نبذة عن هذا المكان')),
-              ),
-            ),
-          ),
-        ],
+          ? (_kLongDescFr[key] ?? voiceItem['desc'] as String)
+          : voiceItem['desc'] as String;
+      final String introduction = _tr(
+        'Découvrons maintenant $placeName. $placeDescription',
+        'Let us now discover $placeName. $placeDescription',
+        'لنكتشف الآن $placeName. $placeDescription',
       );
+      unawaited(_speakVoice(introduction));
     }
 
     await Navigator.push(
@@ -2419,7 +2411,9 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
             });
           }
         },
-        child: Scaffold(
+        child: Listener(
+          onPointerDown: (_) => _unlockWebVoice(),
+          child: Scaffold(
           key: _scaffoldKey,
           backgroundColor: ModernTheme.background,
           drawer: wide
@@ -2445,6 +2439,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
                 ),
               ],
             ),
+          ),
           ),
         ),
       ),
@@ -2527,7 +2522,6 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _buildGuideCard(),
         _hubTitle(_tr('Recommandés ce mois-ci', 'Recommended this month', 'توصيات هذا الشهر')),
         // Hauteur libre : la rangée suit la carte la plus haute.
         SingleChildScrollView(
@@ -2566,202 +2560,6 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           Expanded(child: _hubTile(Icons.auto_awesome_rounded, ModernTheme.gold, _lt('labTitle'), () => _openLab('hub'))),
         ]),
       ],
-    );
-  }
-
-  Widget _buildGuideCard() {
-    return Padding(
-      padding: const EdgeInsets.only(top: 8, bottom: 8),
-      child: LuxPress(
-        onTap: _showAppGuide,
-        child: LuxGlass(
-          radius: 20,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
-          borderOpacity: 0.24,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              _themeColor.withOpacity(0.24),
-              ModernTheme.surfaceCard.withOpacity(0.88),
-            ],
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 46,
-                height: 46,
-                decoration: BoxDecoration(
-                  color: _themeColor.withOpacity(0.18),
-                  borderRadius: BorderRadius.circular(15),
-                ),
-                child: Icon(Icons.explore_rounded, color: _themeColor, size: 25),
-              ),
-              const SizedBox(width: 13),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    LuxText(
-                      _tr('Découvrir comment ça marche', 'Discover how it works', 'اكتشف كيف يعمل التطبيق'),
-                      style: const TextStyle(
-                        color: ModernTheme.textLight,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    LuxText(
-                      _tr(
-                        'Un guide simple pour explorer toutes les possibilités.',
-                        'A simple guide to explore all the features.',
-                        'دليل بسيط لاكتشاف جميع المزايا.',
-                      ),
-                      style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12, height: 1.35),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              Icon(Icons.arrow_forward_ios_rounded, color: _themeColor, size: 16),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Future<void> _showAppGuide() async {
-    final List<Map<String, dynamic>> steps = [
-      {
-        'icon': Icons.category_rounded,
-        'title': _tr('Explorer les lieux', 'Explore places', 'اكتشف الأماكن'),
-        'body': _tr(
-          'Parcourez les Châteaux, les Paysages, les Monuments et les Sites naturels. Ouvrez une catégorie pour afficher les lieux et leurs fiches.',
-          'Browse Castles, Landscapes, Monuments and Natural Sites. Open a category to see its places and destination pages.',
-          'تصفح القلاع والمناظر الطبيعية والمعالم والمواقع الطبيعية. افتح أي فئة لعرض الأماكن وصفحاتها.',
-        ),
-      },
-      {
-        'icon': Icons.search_rounded,
-        'title': _tr('Trouver un endroit', 'Find a place', 'ابحث عن مكان'),
-        'body': _tr(
-          'Utilisez la barre de recherche pour retrouver un lieu par son nom. Vous pouvez aussi parcourir les listes et les catégories.',
-          'Use the search bar to find a place by name. You can also browse the lists and categories.',
-          'استخدم شريط البحث للعثور على مكان باسمه، أو تصفح القوائم والفئات.',
-        ),
-      },
-      {
-        'icon': Icons.map_rounded,
-        'title': _tr('Explorer les cartes', 'Explore the maps', 'استكشف الخرائط'),
-        'body': _tr(
-          'Ouvrez la carte de France pour repérer les lieux, ou la carte des Outre-mer pour découvrir les destinations ultramarines présentes dans l’application.',
-          'Open the France map to locate places, or the Overseas map to explore the overseas destinations included in the app.',
-          'افتح خريطة فرنسا لتحديد الأماكن، أو خريطة الأقاليم ما وراء البحار لاكتشاف الوجهات الموجودة في التطبيق.',
-        ),
-      },
-      {
-        'icon': Icons.auto_awesome_rounded,
-        'title': _tr('Utiliser l’Atelier Voyage', 'Use the Travel Lab', 'استخدم ورشة السفر'),
-        'body': _tr(
-          'Préparez et personnalisez vos découvertes avec les outils de l’Atelier Voyage : itinéraire, carnet de voyage, passeport et tampons, valise, compte à rebours, quiz et autres activités.',
-          'Plan and personalize your discoveries with the Travel Lab tools: itinerary, travel notebook, passport and stamps, packing list, countdown, quizzes and other activities.',
-          'خطط لاكتشافاتك وخصصها باستخدام أدوات ورشة السفر: خط سير الرحلة، دفتر السفر، جواز السفر والأختام، قائمة الأمتعة، العد التنازلي والاختبارات وغيرها.',
-        ),
-      },
-      {
-        'icon': Icons.favorite_rounded,
-        'title': _tr('Garder vos préférences', 'Keep your favourites', 'احتفظ بتفضيلاتك'),
-        'body': _tr(
-          'Ajoutez des lieux à vos Favoris, retrouvez votre profil dans les paramètres et choisissez la langue de l’application : français, anglais ou arabe.',
-          'Add places to Favorites, manage your profile in Settings and choose the app language: French, English or Arabic.',
-          'أضف الأماكن إلى المفضلة، وأدر ملفك الشخصي من الإعدادات، واختر لغة التطبيق: الفرنسية أو الإنجليزية أو العربية.',
-        ),
-      },
-    ];
-
-    await showDialog<void>(
-      context: context,
-      builder: (dialogContext) => Directionality(
-        textDirection: _currentLang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
-        child: AlertDialog(
-          backgroundColor: ModernTheme.surface,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-          title: Row(
-            children: [
-              Icon(Icons.explore_rounded, color: _themeColor),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  _tr('Bienvenue dans France Secrète', 'Welcome to France Secrète', 'مرحبًا بك في فرنسا السرية'),
-                  style: const TextStyle(color: ModernTheme.textLight, fontSize: 18, fontWeight: FontWeight.w800),
-                ),
-              ),
-            ],
-          ),
-          content: SizedBox(
-            width: 460,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (int i = 0; i < steps.length; i++) ...[
-                    if (i > 0) const SizedBox(height: 14),
-                    Container(
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: ModernTheme.surfaceCard,
-                        borderRadius: BorderRadius.circular(17),
-                        border: Border.all(color: _themeColor.withOpacity(0.18)),
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            width: 38,
-                            height: 38,
-                            decoration: BoxDecoration(
-                              color: _themeColor.withOpacity(0.16),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Icon(steps[i]['icon'] as IconData, color: _themeColor, size: 21),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  steps[i]['title'] as String,
-                                  style: const TextStyle(color: ModernTheme.textLight, fontWeight: FontWeight.w800),
-                                ),
-                                const SizedBox(height: 6),
-                                Text(
-                                  steps[i]['body'] as String,
-                                  style: const TextStyle(color: ModernTheme.textMuted, height: 1.45, fontSize: 13),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
-              child: Text(
-                _tr('Commencer à explorer', 'Start exploring', 'ابدأ الاستكشاف'),
-                style: TextStyle(color: _themeColor, fontWeight: FontWeight.w800),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 
