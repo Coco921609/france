@@ -58,6 +58,50 @@ L’expérience s’articule autour d’une interface sombre et immersive, de gr
 | **07** | **Favoris** — gardez vos découvertes préférées à portée de main |
 | **08** | **Paramètres** — adaptez la langue, le profil et l’apparence de l’application |
 
+## ✦ Aperçu réel de l’application
+
+<p align="center">
+  <strong>16 CAPTURES · ÉCRANS RÉELS DE L’APPLICATION</strong><br>
+  <em>De la première ouverture aux fiches de lieux, découvrez l’interface telle qu’elle apparaît dans France Secrète.</em>
+</p>
+
+<table>
+<tr>
+<td align="center"><strong>Choix de la langue</strong><br><img src="docs/screenshots/01-choix-langue.png" alt="Choix de la langue" width="280"></td>
+<td align="center"><strong>Présentation — Découverte</strong><br><img src="docs/screenshots/02-presentation-decouverte.png" alt="Présentation — Découverte" width="280"></td>
+</tr>
+<tr>
+<td align="center"><strong>Présentation — Évasion</strong><br><img src="docs/screenshots/03-presentation-evasion.png" alt="Présentation — Évasion" width="280"></td>
+<td align="center"><strong>Présentation — Insolite</strong><br><img src="docs/screenshots/04-presentation-insolite.png" alt="Présentation — Insolite" width="280"></td>
+</tr>
+<tr>
+<td align="center"><strong>Présentation — Exploration</strong><br><img src="docs/screenshots/05-presentation-exploration.png" alt="Présentation — Exploration" width="280"></td>
+<td align="center"><strong>Création du profil</strong><br><img src="docs/screenshots/06-profil.png" alt="Création du profil" width="280"></td>
+</tr>
+<tr>
+<td align="center"><strong>Accueil</strong><br><img src="docs/screenshots/07-accueil.png" alt="Accueil" width="280"></td>
+<td align="center"><strong>Paramètres</strong><br><img src="docs/screenshots/08-parametres.png" alt="Paramètres" width="280"></td>
+</tr>
+<tr>
+<td align="center"><strong>Favoris</strong><br><img src="docs/screenshots/09-favoris.png" alt="Favoris" width="280"></td>
+<td align="center"><strong>Château de Versailles</strong><br><img src="docs/screenshots/10-versailles.png" alt="Château de Versailles" width="280"></td>
+</tr>
+<tr>
+<td align="center"><strong>Château de Chambord</strong><br><img src="docs/screenshots/11-chambord.png" alt="Château de Chambord" width="280"></td>
+<td align="center"><strong>Calanque de Sugiton</strong><br><img src="docs/screenshots/12-calanque-de-sugiton.png" alt="Calanque de Sugiton" width="280"></td>
+</tr>
+<tr>
+<td align="center"><strong>Dune du Pilat</strong><br><img src="docs/screenshots/13-dune-du-pilat.png" alt="Dune du Pilat" width="280"></td>
+<td align="center"><strong>Gorges du Verdon</strong><br><img src="docs/screenshots/14-gorges-du-verdon.png" alt="Gorges du Verdon" width="280"></td>
+</tr>
+<tr>
+<td align="center"><strong>Étretat</strong><br><img src="docs/screenshots/15-etretat.png" alt="Étretat" width="280"></td>
+<td align="center"><strong>Mont-Saint-Michel</strong><br><img src="docs/screenshots/16-mont-saint-michel.png" alt="Mont-Saint-Michel" width="280"></td>
+</tr>
+</table>
+
+<sub>Captures réalisées à partir des véritables écrans Flutter du projet. Les fiches présentées sont un échantillon des destinations disponibles dans l’application.</sub>
+
 ## ✦ Le parcours de l’application
 
 <p align="center">
