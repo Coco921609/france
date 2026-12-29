@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://coco921609.github.io/france/"><strong>🌐 Ouvrir l’application Web</strong></a>
+  <a href="https://coco921609.github.io/france/app/"><strong>🌐 Ouvrir l’application Web</strong></a>
   &nbsp;·&nbsp;
   <a href="https://play.google.com/store/apps/details?id=com.france_secrete.france_secrete"><strong>▶ Google Play</strong></a>
   &nbsp;·&nbsp;
@@ -188,14 +188,14 @@ flutter run
 ### Construire la version Web
 
 ```bash
-flutter build web --base-href "/france/"
+flutter build web --base-href "/france/app/"
 ```
 
 Pour compiler une application iOS native, un Mac équipé de Xcode est nécessaire.
 
 ## ✦ Liens
 
-- **Application Web :** https://coco921609.github.io/france/
+- **Application Web :** https://coco921609.github.io/france/app/
 - **Google Play :** https://play.google.com/store/apps/details?id=com.france_secrete.france_secrete
 - **Dépôt GitHub :** https://github.com/Coco921609/france
 - **Documentation Flutter :** https://docs.flutter.dev/
