@@ -1690,6 +1690,36 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     return null;
   }
 
+  String _destinationVoiceText(String key, Map<String, dynamic> item) {
+    final String name = luxClean(item['name'] as String);
+    final String description = _currentLang == 'fr'
+        ? (_kLongDescFr[key] ?? item['desc'] as String)
+        : item['desc'] as String;
+    final PlaceMeta meta = LabData.of(key);
+    const List<List<String>> seasons = [
+      ['printemps', 'spring', 'الربيع'],
+      ['été', 'summer', 'الصيف'],
+      ['automne', 'autumn', 'الخريف'],
+      ['hiver', 'winter', 'الشتاء'],
+    ];
+    final String recommended = meta.seasons.map((i) => seasons[i][_currentLang == 'en' ? 1 : (_currentLang == 'ar' ? 2 : 0)]).join(', ');
+    final String period = _tr(
+      'Périodes conseillées selon les indications du guide : $recommended.',
+      'Recommended periods according to the guide: $recommended.',
+      'الفترات الموصى بها حسب الدليل: $recommended.',
+    );
+    final String avoid = _tr(
+      'Périodes à éviter : aucune période précise n’est renseignée dans les données de ce lieu. Vérifiez la météo et les conditions d’accès avant votre visite.',
+      'Periods to avoid: no specific period is listed in this place’s data. Check the weather and access conditions before visiting.',
+      'الفترات التي يُفضّل تجنبها: لا توجد فترة محددة مسجلة لهذا المكان. تحقق من الطقس وظروف الوصول قبل الزيارة.',
+    );
+    return _tr(
+      'Bienvenue à $name. $description. $period $avoid',
+      'Welcome to $name. $description. $period $avoid',
+      'مرحباً بكم في $name. $description. $period $avoid',
+    );
+  }
+
   Future<void> _navigateToPage(String key) async {
     Widget page;
     switch (key) {
@@ -1969,23 +1999,19 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     }
 
     final Map<String, dynamic>? voiceItem = _findItemByKey(key);
-    if (voiceItem != null) {
-      final String placeName = luxClean(voiceItem['name'] as String);
-      final String placeDescription = _currentLang == 'fr'
-          ? (_kLongDescFr[key] ?? voiceItem['desc'] as String)
-          : voiceItem['desc'] as String;
-      final String introduction = _tr(
-        'Découvrons maintenant $placeName. $placeDescription',
-        'Let us now discover $placeName. $placeDescription',
-        'لنكتشف الآن $placeName. $placeDescription',
-      );
-      unawaited(_speakVoice(introduction));
-    }
+    final String destinationNarration = voiceItem == null
+        ? _tr('Présentation vocale indisponible pour ce lieu.', 'Voice presentation is unavailable for this place.', 'العرض الصوتي غير متاح لهذا المكان.')
+        : _destinationVoiceText(key, voiceItem);
 
     await Navigator.push(
       context,
       PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) => page,
+        pageBuilder: (context, animation, secondaryAnimation) => VoiceDestinationShell(
+          child: page,
+          languageCode: _currentLang,
+          onListen: () => unawaited(_speakVoice(destinationNarration)),
+          onStop: () => unawaited(_voice.stop()),
+        ),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           return FadeTransition(opacity: animation, child: child);
         },
@@ -2418,6 +2444,17 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           child: Scaffold(
           key: _scaffoldKey,
           backgroundColor: ModernTheme.background,
+          floatingActionButton: FloatingActionButton.extended(
+            heroTag: 'home_voice_guide',
+            backgroundColor: _themeColor,
+            foregroundColor: Colors.white,
+            onPressed: () {
+              _unlockWebVoice();
+              unawaited(_speakVoice(_homeVoiceText()));
+            },
+            icon: const Icon(Icons.volume_up_rounded),
+            label: Text(_tr('Écouter la présentation', 'Listen to the presentation', 'استمع إلى العرض')),
+          ),
           drawer: wide
               ? null
               : Drawer(
@@ -18300,4 +18337,68 @@ Future<void> openFavorisOverseasMap(BuildContext context, LabEnv env) async {
       builder: (_) => _LabMapPage(env: env, overseas: true),
     ),
   );
+}
+
+/// Commandes vocales superposées aux fiches de destination, sans modifier leur contenu.
+class VoiceDestinationShell extends StatelessWidget {
+  final Widget child;
+  final String languageCode;
+  final VoidCallback onListen;
+  final VoidCallback onStop;
+
+  const VoiceDestinationShell({
+    super.key,
+    required this.child,
+    required this.languageCode,
+    required this.onListen,
+    required this.onStop,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final bool rtl = languageCode == 'ar';
+    final String listen = languageCode == 'en' ? 'Listen to this place' : (rtl ? 'استمع إلى المكان' : 'Écouter ce lieu');
+    final String stop = languageCode == 'en' ? 'Stop' : (rtl ? 'إيقاف' : 'Arrêter');
+    return Directionality(
+      textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          child,
+          Positioned(
+            right: rtl ? null : 16,
+            left: rtl ? 16 : null,
+            bottom: 20,
+            child: SafeArea(
+              child: Material(
+                color: Colors.transparent,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    FloatingActionButton.small(
+                      heroTag: 'destination_voice_listen',
+                      backgroundColor: const Color(0xFF172333),
+                      foregroundColor: Colors.white,
+                      tooltip: listen,
+                      onPressed: onListen,
+                      child: const Icon(Icons.volume_up_rounded),
+                    ),
+                    const SizedBox(width: 8),
+                    FloatingActionButton.small(
+                      heroTag: 'destination_voice_stop',
+                      backgroundColor: const Color(0xFF172333),
+                      foregroundColor: Colors.white,
+                      tooltip: stop,
+                      onPressed: onStop,
+                      child: const Icon(Icons.stop_rounded),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
