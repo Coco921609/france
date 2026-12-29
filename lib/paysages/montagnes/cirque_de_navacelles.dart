@@ -158,7 +158,7 @@ class _CirqueDeNavacellesPageState extends State<CirqueDeNavacellesPage> {
         'altInfo': {
           'titre': 'Cirque de Navacelles',
           'titreAffichage': 'سيرك نافاسيل - المنعطف المهجور',
-          'image': 'assets/images/cirque_de_navacelles/main.jpg',
+          'image': 'assets/images/cirque_de_navacelles/4.jpg',
           'typeAcces': 'موقع كبير في فرنسا / الكوس والسيفين (يونسكو)',
           'histoire': 'منذ نحو 6000 سنة، هجر نهر فيس أحد منعطفاته ليشق مساراً مباشراً أكثر، تاركاً وراءه هذا الحوض الدائري المذهل. تقع قرية نافاسيل الصغيرة على مجرى النهر القديم، ولا يتجاوز عدد سكانها اليوم حفنة من الأشخاص.',
           'saviezVous': 'هل تعلم أن الحوض يدين بشكله للتعرية التفاضلية للصخر الكلسي في منطقة الكوس، وهي ظاهرة شكّلت هضبة لارزاك المجاورة بأكملها على مدى ملايين السنين.',
@@ -167,6 +167,7 @@ class _CirqueDeNavacellesPageState extends State<CirqueDeNavacellesPage> {
             'assets/images/cirque_de_navacelles/1.jpg',
             'assets/images/cirque_de_navacelles/2.jpg',
             'assets/images/cirque_de_navacelles/3.jpg',
+            'assets/images/cirque_de_navacelles/4.jpg',
           ]
         }
       };
@@ -230,7 +231,7 @@ class _CirqueDeNavacellesPageState extends State<CirqueDeNavacellesPage> {
         'altInfo': {
           'titre': 'Cirque de Navacelles',
           'titreAffichage': 'Cirque de Navacelles - The Abandoned Meander',
-          'image': 'assets/images/cirque_de_navacelles/main.jpg',
+          'image': 'assets/images/cirque_de_navacelles/4.jpg',
           'typeAcces': 'Grand Site de France / Causses et Cévennes (UNESCO)',
           'histoire': 'About 6,000 years ago, the Vis river abandoned one of its meanders to cut a more direct path, leaving behind this striking circular amphitheatre. The hamlet of Navacelles, sitting on the old riverbed, is today home to just a handful of residents.',
           'saviezVous': 'Did you know the cirque owes its shape to the differential erosion of the Causses limestone, the same process that shaped the entire nearby Larzac plateau over millions of years.',
@@ -239,6 +240,7 @@ class _CirqueDeNavacellesPageState extends State<CirqueDeNavacellesPage> {
             'assets/images/cirque_de_navacelles/1.jpg',
             'assets/images/cirque_de_navacelles/2.jpg',
             'assets/images/cirque_de_navacelles/3.jpg',
+            'assets/images/cirque_de_navacelles/4.jpg',
           ]
         }
       };
@@ -302,7 +304,7 @@ class _CirqueDeNavacellesPageState extends State<CirqueDeNavacellesPage> {
         'altInfo': {
           'titre': 'Cirque de Navacelles',
           'titreAffichage': 'Cirque de Navacelles - Le méandre abandonné',
-          'image': 'assets/images/cirque_de_navacelles/main.jpg',
+          'image': 'assets/images/cirque_de_navacelles/4.jpg',
           'typeAcces': 'Grand Site de France / Causses et Cévennes (UNESCO)',
           'histoire': 'Il y a environ 6 000 ans, la rivière Vis a abandonné l\'un de ses méandres pour creuser un passage plus direct, laissant derrière elle ce cirque circulaire impressionnant. Le hameau de Navacelles, posé sur l\'ancien lit de la rivière, compte aujourd\'hui une poignée d\'habitants.',
           'saviezVous': 'Saviez-vous que le cirque doit sa forme à l\'érosion différentielle du calcaire des Causses, un phénomène qui a façonné tout le plateau du Larzac voisin sur des millions d\'années.',
@@ -311,6 +313,7 @@ class _CirqueDeNavacellesPageState extends State<CirqueDeNavacellesPage> {
             'assets/images/cirque_de_navacelles/1.jpg',
             'assets/images/cirque_de_navacelles/2.jpg',
             'assets/images/cirque_de_navacelles/3.jpg',
+            'assets/images/cirque_de_navacelles/4.jpg',
           ]
         }
       };
@@ -998,14 +1001,30 @@ class _CirqueDeNavacellesPageState extends State<CirqueDeNavacellesPage> {
 
   Widget _buildTranslationLine(String leftVal, String rightVal, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(leftVal, style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(width: 12),
-          const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
-          const SizedBox(width: 12),
-          Expanded(child: Text(rightVal, style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15))),
+          Text(
+            leftVal,
+            style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.subdirectory_arrow_right, color: Colors.white24, size: 16),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  rightVal,
+                  style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15),
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

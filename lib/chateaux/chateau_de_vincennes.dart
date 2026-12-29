@@ -145,8 +145,7 @@ class _ChateauDeVincennesPageState extends State<ChateauDeVincennesPage> {
           'photoAstuce': 'قف في الساحة أمام المصلى الملكي، ثم التقط البرج بصورة عمودية من قاعدته.',
           'photosVerticales': [
             'assets/chateaux/vincennes/1.jpg',
-            'assets/chateaux/vincennes/3.jpg',
-            'assets/chateaux/vincennes/4.jpg',
+            'assets/chateaux/vincennes/2.jpg',
           ]
         }
       };
@@ -208,8 +207,7 @@ class _ChateauDeVincennesPageState extends State<ChateauDeVincennesPage> {
           'photoAstuce': 'Stand in the courtyard facing the Sainte-Chapelle, then frame the keep vertically from the foot of the tower.',
           'photosVerticales': [
             'assets/chateaux/vincennes/1.jpg',
-            'assets/chateaux/vincennes/3.jpg',
-            'assets/chateaux/vincennes/4.jpg',
+            'assets/chateaux/vincennes/2.jpg',
           ]
         }
       };
@@ -271,8 +269,7 @@ class _ChateauDeVincennesPageState extends State<ChateauDeVincennesPage> {
           'photoAstuce': 'Placez-vous dans la cour, face à la Sainte-Chapelle, puis cadrez le donjon à la verticale depuis le pied de la tour.',
           'photosVerticales': [
             'assets/chateaux/vincennes/1.jpg',
-            'assets/chateaux/vincennes/3.jpg',
-            'assets/chateaux/vincennes/4.jpg',
+            'assets/chateaux/vincennes/2.jpg',
           ]
         }
       };

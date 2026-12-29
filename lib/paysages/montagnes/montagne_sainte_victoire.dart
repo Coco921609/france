@@ -158,15 +158,14 @@ class _MontagneSainteVictoirePageState extends State<MontagneSainteVictoirePage>
         'altInfo': {
           'titre': 'Montagne Sainte-Victoire',
           'titreAffichage': 'جبل سانت فيكتوار - مُلهمة سيزان',
-          'image': 'assets/images/montagne_sainte_victoire/main.jpg',
+          'image': 'assets/images/montagne_sainte_victoire/1.png',
           'typeAcces': 'موقع كبير في فرنسا',
           'histoire': 'سلسلة كلسية ترتفع حتى قمة بيك دي موش (1011 متراً)، يدين جبل سانت فيكتوار بشهرته العالمية للرسام بول سيزان، ابن مدينة إكس أون بروفانس، الذي رسمه بلا كلل من مرسمه ومن التلال المجاورة. يمكن بلوغ قمته، كروا دو بروفانس، عبر عدة مسارات معلّمة.',
           'saviezVous': 'هل تعلم أن سيزان رسم جبل سانت فيكتوار أكثر من أربعين مرة، باحثاً باستمرار عن التقاط تغيرات الضوء على تضاريسه الكلسية المميزة.',
           'photoAstuce': 'توجه إلى لوتولونيه في آخر بعد الظهر، إلى النقطة المعروفة بـ«إطلالة سيزان»، لتجد الزاوية ذاتها التي ألهمت الرسام.',
           'photosVerticales': [
-            'assets/images/montagne_sainte_victoire/1.jpg',
+            'assets/images/montagne_sainte_victoire/1.png',
             'assets/images/montagne_sainte_victoire/2.jpg',
-            'assets/images/montagne_sainte_victoire/3.jpg',
           ]
         }
       };
@@ -230,15 +229,14 @@ class _MontagneSainteVictoirePageState extends State<MontagneSainteVictoirePage>
         'altInfo': {
           'titre': 'Montagne Sainte-Victoire',
           'titreAffichage': 'Montagne Sainte-Victoire - Cézanne\'s Muse',
-          'image': 'assets/images/montagne_sainte_victoire/main.jpg',
+          'image': 'assets/images/montagne_sainte_victoire/1.png',
           'typeAcces': 'Grand Site de France',
           'histoire': 'A limestone range rising to the Pic des Mouches (1,011 m), the Sainte-Victoire owes its worldwide fame to Paul Cézanne, a native of Aix-en-Provence, who painted it tirelessly from his studio and the surrounding hills. Its summit, the Croix de Provence, is reachable via several marked trails.',
           'saviezVous': 'Did you know Cézanne painted the Sainte-Victoire more than forty times, endlessly seeking to capture the shifting light on its distinctive limestone relief.',
           'photoAstuce': 'Head to Le Tholonet in the late afternoon, to the spot known as the \'Cézanne viewpoint\', to find the exact angle that inspired the painter.',
           'photosVerticales': [
-            'assets/images/montagne_sainte_victoire/1.jpg',
+            'assets/images/montagne_sainte_victoire/1.png',
             'assets/images/montagne_sainte_victoire/2.jpg',
-            'assets/images/montagne_sainte_victoire/3.jpg',
           ]
         }
       };
@@ -302,15 +300,14 @@ class _MontagneSainteVictoirePageState extends State<MontagneSainteVictoirePage>
         'altInfo': {
           'titre': 'Montagne Sainte-Victoire',
           'titreAffichage': 'Montagne Sainte-Victoire - La muse de Cézanne',
-          'image': 'assets/images/montagne_sainte_victoire/main.jpg',
+          'image': 'assets/images/montagne_sainte_victoire/1.png',
           'typeAcces': 'Grand Site de France',
           'histoire': 'Chaîne calcaire culminant au Pic des Mouches (1 011 m), la Sainte-Victoire doit sa renommée mondiale à Paul Cézanne, natif d\'Aix-en-Provence, qui la peignit inlassablement depuis son atelier et les collines voisines. Son sommet, la Croix de Provence, est accessible par plusieurs sentiers balisés.',
           'saviezVous': 'Saviez-vous que Cézanne a peint la Sainte-Victoire plus de quarante fois, cherchant sans cesse à capter les variations de lumière sur son relief calcaire si particulier.',
           'photoAstuce': 'Installez-vous au Tholonet en fin d\'après-midi, au point de vue dit « de Cézanne », pour retrouver l\'angle exact qui a inspiré le peintre.',
           'photosVerticales': [
-            'assets/images/montagne_sainte_victoire/1.jpg',
+            'assets/images/montagne_sainte_victoire/1.png',
             'assets/images/montagne_sainte_victoire/2.jpg',
-            'assets/images/montagne_sainte_victoire/3.jpg',
           ]
         }
       };
@@ -998,14 +995,30 @@ class _MontagneSainteVictoirePageState extends State<MontagneSainteVictoirePage>
 
   Widget _buildTranslationLine(String leftVal, String rightVal, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(leftVal, style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(width: 12),
-          const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
-          const SizedBox(width: 12),
-          Expanded(child: Text(rightVal, style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15))),
+          Text(
+            leftVal,
+            style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.subdirectory_arrow_right, color: Colors.white24, size: 16),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  rightVal,
+                  style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15),
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

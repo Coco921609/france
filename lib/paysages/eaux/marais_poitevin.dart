@@ -101,7 +101,7 @@ class _MaraisPoitevinPageState extends State<MaraisPoitevinPage> {
     if (_currentLanguageCode == 'ar') {
       return {
         'title': 'ماريه بواتفان 🚣',
-        'pageTitle': 'ماريه بواتفان: البندقية الخضراء',
+        'pageTitle': 'ماريه بواتفان : البندقية الخضراء',
         'introTitle': '🇫🇷 متاهة من القنوات تحت أشجار الدردار المقلمة',
         'introText': 'ثاني أكبر أرض رطبة في فرنسا بعد الكامارغ، تخفي ماريه بواتفان في قلبها البندقية الخضراء، وهي متاهة ظليلة من القنوات يُفضل استكشافها بالقارب.',
         'translationsTitle': 'التناظر والمنطقة',
@@ -147,7 +147,7 @@ class _MaraisPoitevinPageState extends State<MaraisPoitevinPage> {
         'mapsLabel': 'فتح في الخرائط',
         'avertissementMeteo': '⚠️ تنبيه: يرجى التحقق من حالة الطقس وشروط الوصول لجولة آمنة وممتعة.',
         'histoireLabel': 'قصة الموقع وتاريخه',
-        'saviezVousLabel': 'هل كنت تعلم؟',
+        'saviezVousLabel': 'هل كنت تعلم ؟',
         'photoAstuceLabel': '📸 نصيحة لأفضل صورة',
         'similarPlacesTitle': '🌍 أماكن مشابهة حول العالم (خارج فرنسا)',
         'similarPlaces': [
@@ -158,22 +158,22 @@ class _MaraisPoitevinPageState extends State<MaraisPoitevinPage> {
         'altInfo': {
           'titre': 'Marais Poitevin',
           'titreAffichage': 'ماريه بواتفان - البندقية الخضراء',
-          'image': 'assets/images/marais_poitevin/main.jpg',
+          'image': 'assets/images/marais_poitevin/1.jpg',
           'typeAcces': 'حديقة إقليمية طبيعية / موقع كبير في فرنسا / أرض رطبة رامسار',
           'histoire': 'شكّلتها يد الإنسان منذ العصور الوسطى على خليج البيكتون القديم، تمتد ماريه بواتفان على نحو 100 ألف هكتار عبر مقاطعات فاندي ودو سيفر وشارانت-ماريتيم. في قلبها، تشكل الأراضي الرطبة، الملقبة بالبندقية الخضراء، متاهة من القنوات المحاطة بأشجار الدردار المقلمة، وهي اليوم مصنفة ضمن المواقع الكبرى في فرنسا.',
           'saviezVous': 'هل تعلم أن أطلال دير مايزيه، الذي تأسس في القرن العاشر، لا تزال تطل على جزء من الأراضي الرطبة اليوم، شاهدة على الخليج البحري القديم الذي كان يغطي المنطقة.',
           'photoAstuce': 'استأجر قارباً في الصباح الباكر من كولون للانزلاق بصمت تحت مظلات أشجار الدردار قبل وصول بقية الزوار.',
           'photosVerticales': [
             'assets/images/marais_poitevin/1.jpg',
-            'assets/images/marais_poitevin/2.jpg',
-            'assets/images/marais_poitevin/3.jpg',
+            'assets/images/marais_poitevin/2.webp',
+            'assets/images/marais_poitevin/3.webp',
           ]
         }
       };
     } else if (_currentLanguageCode == 'en') {
       return {
         'title': 'Marais Poitevin 🚣',
-        'pageTitle': 'Marais Poitevin: The Green Venice',
+        'pageTitle': 'Marais Poitevin : The Green Venice',
         'introTitle': '🇫🇷 A maze of canals beneath pollarded ash trees',
         'introText': 'France\'s second-largest wetland after the Camargue, the Marais Poitevin hides at its heart the Green Venice, a shaded labyrinth of canals best explored by boat.',
         'translationsTitle': 'Analogy & Region',
@@ -219,7 +219,7 @@ class _MaraisPoitevinPageState extends State<MaraisPoitevinPage> {
         'mapsLabel': 'Open in Maps',
         'avertissementMeteo': '⚠️ Note: Please check weather conditions and access rules for a safe trip.',
         'histoireLabel': 'Detailed History & Background',
-        'saviezVousLabel': 'Did you know?',
+        'saviezVousLabel': 'Did you know ?',
         'photoAstuceLabel': '📸 Photo Tip',
         'similarPlacesTitle': '🌍 Similar Places Around the World (Outside France)',
         'similarPlaces': [
@@ -230,15 +230,15 @@ class _MaraisPoitevinPageState extends State<MaraisPoitevinPage> {
         'altInfo': {
           'titre': 'Marais Poitevin',
           'titreAffichage': 'Marais Poitevin - The Green Venice',
-          'image': 'assets/images/marais_poitevin/main.jpg',
+          'image': 'assets/images/marais_poitevin/1.jpg',
           'typeAcces': 'Regional Nature Park / Grand Site de France / Ramsar Wetland',
           'histoire': 'Shaped by human hands since the Middle Ages on the former Gulf of the Pictons, the Marais Poitevin spans roughly 100,000 hectares across the Vendée, Deux-Sèvres and Charente-Maritime departments. At its heart, the wet marsh, nicknamed the Green Venice, forms a maze of canals lined with pollarded ash trees, today listed as a Grand Site de France.',
           'saviezVous': 'Did you know the ruins of Maillezais Abbey, founded in the 10th century, still overlook part of the marsh today, a reminder of the ancient sea gulf that once covered the region.',
           'photoAstuce': 'Rent a boat early in the morning at Coulon to glide silently beneath the ash-tree canopies before other visitors arrive.',
           'photosVerticales': [
             'assets/images/marais_poitevin/1.jpg',
-            'assets/images/marais_poitevin/2.jpg',
-            'assets/images/marais_poitevin/3.jpg',
+            'assets/images/marais_poitevin/2.webp',
+            'assets/images/marais_poitevin/3.webp',
           ]
         }
       };
@@ -302,15 +302,15 @@ class _MaraisPoitevinPageState extends State<MaraisPoitevinPage> {
         'altInfo': {
           'titre': 'Marais Poitevin',
           'titreAffichage': 'Marais Poitevin - La Venise Verte',
-          'image': 'assets/images/marais_poitevin/main.jpg',
+          'image': 'assets/images/marais_poitevin/1.jpg',
           'typeAcces': 'Parc naturel régional / Grand Site de France / Zone humide Ramsar',
           'histoire': 'Façonné par l\'homme depuis le Moyen Âge sur l\'ancien golfe des Pictons, le Marais Poitevin s\'étend sur environ 100 000 hectares entre Vendée, Deux-Sèvres et Charente-Maritime. En son cœur, le marais mouillé, surnommé Venise Verte, forme un labyrinthe de canaux bordés de frênes têtards, aujourd\'hui classé Grand Site de France.',
           'saviezVous': 'Saviez-vous que les ruines de l\'abbaye de Maillezais, fondée au Xe siècle, dominent encore aujourd\'hui une partie du marais, témoignant de l\'ancien golfe marin qui occupait autrefois la région.',
           'photoAstuce': 'Louez une barque tôt le matin à Coulon pour glisser silencieusement sous les voûtes de frênes avant l\'arrivée des autres visiteurs.',
           'photosVerticales': [
             'assets/images/marais_poitevin/1.jpg',
-            'assets/images/marais_poitevin/2.jpg',
-            'assets/images/marais_poitevin/3.jpg',
+            'assets/images/marais_poitevin/2.webp',
+            'assets/images/marais_poitevin/3.webp',
           ]
         }
       };
@@ -386,8 +386,8 @@ class _MaraisPoitevinPageState extends State<MaraisPoitevinPage> {
                             Expanded(
                               child: Text(
                                 data['pageTitle'],
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
+                                softWrap: true,
+                                overflow: TextOverflow.visible,
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 14,
@@ -998,14 +998,30 @@ class _MaraisPoitevinPageState extends State<MaraisPoitevinPage> {
 
   Widget _buildTranslationLine(String leftVal, String rightVal, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(leftVal, style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(width: 12),
-          const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
-          const SizedBox(width: 12),
-          Expanded(child: Text(rightVal, style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15))),
+          Text(
+            leftVal,
+            style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.subdirectory_arrow_right, color: Colors.white24, size: 16),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  rightVal,
+                  style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15),
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

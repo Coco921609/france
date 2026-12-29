@@ -101,7 +101,7 @@ class _LacBleuPageState extends State<LacBleuPage> {
     if (_currentLanguageCode == 'ar') {
       return {
         'title': 'البحيرة الزرقاء 💙',
-        'pageTitle': 'البحيرة الزرقاء: جوهرة سلسلة نيوفييل',
+        'pageTitle': 'البحيرة الزرقاء : جوهرة سلسلة نيوفييل',
         'introTitle': '🇫🇷 بحيرة بيرينية بزرقة عميقة',
         'introText': 'تقع على الجانب الآخر من ممر تورمالي، وتمتد هذه البحيرة الجبلية المتوسطة على مساحة 47 هكتاراً، وتدين بلونها الشديد العمق إلى عمقها البالغ 120 متراً، وهو رقم قياسي بين بحيرات السلسلة الجبلية.',
         'translationsTitle': 'التناظر والمنطقة',
@@ -147,7 +147,7 @@ class _LacBleuPageState extends State<LacBleuPage> {
         'mapsLabel': 'فتح في الخرائط',
         'avertissementMeteo': '⚠️ تنبيه: يرجى التحقق من حالة الطقس وشروط الوصول لجولة آمنة وممتعة.',
         'histoireLabel': 'قصة الموقع وتاريخه',
-        'saviezVousLabel': 'هل كنت تعلم؟',
+        'saviezVousLabel': 'هل كنت تعلم ؟',
         'photoAstuceLabel': '📸 نصيحة لأفضل صورة',
         'similarPlacesTitle': '🌍 أماكن مشابهة حول العالم (خارج فرنسا)',
         'similarPlaces': [
@@ -158,22 +158,21 @@ class _LacBleuPageState extends State<LacBleuPage> {
         'altInfo': {
           'titre': 'Lac Bleu',
           'titreAffichage': 'البحيرة الزرقاء - جوهرة سلسلة نيوفييل',
-          'image': 'assets/images/lac_bleu/main.jpg',
+          'image': 'assets/images/lac_bleu/1.webp',
           'typeAcces': 'موقع جبلي طبيعي / سلسلة نيوفييل',
           'histoire': 'تقع البحيرة الزرقاء على الجانب الآخر من ممر تورمالي، وتمتد على مساحة 47 هكتاراً بعمق أقصى يبلغ 120 متراً، ما يجعلها من أعمق البحيرات في السلسلة البيرينية. تجذب زرقتها الشديدة، التي تُستمد منها تسميتها، المتنزهين وراكبي الدراجات الجبلية من واديي ليسبون وباريج المجاورين.',
           'saviezVous': 'هل تعلم أن سلسلة نيوفييل المجاورة تضم عدة بحيرات زرقاء أخرى، سُميت كذلك لنقاء مياهها الجبلية، مشكلة سلسلة من أكثر من 70 بحيرة وبركة جبلية.',
           'photoAstuce': 'اقترب من الضفة عند الفجر، قبل هبوب الرياح، لتصوير المرآة المثالية التي تشكلها سطح البحيرة.',
           'photosVerticales': [
-            'assets/images/lac_bleu/1.jpg',
-            'assets/images/lac_bleu/2.jpg',
-            'assets/images/lac_bleu/3.jpg',
+            'assets/images/lac_bleu/1.webp',
+            'assets/images/lac_bleu/2.jpeg',
           ]
         }
       };
     } else if (_currentLanguageCode == 'en') {
       return {
         'title': 'Lac Bleu 💙',
-        'pageTitle': 'Lac Bleu: the Jewel of the Néouvielle Massif',
+        'pageTitle': 'Lac Bleu : the Jewel of the Néouvielle Massif',
         'introTitle': '🇫🇷 A deep blue Pyrenean lake',
         'introText': 'Tucked on the far side of the Tourmalet pass, this vast 47-hectare mid-mountain lake owes its intense colour to a depth of 120 metres, a record among the massif\'s lakes.',
         'translationsTitle': 'Analogy & Region',
@@ -219,7 +218,7 @@ class _LacBleuPageState extends State<LacBleuPage> {
         'mapsLabel': 'Open in Maps',
         'avertissementMeteo': '⚠️ Note: Please check weather conditions and access rules for a safe trip.',
         'histoireLabel': 'Detailed History & Background',
-        'saviezVousLabel': 'Did you know?',
+        'saviezVousLabel': 'Did you know ?',
         'photoAstuceLabel': '📸 Photo Tip',
         'similarPlacesTitle': '🌍 Similar Places Around the World (Outside France)',
         'similarPlaces': [
@@ -230,15 +229,14 @@ class _LacBleuPageState extends State<LacBleuPage> {
         'altInfo': {
           'titre': 'Lac Bleu',
           'titreAffichage': 'Lac Bleu - The Jewel of the Néouvielle Massif',
-          'image': 'assets/images/lac_bleu/main.jpg',
+          'image': 'assets/images/lac_bleu/1.webp',
           'typeAcces': 'Mountain Natural Site / Néouvielle Massif',
           'histoire': 'Located on the far side of the Col du Tourmalet, Lac Bleu spans 47 hectares with a maximum depth of 120 metres, making it one of the deepest lakes in the Pyrenean massif. Its intense blue hue, which gives the lake its name, draws hikers and mountain bikers from the neighbouring Lesponne and Barèges valleys.',
           'saviezVous': 'Did you know the nearby Néouvielle massif holds several other \'blue lakes\', so named for the purity of their high-altitude waters, forming a chain of more than 70 lakes and tarns.',
           'photoAstuce': 'Approach the shore at dawn, before the wind picks up, to photograph the perfect mirror the lake\'s surface forms.',
           'photosVerticales': [
-            'assets/images/lac_bleu/1.jpg',
-            'assets/images/lac_bleu/2.jpg',
-            'assets/images/lac_bleu/3.jpg',
+            'assets/images/lac_bleu/1.webp',
+            'assets/images/lac_bleu/2.jpeg',
           ]
         }
       };
@@ -302,15 +300,14 @@ class _LacBleuPageState extends State<LacBleuPage> {
         'altInfo': {
           'titre': 'Lac Bleu',
           'titreAffichage': 'Lac Bleu - Le joyau du massif de Néouvielle',
-          'image': 'assets/images/lac_bleu/main.jpg',
+          'image': 'assets/images/lac_bleu/1.webp',
           'typeAcces': 'Site naturel de montagne / Massif du Néouvielle',
           'histoire': 'Situé sur le revers du col du Tourmalet, le Lac Bleu s\'étend sur 47 hectares pour une profondeur maximale de 120 mètres, ce qui en fait l\'un des lacs les plus profonds du massif pyrénéen. Sa teinte d\'un bleu intense, qui lui vaut son nom, attire randonneurs et vététistes depuis les vallées voisines de Lesponne et de Barèges.',
           'saviezVous': 'Saviez-vous que le massif voisin du Néouvielle abrite plusieurs autres lacs bleus, surnommés ainsi en raison de la pureté de leurs eaux d\'altitude, formant un chapelet de plus de 70 lacs et étangs.',
           'photoAstuce': 'Approchez-vous de la rive au lever du jour, quand le vent est encore absent, pour photographier le miroir parfait que forme la surface du lac.',
           'photosVerticales': [
-            'assets/images/lac_bleu/1.jpg',
-            'assets/images/lac_bleu/2.jpg',
-            'assets/images/lac_bleu/3.jpg',
+            'assets/images/lac_bleu/1.webp',
+            'assets/images/lac_bleu/2.jpeg',
           ]
         }
       };
@@ -386,8 +383,8 @@ class _LacBleuPageState extends State<LacBleuPage> {
                             Expanded(
                               child: Text(
                                 data['pageTitle'],
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
+                                softWrap: true,
+                                overflow: TextOverflow.visible,
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 14,
@@ -998,14 +995,30 @@ class _LacBleuPageState extends State<LacBleuPage> {
 
   Widget _buildTranslationLine(String leftVal, String rightVal, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(leftVal, style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(width: 12),
-          const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
-          const SizedBox(width: 12),
-          Expanded(child: Text(rightVal, style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15))),
+          Text(
+            leftVal,
+            style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.subdirectory_arrow_right, color: Colors.white24, size: 16),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  rightVal,
+                  style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15),
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

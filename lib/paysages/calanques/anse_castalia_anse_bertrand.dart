@@ -101,7 +101,7 @@ class _AnseCastaliaAnseBertrandPageState extends State<AnseCastaliaAnseBertrandP
     if (_currentLanguageCode == 'ar') {
       return {
         'title': 'آنس كاستاليا 🏝️',
-        'pageTitle': 'آنس كاستاليا: الخليج السري في آنس برتران',
+        'pageTitle': 'آنس كاستاليا : الخليج السري في آنس برتران',
         'introTitle': '🇫🇷 خليج بري في أقصى شمال غوادلوب',
         'introText': 'يختبئ خليج آنس كاستاليا تحت جروف كلسية قرب آنس برتران، ويضم كهفاً بحرياً ومياهاً فيروزية، لا يُمكن الوصول إليه إلا بعد مشي قصير عبر الأدغال.',
         'translationsTitle': 'التناظر والمنطقة',
@@ -158,7 +158,7 @@ class _AnseCastaliaAnseBertrandPageState extends State<AnseCastaliaAnseBertrandP
         'altInfo': {
           'titre': 'Anse Castalia',
           'titreAffichage': 'آنس كاستاليا - الخليج السري في آنس برتران',
-          'image': 'assets/images/anse_castalia_anse_bertrand/main.jpg',
+          'image': 'assets/images/anse_castalia_anse_bertrand/4.jpg',
           'typeAcces': 'موقع طبيعي بري / بلدة آنس برتران',
           'histoire': 'يقع خليج آنس كاستاليا في بلدة آنس برتران، في أقصى شمال غراند تير، ويظل واحداً من أكثر الخلجان سرية في غوادلوب. لا تشير إليه لافتات كثيرة، ولا يكشف عن نفسه إلا بعد مشي عبر الأدغال، ليكافئ الزائر بمياه فيروزية وكهف منحوت في الجرف الكلسي.',
           'saviezVous': 'هل تعلم أن السباحة ممنوعة هنا بقرار رسمي بسبب التيارات القوية وصعوبة الوصول، ما يجعله موقعاً للتأمل أكثر منه شاطئاً للسباحة.',
@@ -167,13 +167,14 @@ class _AnseCastaliaAnseBertrandPageState extends State<AnseCastaliaAnseBertrandP
             'assets/images/anse_castalia_anse_bertrand/1.jpg',
             'assets/images/anse_castalia_anse_bertrand/2.jpg',
             'assets/images/anse_castalia_anse_bertrand/3.jpg',
+            'assets/images/anse_castalia_anse_bertrand/4.jpg',
           ]
         }
       };
     } else if (_currentLanguageCode == 'en') {
       return {
         'title': 'Anse Castalia 🏝️',
-        'pageTitle': 'Anse Castalia: The Secret Cove of Anse-Bertrand',
+        'pageTitle': 'Anse Castalia : The Secret Cove of Anse-Bertrand',
         'introTitle': '🇫🇷 A wild cove at Guadeloupe\'s northern tip',
         'introText': 'Tucked beneath limestone cliffs near Anse-Bertrand, Anse Castalia hides a sea cave and turquoise water, reachable only after a short walk through the scrubland.',
         'translationsTitle': 'Analogy & Region',
@@ -230,7 +231,7 @@ class _AnseCastaliaAnseBertrandPageState extends State<AnseCastaliaAnseBertrandP
         'altInfo': {
           'titre': 'Anse Castalia',
           'titreAffichage': 'Anse Castalia - The Secret Cove of Anse-Bertrand',
-          'image': 'assets/images/anse_castalia_anse_bertrand/main.jpg',
+          'image': 'assets/images/anse_castalia_anse_bertrand/4.jpg',
           'typeAcces': 'Wild Natural Site / Anse-Bertrand',
           'histoire': 'Located in the town of Anse-Bertrand, at the northern tip of Grande-Terre, Anse Castalia remains one of Guadeloupe\'s most secretive coves. Barely signposted, it only reveals itself after a walk through the scrubland, rewarding visitors with turquoise water and a cave carved into the limestone cliff.',
           'saviezVous': 'Did you know swimming is banned here by decree due to strong currents and difficult access, making it a place to admire rather than a beach to swim at.',
@@ -239,6 +240,7 @@ class _AnseCastaliaAnseBertrandPageState extends State<AnseCastaliaAnseBertrandP
             'assets/images/anse_castalia_anse_bertrand/1.jpg',
             'assets/images/anse_castalia_anse_bertrand/2.jpg',
             'assets/images/anse_castalia_anse_bertrand/3.jpg',
+            'assets/images/anse_castalia_anse_bertrand/4.jpg',
           ]
         }
       };
@@ -302,7 +304,7 @@ class _AnseCastaliaAnseBertrandPageState extends State<AnseCastaliaAnseBertrandP
         'altInfo': {
           'titre': 'Anse Castalia',
           'titreAffichage': 'Anse Castalia - La crique secrète d\'Anse-Bertrand',
-          'image': 'assets/images/anse_castalia_anse_bertrand/main.jpg',
+          'image': 'assets/images/anse_castalia_anse_bertrand/4.jpg',
           'typeAcces': 'Site naturel sauvage / Commune d\'Anse-Bertrand',
           'histoire': 'Située sur la commune d\'Anse-Bertrand, à l\'extrême nord de la Grande-Terre, l\'Anse Castalia reste l\'une des criques les plus confidentielles de Guadeloupe. Peu signalée, elle ne se mérite qu\'après une marche à travers la végétation, récompensée par une eau turquoise et une grotte creusée dans la falaise calcaire.',
           'saviezVous': 'Saviez-vous que la baignade y est interdite par arrêté en raison de forts courants et d\'un accès difficile, ce qui en fait avant tout un site à admirer plutôt qu\'une plage à proprement parler.',
@@ -311,6 +313,7 @@ class _AnseCastaliaAnseBertrandPageState extends State<AnseCastaliaAnseBertrandP
             'assets/images/anse_castalia_anse_bertrand/1.jpg',
             'assets/images/anse_castalia_anse_bertrand/2.jpg',
             'assets/images/anse_castalia_anse_bertrand/3.jpg',
+            'assets/images/anse_castalia_anse_bertrand/4.jpg',
           ]
         }
       };
@@ -386,8 +389,8 @@ class _AnseCastaliaAnseBertrandPageState extends State<AnseCastaliaAnseBertrandP
                             Expanded(
                               child: Text(
                                 data['pageTitle'],
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
+                                softWrap: true,
+                                overflow: TextOverflow.visible,
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 14,
@@ -998,14 +1001,30 @@ class _AnseCastaliaAnseBertrandPageState extends State<AnseCastaliaAnseBertrandP
 
   Widget _buildTranslationLine(String leftVal, String rightVal, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(leftVal, style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(width: 12),
-          const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
-          const SizedBox(width: 12),
-          Expanded(child: Text(rightVal, style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15))),
+          Text(
+            leftVal,
+            style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.subdirectory_arrow_right, color: Colors.white24, size: 16),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  rightVal,
+                  style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15),
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

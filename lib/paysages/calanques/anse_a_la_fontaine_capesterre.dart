@@ -101,7 +101,7 @@ class _AnseALaFontaineCapesterrePageState extends State<AnseALaFontaineCapesterr
     if (_currentLanguageCode == 'ar') {
       return {
         'title': 'آنس آ لا فونتين 🌊',
-        'pageTitle': 'آنس آ لا فونتين: خليج النبع',
+        'pageTitle': 'آنس آ لا فونتين : خليج النبع',
         'introTitle': '🇫🇷 حيث تلتقي المياه العذبة ببحر الكاريبي',
         'introText': 'على الساحل الأطلسي لباس تير، في بلدة كابستير بيل أو، يستمد هذا الخليج المحمي اسمه من نبع مياه عذبة يصب مباشرة في البحر.',
         'translationsTitle': 'التناظر والمنطقة',
@@ -158,22 +158,21 @@ class _AnseALaFontaineCapesterrePageState extends State<AnseALaFontaineCapesterr
         'altInfo': {
           'titre': 'Anse à la Fontaine',
           'titreAffichage': 'آنس آ لا فونتين - خليج النبع',
-          'image': 'assets/images/anse_a_la_fontaine_capesterre/main.jpg',
+          'image': 'assets/images/anse_a_la_fontaine_capesterre/1.webp',
           'typeAcces': 'شاطئ طبيعي / بلدة كابستير بيل أو',
           'histoire': 'على الساحل الأطلسي لباس تير، يستمد خليج آنس آ لا فونتين اسمه من نبع مياه عذبة يصب مباشرة في البحر قرب الشاطئ. يقع في بلدة كابستير بيل أو، المعروفة بمزارع الموز وقربها من شلالات كاربيه.',
           'saviezVous': 'هل تعلم أن اسمها، «آنس آ لا فونتين» (خليج النبع)، مستمد حرفياً من نبع المياه العذبة هذا الذي يغذي الخليج، وهي ظاهرة نادرة نسبياً على ساحل غوادلوب.',
           'photoAstuce': 'ابحث عن النقطة التي تلتقي فيها المياه العذبة بالبحر عند الجزر: فالتباين بين التيارات والألوان هناك يُعد مشهداً بالغ الجمال للتصوير.',
           'photosVerticales': [
-            'assets/images/anse_a_la_fontaine_capesterre/1.jpg',
+            'assets/images/anse_a_la_fontaine_capesterre/1.webp',
             'assets/images/anse_a_la_fontaine_capesterre/2.jpg',
-            'assets/images/anse_a_la_fontaine_capesterre/3.jpg',
           ]
         }
       };
     } else if (_currentLanguageCode == 'en') {
       return {
         'title': 'Anse à la Fontaine 🌊',
-        'pageTitle': 'Anse à la Fontaine: The Spring Bay',
+        'pageTitle': 'Anse à la Fontaine : The Spring Bay',
         'introTitle': '🇫🇷 Where fresh water meets the Caribbean Sea',
         'introText': 'On the Atlantic coast of Basse-Terre, in Capesterre-Belle-Eau, this sheltered cove takes its name from a freshwater spring that flows straight into the sea.',
         'translationsTitle': 'Analogy & Region',
@@ -230,15 +229,14 @@ class _AnseALaFontaineCapesterrePageState extends State<AnseALaFontaineCapesterr
         'altInfo': {
           'titre': 'Anse à la Fontaine',
           'titreAffichage': 'Anse à la Fontaine - The Spring Bay',
-          'image': 'assets/images/anse_a_la_fontaine_capesterre/main.jpg',
+          'image': 'assets/images/anse_a_la_fontaine_capesterre/1.webp',
           'typeAcces': 'Natural Beach / Capesterre-Belle-Eau',
           'histoire': 'On the Atlantic coast of Basse-Terre, Anse à la Fontaine takes its name from a freshwater spring that empties directly into the sea near the shore. It lies in Capesterre-Belle-Eau, a town known for its banana plantations and its proximity to the Carbet Falls.',
           'saviezVous': 'Did you know its name, \'Anse à la Fontaine\' (Spring Cove), comes literally from this freshwater spring that feeds the bay, a fairly rare feature along the Guadeloupe coastline.',
           'photoAstuce': 'Look for the spot where the fresh water meets the sea at low tide: the contrast of currents and colours there is especially photogenic.',
           'photosVerticales': [
-            'assets/images/anse_a_la_fontaine_capesterre/1.jpg',
+            'assets/images/anse_a_la_fontaine_capesterre/1.webp',
             'assets/images/anse_a_la_fontaine_capesterre/2.jpg',
-            'assets/images/anse_a_la_fontaine_capesterre/3.jpg',
           ]
         }
       };
@@ -302,15 +300,14 @@ class _AnseALaFontaineCapesterrePageState extends State<AnseALaFontaineCapesterr
         'altInfo': {
           'titre': 'Anse à la Fontaine',
           'titreAffichage': 'Anse à la Fontaine - La baie de la source',
-          'image': 'assets/images/anse_a_la_fontaine_capesterre/main.jpg',
+          'image': 'assets/images/anse_a_la_fontaine_capesterre/1.webp',
           'typeAcces': 'Plage naturelle / Commune de Capesterre-Belle-Eau',
           'histoire': 'Située sur la côte atlantique de la Basse-Terre, l\'Anse à la Fontaine doit son nom à une source d\'eau douce qui se déverse directement dans la mer près du rivage. Elle se trouve dans la commune de Capesterre-Belle-Eau, connue pour ses bananeraies et la proximité des chutes du Carbet.',
           'saviezVous': 'Saviez-vous que son nom, « Anse à la Fontaine », vient littéralement de cette source d\'eau douce qui alimente la baie, un phénomène assez rare sur le littoral guadeloupéen.',
           'photoAstuce': 'Repérez l\'endroit où l\'eau douce rejoint la mer à marée basse : le contraste de courants et de couleurs y est particulièrement photogénique.',
           'photosVerticales': [
-            'assets/images/anse_a_la_fontaine_capesterre/1.jpg',
+            'assets/images/anse_a_la_fontaine_capesterre/1.webp',
             'assets/images/anse_a_la_fontaine_capesterre/2.jpg',
-            'assets/images/anse_a_la_fontaine_capesterre/3.jpg',
           ]
         }
       };
@@ -386,8 +383,8 @@ class _AnseALaFontaineCapesterrePageState extends State<AnseALaFontaineCapesterr
                             Expanded(
                               child: Text(
                                 data['pageTitle'],
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
+                                softWrap: true,
+                                overflow: TextOverflow.visible,
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 14,
@@ -998,14 +995,30 @@ class _AnseALaFontaineCapesterrePageState extends State<AnseALaFontaineCapesterr
 
   Widget _buildTranslationLine(String leftVal, String rightVal, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(leftVal, style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(width: 12),
-          const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
-          const SizedBox(width: 12),
-          Expanded(child: Text(rightVal, style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15))),
+          Text(
+            leftVal,
+            style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.subdirectory_arrow_right, color: Colors.white24, size: 16),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  rightVal,
+                  style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15),
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

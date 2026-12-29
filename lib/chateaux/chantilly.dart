@@ -132,15 +132,15 @@ class _ChateauDeChantillyPageState extends State<ChateauDeChantillyPage> {
         'chateauInfo': {
           'titre': 'Château de Chantilly, 60500 Chantilly, France',
           'titreAffichage': 'قصر شانتيي ومتحف كوندي',
-          'image': 'assets/chateaux/chantilly/1.jpg',
+          'image': 'assets/chateaux/chantilly/4.webp',
           'typeAcces': 'مدفوع / تذكرة زيارة القصر والحديقة والإسطبلات الكبرى',
           'histoire': 'يُعد قصر شانتيي من أبرز المواقع التراثية الفرنسية. يضم القصر متحف كوندي ومجموعات فنية ومكتبة شهيرة، ويحيط به متنزه واسع وحدائق ذات أنماط مختلفة. ارتبط تاريخ المكان بعائلة مونمورنسي ثم بأمراء كوندي، قبل أن يصبح في القرن التاسع عشر مقر إقامة هنري دورليان، دوق أومال. وفي عام 1886 أوصى الدوق بالممتلكات لمعهد فرنسا، مع الحفاظ على المجموعات وفتحها للجمهور. يجمع الموقع بين العمارة والتاريخ والفنون والطبيعة.',
           'saviezVous': 'تضم مكتبة القصر مخطوطات وكتباً نادرة، ومن أشهر كنوزها مخطوطة «ساعات دوق بيري» المزخرفة، وهي من روائع فن المخطوطات في العصور الوسطى.',
           'photoAstuce': 'لالتقاط صورة مميزة، ابتعد قليلاً عبر الحديقة لالتقاط انعكاس القصر في الماء، ثم صوّر الواجهة والأبراج من الجسر أو من مسارات الحديقة. وتُعد الإسطبلات الكبرى ذات القبة مكاناً رائعاً للتصوير المعماري.',
           'photosVerticales': [
-            'assets/chateaux/chantilly/2.jpg',
-            'assets/chateaux/chantilly/3.jpg',
-            'assets/chateaux/chantilly/4.jpg',
+            'assets/chateaux/chantilly/2.webp',
+            'assets/chateaux/chantilly/3.webp',
+            'assets/chateaux/chantilly/1.webp',
           ]
         }
       };
@@ -189,15 +189,15 @@ class _ChateauDeChantillyPageState extends State<ChateauDeChantillyPage> {
         'chateauInfo': {
           'titre': 'Château de Chantilly, 60500 Chantilly, France',
           'titreAffichage': 'The Château de Chantilly & Musée Condé',
-          'image': 'assets/chateaux/chantilly/1.jpg',
+          'image': 'assets/chateaux/chantilly/4.webp',
           'typeAcces': 'Paid / Château, Park & Great Stables admission',
           'histoire': 'The Château de Chantilly is one of France’s major heritage sites. It houses the Musée Condé, important art collections and a renowned library, and is surrounded by a vast park with several distinct gardens. The estate was associated with the Montmorency family and the Princes of Condé before becoming, in the nineteenth century, the residence of Henri d’Orléans, Duke of Aumale. In 1886, the Duke bequeathed the estate to the Institut de France, with the collections preserved and opened to the public. Chantilly brings together architecture, history, fine arts and nature.',
           'saviezVous': 'The château library preserves rare books and manuscripts. One of its greatest treasures is the richly illuminated Très Riches Heures du Duc de Berry, a masterpiece of medieval manuscript art.',
           'photoAstuce': 'For a memorable photo, step back into the park to capture the château reflected in the water, then photograph the façade and towers from a bridge or garden path. The domed Great Stables also make a striking architectural subject.',
           'photosVerticales': [
-            'assets/chateaux/chantilly/2.jpg',
-            'assets/chateaux/chantilly/3.jpg',
-            'assets/chateaux/chantilly/4.jpg',
+            'assets/chateaux/chantilly/2.webp',
+            'assets/chateaux/chantilly/3.webp',
+            'assets/chateaux/chantilly/1.webp',
           ]
         }
       };
@@ -246,15 +246,15 @@ class _ChateauDeChantillyPageState extends State<ChateauDeChantillyPage> {
         'chateauInfo': {
           'titre': 'Château de Chantilly, 60500 Chantilly, France',
           'titreAffichage': 'Le château de Chantilly et le musée Condé',
-          'image': 'assets/chateaux/chantilly/1.jpg',
+          'image': 'assets/chateaux/chantilly/4.webp',
           'typeAcces': 'Payant / Billet château, parc et Grandes Écuries',
           'histoire': 'Le château de Chantilly est l’un des grands sites patrimoniaux français. Il abrite le musée Condé, d’importantes collections d’art et une bibliothèque renommée. Le domaine est entouré d’un vaste parc composé de plusieurs jardins aux styles différents. L’histoire du lieu est notamment liée aux familles de Montmorency et aux princes de Condé, puis à Henri d’Orléans, duc d’Aumale, qui en fit sa résidence au XIXe siècle. En 1886, le duc légua le domaine à l’Institut de France, avec la volonté de préserver les collections et de les ouvrir au public. Chantilly réunit ainsi architecture, histoire, beaux-arts et nature.',
           'saviezVous': 'La bibliothèque du château conserve des livres et manuscrits rares. Parmi ses trésors figure le célèbre manuscrit enluminé des Très Riches Heures du duc de Berry, chef-d’œuvre de l’art médiéval.',
           'photoAstuce': 'Pour une photo remarquable, prenez du recul dans le parc afin de saisir le reflet du château dans l’eau. Photographiez ensuite la façade et les tours depuis un pont ou une allée des jardins. Les Grandes Écuries et leur dôme offrent également un superbe sujet architectural.',
           'photosVerticales': [
-            'assets/chateaux/chantilly/2.jpg',
-            'assets/chateaux/chantilly/3.jpg',
-            'assets/chateaux/chantilly/4.jpg',
+            'assets/chateaux/chantilly/2.webp',
+            'assets/chateaux/chantilly/3.webp',
+            'assets/chateaux/chantilly/1.webp',
           ]
         }
       };

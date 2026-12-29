@@ -101,7 +101,7 @@ class _GorgesDeNouaillesPageState extends State<GorgesDeNouaillesPage> {
     if (_currentLanguageCode == 'ar') {
       return {
         'title': 'أخاديد نوآي 🏞️',
-        'pageTitle': 'أخاديد نوآي: الوادي البري في منطقة الدو',
+        'pageTitle': 'أخاديد نوآي : الوادي البري في منطقة الدو',
         'introTitle': '🇫🇷 الجروف السرية في وادي لو',
         'introText': 'وادٍ كلسي حفره نهر لو بين قريتي موتييه-أوت-بيير وأوهان، تحفه نقاط مشاهدة مرتفعة ويقود إلى أحد أجمل منابع الأنهار في فرنسا.',
         'translationsTitle': 'التناظر والمنطقة',
@@ -147,7 +147,7 @@ class _GorgesDeNouaillesPageState extends State<GorgesDeNouaillesPage> {
         'mapsLabel': 'فتح في الخرائط',
         'avertissementMeteo': '⚠️ تنبيه: يرجى التحقق من حالة الطقس وشروط الوصول لجولة آمنة وممتعة.',
         'histoireLabel': 'قصة الموقع وتاريخه',
-        'saviezVousLabel': 'هل كنت تعلم؟',
+        'saviezVousLabel': 'هل كنت تعلم ؟',
         'photoAstuceLabel': '📸 نصيحة لأفضل صورة',
         'similarPlacesTitle': '🌍 أماكن مشابهة حول العالم (خارج فرنسا)',
         'similarPlaces': [
@@ -158,7 +158,7 @@ class _GorgesDeNouaillesPageState extends State<GorgesDeNouaillesPage> {
         'altInfo': {
           'titre': 'Gorges de Nouailles',
           'titreAffichage': 'أخاديد نوآي - الوادي البري في منطقة الدو',
-          'image': 'assets/images/gorges_de_nouailles/main.jpg',
+          'image': 'assets/images/gorges_de_nouailles/1.jpg',
           'typeAcces': 'موقع طبيعي مصنف / وادي لو',
           'histoire': 'حفرها نهر لو على مدى مئات آلاف السنين، تفصل أخاديد نوآي قرية موتييه-أوت-بيير القديمة عن منبع نهر لو، وهو منبع مذهل ينبثق عند سفح مدرج صخري. تطل عدة نقاط مشاهدة، منها بلفيديير دو موان دو لا فاليه على ارتفاع يقارب 800 متر، على هذا الوادي البري الذي أحبه الرسام غوستاف كوربيه.',
           'saviezVous': 'هل تعلم أن المسار الذي يمتد على طول الوادي يمر بمغارة غروت دي فو-موناييور، التي يُقال إنها سُميت نسبة إلى مزوّري عملة لجأوا إليها قديماً.',
@@ -173,7 +173,7 @@ class _GorgesDeNouaillesPageState extends State<GorgesDeNouaillesPage> {
     } else if (_currentLanguageCode == 'en') {
       return {
         'title': 'Gorges de Nouailles 🏞️',
-        'pageTitle': 'Gorges de Nouailles: The Wild Canyon of the Doubs',
+        'pageTitle': 'Gorges de Nouailles : The Wild Canyon of the Doubs',
         'introTitle': '🇫🇷 The secret cliffs of the Loue valley',
         'introText': 'A limestone canyon carved by the Loue river between the villages of Mouthier-Haute-Pierre and Ouhans, lined with dizzying viewpoints and leading to one of France\'s finest river springs.',
         'translationsTitle': 'Analogy & Region',
@@ -219,7 +219,7 @@ class _GorgesDeNouaillesPageState extends State<GorgesDeNouaillesPage> {
         'mapsLabel': 'Open in Maps',
         'avertissementMeteo': '⚠️ Note: Please check weather conditions and access rules for a safe trip.',
         'histoireLabel': 'Detailed History & Background',
-        'saviezVousLabel': 'Did you know?',
+        'saviezVousLabel': 'Did you know ?',
         'photoAstuceLabel': '📸 Photo Tip',
         'similarPlacesTitle': '🌍 Similar Places Around the World (Outside France)',
         'similarPlaces': [
@@ -230,7 +230,7 @@ class _GorgesDeNouaillesPageState extends State<GorgesDeNouaillesPage> {
         'altInfo': {
           'titre': 'Gorges de Nouailles',
           'titreAffichage': 'Gorges de Nouailles - The Wild Canyon of the Doubs',
-          'image': 'assets/images/gorges_de_nouailles/main.jpg',
+          'image': 'assets/images/gorges_de_nouailles/1.jpg',
           'typeAcces': 'Protected Natural Site / Loue Valley',
           'histoire': 'Carved by the Loue river over hundreds of thousands of years, the Gorges de Nouailles separate the old village of Mouthier-Haute-Pierre from the Source de la Loue, a striking spring gushing at the foot of a rocky amphitheatre. Several viewpoints, including the Belvédère du Moine de la Vallée at nearly 800 metres, overlook this wild canyon beloved by painter Gustave Courbet.',
           'saviezVous': 'Did you know the trail along the gorge passes the Grotte des Faux-Monnayeurs, a cave said to be named after counterfeiters who once hid there.',
@@ -302,7 +302,7 @@ class _GorgesDeNouaillesPageState extends State<GorgesDeNouaillesPage> {
         'altInfo': {
           'titre': 'Gorges de Nouailles',
           'titreAffichage': 'Gorges de Nouailles - Le canyon sauvage du Doubs',
-          'image': 'assets/images/gorges_de_nouailles/main.jpg',
+          'image': 'assets/images/gorges_de_nouailles/1.jpg',
           'typeAcces': 'Site naturel classé / Vallée de la Loue',
           'histoire': 'Creusées par la Loue sur des centaines de milliers d\'années, les Gorges de Nouailles séparent le vieux village de Mouthier-Haute-Pierre de la Source de la Loue, une impressionnante résurgence jaillissant au pied d\'un cirque rocheux. Plusieurs belvédères, dont celui du Moine de la Vallée à près de 800 mètres, dominent ce canyon sauvage cher au peintre Gustave Courbet.',
           'saviezVous': 'Saviez-vous que le sentier qui longe les gorges passe par la Grotte des Faux-Monnayeurs, une cavité qui tiendrait son nom d\'anciens faussaires qui s\'y seraient réfugiés.',
@@ -386,8 +386,8 @@ class _GorgesDeNouaillesPageState extends State<GorgesDeNouaillesPage> {
                             Expanded(
                               child: Text(
                                 data['pageTitle'],
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
+                                softWrap: true,
+                                overflow: TextOverflow.visible,
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 14,
@@ -998,14 +998,30 @@ class _GorgesDeNouaillesPageState extends State<GorgesDeNouaillesPage> {
 
   Widget _buildTranslationLine(String leftVal, String rightVal, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(leftVal, style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(width: 12),
-          const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
-          const SizedBox(width: 12),
-          Expanded(child: Text(rightVal, style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15))),
+          Text(
+            leftVal,
+            style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.subdirectory_arrow_right, color: Colors.white24, size: 16),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  rightVal,
+                  style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15),
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

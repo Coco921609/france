@@ -101,7 +101,7 @@ class _Les4LacsPageState extends State<Les4LacsPage> {
     if (_currentLanguageCode == 'ar') {
       return {
         'title': 'البحيرات الأربع 🍃',
-        'pageTitle': 'البحيرات الأربع: اسكتلندا الصغرى في الجورا',
+        'pageTitle': 'البحيرات الأربع : اسكتلندا الصغرى في الجورا',
         'introTitle': '🇫🇷 سلسلة من البحيرات الجليدية الزمردية',
         'introText': 'إيلاي، نارلاي، بيتي ماكلو وغران ماكلو: أربع بحيرات رمزية في المشهد البحيري لجبال الجورا، تربطها حلقة سير سهلة يُطلق عليها غالباً اسم اسكتلندا الصغرى.',
         'translationsTitle': 'التناظر والمنطقة',
@@ -147,7 +147,7 @@ class _Les4LacsPageState extends State<Les4LacsPage> {
         'mapsLabel': 'فتح في الخرائط',
         'avertissementMeteo': '⚠️ تنبيه: يرجى التحقق من حالة الطقس وشروط الوصول لجولة آمنة وممتعة.',
         'histoireLabel': 'قصة الموقع وتاريخه',
-        'saviezVousLabel': 'هل كنت تعلم؟',
+        'saviezVousLabel': 'هل كنت تعلم ؟',
         'photoAstuceLabel': '📸 نصيحة لأفضل صورة',
         'similarPlacesTitle': '🌍 أماكن مشابهة حول العالم (خارج فرنسا)',
         'similarPlaces': [
@@ -158,22 +158,25 @@ class _Les4LacsPageState extends State<Les4LacsPage> {
         'altInfo': {
           'titre': 'Les Quatre Lacs',
           'titreAffichage': 'البحيرات الأربع - اسكتلندا الصغرى في الجورا',
-          'image': 'assets/images/les_4_lacs/main.jpg',
+          'image': 'assets/images/region_des_4_lacs/5.jpg',
           'typeAcces': 'الحديقة الإقليمية لأعالي الجورا',
           'histoire': 'تشكل إيلاي ونارلاي وبيتي ماكلو وغران ماكلو جزءاً رمزياً من المشهد البحيري لجبال الجورا، ويُطلق عليها غالباً اسم اسكتلندا الصغرى لضفافها المشجرة ومياهها الهادئة. تغذي مياه بيتي وغران ماكلو بحيرة إيلاي، مشكلة نظاماً هيدرولوجياً مترابطاً فريداً على هضبة فراسنوا.',
           'saviezVous': 'هل تعلم أن الأسطورة المحلية تنسب نشأة بحيرة نارلاي إلى غضب جنية، وهي قصة لا تزال تُروى للمتنزهين المارين على المسارات المجاورة.',
           'photoAstuce': 'اصعد إلى نقطة مشاهدة البحيرات الأربع، على بعد خطوات من بيك دو ليغل، لتصوير البحيرات الزمردية الأربع في إطلالة بانورامية واحدة.',
           'photosVerticales': [
-            'assets/images/les_4_lacs/1.jpg',
-            'assets/images/les_4_lacs/2.jpg',
-            'assets/images/les_4_lacs/3.jpg',
+            'assets/images/region_des_4_lacs/1.jpg',
+            'assets/images/region_des_4_lacs/2.jpg',
+            'assets/images/region_des_4_lacs/3.jpg',
+            'assets/images/region_des_4_lacs/4.jpg',
+            'assets/images/region_des_4_lacs/5.jpg',
+            'assets/images/region_des_4_lacs/6.webp',
           ]
         }
       };
     } else if (_currentLanguageCode == 'en') {
       return {
         'title': 'Les Quatre Lacs 🍃',
-        'pageTitle': 'Les Quatre Lacs: the Jura\'s Little Scotland',
+        'pageTitle': 'Les Quatre Lacs : the Jura\'s Little Scotland',
         'introTitle': '🇫🇷 A chain of emerald glacial lakes',
         'introText': 'Ilay, Narlay, Petit Maclu and Grand Maclu: four emblematic lakes of the Jura\'s lake-dotted landscape, linked by an easy loop hike often nicknamed Little Scotland.',
         'translationsTitle': 'Analogy & Region',
@@ -219,7 +222,7 @@ class _Les4LacsPageState extends State<Les4LacsPage> {
         'mapsLabel': 'Open in Maps',
         'avertissementMeteo': '⚠️ Note: Please check weather conditions and access rules for a safe trip.',
         'histoireLabel': 'Detailed History & Background',
-        'saviezVousLabel': 'Did you know?',
+        'saviezVousLabel': 'Did you know ?',
         'photoAstuceLabel': '📸 Photo Tip',
         'similarPlacesTitle': '🌍 Similar Places Around the World (Outside France)',
         'similarPlaces': [
@@ -230,15 +233,18 @@ class _Les4LacsPageState extends State<Les4LacsPage> {
         'altInfo': {
           'titre': 'Les Quatre Lacs',
           'titreAffichage': 'Les Quatre Lacs - The Jura\'s Little Scotland',
-          'image': 'assets/images/les_4_lacs/main.jpg',
+          'image': 'assets/images/region_des_4_lacs/5.jpg',
           'typeAcces': 'Haut-Jura Regional Nature Park',
           'histoire': 'Ilay, Narlay, Petit Maclu and Grand Maclu form an emblematic part of the Jura\'s lake-dotted scenery, often nicknamed Little Scotland for its wooded shores and still waters. The waters of the Petit and Grand Maclu feed Lac d\'Ilay, forming a uniquely interconnected hydrological system on the Frasnois plateau.',
           'saviezVous': 'Did you know local legend attributes the birth of Lac de Narlay to the wrath of a fairy, a story still told to hikers passing along the nearby trails.',
           'photoAstuce': 'Climb to the Belvédère des Quatre Lacs, a short walk from the Pic de l\'Aigle, to photograph all four emerald lakes in a single panorama.',
           'photosVerticales': [
-            'assets/images/les_4_lacs/1.jpg',
-            'assets/images/les_4_lacs/2.jpg',
-            'assets/images/les_4_lacs/3.jpg',
+            'assets/images/region_des_4_lacs/1.jpg',
+            'assets/images/region_des_4_lacs/2.jpg',
+            'assets/images/region_des_4_lacs/3.jpg',
+            'assets/images/region_des_4_lacs/4.jpg',
+            'assets/images/region_des_4_lacs/5.jpg',
+            'assets/images/region_des_4_lacs/6.webp',
           ]
         }
       };
@@ -302,15 +308,18 @@ class _Les4LacsPageState extends State<Les4LacsPage> {
         'altInfo': {
           'titre': 'Les Quatre Lacs',
           'titreAffichage': 'Les Quatre Lacs - La Petite Écosse du Jura',
-          'image': 'assets/images/les_4_lacs/main.jpg',
+          'image': 'assets/images/region_des_4_lacs/5.jpg',
           'typeAcces': 'Parc naturel régional du Haut-Jura',
           'histoire': 'Ilay, Narlay, Petit Maclu et Grand Maclu forment un ensemble emblématique du paysage lacustre jurassien, souvent surnommé la Petite Écosse pour ses rives boisées et ses eaux calmes. Les eaux du Petit et du Grand Maclu alimentent le lac d\'Ilay, créant un système hydrologique interconnecté unique sur le plateau du Frasnois.',
           'saviezVous': 'Saviez-vous que la légende locale attribue la naissance du lac de Narlay à la colère d\'une fée, une histoire encore racontée aux randonneurs de passage sur les sentiers voisins.',
           'photoAstuce': 'Montez jusqu\'au Belvédère des Quatre Lacs, à deux pas du Pic de l\'Aigle, pour photographier les quatre lacs émeraude en une seule vue panoramique.',
           'photosVerticales': [
-            'assets/images/les_4_lacs/1.jpg',
-            'assets/images/les_4_lacs/2.jpg',
-            'assets/images/les_4_lacs/3.jpg',
+            'assets/images/region_des_4_lacs/1.jpg',
+            'assets/images/region_des_4_lacs/2.jpg',
+            'assets/images/region_des_4_lacs/3.jpg',
+            'assets/images/region_des_4_lacs/4.jpg',
+            'assets/images/region_des_4_lacs/5.jpg',
+            'assets/images/region_des_4_lacs/6.webp',
           ]
         }
       };
@@ -386,8 +395,8 @@ class _Les4LacsPageState extends State<Les4LacsPage> {
                             Expanded(
                               child: Text(
                                 data['pageTitle'],
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
+                                softWrap: true,
+                                overflow: TextOverflow.visible,
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 14,
@@ -998,14 +1007,30 @@ class _Les4LacsPageState extends State<Les4LacsPage> {
 
   Widget _buildTranslationLine(String leftVal, String rightVal, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(leftVal, style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(width: 12),
-          const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
-          const SizedBox(width: 12),
-          Expanded(child: Text(rightVal, style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15))),
+          Text(
+            leftVal,
+            style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.subdirectory_arrow_right, color: Colors.white24, size: 16),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  rightVal,
+                  style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15),
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

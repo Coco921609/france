@@ -158,7 +158,7 @@ class _MontBlancPageState extends State<MontBlancPage> {
         'altInfo': {
           'titre': 'Mont Blanc',
           'titreAffichage': 'مونت بلان - سقف أوروبا الغربية',
-          'image': 'assets/images/mont_blanc/main.jpg',
+          'image': 'assets/images/mont_blanc/2.jpg',
           'typeAcces': 'كتلة جبال الألب / العاصمة العالمية لتسلق الجبال',
           'histoire': 'تم تسلق القمة لأول مرة بنجاح عام 1786 على يد جاك بالما وميشيل باكار، لتضع بذلك حجر الأساس لتسلق الجبال الحديث. ويُعاد قياس ارتفاعها بانتظام بسبب تغير غطائها الجليدي، إذ يبلغ اليوم نحو 4805 أمتار.',
           'saviezVous': 'هل تعلم أن قمة مونت بلان ليست ذات ارتفاع ثابت: فهي مغطاة بالثلج والجليد، ويُعاد قياسها كل سنتين من قبل مساحين، ويتفاوت ارتفاعها عدة أمتار من سنة إلى أخرى.',
@@ -167,6 +167,9 @@ class _MontBlancPageState extends State<MontBlancPage> {
             'assets/images/mont_blanc/1.jpg',
             'assets/images/mont_blanc/2.jpg',
             'assets/images/mont_blanc/3.jpg',
+            'assets/images/mont_blanc/1.jpeg',
+            'assets/images/mont_blanc/5.jpg',
+            'assets/images/mont_blanc/6.jpg',
           ]
         }
       };
@@ -230,7 +233,7 @@ class _MontBlancPageState extends State<MontBlancPage> {
         'altInfo': {
           'titre': 'Mont Blanc',
           'titreAffichage': 'Mont Blanc - The Roof of Western Europe',
-          'image': 'assets/images/mont_blanc/main.jpg',
+          'image': 'assets/images/mont_blanc/2.jpg',
           'typeAcces': 'Alpine Massif / World Capital of Mountaineering',
           'histoire': 'First climbed successfully in 1786 by Jacques Balmat and Michel Paccard, Mont Blanc gave birth to modern mountaineering. Its altitude, regularly re-measured due to its shifting ice cap, now stands at around 4,805 metres.',
           'saviezVous': 'Did you know the summit of Mont Blanc has no fixed altitude: capped in snow and ice, it is re-surveyed every two years and can vary by several metres from year to year.',
@@ -239,6 +242,9 @@ class _MontBlancPageState extends State<MontBlancPage> {
             'assets/images/mont_blanc/1.jpg',
             'assets/images/mont_blanc/2.jpg',
             'assets/images/mont_blanc/3.jpg',
+            'assets/images/mont_blanc/1.jpeg',
+            'assets/images/mont_blanc/5.jpg',
+            'assets/images/mont_blanc/6.jpg',
           ]
         }
       };
@@ -302,7 +308,7 @@ class _MontBlancPageState extends State<MontBlancPage> {
         'altInfo': {
           'titre': 'Mont Blanc',
           'titreAffichage': 'Mont Blanc - Le toit de l\'Europe occidentale',
-          'image': 'assets/images/mont_blanc/main.jpg',
+          'image': 'assets/images/mont_blanc/2.jpg',
           'typeAcces': 'Massif alpin / Capitale mondiale de l\'alpinisme',
           'histoire': 'Première ascension réussie en 1786 par Jacques Balmat et Michel Paccard, le mont Blanc a donné naissance à l\'alpinisme moderne. Son altitude, mesurée régulièrement en raison de l\'évolution de sa calotte glaciaire, avoisine aujourd\'hui les 4 805 mètres.',
           'saviezVous': 'Saviez-vous que le sommet du mont Blanc n\'a pas une altitude fixe : recouvert de neige et de glace, il est remesuré tous les deux ans par des géomètres, et varie de plusieurs mètres selon les années.',
@@ -311,6 +317,9 @@ class _MontBlancPageState extends State<MontBlancPage> {
             'assets/images/mont_blanc/1.jpg',
             'assets/images/mont_blanc/2.jpg',
             'assets/images/mont_blanc/3.jpg',
+            'assets/images/mont_blanc/1.jpeg',
+            'assets/images/mont_blanc/5.jpg',
+            'assets/images/mont_blanc/6.jpg',
           ]
         }
       };
@@ -998,14 +1007,30 @@ class _MontBlancPageState extends State<MontBlancPage> {
 
   Widget _buildTranslationLine(String leftVal, String rightVal, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(leftVal, style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(width: 12),
-          const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
-          const SizedBox(width: 12),
-          Expanded(child: Text(rightVal, style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15))),
+          Text(
+            leftVal,
+            style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.subdirectory_arrow_right, color: Colors.white24, size: 16),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  rightVal,
+                  style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15),
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

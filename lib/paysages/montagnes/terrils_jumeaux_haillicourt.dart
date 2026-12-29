@@ -158,14 +158,14 @@ class _TerrilsJumeauxHaillicourtPageState extends State<TerrilsJumeauxHaillicour
         'altInfo': {
           'titre': 'Terrils Jumeaux de Haillicourt',
           'titreAffichage': 'تلال النفايات التوأم في هايّيكور - العملاقان الأسودان',
-          'image': 'assets/images/terrils_jumeaux_haillicourt/main.jpg',
+          'image': 'assets/images/terrils_jumeaux_haillicourt/2.webp',
           'typeAcces': 'موقع تراث عالمي لليونسكو (حوض مناجم نور با دو كاليه)',
           'histoire': 'تشكّل هذان التلان التوأمان من مخلفات استُخرجت من منجم رقم 6 بين مايسنيل-لي-رويتز ورويتز، ويبلغ ارتفاعهما 143 متراً، أي أقل بأربعة أمتار فقط من أعلى تلال النفايات في أوروبا الموجودة في لوس-أون-غوهيل. أُدرجا عام 2012 ضمن التراث العالمي لليونسكو في إطار حوض المناجم، ويشهدان على قرن ونصف من استغلال الفحم.',
           'saviezVous': 'هل تعلم أن تلاً آخر في بلدة هايّيكور زُرعت عليه كروم في العقد الثاني من الألفية، لتُنتج نبيذاً أبيض لُقّب بروح الدعابة بـ\'شاربونيه\'، في إشارة إلى ماضي الموقع المنجمي.',
           'photoAstuce': 'تسلّق قمة أحد التلين التوأمين في آخر النهار لتصوير ظلّهما المميز على سماء الشمال، مع حوض المناجم الممتد أسفلهما.',
           'photosVerticales': [
             'assets/images/terrils_jumeaux_haillicourt/1.jpg',
-            'assets/images/terrils_jumeaux_haillicourt/2.jpg',
+            'assets/images/terrils_jumeaux_haillicourt/4.jpg',
             'assets/images/terrils_jumeaux_haillicourt/3.jpg',
           ]
         }
@@ -230,14 +230,14 @@ class _TerrilsJumeauxHaillicourtPageState extends State<TerrilsJumeauxHaillicour
         'altInfo': {
           'titre': 'Terrils Jumeaux de Haillicourt',
           'titreAffichage': 'Twin Slag Heaps of Haillicourt - The Black Giants',
-          'image': 'assets/images/terrils_jumeaux_haillicourt/main.jpg',
+          'image': 'assets/images/terrils_jumeaux_haillicourt/2.webp',
           'typeAcces': 'UNESCO World Heritage Site (Nord-Pas-de-Calais Mining Basin)',
           'histoire': 'Formed from spoil extracted at Pit No. 6 between Maisnil-lez-Ruitz and Ruitz, these twin slag heaps rise to 143 metres, just four metres short of Europe\'s tallest, found at Loos-en-Gohelle. Listed in 2012 as part of the UNESCO Mining Basin World Heritage Site, they bear witness to a century and a half of coal mining.',
           'saviezVous': 'Did you know another slag heap in the town of Haillicourt was planted with vines in the 2010s, producing a white wine humorously nicknamed \'Charbonnay\', a nod to the site\'s mining past.',
           'photoAstuce': 'Climb to the top of one of the twin slag heaps late in the day to photograph their distinctive silhouette against the northern sky, with the mining basin stretching out below.',
           'photosVerticales': [
             'assets/images/terrils_jumeaux_haillicourt/1.jpg',
-            'assets/images/terrils_jumeaux_haillicourt/2.jpg',
+            'assets/images/terrils_jumeaux_haillicourt/4.jpg',
             'assets/images/terrils_jumeaux_haillicourt/3.jpg',
           ]
         }
@@ -302,14 +302,14 @@ class _TerrilsJumeauxHaillicourtPageState extends State<TerrilsJumeauxHaillicour
         'altInfo': {
           'titre': 'Terrils Jumeaux de Haillicourt',
           'titreAffichage': 'Terrils Jumeaux de Haillicourt - Les géants noirs',
-          'image': 'assets/images/terrils_jumeaux_haillicourt/main.jpg',
+          'image': 'assets/images/terrils_jumeaux_haillicourt/2.webp',
           'typeAcces': 'Patrimoine mondial de l\'UNESCO (Bassin minier du Nord-Pas-de-Calais)',
           'histoire': 'Formés par l\'accumulation des déblais extraits de la fosse n°6 entre Maisnil-lez-Ruitz et Ruitz, ces deux terrils jumeaux culminent à 143 mètres, à seulement quatre mètres de moins que les plus hauts terrils d\'Europe, situés à Loos-en-Gohelle. Inscrits en 2012 au patrimoine mondial de l\'UNESCO au titre du Bassin minier, ils témoignent d\'un siècle et demi d\'exploitation charbonnière.',
           'saviezVous': 'Saviez-vous qu\'un autre terril de la commune de Haillicourt a été planté de vigne dans les années 2010, produisant un vin blanc surnommé avec humour « Charbonnay » en clin d\'œil au passé minier du lieu.',
           'photoAstuce': 'Grimpez au sommet de l\'un des terrils jumeaux en fin de journée pour photographier leur silhouette caractéristique se détachant sur le ciel du Nord, avec le bassin minier à perte de vue.',
           'photosVerticales': [
             'assets/images/terrils_jumeaux_haillicourt/1.jpg',
-            'assets/images/terrils_jumeaux_haillicourt/2.jpg',
+            'assets/images/terrils_jumeaux_haillicourt/4.jpg',
             'assets/images/terrils_jumeaux_haillicourt/3.jpg',
           ]
         }
@@ -998,14 +998,30 @@ class _TerrilsJumeauxHaillicourtPageState extends State<TerrilsJumeauxHaillicour
 
   Widget _buildTranslationLine(String leftVal, String rightVal, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(leftVal, style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(width: 12),
-          const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
-          const SizedBox(width: 12),
-          Expanded(child: Text(rightVal, style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15))),
+          Text(
+            leftVal,
+            style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.subdirectory_arrow_right, color: Colors.white24, size: 16),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  rightVal,
+                  style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15),
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

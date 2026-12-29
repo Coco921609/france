@@ -139,9 +139,8 @@ class _ChateauDeDuingtPageState extends State<ChateauDeDuingtPage> {
           'saviezVous': 'تقول إحدى الأساطير إن كنزاً مخبأ في القصر.',
           'photoAstuce': 'صوّر القصر من البحيرة مع الجبال في الخلفية، ويُفضل في الصباح الباكر.',
           'photosVerticales': [
-            'assets/chateaux/duingt/1.jpg',
-            'assets/chateaux/duingt/3.jpg',
-            'assets/chateaux/duingt/4.jpg',
+            'assets/chateaux/duingt/1.webp',
+            'assets/chateaux/duingt/2.jpg',
           ]
         }
       };
@@ -197,9 +196,8 @@ class _ChateauDeDuingtPageState extends State<ChateauDeDuingtPage> {
           'saviezVous': 'Legend has it that a treasure is hidden in the castle.',
           'photoAstuce': 'Photograph the castle from the lake with the mountains behind it, preferably early in the morning.',
           'photosVerticales': [
-            'assets/chateaux/duingt/1.jpg',
-            'assets/chateaux/duingt/3.jpg',
-            'assets/chateaux/duingt/4.jpg',
+            'assets/chateaux/duingt/1.webp',
+            'assets/chateaux/duingt/2.jpg',
           ]
         }
       };
@@ -255,9 +253,8 @@ class _ChateauDeDuingtPageState extends State<ChateauDeDuingtPage> {
           'saviezVous': 'Saviez-vous qu\'une légende raconte qu\'un trésor serait caché dans le château ?',
           'photoAstuce': 'Photographiez le château depuis le lac, avec les montagnes en arrière-plan, de préférence tôt le matin.',
           'photosVerticales': [
-            'assets/chateaux/duingt/1.jpg',
-            'assets/chateaux/duingt/3.jpg',
-            'assets/chateaux/duingt/4.jpg',
+            'assets/chateaux/duingt/1.webp',
+            'assets/chateaux/duingt/2.jpg',
           ]
         }
       };

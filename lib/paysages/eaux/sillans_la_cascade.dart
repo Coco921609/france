@@ -101,7 +101,7 @@ class _SillansLaCascadePageState extends State<SillansLaCascadePage> {
     if (_currentLanguageCode == 'ar') {
       return {
         'title': 'شلال سيلان 💚',
-        'pageTitle': 'سيلان-لا-كاسكاد: اللؤلؤة الفيروزية لأعالي الفار',
+        'pageTitle': 'سيلان-لا-كاسكاد : اللؤلؤة الفيروزية لأعالي الفار',
         'introTitle': '🇫🇷 شلال وسط قرية بروفنسالية',
         'introText': 'أعلى شلال في أعالي الفار، بارتفاع نحو 42 متراً، ينحدر في بركة فيروزية في قلب قرية من العصور الوسطى محافظ عليها، على مقربة من بحيرة سانت كروا.',
         'translationsTitle': 'التناظر والمنطقة',
@@ -147,7 +147,7 @@ class _SillansLaCascadePageState extends State<SillansLaCascadePage> {
         'mapsLabel': 'فتح في الخرائط',
         'avertissementMeteo': '⚠️ تنبيه: يرجى التحقق من حالة الطقس وشروط الوصول لجولة آمنة وممتعة.',
         'histoireLabel': 'قصة الموقع وتاريخه',
-        'saviezVousLabel': 'هل كنت تعلم؟',
+        'saviezVousLabel': 'هل كنت تعلم ؟',
         'photoAstuceLabel': '📸 نصيحة لأفضل صورة',
         'similarPlacesTitle': '🌍 أماكن مشابهة حول العالم (خارج فرنسا)',
         'similarPlaces': [
@@ -158,7 +158,7 @@ class _SillansLaCascadePageState extends State<SillansLaCascadePage> {
         'altInfo': {
           'titre': 'Cascade de Sillans',
           'titreAffichage': 'سيلان-لا-كاسكاد - اللؤلؤة الفيروزية لأعالي الفار',
-          'image': 'assets/images/sillans_la_cascade/main.jpg',
+          'image': 'assets/images/sillans_la_cascade/2.jpg',
           'typeAcces': 'موقع طبيعي تابع للمقاطعة / ملك المجلس الإقليمي لمقاطعة الفار',
           'histoire': 'يتغذى من مياه نهر بريسك، وينحدر شلال سيلان من ارتفاع نحو 42 متراً إلى بركة بألوان فيروزية، ما يجعله أعلى شلال في أعالي الفار. وقد أضافت القرية التي تحتضنه، سيلان-لا-كاسكاد، اسم الشلال إلى اسمها لتتماهى أكثر مع هذه الجوهرة الطبيعية.',
           'saviezVous': 'هل تعلم أن نقطة المشاهدة الحالية، التي افتُتحت في أغسطس 2014، صُممت لتوفير إطلالة بانورامية على الشلال مع حماية الحواف الهشة للبركة، حيث تبقى السباحة ممنوعة.',
@@ -167,13 +167,15 @@ class _SillansLaCascadePageState extends State<SillansLaCascadePage> {
             'assets/images/sillans_la_cascade/1.jpg',
             'assets/images/sillans_la_cascade/2.jpg',
             'assets/images/sillans_la_cascade/3.jpg',
+            'assets/images/sillans_la_cascade/4.jpg',
+            'assets/images/sillans_la_cascade/5.jpg',
           ]
         }
       };
     } else if (_currentLanguageCode == 'en') {
       return {
         'title': 'Cascade de Sillans 💚',
-        'pageTitle': 'Sillans-la-Cascade: The Turquoise Pearl of Haut-Var',
+        'pageTitle': 'Sillans-la-Cascade : The Turquoise Pearl of Haut-Var',
         'introTitle': '🇫🇷 A waterfall tucked into a Provençal village',
         'introText': 'The tallest waterfall in the Haut-Var, dropping about 42 metres, plunges into a turquoise pool at the heart of a preserved medieval village, a short drive from Lac de Sainte-Croix.',
         'translationsTitle': 'Analogy & Region',
@@ -219,7 +221,7 @@ class _SillansLaCascadePageState extends State<SillansLaCascadePage> {
         'mapsLabel': 'Open in Maps',
         'avertissementMeteo': '⚠️ Note: Please check weather conditions and access rules for a safe trip.',
         'histoireLabel': 'Detailed History & Background',
-        'saviezVousLabel': 'Did you know?',
+        'saviezVousLabel': 'Did you know ?',
         'photoAstuceLabel': '📸 Photo Tip',
         'similarPlacesTitle': '🌍 Similar Places Around the World (Outside France)',
         'similarPlaces': [
@@ -230,7 +232,7 @@ class _SillansLaCascadePageState extends State<SillansLaCascadePage> {
         'altInfo': {
           'titre': 'Cascade de Sillans',
           'titreAffichage': 'Sillans-la-Cascade - The Turquoise Pearl of Haut-Var',
-          'image': 'assets/images/sillans_la_cascade/main.jpg',
+          'image': 'assets/images/sillans_la_cascade/2.jpg',
           'typeAcces': 'Departmental Natural Site / Property of the Var Departmental Council',
           'histoire': 'Fed by the waters of the Bresque, the Cascade de Sillans plunges some 42 metres into a turquoise-tinted pool, making it the tallest waterfall in the Haut-Var. The village it shelters, Sillans-la-Cascade, even added the waterfall\'s name to its own to better identify with this natural jewel.',
           'saviezVous': 'Did you know the current viewpoint, inaugurated in August 2014, was designed to offer a panoramic view of the falls while protecting the fragile edges of the pool, where swimming remains forbidden.',
@@ -239,6 +241,8 @@ class _SillansLaCascadePageState extends State<SillansLaCascadePage> {
             'assets/images/sillans_la_cascade/1.jpg',
             'assets/images/sillans_la_cascade/2.jpg',
             'assets/images/sillans_la_cascade/3.jpg',
+            'assets/images/sillans_la_cascade/4.jpg',
+            'assets/images/sillans_la_cascade/5.jpg',
           ]
         }
       };
@@ -302,7 +306,7 @@ class _SillansLaCascadePageState extends State<SillansLaCascadePage> {
         'altInfo': {
           'titre': 'Cascade de Sillans',
           'titreAffichage': 'Sillans-la-Cascade - La perle turquoise du Haut-Var',
-          'image': 'assets/images/sillans_la_cascade/main.jpg',
+          'image': 'assets/images/sillans_la_cascade/2.jpg',
           'typeAcces': 'Site naturel départemental / Propriété du Conseil départemental du Var',
           'histoire': 'Alimentée par les eaux de la Bresque, la cascade de Sillans plonge d\'une hauteur d\'environ 42 mètres dans un bassin aux reflets turquoise, ce qui en fait la plus haute chute d\'eau du Haut-Var. Le village qui l\'abrite, Sillans-la-Cascade, a d\'ailleurs ajouté le nom de la cascade au sien pour mieux s\'identifier à ce joyau naturel.',
           'saviezVous': 'Saviez-vous que le belvédère actuel, inauguré en août 2014, a été conçu pour offrir une vue panoramique sur la chute tout en protégeant les abords fragiles du bassin, où la baignade reste interdite.',
@@ -311,6 +315,8 @@ class _SillansLaCascadePageState extends State<SillansLaCascadePage> {
             'assets/images/sillans_la_cascade/1.jpg',
             'assets/images/sillans_la_cascade/2.jpg',
             'assets/images/sillans_la_cascade/3.jpg',
+            'assets/images/sillans_la_cascade/4.jpg',
+            'assets/images/sillans_la_cascade/5.jpg',
           ]
         }
       };
@@ -386,8 +392,8 @@ class _SillansLaCascadePageState extends State<SillansLaCascadePage> {
                             Expanded(
                               child: Text(
                                 data['pageTitle'],
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
+                                softWrap: true,
+                                overflow: TextOverflow.visible,
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 14,
@@ -998,14 +1004,30 @@ class _SillansLaCascadePageState extends State<SillansLaCascadePage> {
 
   Widget _buildTranslationLine(String leftVal, String rightVal, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(leftVal, style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(width: 12),
-          const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
-          const SizedBox(width: 12),
-          Expanded(child: Text(rightVal, style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15))),
+          Text(
+            leftVal,
+            style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.subdirectory_arrow_right, color: Colors.white24, size: 16),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  rightVal,
+                  style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15),
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

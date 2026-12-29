@@ -158,15 +158,16 @@ class _DentellesDeMontmirailPageState extends State<DentellesDeMontmirailPage> {
         'altInfo': {
           'titre': 'Dentelles de Montmirail',
           'titreAffichage': 'دنتيل مونميراي - الدانتيل الحجري',
-          'image': 'assets/images/dentelles_de_montmirail/main.jpg',
+          'image': 'assets/images/dentelles_de_montmirail/4.jpg',
           'typeAcces': 'موقع طبيعي مصنف / أراضي نبيذ كوت دو رون',
           'histoire': 'وُلدت دنتيل مونميراي من طي جبال الألب قبل ملايين السنين، وتدين باسمها لقممها الكلسية المسننة بدقة التي تُذكّر بالدانتيل. يبلغ أعلى ارتفاع لها 734 متراً وتطل على قريتي جيغونداس وفاكيراس.',
           'saviezVous': 'هل تعلم أن هذه السلسلة، رغم ارتفاعها المتواضع، تُعد من أشهر مواقع التسلق في جنوب فرنسا، بأكثر من 1000 مسار مجهز.',
           'photoAstuce': 'اصعد إلى ممر كايرون في آخر النهار لتصوير القمم المسننة على خلفية الكروم الذهبية، وجبل فانتو في الخلفية.',
           'photosVerticales': [
-            'assets/images/dentelles_de_montmirail/1.jpg',
+            'assets/images/dentelles_de_montmirail/1.webp',
             'assets/images/dentelles_de_montmirail/2.jpg',
             'assets/images/dentelles_de_montmirail/3.jpg',
+            'assets/images/dentelles_de_montmirail/4.jpg',
           ]
         }
       };
@@ -230,15 +231,16 @@ class _DentellesDeMontmirailPageState extends State<DentellesDeMontmirailPage> {
         'altInfo': {
           'titre': 'Dentelles de Montmirail',
           'titreAffichage': 'Dentelles de Montmirail - The Stone Lace',
-          'image': 'assets/images/dentelles_de_montmirail/main.jpg',
+          'image': 'assets/images/dentelles_de_montmirail/4.jpg',
           'typeAcces': 'Protected Natural Site / Côtes du Rhône Wine Country',
           'histoire': 'Born from Alpine folding millions of years ago, the Dentelles de Montmirail take their name from their finely jagged limestone crests, which evoke lace. They rise to 734 metres above the wine villages of Gigondas and Vacqueyras.',
           'saviezVous': 'Did you know that, despite its modest height, this range is one of the most renowned climbing spots in southern France, with over 1,000 bolted routes.',
           'photoAstuce': 'Climb up to the Col du Cayron late in the day to photograph the jagged crests set against the golden vineyard, with Mont Ventoux in the background.',
           'photosVerticales': [
-            'assets/images/dentelles_de_montmirail/1.jpg',
+            'assets/images/dentelles_de_montmirail/1.webp',
             'assets/images/dentelles_de_montmirail/2.jpg',
             'assets/images/dentelles_de_montmirail/3.jpg',
+            'assets/images/dentelles_de_montmirail/4.jpg',
           ]
         }
       };
@@ -302,15 +304,16 @@ class _DentellesDeMontmirailPageState extends State<DentellesDeMontmirailPage> {
         'altInfo': {
           'titre': 'Dentelles de Montmirail',
           'titreAffichage': 'Dentelles de Montmirail - La dentelle de pierre',
-          'image': 'assets/images/dentelles_de_montmirail/main.jpg',
+          'image': 'assets/images/dentelles_de_montmirail/4.jpg',
           'typeAcces': 'Site naturel classé / Terroir des Côtes du Rhône',
           'histoire': 'Nées du plissement alpin il y a des millions d\'années, les Dentelles de Montmirail doivent leur nom à leurs crêtes calcaires finement déchiquetées, évoquant de la dentelle. Elles culminent à 734 mètres et dominent les villages viticoles de Gigondas et Vacqueyras.',
           'saviezVous': 'Saviez-vous que ce massif, pourtant modeste en altitude, est l\'un des spots d\'escalade les plus réputés du sud de la France, avec plus de 1 000 voies équipées.',
           'photoAstuce': 'Montez au col du Cayron en fin de journée pour photographier les crêtes déchiquetées se détachant sur le vignoble doré, avec le mont Ventoux en arrière-plan.',
           'photosVerticales': [
-            'assets/images/dentelles_de_montmirail/1.jpg',
+            'assets/images/dentelles_de_montmirail/1.webp',
             'assets/images/dentelles_de_montmirail/2.jpg',
             'assets/images/dentelles_de_montmirail/3.jpg',
+            'assets/images/dentelles_de_montmirail/4.jpg',
           ]
         }
       };
@@ -998,14 +1001,30 @@ class _DentellesDeMontmirailPageState extends State<DentellesDeMontmirailPage> {
 
   Widget _buildTranslationLine(String leftVal, String rightVal, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(leftVal, style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(width: 12),
-          const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
-          const SizedBox(width: 12),
-          Expanded(child: Text(rightVal, style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15))),
+          Text(
+            leftVal,
+            style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.subdirectory_arrow_right, color: Colors.white24, size: 16),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  rightVal,
+                  style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15),
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

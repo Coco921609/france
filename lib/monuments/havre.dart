@@ -158,15 +158,15 @@ class _HavrePageState extends State<HavrePage> {
         'altInfo': {
           'titre': 'Église Saint-Joseph du Havre',
           'titreAffichage': 'كنيسة القديس يوسف في لوهافر – منارة الخرسانة والضوء',
-          'image': 'assets/havre/eglise_saint_joseph.jpg',
+          'image': 'assets/havre/1.jpg',
           'typeAcces': 'كنيسة ومعلم معماري – لوهافر، نورماندي',
           'histoire': 'صمم أوغست بيريه كنيسة القديس يوسف في إطار إعادة إعمار لوهافر بعد الحرب العالمية الثانية. ويجعل استعمال الخرسانة المسلحة والبرج المركزي المرتفع منها معلماً بارزاً في المدينة. يرتفع برج الفانوس إلى 107 أمتار، وتضم نوافذه أكثر من 12 ألف قطعة من الزجاج الملون، فتتغير ألوان الضوء داخل الكنيسة بحسب ضوء النهار والطقس.',
           'saviezVous': 'يبلغ ارتفاع برج الكنيسة 107 أمتار، وتضم نوافذه أكثر من 12 ألف قطعة من الزجاج الملون التي تمنح الداخل ألواناً متغيرة مع حركة الضوء.',
           'photoAstuce': 'استخدم عدسة واسعة الزاوية داخل الكنيسة لإظهار الارتفاع الكامل للبرج. ويمكن تجربة التصوير في نهاية فترة بعد الظهر لالتقاط انعكاسات الزجاج الملون على الخرسانة، إذا سمحت الإضاءة والطقس.',
           'photosVerticales': [
-            'assets/havre/eglise_saint_joseph_1.jpg',
-            'assets/havre/eglise_saint_joseph_2.jpg',
-            'assets/havre/eglise_saint_joseph_3.jpg',
+            'assets/havre/2.jpg',
+            'assets/havre/3.jpg',
+            'assets/havre/4.webp',
           ]
         }
       };
@@ -230,15 +230,15 @@ class _HavrePageState extends State<HavrePage> {
         'altInfo': {
           'titre': "Saint Joseph's Church, Le Havre",
           'titreAffichage': "Saint Joseph's Church, Le Havre – Lighthouse of Concrete and Light",
-          'image': 'assets/havre/eglise_saint_joseph.jpg',
+          'image': 'assets/havre/1.jpg',
           'typeAcces': 'Church and architectural landmark – Le Havre, Normandy',
           'histoire': "Designed by Auguste Perret as part of Le Havre's reconstruction after the Second World War, Saint Joseph's Church is a major symbol of the rebuilt city. Its reinforced-concrete structure and soaring central tower make it a distinctive landmark. The lantern tower rises 107 metres and contains more than 12,000 pieces of coloured glass, creating changing colours inside as daylight and weather shift.",
           'saviezVous': 'The church tower rises 107 metres, and its windows contain more than 12,000 pieces of coloured glass that transform the interior as the daylight changes.',
           'photoAstuce': 'Use a wide-angle lens inside to capture the full height of the tower. Try photographing in the late afternoon to catch coloured reflections on the raw concrete, when the light and weather allow.',
           'photosVerticales': [
-            'assets/havre/eglise_saint_joseph_1.jpg',
-            'assets/havre/eglise_saint_joseph_2.jpg',
-            'assets/havre/eglise_saint_joseph_3.jpg',
+            'assets/havre/2.jpg',
+            'assets/havre/3.jpg',
+            'assets/havre/4.webp',
           ]
         }
       };
@@ -302,15 +302,15 @@ class _HavrePageState extends State<HavrePage> {
         'altInfo': {
           'titre': 'Église Saint-Joseph du Havre',
           'titreAffichage': 'Église Saint-Joseph du Havre – Le phare de béton et de lumière',
-          'image': 'assets/havre/eglise_saint_joseph.jpg',
+          'image': 'assets/havre/1.jpg',
           'typeAcces': 'Église et monument architectural – Le Havre, Normandie',
           'histoire': 'Conçue par Auguste Perret dans le cadre de la reconstruction du Havre après la Seconde Guerre mondiale, l’église Saint-Joseph est devenue l’un des grands symboles de la ville reconstruite. Sa structure en béton armé et sa tour centrale élancée en font un repère architectural remarquable. La tour-lanterne atteint 107 mètres et accueille plus de 12 000 pièces de vitraux colorés, qui transforment la lumière intérieure selon l’heure et les conditions du ciel.',
           'saviezVous': 'La tour de l’église culmine à 107 mètres et ses vitraux sont composés de plus de 12 000 pièces de verre coloré, qui font évoluer les couleurs de l’intérieur au fil de la lumière du jour.',
           'photoAstuce': 'Utilisez un objectif grand angle à l’intérieur pour capturer toute la verticalité de la tour. Essayez la fin d’après-midi pour profiter des reflets colorés sur le béton brut, lorsque la lumière et la météo le permettent.',
           'photosVerticales': [
-            'assets/havre/eglise_saint_joseph_1.jpg',
-            'assets/havre/eglise_saint_joseph_2.jpg',
-            'assets/havre/eglise_saint_joseph_3.jpg',
+            'assets/havre/2.jpg',
+            'assets/havre/3.jpg',
+            'assets/havre/4.webp',
           ]
         }
       };
@@ -426,23 +426,24 @@ class _HavrePageState extends State<HavrePage> {
                   ),
                   const SizedBox(height: 18),
 
-                  // IMAGE PRINCIPALE
+                  // IMAGE PRINCIPALE : photo entière, sans recadrage, flou ni bandes latérales.
+                  // La hauteur s'adapte automatiquement aux proportions originales de l'image.
                   ClipRRect(
                     borderRadius: BorderRadius.circular(16),
                     child: Image.asset(
                       altInfo['image'],
-                      height: 220,
                       width: double.infinity,
-                      fit: BoxFit.cover,
+                      fit: BoxFit.fitWidth,
                       errorBuilder: (context, error, stackTrace) => Container(
+                        width: double.infinity,
                         height: 220,
                         decoration: BoxDecoration(
                           color: const Color(0xFF1E2029),
-                          borderRadius: BorderRadius.circular(16),
                           border: Border.all(color: Colors.white10),
                         ),
                         child: const Center(
-                          child: Icon(Icons.image_not_supported, color: Colors.white54, size: 40),
+                          child: Icon(Icons.image_not_supported,
+                              color: Colors.white54, size: 40),
                         ),
                       ),
                     ),

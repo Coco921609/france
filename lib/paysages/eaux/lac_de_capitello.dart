@@ -101,7 +101,7 @@ class _LacDeCapitelloPageState extends State<LacDeCapitelloPage> {
     if (_currentLanguageCode == 'ar') {
       return {
         'title': 'بحيرة كابيتيلو ⛰️',
-        'pageTitle': 'بحيرة كابيتيلو: الجوهرة الجليدية لوادي ريستونيكا',
+        'pageTitle': 'بحيرة كابيتيلو : الجوهرة الجليدية لوادي ريستونيكا',
         'introTitle': '🇫🇷 أعمق بحيرة في كورسيكا',
         'introText': 'تقع على ارتفاع 1930 متراً في أعالي وادي ريستونيكا، وتُعد هذه البحيرة الجليدية الفيروزية أعمق بحيرة في الجزيرة، وتبقى متجمدة نحو ثمانية أشهر في السنة.',
         'translationsTitle': 'التناظر والمنطقة',
@@ -147,7 +147,7 @@ class _LacDeCapitelloPageState extends State<LacDeCapitelloPage> {
         'mapsLabel': 'فتح في الخرائط',
         'avertissementMeteo': '⚠️ تنبيه: يرجى التحقق من حالة الطقس وشروط الوصول لجولة آمنة وممتعة.',
         'histoireLabel': 'قصة الموقع وتاريخه',
-        'saviezVousLabel': 'هل كنت تعلم؟',
+        'saviezVousLabel': 'هل كنت تعلم ؟',
         'photoAstuceLabel': '📸 نصيحة لأفضل صورة',
         'similarPlacesTitle': '🌍 أماكن مشابهة حول العالم (خارج فرنسا)',
         'similarPlaces': [
@@ -158,14 +158,14 @@ class _LacDeCapitelloPageState extends State<LacDeCapitelloPage> {
         'altInfo': {
           'titre': 'Lac de Capitello',
           'titreAffichage': 'بحيرة كابيتيلو - الجوهرة الجليدية لوادي ريستونيكا',
-          'image': 'assets/images/lac_de_capitello/main.jpg',
+          'image': 'assets/images/lac_de_capitello/1.jpg',
           'typeAcces': 'محمية سلسلة مونتي روتوندو الطبيعية',
           'histoire': 'تقع على ارتفاع 1930 متراً في أعالي وادي ريستونيكا، على بعد نحو عشرة كيلومترات من كورت، وتُعد بحيرة كابيتيلو رابع أكبر بحيرة جبلية طبيعية في كورسيكا من حيث المساحة، والأولى من حيث العمق بأقصى عمق يبلغ 42 متراً. تُزار عادة بعد بحيرة ميلو، الواقعة في مكان أخفض قليلاً في الوادي.',
           'saviezVous': 'هل تعلم أن بحيرة كابيتيلو تبقى متجمدة نحو ثمانية أشهر في السنة، ما يجعلها من أصعب بحيرات كورسيكا وصولاً خارج فصل الصيف.',
           'photoAstuce': 'من الحاجز الصخري المطل على بحيرة ميلو، انتظر حتى أواخر الصباح لالتقاط التباين بين الصخر الفاتح والزرقة العميقة للمياه.',
           'photosVerticales': [
             'assets/images/lac_de_capitello/1.jpg',
-            'assets/images/lac_de_capitello/2.jpg',
+            'assets/images/lac_de_capitello/2.jpeg',
             'assets/images/lac_de_capitello/3.jpg',
           ]
         }
@@ -173,7 +173,7 @@ class _LacDeCapitelloPageState extends State<LacDeCapitelloPage> {
     } else if (_currentLanguageCode == 'en') {
       return {
         'title': 'Lac de Capitello ⛰️',
-        'pageTitle': 'Lac de Capitello: The Restonica\'s Glacial Jewel',
+        'pageTitle': 'Lac de Capitello : The Restonica\'s Glacial Jewel',
         'introTitle': '🇫🇷 Corsica\'s deepest lake',
         'introText': 'Nestled at 1,930 metres in the upper Restonica valley, this turquoise glacial lake is the deepest on the island and stays frozen for nearly eight months of the year.',
         'translationsTitle': 'Analogy & Region',
@@ -219,7 +219,7 @@ class _LacDeCapitelloPageState extends State<LacDeCapitelloPage> {
         'mapsLabel': 'Open in Maps',
         'avertissementMeteo': '⚠️ Note: Please check weather conditions and access rules for a safe trip.',
         'histoireLabel': 'Detailed History & Background',
-        'saviezVousLabel': 'Did you know?',
+        'saviezVousLabel': 'Did you know ?',
         'photoAstuceLabel': '📸 Photo Tip',
         'similarPlacesTitle': '🌍 Similar Places Around the World (Outside France)',
         'similarPlaces': [
@@ -230,14 +230,14 @@ class _LacDeCapitelloPageState extends State<LacDeCapitelloPage> {
         'altInfo': {
           'titre': 'Lac de Capitello',
           'titreAffichage': 'Lac de Capitello - The Restonica\'s Glacial Jewel',
-          'image': 'assets/images/lac_de_capitello/main.jpg',
+          'image': 'assets/images/lac_de_capitello/1.jpg',
           'typeAcces': 'Monte Rotondo Massif Nature Reserve',
           'histoire': 'Sitting at 1,930 metres in the upper Restonica valley, about ten kilometres from Corte, Lac de Capitello is Corsica\'s fourth-largest natural mountain lake by surface area and its deepest, with a maximum depth of 42 metres. It is usually visited after Lac de Melo, which lies a little lower in the valley.',
           'saviezVous': 'Did you know Lac de Capitello stays frozen for about eight months of the year, making it one of the hardest Corsican lakes to reach outside summer.',
           'photoAstuce': 'From the rocky bar overlooking Lac de Melo, wait until late morning to catch the contrast between the pale rock and the deep blue water.',
           'photosVerticales': [
             'assets/images/lac_de_capitello/1.jpg',
-            'assets/images/lac_de_capitello/2.jpg',
+            'assets/images/lac_de_capitello/2.jpeg',
             'assets/images/lac_de_capitello/3.jpg',
           ]
         }
@@ -302,14 +302,14 @@ class _LacDeCapitelloPageState extends State<LacDeCapitelloPage> {
         'altInfo': {
           'titre': 'Lac de Capitello',
           'titreAffichage': 'Lac de Capitello - Le joyau glaciaire de la Restonica',
-          'image': 'assets/images/lac_de_capitello/main.jpg',
+          'image': 'assets/images/lac_de_capitello/1.jpg',
           'typeAcces': 'Réserve naturelle du Massif du Monte Rotondo',
           'histoire': 'Situé à 1 930 mètres d\'altitude dans la haute vallée de la Restonica, à une dizaine de kilomètres de Corte, le lac de Capitello est le quatrième lac naturel de montagne de Corse par sa superficie et le premier par sa profondeur, avec un maximum de 42 mètres. Il se visite généralement après le lac de Melo, situé un peu plus bas dans la vallée.',
           'saviezVous': 'Saviez-vous que le lac de Capitello reste gelé environ huit mois sur douze, ce qui en fait l\'un des lacs corses les plus difficiles d\'accès en dehors de la période estivale.',
           'photoAstuce': 'Depuis la barre rocheuse qui domine le lac de Melo, attendez la fin de matinée pour capturer le contraste entre la roche claire et le bleu profond de l\'eau.',
           'photosVerticales': [
             'assets/images/lac_de_capitello/1.jpg',
-            'assets/images/lac_de_capitello/2.jpg',
+            'assets/images/lac_de_capitello/2.jpeg',
             'assets/images/lac_de_capitello/3.jpg',
           ]
         }
@@ -386,8 +386,8 @@ class _LacDeCapitelloPageState extends State<LacDeCapitelloPage> {
                             Expanded(
                               child: Text(
                                 data['pageTitle'],
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
+                                softWrap: true,
+                                overflow: TextOverflow.visible,
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 14,
@@ -998,14 +998,30 @@ class _LacDeCapitelloPageState extends State<LacDeCapitelloPage> {
 
   Widget _buildTranslationLine(String leftVal, String rightVal, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(leftVal, style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(width: 12),
-          const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
-          const SizedBox(width: 12),
-          Expanded(child: Text(rightVal, style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15))),
+          Text(
+            leftVal,
+            style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.subdirectory_arrow_right, color: Colors.white24, size: 16),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  rightVal,
+                  style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15),
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

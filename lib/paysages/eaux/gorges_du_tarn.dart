@@ -101,7 +101,7 @@ class _GorgesDuTarnPageState extends State<GorgesDuTarnPage> {
     if (_currentLanguageCode == 'ar') {
       return {
         'title': 'أخاديد تارن 🏜️',
-        'pageTitle': 'أخاديد تارن: الوادي الكبير في فرنسا',
+        'pageTitle': 'أخاديد تارن : الوادي الكبير في فرنسا',
         'introTitle': '🇫🇷 وادٍ بطول 53 كيلومتراً بين هضبتين',
         'introText': 'حفره نهر تارن بين هضبتي كوس ميجان وكوس دو سوفوتير، ويُعد هذا الوادي من أكبر الأودية في أوروبا، بجدران يصل ارتفاعها إلى 600 متر.',
         'translationsTitle': 'التناظر والمنطقة',
@@ -147,33 +147,35 @@ class _GorgesDuTarnPageState extends State<GorgesDuTarnPage> {
         'mapsLabel': 'فتح في الخرائط',
         'avertissementMeteo': '⚠️ تنبيه: يرجى التحقق من حالة الطقس وشروط الوصول لجولة آمنة وممتعة.',
         'histoireLabel': 'قصة الموقع وتاريخه',
-        'saviezVousLabel': 'هل كنت تعلم؟',
+        'saviezVousLabel': 'هل كنت تعلم ؟',
         'photoAstuceLabel': '📸 نصيحة لأفضل صورة',
         'similarPlacesTitle': '🌍 أماكن مشابهة حول العالم (خارج فرنسا)',
         'similarPlaces': [
           ['الوادي الكبير (الولايات المتحدة) 🇺🇸', 'أشهر وادٍ في العالم، حفره نهر كولورادو.'],
           ['وادي فيكوس (اليونان) 🇬🇷', 'أحد أعمق الأودية في العالم بحسب موسوعة غينيس.'],
-          ['وادي فردون (في فرنسا أيضاً) 🇫🇷', 'وادٍ كلسي أيقوني آخر بمياه فيروزية.'],
+          ['ممر ساماريا (كريت، اليونان) 🇬🇷', 'أحد أطول الممرات الجبلية في أوروبا، بجدران كلسية شاهقة.'],
         ],
         'altInfo': {
           'titre': 'Gorges du Tarn',
           'titreAffichage': 'أخاديد تارن - الوادي الكبير في فرنسا',
-          'image': 'assets/images/gorges_du_tarn/main.jpg',
+          'image': 'assets/images/gorges_du_tarn/4.jpg',
           'typeAcces': 'موقع كبير في فرنسا / الكوس والسيفين (يونسكو)',
           'histoire': 'ينبع نهر تارن من جبل لوزير، وقد حفر على مدى نحو 53 كيلومتراً وادياً كلسياً يفصل هضبة كوس ميجان عن هضبة كوس دو سوفوتير، بين قريتي كيزاك ولو روزييه. بجدران يصل ارتفاعها إلى 600 متر في بعض الأماكن، يُعد وادي تارن من أكبر الأودية في أوروبا.',
           'saviezVous': 'هل تعلم أن عبور منطقة ليه ديترويه بالقارب، بقيادة ملاح تقليدي من لا مالين، يحدد المكان الذي يبلغ فيه الوادي أقصى عمق له.',
           'photoAstuce': 'اصعد إلى نقطة بوان سوبليم على هضبة سوفوتير في آخر النهار لتصوير الوادي بأكمله وهو يغتسل بضوء ذهبي.',
           'photosVerticales': [
-            'assets/images/gorges_du_tarn/1.jpg',
-            'assets/images/gorges_du_tarn/2.jpg',
-            'assets/images/gorges_du_tarn/3.jpg',
+            'assets/images/gorges_du_tarn/1.webp',
+            'assets/images/gorges_du_tarn/2.webp',
+            'assets/images/gorges_du_tarn/3.webp',
+            'assets/images/gorges_du_tarn/4.jpg',
+            'assets/images/gorges_du_tarn/5.webp',
           ]
         }
       };
     } else if (_currentLanguageCode == 'en') {
       return {
         'title': 'Gorges du Tarn 🏜️',
-        'pageTitle': 'Gorges du Tarn: France\'s Grand Canyon',
+        'pageTitle': 'Gorges du Tarn : France\'s Grand Canyon',
         'introTitle': '🇫🇷 A 53-kilometre canyon between two plateaus',
         'introText': 'Carved by the Tarn river between the Causse Méjean and the Causse de Sauveterre, this canyon ranks among the largest in Europe, with cliffs reaching 600 metres high.',
         'translationsTitle': 'Analogy & Region',
@@ -219,26 +221,28 @@ class _GorgesDuTarnPageState extends State<GorgesDuTarnPage> {
         'mapsLabel': 'Open in Maps',
         'avertissementMeteo': '⚠️ Note: Please check weather conditions and access rules for a safe trip.',
         'histoireLabel': 'Detailed History & Background',
-        'saviezVousLabel': 'Did you know?',
+        'saviezVousLabel': 'Did you know ?',
         'photoAstuceLabel': '📸 Photo Tip',
         'similarPlacesTitle': '🌍 Similar Places Around the World (Outside France)',
         'similarPlaces': [
           ['Grand Canyon (USA) 🇺🇸', 'The world\'s most famous canyon, carved by the Colorado River.'],
           ['Vikos Gorge (Greece) 🇬🇷', 'One of the deepest canyons in the world according to Guinness World Records.'],
-          ['Verdon Gorge (also in France) 🇫🇷', 'Another iconic limestone canyon with turquoise waters.'],
+          ['Samaria Gorge (Crete, Greece) 🇬🇷', 'One of the longest gorges in Europe, with towering limestone walls.'],
         ],
         'altInfo': {
           'titre': 'Gorges du Tarn',
           'titreAffichage': 'Gorges du Tarn - France\'s Grand Canyon',
-          'image': 'assets/images/gorges_du_tarn/main.jpg',
+          'image': 'assets/images/gorges_du_tarn/4.jpg',
           'typeAcces': 'Grand Site de France / Causses et Cévennes (UNESCO)',
           'histoire': 'Rising on Mont Lozère, the Tarn river has carved a limestone canyon some 53 kilometres long, separating the Causse Méjean from the Causse de Sauveterre between the villages of Quézac and Le Rozier. With walls reaching 600 metres in places, the Gorges du Tarn rank among the largest canyons in Europe.',
           'saviezVous': 'Did you know that the boat crossing of Les Détroits, led by a traditional boatman from La Malène, marks the spot where the gorge reaches its greatest depth.',
           'photoAstuce': 'Climb to the Point Sublime on the Causse de Sauveterre late in the day to photograph the whole canyon bathed in golden light.',
           'photosVerticales': [
-            'assets/images/gorges_du_tarn/1.jpg',
-            'assets/images/gorges_du_tarn/2.jpg',
-            'assets/images/gorges_du_tarn/3.jpg',
+            'assets/images/gorges_du_tarn/1.webp',
+            'assets/images/gorges_du_tarn/2.webp',
+            'assets/images/gorges_du_tarn/3.webp',
+            'assets/images/gorges_du_tarn/4.jpg',
+            'assets/images/gorges_du_tarn/5.webp',
           ]
         }
       };
@@ -297,20 +301,22 @@ class _GorgesDuTarnPageState extends State<GorgesDuTarnPage> {
         'similarPlaces': [
           ['Grand Canyon (États-Unis) 🇺🇸', 'Le canyon le plus célèbre du monde, creusé par le Colorado.'],
           ['Gorges de Vikos (Grèce) 🇬🇷', 'L\'un des canyons les plus profonds au monde, selon le Guinness World Records.'],
-          ['Canyon de Verdon (France voisine) 🇫🇷', 'Autre grand canyon calcaire emblématique, aux eaux turquoise.'],
+          ['Gorges de Samaria (Crète, Grèce) 🇬🇷', 'L\'une des plus longues gorges d\'Europe, avec de hautes parois calcaires.'],
         ],
         'altInfo': {
           'titre': 'Gorges du Tarn',
           'titreAffichage': 'Gorges du Tarn - Le grand canyon de France',
-          'image': 'assets/images/gorges_du_tarn/main.jpg',
+          'image': 'assets/images/gorges_du_tarn/4.jpg',
           'typeAcces': 'Grand Site de France / Causses et Cévennes (UNESCO)',
           'histoire': 'Né au Mont Lozère, le Tarn a creusé sur environ 53 kilomètres un canyon calcaire séparant le Causse Méjean du Causse de Sauveterre, entre les villages de Quézac et du Rozier. Avec des parois atteignant 600 mètres par endroits, les Gorges du Tarn comptent parmi les plus grands canyons d\'Europe.',
           'saviezVous': 'Saviez-vous que la traversée des Détroits en barque, menée par un batelier traditionnel au départ de La Malène, marque l\'endroit où les gorges atteignent leur profondeur maximale.',
           'photoAstuce': 'Montez au Point Sublime sur le Causse de Sauveterre en fin de journée pour photographier l\'ensemble du canyon baigné de lumière dorée.',
           'photosVerticales': [
-            'assets/images/gorges_du_tarn/1.jpg',
-            'assets/images/gorges_du_tarn/2.jpg',
-            'assets/images/gorges_du_tarn/3.jpg',
+            'assets/images/gorges_du_tarn/1.webp',
+            'assets/images/gorges_du_tarn/2.webp',
+            'assets/images/gorges_du_tarn/3.webp',
+            'assets/images/gorges_du_tarn/4.jpg',
+            'assets/images/gorges_du_tarn/5.webp',
           ]
         }
       };
@@ -386,8 +392,8 @@ class _GorgesDuTarnPageState extends State<GorgesDuTarnPage> {
                             Expanded(
                               child: Text(
                                 data['pageTitle'],
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
+                                softWrap: true,
+                                overflow: TextOverflow.visible,
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 14,
@@ -998,14 +1004,30 @@ class _GorgesDuTarnPageState extends State<GorgesDuTarnPage> {
 
   Widget _buildTranslationLine(String leftVal, String rightVal, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(leftVal, style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(width: 12),
-          const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
-          const SizedBox(width: 12),
-          Expanded(child: Text(rightVal, style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15))),
+          Text(
+            leftVal,
+            style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.subdirectory_arrow_right, color: Colors.white24, size: 16),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  rightVal,
+                  style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15),
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

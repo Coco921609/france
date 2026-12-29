@@ -158,14 +158,14 @@ class _PicDuCanigouPageState extends State<PicDuCanigouPage> {
         'altInfo': {
           'titre': 'Pic du Canigou',
           'titreAffichage': 'قمة كانيغو - الجبل المقدس لدى الكتالونيين',
-          'image': 'assets/images/pic_du_canigou/main.jpg',
+          'image': 'assets/images/pic_du_canigou/1.jpg',
           'typeAcces': 'موقع طبيعي مصنف / موقع كبير في فرنسا',
           'histoire': 'احتفى به الشاعر الكتالوني جاسينت فردغير في ملحمته «كانيغو»، وتُعد هذه القمة رمز هوية قوياً للكتالونيين في فرنسا وإسبانيا. وفي كل عام، عند الانقلاب الصيفي، تُشعل فلاما ديل كانيغو عند القمة ثم تُنقل إلى جميع أنحاء كتالونيا.',
           'saviezVous': 'هل تعلم أن قمة كانيغو تُرى في الأيام الصافية من البحر المتوسط على بُعد أكثر من 100 كيلومتر، ما جعلها لفترة طويلة معلماً أساسياً للبحارة.',
           'photoAstuce': 'انطلق ليلاً لبلوغ القمة عند شروق الشمس: فالمنظر البانورامي بزاوية 360 درجة على جبال البرانس وسهل روسيون لا يُنسى.',
           'photosVerticales': [
             'assets/images/pic_du_canigou/1.jpg',
-            'assets/images/pic_du_canigou/2.jpg',
+            'assets/images/pic_du_canigou/2.jpeg',
             'assets/images/pic_du_canigou/3.jpg',
           ]
         }
@@ -230,14 +230,14 @@ class _PicDuCanigouPageState extends State<PicDuCanigouPage> {
         'altInfo': {
           'titre': 'Pic du Canigou',
           'titreAffichage': 'Pic du Canigou - The Sacred Mountain of the Catalans',
-          'image': 'assets/images/pic_du_canigou/main.jpg',
+          'image': 'assets/images/pic_du_canigou/1.jpg',
           'typeAcces': 'Protected Natural Site / Grand Site de France',
           'histoire': 'Celebrated by Catalan poet Jacint Verdaguer in his epic poem \'Canigó\', this summit is a powerful identity symbol for Catalans in both France and Spain. Every year at the summer solstice, the Flama del Canigó is lit at the summit and then carried across all of Catalonia.',
           'saviezVous': 'Did you know that on a clear day the Canigou is visible from the Mediterranean Sea over 100 kilometres away, which long made it an essential landmark for sailors.',
           'photoAstuce': 'Set off at night to reach the summit at sunrise: the 360° view over the Pyrenees and the Roussillon plain is unforgettable.',
           'photosVerticales': [
             'assets/images/pic_du_canigou/1.jpg',
-            'assets/images/pic_du_canigou/2.jpg',
+            'assets/images/pic_du_canigou/2.jpeg',
             'assets/images/pic_du_canigou/3.jpg',
           ]
         }
@@ -302,14 +302,14 @@ class _PicDuCanigouPageState extends State<PicDuCanigouPage> {
         'altInfo': {
           'titre': 'Pic du Canigou',
           'titreAffichage': 'Pic du Canigou - La montagne sacrée des Catalans',
-          'image': 'assets/images/pic_du_canigou/main.jpg',
+          'image': 'assets/images/pic_du_canigou/1.jpg',
           'typeAcces': 'Site naturel classé / Grand Site de France',
           'histoire': 'Chanté par le poète catalan Jacint Verdaguer dans son épopée « Canigó », ce sommet est un symbole identitaire fort pour les Catalans de France et d\'Espagne. Chaque année, lors du solstice d\'été, la Flama del Canigó est allumée au sommet puis redistribuée dans toute la Catalogne.',
           'saviezVous': 'Saviez-vous que par temps clair, le Canigou est visible depuis la mer Méditerranée à plus de 100 kilomètres de distance, ce qui en a longtemps fait un repère essentiel pour les marins.',
           'photoAstuce': 'Partez de nuit pour atteindre le sommet au lever du soleil : la vue à 360° sur les Pyrénées et la plaine du Roussillon y est inoubliable.',
           'photosVerticales': [
             'assets/images/pic_du_canigou/1.jpg',
-            'assets/images/pic_du_canigou/2.jpg',
+            'assets/images/pic_du_canigou/2.jpeg',
             'assets/images/pic_du_canigou/3.jpg',
           ]
         }
@@ -998,14 +998,28 @@ class _PicDuCanigouPageState extends State<PicDuCanigouPage> {
 
   Widget _buildTranslationLine(String leftVal, String rightVal, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(leftVal, style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(width: 12),
-          const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
-          const SizedBox(width: 12),
-          Expanded(child: Text(rightVal, style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15))),
+          Text(
+            leftVal,
+            style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  rightVal,
+                  style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15),
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

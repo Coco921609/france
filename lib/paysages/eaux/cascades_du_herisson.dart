@@ -101,7 +101,7 @@ class _CascadesDuHerissonPageState extends State<CascadesDuHerissonPage> {
     if (_currentLanguageCode == 'ar') {
       return {
         'title': 'شلالات هيريسون 💧',
-        'pageTitle': 'شلالات هيريسون: 31 قفزة في جبال الجورا',
+        'pageTitle': 'شلالات هيريسون : 31 قفزة في جبال الجورا',
         'introTitle': '🇫🇷 أكبر مجموعة شلالات متدرجة في فرنسا',
         'introText': 'جدول في جبال الجورا ينحدر عبر 31 قفزة متتالية داخل واد حرجي، من بينها شلالان رئيسيان: ليفونتاي والقفزة الكبرى. أكبر مجموعة شلالات في فرنسا.',
         'translationsTitle': 'التناظر والمنطقة',
@@ -147,7 +147,7 @@ class _CascadesDuHerissonPageState extends State<CascadesDuHerissonPage> {
         'mapsLabel': 'فتح في الخرائط',
         'avertissementMeteo': '⚠️ تنبيه: يرجى التحقق من حالة الطقس وشروط الوصول لجولة آمنة وممتعة.',
         'histoireLabel': 'قصة الموقع وتاريخه',
-        'saviezVousLabel': 'هل كنت تعلم؟',
+        'saviezVousLabel': 'هل كنت تعلم ؟',
         'photoAstuceLabel': '📸 نصيحة لأفضل صورة',
         'similarPlacesTitle': '🌍 أماكن مشابهة حول العالم (خارج فرنسا)',
         'similarPlaces': [
@@ -158,7 +158,7 @@ class _CascadesDuHerissonPageState extends State<CascadesDuHerissonPage> {
         'altInfo': {
           'titre': 'Cascades du Hérisson',
           'titreAffichage': 'شلالات هيريسون - 31 قفزة في جبال الجورا',
-          'image': 'assets/images/cascades_du_herisson/main.jpg',
+          'image': 'assets/images/cascades_du_herisson/1.jpg',
           'typeAcces': 'موقع كبير في فرنسا / وادي هيريسون وهضبة البحيرات السبع',
           'histoire': 'ينبع نهر هيريسون عند سو جيرار، وينحدر عبر واد كلسي في أعالي الجورا بواسطة 31 قفزة متتالية، مشكلاً سبعة شلالات رئيسية. يُعد شلال ليفونتاي بارتفاع 65 متراً والقفزة الكبرى بانحدارها العمودي البالغ 60 متراً أبرز جوهرتين يتم تصويرهما.',
           'saviezVous': 'هل تعلم أن وادي هيريسون وهضبة البحيرات السبع المجاورة يشكلان معاً أكبر شبكة شلالات وبحيرات طبيعية في فرنسا، وهما مدرجان ضمن المواقع الكبرى في فرنسا منذ 2017.',
@@ -166,14 +166,15 @@ class _CascadesDuHerissonPageState extends State<CascadesDuHerissonPage> {
           'photosVerticales': [
             'assets/images/cascades_du_herisson/1.jpg',
             'assets/images/cascades_du_herisson/2.jpg',
-            'assets/images/cascades_du_herisson/3.jpg',
+            'assets/images/cascades_du_herisson/3.webp',
+            'assets/images/cascades_du_herisson/4.jpg',
           ]
         }
       };
     } else if (_currentLanguageCode == 'en') {
       return {
         'title': 'Cascades du Hérisson 💧',
-        'pageTitle': 'Cascades du Hérisson: the Jura\'s 31 Falls',
+        'pageTitle': 'Cascades du Hérisson : the Jura\'s 31 Falls',
         'introTitle': '🇫🇷 France\'s largest staircase of waterfalls',
         'introText': 'A Jura torrent tumbles down 31 successive falls through a wooded canyon, including two major drops: l\'Éventail and le Grand Saut. The largest group of waterfalls in France.',
         'translationsTitle': 'Analogy & Region',
@@ -219,7 +220,7 @@ class _CascadesDuHerissonPageState extends State<CascadesDuHerissonPage> {
         'mapsLabel': 'Open in Maps',
         'avertissementMeteo': '⚠️ Note: Please check weather conditions and access rules for a safe trip.',
         'histoireLabel': 'Detailed History & Background',
-        'saviezVousLabel': 'Did you know?',
+        'saviezVousLabel': 'Did you know ?',
         'photoAstuceLabel': '📸 Photo Tip',
         'similarPlacesTitle': '🌍 Similar Places Around the World (Outside France)',
         'similarPlaces': [
@@ -230,7 +231,7 @@ class _CascadesDuHerissonPageState extends State<CascadesDuHerissonPage> {
         'altInfo': {
           'titre': 'Cascades du Hérisson',
           'titreAffichage': 'Cascades du Hérisson - The Jura\'s 31 Falls',
-          'image': 'assets/images/cascades_du_herisson/main.jpg',
+          'image': 'assets/images/cascades_du_herisson/1.jpg',
           'typeAcces': 'Grand Site de France / Hérisson Valley and Plateau of 7 Lakes',
           'histoire': 'Rising at the Saut Girard, the Hérisson river tumbles down a limestone canyon in the Haut-Jura through 31 successive falls, forming seven main waterfalls. L\'Éventail, 65 metres high, and le Grand Saut, a sheer 60-metre drop, are its two most photographed jewels.',
           'saviezVous': 'Did you know the Hérisson valley and the neighbouring Plateau of Seven Lakes together form the largest network of natural waterfalls and lakes in France, listed among the Grands Sites de France since 2017.',
@@ -238,7 +239,8 @@ class _CascadesDuHerissonPageState extends State<CascadesDuHerissonPage> {
           'photosVerticales': [
             'assets/images/cascades_du_herisson/1.jpg',
             'assets/images/cascades_du_herisson/2.jpg',
-            'assets/images/cascades_du_herisson/3.jpg',
+            'assets/images/cascades_du_herisson/3.webp',
+            'assets/images/cascades_du_herisson/4.jpg',
           ]
         }
       };
@@ -302,7 +304,7 @@ class _CascadesDuHerissonPageState extends State<CascadesDuHerissonPage> {
         'altInfo': {
           'titre': 'Cascades du Hérisson',
           'titreAffichage': 'Cascades du Hérisson - Les 31 sauts du Jura',
-          'image': 'assets/images/cascades_du_herisson/main.jpg',
+          'image': 'assets/images/cascades_du_herisson/1.jpg',
           'typeAcces': 'Grand Site de France / Vallée du Hérisson et Plateau des 7 Lacs',
           'histoire': 'Née au Saut Girard, la rivière Hérisson dévale une reculée calcaire du Haut-Jura en 31 sauts successifs, formant sept cascades principales. L\'Éventail, haute de 65 mètres, et le Grand Saut, chute verticale de 60 mètres, en sont les deux joyaux les plus photographiés.',
           'saviezVous': 'Saviez-vous que la vallée du Hérisson et le plateau des Sept Lacs voisin forment, ensemble, le plus grand réseau de cascades et de lacs naturels de France, inscrit au réseau des Grands Sites de France depuis 2017.',
@@ -310,7 +312,8 @@ class _CascadesDuHerissonPageState extends State<CascadesDuHerissonPage> {
           'photosVerticales': [
             'assets/images/cascades_du_herisson/1.jpg',
             'assets/images/cascades_du_herisson/2.jpg',
-            'assets/images/cascades_du_herisson/3.jpg',
+            'assets/images/cascades_du_herisson/3.webp',
+            'assets/images/cascades_du_herisson/4.jpg',
           ]
         }
       };
@@ -386,8 +389,8 @@ class _CascadesDuHerissonPageState extends State<CascadesDuHerissonPage> {
                             Expanded(
                               child: Text(
                                 data['pageTitle'],
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
+                                softWrap: true,
+                                overflow: TextOverflow.visible,
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 14,
@@ -998,14 +1001,30 @@ class _CascadesDuHerissonPageState extends State<CascadesDuHerissonPage> {
 
   Widget _buildTranslationLine(String leftVal, String rightVal, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(leftVal, style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(width: 12),
-          const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
-          const SizedBox(width: 12),
-          Expanded(child: Text(rightVal, style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15))),
+          Text(
+            leftVal,
+            style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.subdirectory_arrow_right, color: Colors.white24, size: 16),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  rightVal,
+                  style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15),
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

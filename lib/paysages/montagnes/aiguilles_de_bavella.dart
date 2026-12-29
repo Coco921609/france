@@ -158,13 +158,13 @@ class _AiguillesDeBavellaPageState extends State<AiguillesDeBavellaPage> {
         'altInfo': {
           'titre': 'Aiguilles de Bavella',
           'titreAffichage': 'إبر بافيلا - عمالقة الغرانيت',
-          'image': 'assets/images/aiguilles_de_bavella/main.jpg',
+          'image': 'assets/images/aiguilles_de_bavella/1.webp',
           'typeAcces': 'موقع طبيعي مصنف / محطة على مسار جي آر 20',
           'histoire': 'شكّلتها ملايين السنين من التعرية، تهيمن إبر بافيلا على غابة الصنوبر في منطقة ألتا روكا بكورسيكا الجنوبية. يُعد ممر بافيلا، بوابة الموقع على ارتفاع 1218 متراً، من أبرز معالم التنزه في كورسيكا ومحطة إلزامية على مسار جي آر 20.',
           'saviezVous': 'هل تعلم أن إحدى الإبر تضم «ثقب القنبلة»، وهو قوس صخري طبيعي مخترق في الصخر، يُرى من الممر ويمكن الوصول إليه عبر مسار شديد الانحدار.',
           'photoAstuce': 'توجه إلى ممر بافيلا عند الفجر لالتقاط الإبر الوردية وهي تتراءى على سماء لا تزال مظلمة، قبل وصول ضباب الحرارة.',
           'photosVerticales': [
-            'assets/images/aiguilles_de_bavella/1.jpg',
+            'assets/images/aiguilles_de_bavella/1.webp',
             'assets/images/aiguilles_de_bavella/2.jpg',
             'assets/images/aiguilles_de_bavella/3.jpg',
           ]
@@ -230,13 +230,13 @@ class _AiguillesDeBavellaPageState extends State<AiguillesDeBavellaPage> {
         'altInfo': {
           'titre': 'Aiguilles de Bavella',
           'titreAffichage': 'Aiguilles de Bavella - Corsica\'s Granite Giants',
-          'image': 'assets/images/aiguilles_de_bavella/main.jpg',
+          'image': 'assets/images/aiguilles_de_bavella/1.webp',
           'typeAcces': 'Protected Natural Site / GR20 Trail Stage',
           'histoire': 'Shaped by millions of years of erosion, the Aiguilles de Bavella tower over the Laricio pine forest of the Alta Rocca, in southern Corsica. The Col de Bavella, the gateway to the site at 1,218 metres, is one of Corsica\'s great hiking landmarks and an essential stage of the GR20.',
           'saviezVous': 'Did you know one of the needles holds the \'Trou de la Bombe\' (\'bomb hole\'), a natural arch pierced through the rock, visible from the pass and reachable via a steep trail.',
           'photoAstuce': 'Set up at the Col de Bavella at dawn to catch the pink needles standing out against a still-dark sky, before the heat haze rolls in.',
           'photosVerticales': [
-            'assets/images/aiguilles_de_bavella/1.jpg',
+            'assets/images/aiguilles_de_bavella/1.webp',
             'assets/images/aiguilles_de_bavella/2.jpg',
             'assets/images/aiguilles_de_bavella/3.jpg',
           ]
@@ -302,13 +302,13 @@ class _AiguillesDeBavellaPageState extends State<AiguillesDeBavellaPage> {
         'altInfo': {
           'titre': 'Aiguilles de Bavella',
           'titreAffichage': 'Aiguilles de Bavella - Les géantes de granit',
-          'image': 'assets/images/aiguilles_de_bavella/main.jpg',
+          'image': 'assets/images/aiguilles_de_bavella/1.webp',
           'typeAcces': 'Site naturel classé / Étape du GR20',
           'histoire': 'Façonnées par des millions d\'années d\'érosion, les Aiguilles de Bavella dominent la forêt de pins laricio de l\'Alta Rocca, en Corse-du-Sud. Le col de Bavella, porte d\'entrée du site à 1 218 mètres d\'altitude, est l\'un des hauts lieux de la randonnée corse et un passage obligé du GR20.',
           'saviezVous': 'Saviez-vous que l\'une des aiguilles abrite le « Trou de la Bombe », une arche naturelle percée dans la roche, visible depuis le col et accessible par un sentier escarpé.',
           'photoAstuce': 'Installez-vous au col de Bavella au lever du jour pour capturer les aiguilles roses se détachant sur un ciel encore sombre, avant l\'arrivée de la brume de chaleur.',
           'photosVerticales': [
-            'assets/images/aiguilles_de_bavella/1.jpg',
+            'assets/images/aiguilles_de_bavella/1.webp',
             'assets/images/aiguilles_de_bavella/2.jpg',
             'assets/images/aiguilles_de_bavella/3.jpg',
           ]
@@ -998,14 +998,30 @@ class _AiguillesDeBavellaPageState extends State<AiguillesDeBavellaPage> {
 
   Widget _buildTranslationLine(String leftVal, String rightVal, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(leftVal, style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(width: 12),
-          const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
-          const SizedBox(width: 12),
-          Expanded(child: Text(rightVal, style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15))),
+          Text(
+            leftVal,
+            style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.subdirectory_arrow_right, color: Colors.white24, size: 16),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  rightVal,
+                  style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15),
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

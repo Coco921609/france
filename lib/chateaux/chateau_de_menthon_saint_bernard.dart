@@ -134,14 +134,14 @@ class _ChateauDeMenthonSaintBernardPageState extends State<ChateauDeMenthonSaint
         'chateauInfo': {
           'titre': 'Château de Menthon-Saint-Bernard, Allée du Château, 74290',
           'titreAffichage': 'قصر مانتون سان برنار',
-          'image': 'assets/chateaux/menthon/2.jpg',
+          'image': 'assets/chateaux/menthon/2.webp',
           'typeAcces': 'مدفوع / جولة مع مرشد',
           'histoire': 'يشرف القصر على بحيرة أنسي، وتسكنه عائلة مانتون منذ القرن الحادي عشر. كان حصناً بثلاثة أبراج مربعة حول ساحة واسعة يلجأ إليها القرويون، ثم أصبح مقراً سكنياً في عصر النهضة. أضيفت إليه واجهة مطلة على البحيرة في أواخر القرن الثامن عشر، وفي أواخر القرن التاسع عشر بدأ رينيه دو مانتون تحويلاً رومانسياً منحه شكله الحالي.',
           'saviezVous': 'تقول الرواية المتوارثة إن القديس برنار دو مانتون، شفيع متسلقي الجبال، وُلد في القصر عام 1008.',
           'photoAstuce': 'من الشرفات، التقط الأبراج الصغيرة مع بحيرة أنسي في الخلفية.',
           'photosVerticales': [
             'assets/chateaux/menthon/1.jpg',
-            'assets/chateaux/menthon/3.jpg',
+            'assets/chateaux/menthon/3.webp',
             'assets/chateaux/menthon/4.jpg',
           ]
         }
@@ -193,14 +193,14 @@ class _ChateauDeMenthonSaintBernardPageState extends State<ChateauDeMenthonSaint
         'chateauInfo': {
           'titre': 'Château de Menthon-Saint-Bernard, Allée du Château, 74290',
           'titreAffichage': 'Menthon-Saint-Bernard Castle',
-          'image': 'assets/chateaux/menthon/2.jpg',
+          'image': 'assets/chateaux/menthon/2.webp',
           'typeAcces': 'Paid / Guided Tour',
           'histoire': 'Overlooking Lake Annecy, the castle has been home to the Menthon family since the 11th century. Once a fortress with three square towers around a large courtyard where villagers took refuge, it became a residence during the Renaissance. A lakeside façade was added in the late 18th century. In the late 19th century, René de Menthon began a romantic remodeling that gave it its current silhouette.',
           'saviezVous': 'According to tradition, Saint Bernard of Menthon, patron saint of mountaineers, was born at the castle in 1008.',
           'photoAstuce': 'From the terraces, frame the turrets with Lake Annecy in the background.',
           'photosVerticales': [
             'assets/chateaux/menthon/1.jpg',
-            'assets/chateaux/menthon/3.jpg',
+            'assets/chateaux/menthon/3.webp',
             'assets/chateaux/menthon/4.jpg',
           ]
         }
@@ -252,14 +252,14 @@ class _ChateauDeMenthonSaintBernardPageState extends State<ChateauDeMenthonSaint
         'chateauInfo': {
           'titre': 'Château de Menthon-Saint-Bernard, Allée du Château, 74290',
           'titreAffichage': 'Le château de Menthon-Saint-Bernard',
-          'image': 'assets/chateaux/menthon/2.jpg',
+          'image': 'assets/chateaux/menthon/2.webp',
           'typeAcces': 'Payant / Visite guidée',
           'histoire': 'Dominant le lac d\'Annecy, le château est habité par la famille de Menthon depuis le XIe siècle. Forteresse à trois tours carrées autour d\'une vaste cour où les villageois trouvaient refuge, il devient une résidence à la Renaissance. Une façade côté lac est ajoutée à la fin du XVIIIe siècle. À la fin du XIXe siècle, René de Menthon entreprend une transformation romantique qui lui donne sa silhouette actuelle.',
           'saviezVous': 'Saviez-vous que, selon la tradition, saint Bernard de Menthon, patron des alpinistes, serait né au château en 1008 ?',
           'photoAstuce': 'Depuis les terrasses, cadrez les tourelles avec le lac d\'Annecy en arrière-plan.',
           'photosVerticales': [
             'assets/chateaux/menthon/1.jpg',
-            'assets/chateaux/menthon/3.jpg',
+            'assets/chateaux/menthon/3.webp',
             'assets/chateaux/menthon/4.jpg',
           ]
         }

@@ -101,7 +101,7 @@ class _LacDAnnecyPageState extends State<LacDAnnecyPage> {
     if (_currentLanguageCode == 'ar') {
       return {
         'title': 'بحيرة أنسي 💎',
-        'pageTitle': 'بحيرة أنسي: أنقى بحيرة في أوروبا',
+        'pageTitle': 'بحيرة أنسي : أنقى بحيرة في أوروبا',
         'introTitle': '🇫🇷 المياه الفيروزية لمنطقة أوت-سافوا',
         'introText': 'ثاني أكبر بحيرة طبيعية في فرنسا، تشتهر بحيرة أنسي بنقاء مياهها الاستثنائي والقمم الألبية التي تحيط بها، من روك دو شير إلى سلسلة بوج.',
         'translationsTitle': 'التناظر والمنطقة',
@@ -147,7 +147,7 @@ class _LacDAnnecyPageState extends State<LacDAnnecyPage> {
         'mapsLabel': 'فتح في الخرائط',
         'avertissementMeteo': '⚠️ تنبيه: يرجى التحقق من حالة الطقس وشروط الوصول لجولة آمنة وممتعة.',
         'histoireLabel': 'قصة الموقع وتاريخه',
-        'saviezVousLabel': 'هل كنت تعلم؟',
+        'saviezVousLabel': 'هل كنت تعلم ؟',
         'photoAstuceLabel': '📸 نصيحة لأفضل صورة',
         'similarPlacesTitle': '🌍 أماكن مشابهة حول العالم (خارج فرنسا)',
         'similarPlaces': [
@@ -158,7 +158,7 @@ class _LacDAnnecyPageState extends State<LacDAnnecyPage> {
         'altInfo': {
           'titre': 'Lac d\'Annecy',
           'titreAffichage': 'بحيرة أنسي - أنقى بحيرة في أوروبا',
-          'image': 'assets/images/lac_d_annecy/main.jpg',
+          'image': 'assets/images/lac_d_annecy/1.jpg',
           'typeAcces': 'موقع طبيعي محمي / الحديقة الإقليمية لسلسلة بوج (الضفة الجنوبية)',
           'histoire': 'ذات أصل جليدي، تمتد بحيرة أنسي على مساحة نحو 26.5 كم² وتبلغ أقصى عمق لها 81 متراً عند هوة بوبيو. مقسمة إلى البحيرة الكبرى والبحيرة الصغرى بفعل عتبة جليدية عند دوينت، تُعتبر ثاني أكبر بحيرة طبيعية في فرنسا وواحدة من أنقى البحيرات في أوروبا، بفضل سياسة حماية مياهها التي بدأت في ستينيات القرن الماضي.',
           'saviezVous': 'هل تعلم أن المنفذ الوحيد للبحيرة، نهر تيو، هو أحد أقصر الأنهار في فرنسا ويمر مباشرة عبر البلدة القديمة في أنسي، التي تُلقب بفينيسيا جبال الألب.',
@@ -167,13 +167,14 @@ class _LacDAnnecyPageState extends State<LacDAnnecyPage> {
             'assets/images/lac_d_annecy/1.jpg',
             'assets/images/lac_d_annecy/2.jpg',
             'assets/images/lac_d_annecy/3.jpg',
+            'assets/images/lac_d_annecy/4.jpg',
           ]
         }
       };
     } else if (_currentLanguageCode == 'en') {
       return {
         'title': 'Lac d\'Annecy 💎',
-        'pageTitle': 'Lac d\'Annecy: Europe\'s Purest Lake',
+        'pageTitle': 'Lac d\'Annecy : Europe\'s Purest Lake',
         'introTitle': '🇫🇷 The turquoise waters of Haute-Savoie',
         'introText': 'France\'s second-largest natural lake, Lac d\'Annecy is famed for the exceptional purity of its waters and the alpine peaks framing it, from the Roc de Chère to the Massif des Bauges.',
         'translationsTitle': 'Analogy & Region',
@@ -219,7 +220,7 @@ class _LacDAnnecyPageState extends State<LacDAnnecyPage> {
         'mapsLabel': 'Open in Maps',
         'avertissementMeteo': '⚠️ Note: Please check weather conditions and access rules for a safe trip.',
         'histoireLabel': 'Detailed History & Background',
-        'saviezVousLabel': 'Did you know?',
+        'saviezVousLabel': 'Did you know ?',
         'photoAstuceLabel': '📸 Photo Tip',
         'similarPlacesTitle': '🌍 Similar Places Around the World (Outside France)',
         'similarPlaces': [
@@ -230,7 +231,7 @@ class _LacDAnnecyPageState extends State<LacDAnnecyPage> {
         'altInfo': {
           'titre': 'Lac d\'Annecy',
           'titreAffichage': 'Lac d\'Annecy - Europe\'s Purest Lake',
-          'image': 'assets/images/lac_d_annecy/main.jpg',
+          'image': 'assets/images/lac_d_annecy/1.jpg',
           'typeAcces': 'Protected Natural Site / Massif des Bauges Regional Park (south shore)',
           'histoire': 'Of glacial origin, Lac d\'Annecy covers about 26.5 km² and reaches a maximum depth of 81 metres at the Gouffre du Boubioz. Split into the Grand Lac and Petit Lac by the glacial sill at Duingt, it is considered France\'s second-largest natural lake and one of Europe\'s purest, thanks to a water-protection policy begun in the 1960s.',
           'saviezVous': 'Did you know the lake\'s sole outflow, the Thiou, is one of the shortest rivers in France and runs straight through Annecy\'s old town, nicknamed the Venice of the Alps.',
@@ -239,6 +240,7 @@ class _LacDAnnecyPageState extends State<LacDAnnecyPage> {
             'assets/images/lac_d_annecy/1.jpg',
             'assets/images/lac_d_annecy/2.jpg',
             'assets/images/lac_d_annecy/3.jpg',
+            'assets/images/lac_d_annecy/4.jpg',
           ]
         }
       };
@@ -302,7 +304,7 @@ class _LacDAnnecyPageState extends State<LacDAnnecyPage> {
         'altInfo': {
           'titre': 'Lac d\'Annecy',
           'titreAffichage': 'Lac d\'Annecy - Le lac le plus pur d\'Europe',
-          'image': 'assets/images/lac_d_annecy/main.jpg',
+          'image': 'assets/images/lac_d_annecy/1.jpg',
           'typeAcces': 'Site naturel protégé / Parc naturel régional du Massif des Bauges (rive sud)',
           'histoire': 'D\'origine glaciaire, le lac d\'Annecy s\'étend sur environ 26,5 km² et atteint 81 mètres de profondeur maximale au Gouffre du Boubioz. Divisé en Grand Lac et Petit Lac par le verrou glaciaire de Duingt, il est considéré comme le deuxième plus grand lac naturel de France et l\'un des plus purs d\'Europe, grâce à une politique de protection de ses eaux engagée dès les années 1960.',
           'saviezVous': 'Saviez-vous que l\'unique exutoire du lac, le Thiou, est l\'une des rivières les plus courtes de France et traverse directement la vieille ville d\'Annecy, surnommée la Venise des Alpes.',
@@ -311,6 +313,7 @@ class _LacDAnnecyPageState extends State<LacDAnnecyPage> {
             'assets/images/lac_d_annecy/1.jpg',
             'assets/images/lac_d_annecy/2.jpg',
             'assets/images/lac_d_annecy/3.jpg',
+            'assets/images/lac_d_annecy/4.jpg',
           ]
         }
       };
@@ -386,8 +389,8 @@ class _LacDAnnecyPageState extends State<LacDAnnecyPage> {
                             Expanded(
                               child: Text(
                                 data['pageTitle'],
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
+                                softWrap: true,
+                                overflow: TextOverflow.visible,
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 14,
@@ -998,14 +1001,30 @@ class _LacDAnnecyPageState extends State<LacDAnnecyPage> {
 
   Widget _buildTranslationLine(String leftVal, String rightVal, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(leftVal, style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(width: 12),
-          const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
-          const SizedBox(width: 12),
-          Expanded(child: Text(rightVal, style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15))),
+          Text(
+            leftVal,
+            style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.subdirectory_arrow_right, color: Colors.white24, size: 16),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  rightVal,
+                  style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15),
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

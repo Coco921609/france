@@ -158,15 +158,14 @@ class _RocheVerreBouteilleDosDAnePageState extends State<RocheVerreBouteilleDosD
         'altInfo': {
           'titre': 'Roche Verre Bouteille',
           'titreAffichage': 'روش فير بوتاي - نافذة على مافات',
-          'image': 'assets/images/roche_verre_bouteille_dos_dane/main.jpg',
+          'image': 'assets/image/roche_verre_bouteille_dos_dane/1.webp',
           'typeAcces': 'نقطة إطلالة طبيعية / الحديقة الوطنية لجزيرة لا ريونيون',
           'histoire': 'يُقال إن اسمها مستمد من الشكل المميز لبعض صخور الموقع التي تشبه الزجاجات. تقع هذه الإطلالة على ارتفاع نحو 1239 متراً، وتشرف على سيرك مافات الذي لا يُمكن الوصول إليه إلا سيراً، وعلى قرية دوس دان الصغيرة المتوارية في سيركها الخاص.',
           'saviezVous': 'هل تعلم أن سيرك مافات، المرئي من هذه الإطلالة، لا يمكن الوصول إليه إطلاقاً عبر الطرق: فقراه لا تُربط إلا سيراً أو بالمروحية أو عبر مسارات البغال.',
           'photoAstuce': 'انطلق من دوس دان باكراً جداً في الصباح: فالغيوم عادة ما تصعد من أسفل المنحدرات في أواخر الصباح وتحجب المنظر عن مافات بسرعة.',
           'photosVerticales': [
-            'assets/images/roche_verre_bouteille_dos_dane/1.jpg',
-            'assets/images/roche_verre_bouteille_dos_dane/2.jpg',
-            'assets/images/roche_verre_bouteille_dos_dane/3.jpg',
+            'assets/image/roche_verre_bouteille_dos_dane/2.jpg',
+            'assets/image/roche_verre_bouteille_dos_dane/3.jpeg',
           ]
         }
       };
@@ -230,15 +229,14 @@ class _RocheVerreBouteilleDosDAnePageState extends State<RocheVerreBouteilleDosD
         'altInfo': {
           'titre': 'Roche Verre Bouteille',
           'titreAffichage': 'Roche Verre Bouteille - The Window onto Mafate',
-          'image': 'assets/images/roche_verre_bouteille_dos_dane/main.jpg',
+          'image': 'assets/image/roche_verre_bouteille_dos_dane/1.webp',
           'typeAcces': 'Natural Viewpoint / Réunion National Park',
           'histoire': 'Its name is said to come from the distinctive bottle-like shape of some of the rocks on site. Perched at about 1,239 metres, this viewpoint overlooks both the Cirque de Mafate, reachable only on foot, and the tiny hamlet of Dos d\'Âne tucked into its own mini-cirque.',
           'saviezVous': 'Did you know the Cirque de Mafate, visible from this viewpoint, is completely inaccessible by road: its hamlets can only be reached on foot, by helicopter, or along mule tracks.',
           'photoAstuce': 'Set off from Dos d\'Âne very early in the morning: clouds typically rise from the lower slopes by late morning and quickly hide the view over Mafate.',
           'photosVerticales': [
-            'assets/images/roche_verre_bouteille_dos_dane/1.jpg',
-            'assets/images/roche_verre_bouteille_dos_dane/2.jpg',
-            'assets/images/roche_verre_bouteille_dos_dane/3.jpg',
+            'assets/image/roche_verre_bouteille_dos_dane/2.jpg',
+            'assets/image/roche_verre_bouteille_dos_dane/3.jpeg',
           ]
         }
       };
@@ -302,15 +300,14 @@ class _RocheVerreBouteilleDosDAnePageState extends State<RocheVerreBouteilleDosD
         'altInfo': {
           'titre': 'Roche Verre Bouteille',
           'titreAffichage': 'Roche Verre Bouteille - La fenêtre sur Mafate',
-          'image': 'assets/images/roche_verre_bouteille_dos_dane/main.jpg',
+          'image': 'assets/image/roche_verre_bouteille_dos_dane/1.webp',
           'typeAcces': 'Point de vue naturel / Parc national de La Réunion',
           'histoire': 'Son nom viendrait de la forme particulière de certains rochers du site, évoquant des bouteilles. Perché à environ 1 239 mètres d\'altitude, ce belvédère domine à la fois le cirque de Mafate, accessible uniquement à pied, et le petit hameau de Dos d\'Âne niché dans son propre mini-cirque.',
           'saviezVous': 'Saviez-vous que le cirque de Mafate, visible depuis ce point de vue, est totalement inaccessible par la route : ses hameaux ne se rejoignent qu\'à pied, en hélicoptère ou par sentiers muletiers.',
           'photoAstuce': 'Partez de Dos d\'Âne très tôt le matin : les nuages montent généralement des bas de pente en fin de matinée et masquent rapidement la vue sur Mafate.',
           'photosVerticales': [
-            'assets/images/roche_verre_bouteille_dos_dane/1.jpg',
-            'assets/images/roche_verre_bouteille_dos_dane/2.jpg',
-            'assets/images/roche_verre_bouteille_dos_dane/3.jpg',
+            'assets/image/roche_verre_bouteille_dos_dane/2.jpg',
+            'assets/image/roche_verre_bouteille_dos_dane/3.jpeg',
           ]
         }
       };
@@ -386,8 +383,8 @@ class _RocheVerreBouteilleDosDAnePageState extends State<RocheVerreBouteilleDosD
                             Expanded(
                               child: Text(
                                 data['pageTitle'],
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
+                                softWrap: true,
+                                overflow: TextOverflow.visible,
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 14,
@@ -998,14 +995,30 @@ class _RocheVerreBouteilleDosDAnePageState extends State<RocheVerreBouteilleDosD
 
   Widget _buildTranslationLine(String leftVal, String rightVal, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(leftVal, style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(width: 12),
-          const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
-          const SizedBox(width: 12),
-          Expanded(child: Text(rightVal, style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15))),
+          Text(
+            leftVal,
+            style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.subdirectory_arrow_right, color: Colors.white24, size: 16),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  rightVal,
+                  style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15),
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

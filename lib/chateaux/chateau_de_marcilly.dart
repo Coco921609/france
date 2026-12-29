@@ -137,15 +137,13 @@ class _ChateauDeMarcillyPageState extends State<ChateauDeMarcillyPage> {
         'chateauInfo': {
           'titre': 'Château de Marcilly, 37330 Marcilly-sur-Maulne',
           'titreAffichage': 'قصر مارسيي سور مولن',
-          'image': 'assets/chateaux/marcilly/2.jpg',
+          'image': 'assets/chateaux/marcilly/1.jpg',
           'typeAcces': 'مدفوع / جولة مع مرشد',
           'histoire': 'في عام 1608 اشترى شارل فوكيه، أمين خزانة فرنسا في مدينة تور، هذه الأملاك وأعاد بناء القصر على طراز عصر هنري الرابع ولويس الثالث عشر، مستلهماً أعمال المعماري جاك أندرويه دو سيرسو. ثم انتقل بالمصاهرة إلى عائلة لوزينيان دو سان جيليه. أما المباني الملحقة الأقدم (القرنان الخامس عشر والسادس عشر) فما زالت تحتفظ بهيكل سقفها الخشبي الأصلي. ويجمع القصر، بخنادقه الجافة ومصلاه ذي القبو المرصع بالنجوم وأسقفه المرسومة ومنسوجاته، بين الطابع الدفاعي وطابع قصور المتعة، ولا تزال العائلة المالكة تسكنه.',
           'saviezVous': 'إحدى مالكات القصر، ماري ماغدلين دو فاسيه الملقبة بـ«الشيطانة»، كانت ترتدي ملابس الرجال، واضطرت إلى طلب العفو من الملك لويس الخامس عشر بعد طلقة نارية قاتلة.',
           'photoAstuce': 'التقط صورة للجناح المركزي من حافة الخندق الجاف. وللتصوير أثناء الجولة، اسأل المرشدة عن الشروط عند البداية.',
           'photosVerticales': [
-            'assets/chateaux/marcilly/1.jpg',
-            'assets/chateaux/marcilly/3.jpg',
-            'assets/chateaux/marcilly/4.jpg',
+            'assets/chateaux/marcilly/2.jpg',
           ]
         }
       };
@@ -199,15 +197,13 @@ class _ChateauDeMarcillyPageState extends State<ChateauDeMarcillyPage> {
         'chateauInfo': {
           'titre': 'Château de Marcilly, 37330 Marcilly-sur-Maulne',
           'titreAffichage': 'Château de Marcilly-sur-Maulne',
-          'image': 'assets/chateaux/marcilly/2.jpg',
+          'image': 'assets/chateaux/marcilly/1.jpg',
           'typeAcces': 'Paid / Guided Tour',
           'histoire': 'In 1608, Charles Fouquet, a royal treasurer in Tours, acquired the estate and had the castle rebuilt in the Henri IV - Louis XIII style, inspired by Jacques Androuet du Cerceau. It later passed by marriage to the Lusignan de Saint-Gelais family. The older outbuildings (15th-16th centuries) keep their original timber roof frame. Dry moats, a chapel with a starred vault, painted ceilings and tapestries make it both a defensive and a pleasure residence, still lived in by the owning family.',
           'saviezVous': 'A former owner, Marie Magdelaine de Vassé, nicknamed “the She-Devil”, dressed as a man and had to seek Louis XV\'s mercy after a fatal gunshot.',
           'photoAstuce': 'Frame the central pavilion from the edge of the dry moat. For photos during the tour, ask your guide about the conditions at the start.',
           'photosVerticales': [
-            'assets/chateaux/marcilly/1.jpg',
-            'assets/chateaux/marcilly/3.jpg',
-            'assets/chateaux/marcilly/4.jpg',
+            'assets/chateaux/marcilly/2.jpg',
           ]
         }
       };
@@ -261,15 +257,13 @@ class _ChateauDeMarcillyPageState extends State<ChateauDeMarcillyPage> {
         'chateauInfo': {
           'titre': 'Château de Marcilly, 37330 Marcilly-sur-Maulne',
           'titreAffichage': 'Le château de Marcilly-sur-Maulne',
-          'image': 'assets/chateaux/marcilly/2.jpg',
+          'image': 'assets/chateaux/marcilly/1.jpg',
           'typeAcces': 'Payant / Visite guidée',
           'histoire': 'En 1608, Charles Fouquet, trésorier de France à Tours, acquiert le domaine et fait reconstruire le château dans le style Henri IV - Louis XIII, inspiré de Jacques Androuet du Cerceau. Il passe ensuite par alliance à la famille de Lusignan de Saint-Gelais. Les communs, plus anciens (XVe-XVIe siècles), conservent leur charpente d\'origine. Douves sèches, chapelle à voûte étoilée, plafonds peints et tapisseries en font une demeure à la fois défensive et de plaisance, toujours habitée par la famille propriétaire.',
           'saviezVous': 'Saviez-vous qu\'une ancienne propriétaire, Marie Magdelaine de Vassé, surnommée « la Diablesse », s\'habillait en homme et dut demander la clémence de Louis XV après un coup de feu mortel ?',
           'photoAstuce': 'Cadrez le pavillon central depuis le bord des douves sèches. Pour les photos pendant la visite, demandez les conditions à la guide dès le départ.',
           'photosVerticales': [
-            'assets/chateaux/marcilly/1.jpg',
-            'assets/chateaux/marcilly/3.jpg',
-            'assets/chateaux/marcilly/4.jpg',
+            'assets/chateaux/marcilly/2.jpg',
           ]
         }
       };
@@ -391,9 +385,8 @@ class _ChateauDeMarcillyPageState extends State<ChateauDeMarcillyPage> {
                     borderRadius: BorderRadius.circular(16),
                     child: Image.asset(
                       chateauInfo['image'],
-                      height: 220,
                       width: double.infinity,
-                      fit: BoxFit.cover,
+                      fit: BoxFit.fitWidth,
                       errorBuilder: (context, error, stackTrace) => Container(
                         height: 220,
                         decoration: BoxDecoration(
@@ -781,12 +774,12 @@ class _ChateauDeMarcillyPageState extends State<ChateauDeMarcillyPage> {
                       return Container(
                         margin: const EdgeInsets.only(bottom: 16),
                         width: double.infinity,
-                        height: 380,
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(16),
                           child: Image.asset(
                             verticalPhotos[index],
-                            fit: BoxFit.cover,
+                            width: double.infinity,
+                            fit: BoxFit.fitWidth,
                             errorBuilder: (context, error, stackTrace) => Container(
                               color: const Color(0xFF1E2029),
                               child: const Center(

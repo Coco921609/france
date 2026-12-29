@@ -142,15 +142,15 @@ class _ChateauDeFoixPageState extends State<ChateauDeFoixPage> {
         'chateauInfo': {
           'titre': 'Château de Foix, 09000 Foix',
           'titreAffichage': 'قلعة فوا',
-          'image': 'assets/chateaux/foix/2.jpg',
+          'image': 'assets/chateaux/foix/1.webp',
           'typeAcces': 'مدفوع / القلعة والمتحف',
           'histoire': 'تقوم قلعة فوا على صخرة تشرف على المدينة، وكانت معقل كونتات فوا الذين تعود سلالتهم إلى نحو عام 1000. خلال الحملة الصليبية على الألبيجيين عجز سيمون دو مونفور عن الاستيلاء عليها. وترك غاستون فيبوس، أشهر أفراد السلالة، بصمته في القرن الرابع عشر. ثم ارتبطت الكونتية بالتاج الفرنسي حين أصبح هنري دو نافار الملك هنري الرابع عام 1589. واستُخدمت القلعة لاحقاً سجناً قبل أن تصبح متحفاً.',
           'saviezVous': 'أُعيد بناء منجنيق بالحجم الطبيعي بارتفاع 16 متراً في القلعة باستخدام تقنيات ذلك العصر.',
           'photoAstuce': 'التقط الأبراج الثلاثة بصورة عمودية من ضفاف نهر أرييج، ويُفضل في آخر النهار.',
           'photosVerticales': [
-            'assets/chateaux/foix/1.jpg',
+            'assets/chateaux/foix/1.webp',
+            'assets/chateaux/foix/2.jpg',
             'assets/chateaux/foix/3.jpg',
-            'assets/chateaux/foix/4.jpg',
           ]
         }
       };
@@ -209,15 +209,15 @@ class _ChateauDeFoixPageState extends State<ChateauDeFoixPage> {
         'chateauInfo': {
           'titre': 'Château de Foix, 09000 Foix',
           'titreAffichage': 'Foix Castle',
-          'image': 'assets/chateaux/foix/2.jpg',
+          'image': 'assets/chateaux/foix/1.webp',
           'typeAcces': 'Paid / Castle & Museum',
           'histoire': 'Standing on a rock above the town, Foix Castle was the stronghold of the Counts of Foix, a dynasty dating back to around the year 1000. During the Albigensian Crusade, Simon de Montfort failed to take it. Gaston Fébus, the most famous member of the line, left his mark in the 14th century. The county was then linked to the French crown when Henry of Navarre became Henry IV in 1589. The castle later served as a prison before becoming a museum.',
           'saviezVous': 'A full-size trebuchet, 16 metres high, was rebuilt at the castle using period techniques.',
           'photoAstuce': 'Frame the three towers vertically from the banks of the Ariège river, ideally late in the day.',
           'photosVerticales': [
-            'assets/chateaux/foix/1.jpg',
+            'assets/chateaux/foix/1.webp',
+            'assets/chateaux/foix/2.jpg',
             'assets/chateaux/foix/3.jpg',
-            'assets/chateaux/foix/4.jpg',
           ]
         }
       };
@@ -276,15 +276,15 @@ class _ChateauDeFoixPageState extends State<ChateauDeFoixPage> {
         'chateauInfo': {
           'titre': 'Château de Foix, 09000 Foix',
           'titreAffichage': 'Le château de Foix',
-          'image': 'assets/chateaux/foix/2.jpg',
+          'image': 'assets/chateaux/foix/1.webp',
           'typeAcces': 'Payant / Château et musée',
           'histoire': 'Perché sur un rocher au-dessus de la ville, le château de Foix fut la place forte des comtes de Foix, dont la dynastie remonte aux environs de l\'an mil. Pendant la croisade contre les Albigeois, Simon de Montfort ne parvint pas à s\'en emparer. Gaston Fébus, la figure la plus célèbre de la lignée, marqua son histoire au XIVe siècle. Le comté fut ensuite lié à la couronne de France avec Henri de Navarre, devenu Henri IV en 1589. Le château servit plus tard de prison avant de devenir un musée.',
           'saviezVous': 'Saviez-vous qu\'un trébuchet de 16 mètres, grandeur nature, a été reconstruit au château avec des techniques d\'époque ?',
           'photoAstuce': 'Cadrez les trois tours à la verticale depuis les bords de l\'Ariège, idéalement en fin de journée.',
           'photosVerticales': [
-            'assets/chateaux/foix/1.jpg',
+            'assets/chateaux/foix/1.webp',
+            'assets/chateaux/foix/2.jpg',
             'assets/chateaux/foix/3.jpg',
-            'assets/chateaux/foix/4.jpg',
           ]
         }
       };

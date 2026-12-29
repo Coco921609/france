@@ -7,6 +7,8 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'package:france/paysages/eaux/cascades_du_herisson.dart' as cascades_du_herisson;
 import 'package:france/paysages/eaux/gorges_de_nouailles.dart' as gorges_de_nouailles;
 import 'package:france/paysages/eaux/gorges_du_tarn.dart' as gorges_du_tarn;
@@ -16,9 +18,7 @@ import 'package:france/paysages/eaux/lac_d_oo.dart' as lac_d_oo;
 import 'package:france/paysages/eaux/lac_de_capitello.dart' as lac_de_capitello;
 import 'package:france/paysages/eaux/les_4_lacs.dart' as les_4_lacs;
 import 'package:france/paysages/eaux/marais_poitevin.dart' as marais_poitevin;
-import 'package:france/paysages/eaux/pont_d_arc.dart' as pont_d_arc;
 import 'package:france/paysages/eaux/sillans_la_cascade.dart' as sillans_la_cascade;
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'chateaux/chantilly.dart' as chabtilly;
 import 'chateaux/chateau_de_pierrefonds.dart';
@@ -33,11 +33,16 @@ import 'chateaux/chateau_de_vincennes.dart';
 
 import 'monuments/havre.dart' as havre;
 import 'monuments/dragons.dart' as dragons;
+import 'monuments/mont_saint_michel.dart' as mont_saint_michel;
+import 'monuments/palais_ideal.dart' as palais_ideal;
+
 import 'paysages/calanques/calanque_de_sugiton.dart' as sugiton;
 import 'paysages/calanques/calanques_de_cassis.dart' as cassis;
 import 'paysages/calanques/calanques_de_piana.dart' as piana;
 import 'paysages/calanques/anse_castalia_anse_bertrand.dart' as anse_castalia_anse_bertrand;
 import 'paysages/calanques/anse_a_la_fontaine_capesterre.dart' as anse_a_la_fontaine_capesterre;
+import 'paysages/calanques/cote_de_granit_rose.dart' as cote_de_granit_rose;
+import 'paysages/calanques/massif_de_l_esterel.dart' as massif_de_l_esterel;
 
 import 'paysages/canyons/altschlossfelsen.dart' as altschlossfelsen;
 import 'paysages/canyons/dune_du_pilat.dart' as dune_du_pilat;
@@ -53,17 +58,16 @@ import 'paysages/eaux/lac_d_allos.dart' as lac_d_allos;
 import 'paysages/eaux/lac_de_lorceyrette.dart' as lac_de_lorceyrette;
 import 'paysages/eaux/meandre_de_queuille.dart' as meandre_de_queuille;
 import 'paysages/eaux/plateau_des_1000_etangs.dart' as plateau_des_1000_etangs;
+import'paysages/eaux/canyon_riviere_moustique_petit_bourg.dart' as canyon_riviere_moustique_petit_bourg;
+import 'paysages/eaux/pont_du_gard.dart' as pont_du_gard;
 
 import 'paysages/panoramas/etretat.dart' as etretat;
 import 'paysages/panoramas/marais_d_aigues_mortes.dart' as marais_d_aigues_mortes;
-import 'paysages/panoramas/pont_du_gard.dart' as pont_du_gard;
 import 'paysages/panoramas/puy_de_dome.dart' as puy_de_dome;
 
 // Montagnes et grands sites naturels
 import 'paysages/montagnes/mont_blanc.dart' as mont_blanc;
 import 'paysages/montagnes/pic_du_canigou.dart' as pic_du_canigou;
-import 'paysages/montagnes/massif_de_l_esterel.dart' as massif_de_l_esterel;
-import 'paysages/montagnes/cote_de_granit_rose.dart' as cote_de_granit_rose;
 import 'paysages/montagnes/montagne_sainte_victoire.dart' as montagne_sainte_victoire;
 import 'paysages/montagnes/aiguilles_de_bavella.dart' as aiguilles_de_bavella;
 import 'paysages/montagnes/terrils_jumeaux_haillicourt.dart' as terrils_jumeaux_haillicourt;
@@ -75,11 +79,18 @@ import 'paysages/parcs/buttes_chaumont.dart' as buttes_chaumont;
 import 'paysages/parcs/chemin_des_cimes.dart' as chemin_des_cimes;
 import 'paysages/parcs/foret_de_broceliande.dart' as foret_de_broceliande;
 import 'paysages/parcs/foret_fontainebleau.dart' as foret_fontainebleau;
-import 'paysages/parcs/gouffre_de_padirac.dart' as gouffre_de_padirac;
-import 'paysages/parcs/mont_saint_michel.dart' as mont_saint_michel;
-import 'paysages/parcs/palais_ideal.dart' as palais_ideal;
 import 'paysages/parcs/parc_monceau.dart' as parc_monceau;
+import 'paysages/parcs/foret_des_volcans_montagne_pelee.dart' as foret_des_volcans_montagne_pelee;
+import 'paysages/parcs/foret_des_makes.dart' as foret_des_makes;
+import 'paysages/parcs/parc_grandes_fougeres_farino.dart' as parc_grandes_fougeres_farino;
 
+import 'Curiosites/camargue.dart' as camargue;
+import 'Curiosites/reserve_de_scandola.dart' as reserve_de_scandola;
+import 'Curiosites/puits_tournants_frechencourt.dart' as puits_tournants_frechencourt;
+import 'Curiosites/hottee_du_diable_coincy.dart' as hottee_du_diable_coincy;
+import 'Curiosites/trou_de_bone_mare.dart' as trou_de_bone_mare;
+import 'Curiosites/gouffre_de_padirac.dart' as gouffre_de_padirac;
+import 'Curiosites/pont_d_arc.dart' as pont_d_arc;
 
 import 'parametres.dart';
 import 'favoris.dart';
@@ -167,6 +178,7 @@ class LuxCategory {
   static const Map<String, IconData> _icons = {
     'catChateauxHeritage': Icons.fort_rounded,
     'catCanyons': Icons.landscape_rounded,
+    'catMontagnes': Icons.filter_hdr_rounded,
     'catGorges': Icons.water_drop_rounded,
     'catParks': Icons.park_rounded,
     'catPanoramas': Icons.terrain_rounded,
@@ -178,6 +190,7 @@ class LuxCategory {
   static const Map<String, Color> _colors = {
     'catChateauxHeritage': Color(0xFFFFC857),
     'catCanyons': Color(0xFFFF8A4C),
+    'catMontagnes': Color(0xFFA3B8CC),
     'catGorges': Color(0xFF2DD4BF),
     'catParks': Color(0xFF4ADE80),
     'catPanoramas': Color(0xFF8AB4FF),
@@ -189,7 +202,8 @@ class LuxCategory {
   static const Map<String, Map<String, String>> _short = {
     'catChateauxHeritage': {'fr': 'Châteaux', 'en': 'Castles', 'ar': 'القلاع'},
     'catCanyons': {'fr': 'Canyons', 'en': 'Canyons', 'ar': 'الأخدود'},
-    'catGorges': {'fr': 'Gorges & lacs', 'en': 'Gorges & Lakes', 'ar': 'المضايق والبحيرات'},
+    'catGorges': {'fr': 'Eaux', 'en': 'Waters', 'ar': 'المياه'},
+    'catMontagnes': {'fr': 'Montagnes', 'en': 'Mountains', 'ar': 'الجبال'},
     'catParks': {'fr': 'Parcs & forêts', 'en': 'Parks & forests', 'ar': 'الحدائق والغابات'},
     'catPanoramas': {'fr': 'Panoramas', 'en': 'Panoramas', 'ar': 'المناظر'},
     'catCalanques': {'fr': 'Calanques', 'en': 'Coves', 'ar': 'الخلجان'},
@@ -694,6 +708,8 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
   final List<int> _tabHistory = [1];
 
   String _feedFilter = 'all';
+  final Map<String, GlobalKey> _sectionKeys = {};
+  final Set<int> _openFamilies = {2, 4};
   String _query = '';
   int _heroPage = 0;
   Timer? _heroTimer;
@@ -743,6 +759,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       'catChateauxHeritage': '🏰 Châteaux & Patrimoine Historique',
       'catCanyons': '🏜️ Canyons & Déserts',
       'catGorges': '🛶 Gorges, lacs & cascades',
+      'catMontagnes': '⛰️ Montagnes',
       'catParks': '🌳 Parcs & forêts',
       'catPanoramas': '🌋 Panoramas & reliefs',
       'catCalanques': '🌊 Calanques & côtes',
@@ -756,7 +773,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       'franceIntro': 'Set out to discover France’s most beautiful treasures, historical monuments, and spectacular landscapes through an unforgettable journey.',
       'monuments': 'Monuments',
       'sites': 'Natural sites',
-      'monumentsIntro': 'Churches, Roman works and unusual palaces: the monuments that tell the story of France.',
+      'monumentsIntro': 'Churches, Roman works and unusual palaces\u00A0: the monuments that tell the story of France.',
       'sitesIntro': 'Gorges, lakes, forests and natural wonders to explore.',
       'chateauxIntro': 'Dive into royal history by exploring the most majestic castles and estates of French heritage.',
       'paysagesIntro': 'Escape through grandiose canyons, crystalline lakes, and exceptional natural panoramas.',
@@ -777,6 +794,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       'catChateauxHeritage': '🏰 Castles & Historical Heritage',
       'catCanyons': '🏜️ Canyons & Deserts',
       'catGorges': '🛶 Gorges, Lakes & Waterfalls',
+      'catMontagnes': '⛰️ Mountains',
       'catParks': '🌳 Parks & Forests',
       'catPanoramas': '🌋 Views & Peaks',
       'catCalanques': '🌊 Coves & Coasts',
@@ -790,7 +808,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       'franceIntro': 'انطلق في اكتشاف أجمل كنوز فرنسا ومعالمها التاريخية ومناظرها الطبيعية الخلابة من خلال رحلة لا تنسى.',
       'monuments': 'المعالم',
       'sites': 'المواقع الطبيعية',
-      'monumentsIntro': 'كنائس وآثار رومانية وقصور فريدة: معالم تروي تاريخ فرنسا.',
+      'monumentsIntro': 'كنائس وآثار رومانية وقصور فريدة\u00A0: معالم تروي تاريخ فرنسا.',
       'sitesIntro': 'مضايق وبحيرات وغابات وعجائب طبيعية للاستكشاف.',
       'chateauxIntro': 'غوصوا في أعماق التاريخ الملكي من خلال استكشاف أروع القلاع والمعالم التاريخية الفرنسية.',
       'paysagesIntro': 'اهربوا إلى طبيعة خلابة بين الأخدود المذهلة، البحيرات الصافية والمناظر الطبيعية الاستثنائية.',
@@ -811,6 +829,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       'catChateauxHeritage': '🏰 القلاع والتراث التاريخي',
       'catCanyons': '🏜️ الأخدود والصحاري',
       'catGorges': '🛶 المضايق والبحيرات والشلالات',
+      'catMontagnes': '⛰️ الجبال',
       'catParks': '🌳 الحدائق والغابات',
       'catPanoramas': '🌋 المناظر والقمم',
       'catCalanques': '🌊 الخلجان والسواحل',
@@ -839,19 +858,19 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           'key': 'chateau_du_haut_koenigsbourg',
           'name': {'fr': '🏰 Château du Haut-Kœnigsbourg', 'en': '🏰 Haut-Kœnigsbourg Castle', 'ar': '🏰 قلعة أوت كونيغسبورغ'}[_currentLang]!,
           'desc': _getLocalizedDesc('chateau_du_haut_koenigsbourg', {'fr': 'Forteresse médiévale restaurée dominant la plaine d’Alsace.', 'en': 'Restored medieval fortress overlooking the Alsace plain.', 'ar': 'قلعة من العصور الوسطى تطل على سهل الألزاس.'}),
-          'imagepath': 'assets/chateaux/haut_koenigsbourg/1.jpg'
+          'imagepath': 'assets/chateaux/haut_koenigsbourg/2.webp'
         },
         {
           'key': 'chateau_de_chantilly',
           'name': {'fr': '🏰 Château de Chantilly', 'en': '🏰 Chantilly Castle', 'ar': '🏰 قلعة شانتيي'}[_currentLang]!,
           'desc': _getLocalizedDesc('chateau_de_chantilly', {'fr': 'Domaine royal, musée Condé et jardins à la française.', 'en': 'Royal estate, Condé museum and French gardens.', 'ar': 'ملكية ملكية ومتحف كوندي وحدائق فرنسية.'}),
-          'imagepath': 'assets/chateaux/chantilly/1.jpg'
+          'imagepath': 'assets/chateaux/chantilly/5.jpg'
         },
         {
           'key': 'chateau_de_pierrefonds',
           'name': {'fr': '🏰 Château de Pierrefonds', 'en': '🏰 Pierrefonds Castle', 'ar': '🏰 قلعة بييرفون'}[_currentLang]!,
           'desc': _getLocalizedDesc('chateau_de_pierrefonds', {'fr': 'Forteresse romantique restaurée par Viollet-le-Duc.', 'en': 'Romantic fortress restored by Viollet-le-Duc.', 'ar': 'قلعة رومانسية رممها فيوليه لو دوك.'}),
-          'imagepath': 'assets/chateaux/pierrefonds/1.jpg'
+          'imagepath': 'assets/chateaux/pierrefonds/3.jpg'
         },
         {
           'key': 'chateau_de_marcilly',
@@ -863,19 +882,19 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           'key': 'chateau_de_menthon_saint_bernard',
           'name': {'fr': '🏰 Château de Menthon-Saint-Bernard', 'en': '🏰 Menthon-Saint-Bernard Castle', 'ar': '🏰 قلعة مونتون سان برنار'}[_currentLang]!,
           'desc': _getLocalizedDesc('chateau_de_menthon_saint_bernard', {'fr': 'Silhouette féerique au bord du lac d’Annecy.', 'en': 'Fairy-tale silhouette on the shores of Lake Annecy.', 'ar': 'قلعة ساحرة على ضفاف بحيرة أنسي.'}),
-          'imagepath': 'assets/chateaux/menthon/1.jpg'
+          'imagepath': 'assets/chateaux/menthon/3.webp'
         },
         {
           'key': 'chateau_de_duingt',
           'name': {'fr': '🏰 Château de Duingt', 'en': '🏰 Duingt Castle', 'ar': '🏰 قلعة دوينت'}[_currentLang]!,
           'desc': _getLocalizedDesc('chateau_de_duingt', {'fr': 'Petit château posé sur une presqu’île du lac d’Annecy.', 'en': 'Small castle on a peninsula of Lake Annecy.', 'ar': 'قلعة صغيرة على شبه جزيرة في بحيرة أنسي.'}),
-          'imagepath': 'assets/chateaux/duingt/1.jpg'
+          'imagepath': 'assets/chateaux/duingt/2.jpg'
         },
         {
           'key': 'chateau_de_foix',
           'name': {'fr': '🏰 Château de Foix', 'en': '🏰 Foix Castle', 'ar': '🏰 قلعة فوا'}[_currentLang]!,
           'desc': _getLocalizedDesc('chateau_de_foix', {'fr': 'Trois tours médiévales dominant les Pyrénées ariégeoises.', 'en': 'Three medieval towers overlooking the Ariège Pyrenees.', 'ar': 'ثلاثة أبراج من العصور الوسطى تطل على جبال البيرينيه.'}),
-          'imagepath': 'assets/chateaux/foix/1.jpg'
+          'imagepath': 'assets/chateaux/foix/1.webp'
         },
         {
           'key': 'chateau_de_vincennes',
@@ -895,7 +914,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           'key': 'eglise_saint_joseph_du_havre',
           'name': {'fr': '⛪ Église Saint-Joseph du Havre', 'en': '⛪ St. Joseph’s Church, Le Havre', 'ar': '⛪ كنيسة القديس يوسف في لوهافر'}[_currentLang]!,
           'desc': _getLocalizedDesc('eglise_saint_joseph_du_havre', {'fr': 'Tour-lanterne emblématique conçue par Auguste Perret.', 'en': 'Iconic lantern tower designed by Auguste Perret.', 'ar': 'برج فانوس شهير من تصميم أوغست بيريه.'}),
-          'imagepath': 'assets/images/eglise_saint_joseph_du_havre.jpg'
+          'imagepath': 'assets/havre/5.jpg'
         },
         {
           'key': 'pont_du_gard',
@@ -919,13 +938,13 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           'key': 'dragon_des_marees',
           'name': {'fr': '🐉 Le Dragon des Marées', 'en': '🐉 The Tide Dragon', 'ar': '🐉 تنين المد والجزر'}[_currentLang]!,
           'desc': _getLocalizedDesc('dragon_des_marees', {'fr': 'Squelette marin géant dévoilé par la marée à Saint-Brevin-les-Pins.', 'en': 'Giant sea skeleton revealed by the tide at Saint-Brevin-les-Pins.', 'ar': 'هيكل بحري عملاق يكشفه الجزر في سان بريفان لي بان.'}),
-          'imagepath': 'assets/images/dragon_des_marees.jpg'
+          'imagepath': 'assets/dragon/1.webp'
         },
       ],
     },
   ];
 
-  List<Map<String, dynamic>> get _paysagesCategories => [
+  List<Map<String, dynamic>> get _paysagesRaw => [
     {
       'categoryKey': 'catCanyons',
       'items': [
@@ -986,61 +1005,61 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           'key': 'pic_du_canigou',
           'name': {'fr': '⛰️ Pic du Canigou', 'en': '⛰️ Pic du Canigou', 'ar': '⛰️ قمة كانيغو'}[_currentLang]!,
           'desc': _getLocalizedDesc('pic_du_canigou', {'fr': 'Sommet sacré des Pyrénées-Orientales veillant sur la Catalogne.', 'en': 'Sacred summit of the Eastern Pyrenees overlooking Catalonia.', 'ar': 'قمة مقدسة في جبال البيرينيه الشرقية تطل على كاتالونيا.'}),
-          'imagepath': 'assets/images/pic_du_canigou.jpg'
+          'imagepath': 'assets/images/pic_du_canigou/1.jpg'
         },
         {
           'key': 'cote_de_granit_rose',
           'name': {'fr': '🌸 Côte de Granit Rose', 'en': '🌸 Pink Granite Coast', 'ar': '🌸 ساحل الغرانيت الوردي'}[_currentLang]!,
           'desc': _getLocalizedDesc('cote_de_granit_rose', {'fr': 'Rochers roses sculptés par la mer en Bretagne.', 'en': 'Pink rocks sculpted by the sea in Brittany.', 'ar': 'صخور وردية نحتها البحر في بريتاني.'}),
-          'imagepath': 'assets/images/cote_de_granit_rose.jpg'
+          'imagepath': 'assets/images/cote_de_granit_rose/2.webp'
         },
         {
           'key': 'massif_de_l_esterel',
           'name': {'fr': '🔥 Massif de l’Estérel', 'en': '🔥 Estérel Massif', 'ar': '🔥 كتلة إستيريل'}[_currentLang]!,
           'desc': _getLocalizedDesc('massif_de_l_esterel', {'fr': 'Roches rouges volcaniques plongeant dans la Méditerranée.', 'en': 'Red volcanic rocks plunging into the Mediterranean.', 'ar': 'صخور بركانية حمراء تنحدر نحو البحر المتوسط.'}),
-          'imagepath': 'assets/images/massif_de_l_esterel.jpg'
+          'imagepath': 'assets/images/massif_de_l_esterel/1.webp'
         },
         {
           'key': 'montagne_sainte_victoire',
           'name': {'fr': '🎨 Montagne Sainte-Victoire', 'en': '🎨 Sainte-Victoire Mountain', 'ar': '🎨 جبل سانت فيكتوار'}[_currentLang]!,
           'desc': _getLocalizedDesc('montagne_sainte_victoire', {'fr': 'Crête calcaire immortalisée par Cézanne près d’Aix-en-Provence.', 'en': 'Limestone ridge immortalized by Cézanne near Aix-en-Provence.', 'ar': 'سلسلة جيرية خلدها سيزان قرب إيكس أون بروفانس.'}),
-          'imagepath': 'assets/images/montagne_sainte_victoire.jpg'
+          'imagepath': 'assets/images/montagne_sainte_victoire/1.png'
         },
         {
           'key': 'aiguilles_de_bavella',
           'name': {'fr': '🗻 Aiguilles de Bavella', 'en': '🗻 Bavella Needles', 'ar': '🗻 إبر بافيلا'}[_currentLang]!,
           'desc': _getLocalizedDesc('aiguilles_de_bavella', {'fr': 'Crêtes rocheuses spectaculaires au cœur de la Corse.', 'en': 'Spectacular rocky ridges in the heart of Corsica.', 'ar': 'سلاسل صخرية مذهلة في قلب كورسيكا.'}),
-          'imagepath': 'assets/images/aiguilles_de_bavella.jpg'
+          'imagepath': 'assets/images/aiguilles_de_bavella/1.webp'
         },
         {
           'key': 'terrils_jumeaux_haillicourt',
           'name': {'fr': '⛰️ Terrils Jumeaux – Haillicourt', 'en': '⛰️ Twin Slag Heaps – Haillicourt', 'ar': '⛰️ التلال التوأم – هاييكور'}[_currentLang]!,
           'desc': _getLocalizedDesc('terrils_jumeaux_haillicourt', {'fr': 'Anciens terrils miniers reconvertis, classés à l’UNESCO.', 'en': 'Former mining slag heaps, UNESCO-listed.', 'ar': 'تلال مناجم قديمة مدرجة في اليونسكو.'}),
-          'imagepath': 'assets/images/terrils_jumeaux_haillicourt.jpg'
+          'imagepath': 'assets/images/terrils_jumeaux_haillicourt/2.webp'
         },
         {
           'key': 'roche_verre_bouteille_dos_dane',
           'name': {'fr': '🟢 Roche Verre Bouteille – Dos-d’Âne', 'en': '🟢 Bottle-Glass Rock – Dos-d’Âne', 'ar': '🟢 صخرة زجاج الزجاجة – دو دان'}[_currentLang]!,
           'desc': _getLocalizedDesc('roche_verre_bouteille_dos_dane', {'fr': 'Point de vue vertigineux sur le cirque de Mafate à La Réunion.', 'en': 'Vertiginous viewpoint over the Mafate cirque in Réunion.', 'ar': 'نقطة مشاهدة مذهلة على حوض مافات في لا ريونيون.'}),
-          'imagepath': 'assets/images/roche_verre_bouteille_dos_dane.jpg'
+          'imagepath': 'assets/image/roche_verre_bouteille_dos_dane/1.webp'
         },
         {
           'key': 'cirque_de_navacelles',
           'name': {'fr': '🏞️ Cirque de Navacelles', 'en': '🏞️ Cirque de Navacelles', 'ar': '🏞️ حلبة نافاسيل'}[_currentLang]!,
           'desc': _getLocalizedDesc('cirque_de_navacelles', {'fr': 'Immense méandre creusé par la Vis entre Hérault et Gard.', 'en': 'A huge meander carved by the Vis river between Hérault and Gard.', 'ar': 'منعطف هائل حفره نهر فيس بين إيرو وغار.'}),
-          'imagepath': 'assets/images/cirque_de_navacelles.jpg'
+          'imagepath': 'assets/images/cirque_de_navacelles/1.jpg'
         },
         {
           'key': 'dentelles_de_montmirail',
           'name': {'fr': '⛰️ Dentelles de Montmirail', 'en': '⛰️ Dentelles de Montmirail', 'ar': '⛰️ قمم دنتيل دو مونميراي'}[_currentLang]!,
           'desc': _getLocalizedDesc('dentelles_de_montmirail', {'fr': 'Crêtes calcaires finement découpées au milieu des vignes du Vaucluse.', 'en': 'Jagged limestone ridges among the vineyards of Vaucluse.', 'ar': 'قمم كلسية مسننة وسط كروم فوكلوز.'}),
-          'imagepath': 'assets/images/dentelles_de_montmirail.jpg'
+          'imagepath': 'assets/images/dentelles_de_montmirail/1.webp'
         },
         {
           'key': 'mont_blanc',
           'name': {'fr': '🏔️ Mont Blanc', 'en': '🏔️ Mont Blanc', 'ar': '🏔️ مون بلان'}[_currentLang]!,
           'desc': _getLocalizedDesc('mont_blanc', {'fr': 'Le plus haut sommet des Alpes, à admirer depuis la vallée de Chamonix.', 'en': 'The highest peak in the Alps, best admired from the Chamonix valley.', 'ar': 'أعلى قمة في الألب، تُشاهد من وادي شاموني.'}),
-          'imagepath': 'assets/images/mont_blanc.jpg'
+          'imagepath': 'assets/images/mont_blanc/1.jpeg'
         },
       ],
     },
@@ -1075,19 +1094,19 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           'key': 'anse_castalia_anse_bertrand',
           'name': {'fr': '🏝️ Anse Castalia – Anse-Bertrand', 'en': '🏝️ Castalia Cove – Anse-Bertrand', 'ar': '🏝️ خليج كاستاليا – آنس برتران'}[_currentLang]!,
           'desc': _getLocalizedDesc('anse_castalia_anse_bertrand', {'fr': 'Crique sauvage et préservée au nord de la Guadeloupe.', 'en': 'Wild, unspoiled cove in northern Guadeloupe.', 'ar': 'خليج بري ومحمي في شمال غوادلوب.'}),
-          'imagepath': 'assets/images/anse_castalia_anse_bertrand.jpg'
+          'imagepath': 'assets/images/anse_castalia_anse_bertrand/1.jpg'
         },
         {
           'key': 'anse_a_la_fontaine_capesterre',
           'name': {'fr': '🌊 Anse à la Fontaine – Capesterre-Belle-Eau', 'en': '🌊 Anse à la Fontaine – Capesterre-Belle-Eau', 'ar': '🌊 آنس أ لا فونتين – كابستير بيل أو'}[_currentLang]!,
           'desc': _getLocalizedDesc('anse_a_la_fontaine_capesterre', {'fr': 'Plage confidentielle bordée de cocotiers en Guadeloupe.', 'en': 'Secluded beach lined with coconut trees in Guadeloupe.', 'ar': 'شاطئ هادئ محاط بأشجار النخيل في غوادلوب.'}),
-          'imagepath': 'assets/images/anse_a_la_fontaine_capesterre.jpg'
+          'imagepath': 'assets/images/anse_a_la_fontaine_capesterre/1.webp'
         },
       ],
     },
   ];
 
-  List<Map<String, dynamic>> get _sitesCategories => [
+  List<Map<String, dynamic>> get _sitesRaw => [
     {
       'categoryKey': 'catGorges',
       'items': [
@@ -1101,7 +1120,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           'key': 'gorges_du_tarn',
           'name': {'fr': '🛶 Gorges du Tarn', 'en': '🛶 Tarn Gorges', 'ar': '🛶 مضيق تارن'}[_currentLang]!,
           'desc': _getLocalizedDesc('gorges_du_tarn', {'fr': 'Canyon spectaculaire creusé entre Causses et falaises.', 'en': 'Spectacular canyon carved between causses and cliffs.', 'ar': 'أخدود مذهل بين الهضاب والمنحدرات.'}),
-          'imagepath': 'assets/images/gorges_du_tarn.jpg'
+          'imagepath': 'assets/images/gorges_du_tarn/5.webp'
         },
         {
           'key': 'gorges_du_fier',
@@ -1113,7 +1132,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           'key': 'canyon_riviere_moustique_petit_bourg',
           'name': {'fr': '🌿 Canyon de la Rivière Moustique – Petit-Bourg', 'en': '🌿 Moustique River Canyon – Petit-Bourg', 'ar': '🌿 وادي نهر موستيك – بوتي بورغ'}[_currentLang]!,
           'desc': _getLocalizedDesc('canyon_riviere_moustique_petit_bourg', {'fr': 'Canyon tropical et bassins naturels en pleine forêt guadeloupéenne.', 'en': 'Tropical canyon and natural pools in the Guadeloupe forest.', 'ar': 'وادٍ استوائي وأحواض طبيعية في غابة غوادلوب.'}),
-          'imagepath': 'assets/images/canyon_riviere_moustique_petit_bourg.jpg'
+          'imagepath': 'assets/images/canyon_riviere_moustique_petit_bourg/5.webp'
         },
         {
           'key': 'cascades_des_tufs',
@@ -1125,13 +1144,13 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           'key': 'sillans_la_cascade',
           'name': {'fr': '💧 Cascade de Sillans', 'en': '💧 Sillans Waterfall', 'ar': '💧 شلال سيان'}[_currentLang]!,
           'desc': _getLocalizedDesc('sillans_la_cascade', {'fr': 'Chute d’eau turquoise nichée dans un écrin provençal.', 'en': 'Turquoise waterfall set in a Provençal landscape.', 'ar': 'شلال فيروزي وسط طبيعة بروفنسالية.'}),
-          'imagepath': 'assets/images/sillans_la_cascade.jpg'
+          'imagepath': 'assets/images/sillans_la_cascade/2.jpg'
         },
         {
           'key': 'cascades_du_herisson',
           'name': {'fr': '💦 Cascades du Hérisson', 'en': '💦 Hérisson Waterfalls', 'ar': '💦 شلالات هيريسون'}[_currentLang]!,
           'desc': _getLocalizedDesc('cascades_du_herisson', {'fr': 'Chapelet de cascades et vasques turquoise dans le Jura.', 'en': 'String of waterfalls and turquoise pools in the Jura.', 'ar': 'سلسلة شلالات وبرك فيروزية في جورا.'}),
-          'imagepath': 'assets/images/cascades_du_herisson.jpg'
+          'imagepath': 'assets/images/cascades_du_herisson/1.jpg'
         },
         {
           'key': 'meandre_de_queuille',
@@ -1143,19 +1162,19 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           'key': 'lac_d_annecy',
           'name': {'fr': '💎 Lac d’Annecy', 'en': '💎 Lake Annecy', 'ar': '💎 بحيرة أنسي'}[_currentLang]!,
           'desc': _getLocalizedDesc('lac_d_annecy', {'fr': 'L’un des lacs les plus purs d’Europe, bordé de montagnes.', 'en': 'One of Europe’s purest lakes, surrounded by mountains.', 'ar': 'واحدة من أنقى بحيرات أوروبا محاطة بالجبال.'}),
-          'imagepath': 'assets/images/lac_d_annecy.jpg'
+          'imagepath': 'assets/images/lac_d_annecy/1.jpg'
         },
         {
           'key': 'region_des_4_lacs',
           'name': {'fr': '🏔️ Région des 4 Lacs', 'en': '🏔️ Region of the 4 Lakes', 'ar': '🏔️ منطقة البحيرات الأربع'}[_currentLang]!,
           'desc': _getLocalizedDesc('region_des_4_lacs', {'fr': 'Panorama jurassien sur quatre lacs depuis un belvédère unique.', 'en': 'Jura panorama over four lakes from a unique viewpoint.', 'ar': 'بانوراما جورا على أربع بحيرات من نقطة مشاهدة فريدة.'}),
-          'imagepath': 'assets/images/region_des_4_lacs.jpg'
+          'imagepath': 'assets/images/region_des_4_lacs/1.jpg'
         },
         {
           'key': 'lac_de_capitello',
           'name': {'fr': '💙 Lacs de Capitello', 'en': '💙 Capitello Lakes', 'ar': '💙 بحيرات كابيتيلو'}[_currentLang]!,
           'desc': _getLocalizedDesc('lac_de_capitello', {'fr': 'Lacs glaciaires turquoise au cœur du massif corse.', 'en': 'Turquoise glacial lakes in the heart of Corsica.', 'ar': 'بحيرات جليدية فيروزية في قلب جبال كورسيكا.'}),
-          'imagepath': 'assets/images/lac_de_capitello.jpg'
+          'imagepath': 'assets/images/lac_de_capitello/1.jpg'
         },
         {
           'key': 'lac_d_allos',
@@ -1179,25 +1198,25 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           'key': 'gorges_de_nouailles',
           'name': {'fr': '🛶 Gorges de Nouailles', 'en': '🛶 Nouailles Gorges', 'ar': '🛶 مضيق نواي'}[_currentLang]!,
           'desc': _getLocalizedDesc('gorges_de_nouailles', {'fr': 'Gorges boisées près de la source de la Loue, dans le Doubs.', 'en': 'Wooded gorges near the source of the Loue river, in the Doubs.', 'ar': 'مضيق مشجر قرب منبع نهر لو في إقليم دو.'}),
-          'imagepath': 'assets/images/gorges_de_nouailles.jpg'
+          'imagepath': 'assets/images/gorges_de_nouailles/1.jpg'
         },
         {
           'key': 'lac_bleu',
           'name': {'fr': '💧 Lac Bleu', 'en': '💧 Blue Lake (Lac Bleu)', 'ar': '💧 البحيرة الزرقاء'}[_currentLang]!,
           'desc': _getLocalizedDesc('lac_bleu', {'fr': 'Grand lac de montagne aux eaux profondes dans les Hautes-Pyrénées.', 'en': 'Deep mountain lake in the Hautes-Pyrénées.', 'ar': 'بحيرة جبلية عميقة في جبال البرانس العليا.'}),
-          'imagepath': 'assets/images/lac_bleu.jpg'
+          'imagepath': 'assets/images/lac_bleu/1.webp'
         },
         {
           'key': 'lac_d_oo',
           'name': {'fr': '🏞️ Lac d’Oô', 'en': '🏞️ Lake Oô', 'ar': '🏞️ بحيرة أوو'}[_currentLang]!,
           'desc': _getLocalizedDesc('lac_d_oo', {'fr': 'Lac pyrénéen alimenté par une grande cascade, près de Luchon.', 'en': 'Pyrenean lake fed by a tall waterfall, near Luchon.', 'ar': 'بحيرة في البرانس يغذيها شلال كبير قرب لوشون.'}),
-          'imagepath': 'assets/images/lac_d_oo.jpg'
+          'imagepath': 'assets/images/lac_d_oo/3.jpg'
         },
         {
           'key': 'marais_poitevin',
           'name': {'fr': '🚣 Marais poitevin', 'en': '🚣 Poitevin Marsh', 'ar': '🚣 مستنقع بواتو'}[_currentLang]!,
           'desc': _getLocalizedDesc('marais_poitevin', {'fr': 'La « Venise Verte » et ses canaux à parcourir en barque.', 'en': 'The “Green Venice” and its canals to explore by boat.', 'ar': '«البندقية الخضراء» وقنواتها التي تُستكشف بالقارب.'}),
-          'imagepath': 'assets/images/marais_poitevin.jpg'
+          'imagepath': 'assets/images/marais_poitevin/1.jpg'
         },
       ],
     },
@@ -1238,19 +1257,19 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           'key': 'foret_des_volcans_montagne_pelee',
           'name': {'fr': '🌋 Forêt des Volcans – Montagne Pelée', 'en': '🌋 Forest of Volcanoes – Mount Pelée', 'ar': '🌋 غابة البراكين – جبل بيليه'}[_currentLang]!,
           'desc': _getLocalizedDesc('foret_des_volcans_montagne_pelee', {'fr': 'Forêt tropicale luxuriante sur les flancs du volcan martiniquais.', 'en': 'Lush tropical forest on the slopes of Martinique’s volcano.', 'ar': 'غابة استوائية كثيفة على سفوح بركان مارتينيك.'}),
-          'imagepath': 'assets/images/foret_des_volcans_montagne_pelee.jpg'
+          'imagepath': 'assets/images/foret_des_volcans_montagne_pelee/1.webp'
         },
         {
           'key': 'foret_des_makes',
           'name': {'fr': '🌳 Forêt des Makes', 'en': '🌳 Makes Forest', 'ar': '🌳 غابة ماك'}[_currentLang]!,
           'desc': _getLocalizedDesc('foret_des_makes', {'fr': 'Forêt de hauteur avec vue plongeante sur le Piton de la Fournaise.', 'en': 'Highland forest overlooking the Piton de la Fournaise.', 'ar': 'غابة مرتفعة تطل على بيتون دو لا فورنيز.'}),
-          'imagepath': 'assets/images/foret_des_makes.jpg'
+          'imagepath': 'assets/images/foret_des_makes/2.webp'
         },
         {
           'key': 'parc_grandes_fougeres_farino',
           'name': {'fr': '🌿 Parc des Grandes Fougères – Farino', 'en': '🌿 Grandes Fougères Park – Farino', 'ar': '🌿 حديقة غراند فوجير – فارينو'}[_currentLang]!,
           'desc': _getLocalizedDesc('parc_grandes_fougeres_farino', {'fr': 'Forêt humide calédonienne riche en espèces endémiques.', 'en': 'New Caledonian rainforest rich in endemic species.', 'ar': 'غابة مطيرة في كاليدونيا الجديدة غنية بالأنواع المحلية.'}),
-          'imagepath': 'assets/images/parc_grandes_fougeres_farino.jpg'
+          'imagepath': 'assets/images/parc_grandes_fougeres_farino/1.webp'
         },
       ],
     },
@@ -1261,19 +1280,19 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           'key': 'camargue',
           'name': {'fr': '🦩 Camargue', 'en': '🦩 Camargue', 'ar': '🦩 كامارغ'}[_currentLang]!,
           'desc': _getLocalizedDesc('camargue', {'fr': 'Delta sauvage aux flamants roses et chevaux blancs.', 'en': 'Wild delta with pink flamingos and white horses.', 'ar': 'دلتا برية بطيور الفلامنغو الوردية والخيول البيضاء.'}),
-          'imagepath': 'assets/images/camargue.jpg'
+          'imagepath': 'assets/images/camargue/5.jpg'
         },
         {
           'key': 'reserve_de_scandola',
           'name': {'fr': '🪨 Réserve de Scandola', 'en': '🪨 Scandola Reserve', 'ar': '🪨 محمية سكاندولا'}[_currentLang]!,
           'desc': _getLocalizedDesc('reserve_de_scandola', {'fr': 'Falaises volcaniques classées UNESCO sur la côte corse.', 'en': 'UNESCO-listed volcanic cliffs on the Corsican coast.', 'ar': 'منحدرات بركانية مدرجة في اليونسكو على ساحل كورسيكا.'}),
-          'imagepath': 'assets/images/reserve_de_scandola.jpg'
+          'imagepath': 'assets/images/reserve_de_scandola/1.jpg'
         },
         {
           'key': 'pont_d_arc',
           'name': {'fr': '🌉 Pont d’Arc', 'en': '🌉 Pont d’Arc', 'ar': '🌉 بون دارك'}[_currentLang]!,
           'desc': _getLocalizedDesc('pont_d_arc', {'fr': 'Arche naturelle emblématique des gorges de l’Ardèche.', 'en': 'Iconic natural arch in the Ardèche gorges.', 'ar': 'قوس طبيعي شهير في أخاديد أردش.'}),
-          'imagepath': 'assets/images/pont_d_arc.jpg'
+          'imagepath': 'assets/images/pont_d_arc/1.webp'
         },
         {
           'key': 'gouffre_de_padirac',
@@ -1285,25 +1304,55 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           'key': 'puits_tournants_frechencourt',
           'name': {'fr': '🌀 Puits Tournants – Fréchencourt', 'en': '🌀 Spinning Wells – Fréchencourt', 'ar': '🌀 الآبار الدوارة – فريشنكور'}[_currentLang]!,
           'desc': _getLocalizedDesc('puits_tournants_frechencourt', {'fr': 'Curiosité géologique rare où l’eau semble tourner sur elle-même.', 'en': 'Rare geological curiosity where the water seems to spin.', 'ar': 'ظاهرة جيولوجية نادرة تبدو فيها المياه وكأنها تدور.'}),
-          'imagepath': 'assets/images/puits_tournants_frechencourt.jpg'
+          'imagepath': 'assets/images/puits_tournants_frechencourt/1.jpg'
         },
         {
           'key': 'hottee_du_diable_coincy',
           'name': {'fr': '🪨 La Hottée du Diable – Coincy', 'en': '🪨 The Devil’s Load – Coincy', 'ar': '🪨 حمولة الشيطان – كوانسي'}[_currentLang]!,
           'desc': _getLocalizedDesc('hottee_du_diable_coincy', {'fr': 'Chaos de blocs de grès légendaire perdu en forêt.', 'en': 'Legendary chaos of sandstone blocks lost in the forest.', 'ar': 'فوضى صخرية أسطورية وسط الغابة.'}),
-          'imagepath': 'assets/images/hottee_du_diable_coincy.jpg'
+          'imagepath': 'assets/images/hottee_du_diable_coincy/4.jpg'
         },
         {
           'key': 'trou_de_bone_mare',
           'name': {'fr': '🕳️ Trou de Bone – Maré', 'en': '🕳️ Trou de Bone – Maré', 'ar': '🕳️ ترو دو بون – ماري'}[_currentLang]!,
           'desc': _getLocalizedDesc('trou_de_bone_mare', {'fr': 'Piscine naturelle creusée dans le corail de l’île de Maré.', 'en': 'Natural pool carved into the coral of Maré Island.', 'ar': 'بركة طبيعية محفورة في شعاب جزيرة ماري.'}),
-          'imagepath': 'assets/images/trou_de_bone_mare.jpg'
+          'imagepath': 'assets/images/trou_de_bone_mare/2.jpg'
         },
       ],
     },
   ];
 
   /// Toutes les catégories, famille par famille.
+  static const Map<String, String> _categoryFix = {
+    'mont_blanc': 'catMontagnes', 'pic_du_canigou': 'catMontagnes',
+    'montagne_sainte_victoire': 'catMontagnes', 'aiguilles_de_bavella': 'catMontagnes',
+    'terrils_jumeaux_haillicourt': 'catMontagnes', 'roche_verre_bouteille_dos_dane': 'catMontagnes',
+    'cirque_de_navacelles': 'catMontagnes', 'dentelles_de_montmirail': 'catMontagnes',
+    'cote_de_granit_rose': 'catCalanques', 'massif_de_l_esterel': 'catCalanques',
+    'ile_de_la_vierge': 'catGorges',
+  };
+
+  List<Map<String, dynamic>> _regroup(List<String> cats) {
+    final all = [..._paysagesRaw, ..._sitesRaw];
+    return [
+      for (final cat in cats)
+        {
+          'categoryKey': cat,
+          'items': <Map<String, String>>[
+            for (final c in all)
+              for (final it in c['items'] as List<Map<String, String>>)
+                if ((_categoryFix[it['key']] ?? c['categoryKey']) == cat) it,
+          ],
+        },
+    ];
+  }
+
+  List<Map<String, dynamic>> get _paysagesCategories =>
+      _regroup(['catCanyons', 'catMontagnes', 'catPanoramas', 'catCalanques']);
+
+  List<Map<String, dynamic>> get _sitesCategories =>
+      _regroup(['catGorges', 'catParks', 'catCuriosites']);
+
   List<Map<String, dynamic>> get _allCategories => [
     ..._chateauxCategories,
     ..._monumentsCategories,
@@ -1819,6 +1868,36 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
         break;
       case 'sillans_la_cascade':
         page = sillans_la_cascade.SillansLaCascadePage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'foret_des_volcans_montagne_pelee':
+        page = foret_des_volcans_montagne_pelee.ForetDesVolcansMontagnePeleePage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'foret_des_makes':
+        page = foret_des_makes.ForetDesMakesPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'parc_grandes_fougeres_farino':
+        page = parc_grandes_fougeres_farino.ParcGrandesFougeresFarinoPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'camargue':
+        page = camargue.CamarguePage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'reserve_de_scandola':
+        page = reserve_de_scandola.ReserveDeScandolaPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'puits_tournants_frechencourt':
+        page = puits_tournants_frechencourt.PuitsTournantsFrechencourtPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'hottee_du_diable_coincy':
+        page = hottee_du_diable_coincy.HotteeDuDiableCoincyPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'trou_de_bone_mare':
+        page = trou_de_bone_mare.TrouDeBoneMarePage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'region_des_4_lacs':
+        page = les_4_lacs.Les4LacsPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'canyon_riviere_moustique_petit_bourg':
+        page = canyon_riviere_moustique_petit_bourg.CanyonRiviereMoustiquePage(languageCode: _currentLang, themeColor: _themeColor);
         break;
       default:
         final Map<String, dynamic>? item = _findItemByKey(key);
@@ -2553,7 +2632,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
             _query.trim().isEmpty
                 ? _tr('Tous les lieux ($n)', 'All places ($n)', 'كل الأماكن ($n)')
                 : _tr(n == 1 ? '1 lieu trouvé' : '$n lieux trouvés',
-                n == 1 ? '1 place found' : '$n places found', 'عدد النتائج: $n'),
+                n == 1 ? '1 place found' : '$n places found', 'عدد النتائج\u00A0: $n'),
             style: const TextStyle(
               color: ModernTheme.textMuted,
               fontSize: 12.5,
@@ -2575,6 +2654,59 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           {...it, 'cat': g['categoryKey'] as String},
     ];
     final bool list = _lab.layout == 'list';
+
+    Widget cards(List<Map<String, String>> part) {
+      if (list) {
+        return Column(children: [
+          for (final item in part)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: _buildCompactList([item], item['cat']!),
+            ),
+        ]);
+      }
+      return LayoutBuilder(builder: (context, constraints) {
+        final int columns = constraints.maxWidth >= 900 ? 2 : 1;
+        return Wrap(spacing: 18, runSpacing: 18, children: [
+          for (final item in part)
+            SizedBox(
+              width: (constraints.maxWidth - 18 * (columns - 1)) / columns,
+              child: _buildTile(item, item['cat']!, height: double.infinity, big: false),
+            ),
+        ]);
+      });
+    }
+
+    Widget heading(String id, String text, double size, Color color) => Padding(
+      key: _sectionKeys.putIfAbsent(id, () => GlobalKey()),
+      padding: const EdgeInsets.only(top: 18, bottom: 10),
+      child: Text(text, style: TextStyle(color: color, fontSize: size, fontWeight: FontWeight.w800)),
+    );
+
+    final bool byCategory = _currentIndex == 2 || _currentIndex == 4;
+    final List<Widget> sections = [];
+    void addRegions(List<Map<String, String>> pool, String prefix, double size) {
+      for (final String r in _regionOrder) {
+        final part = [for (final it in pool) if (_placeRegions[it['key']] == r) it];
+        if (part.isEmpty) continue;
+        sections.add(heading('$prefix$r', _regionLabel(r), size, ModernTheme.gold));
+        sections.add(cards(part));
+      }
+      final rest = [for (final it in pool) if (!_regionOrder.contains(_placeRegions[it['key']])) it];
+      if (rest.isNotEmpty) sections.add(cards(rest));
+    }
+    if (byCategory) {
+      for (final c in _categoriesOf(_currentIndex)) {
+        final String cat = c['categoryKey'] as String;
+        final pool = [for (final it in items) if (it['cat'] == cat) it];
+        if (pool.isEmpty) continue;
+        sections.add(heading(cat, LuxCategory.shortLabel(cat, _currentLang), 24, LuxCategory.color(cat)));
+        addRegions(pool, '$cat|', 16);
+      }
+    } else {
+      addRegions(items, '$_currentIndex|', 20);
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -2583,29 +2715,8 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
             padding: const EdgeInsets.symmetric(vertical: 48),
             child: Center(child: Text(t['noResults']!, style: const TextStyle(color: ModernTheme.textMuted))),
           )
-        else if (list)
-          for (final item in items)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: _buildCompactList([item], item['cat']!),
-            )
         else
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final int columns = constraints.maxWidth >= 900 ? 2 : 1;
-              return Wrap(
-                spacing: 18,
-                runSpacing: 18,
-                children: [
-                  for (final item in items)
-                    SizedBox(
-                      width: (constraints.maxWidth - 18 * (columns - 1)) / columns,
-                      child: _buildTile(item, item['cat']!, height: double.infinity, big: false),
-                    ),
-                ],
-              );
-            },
-          ),
+          ...sections,
       ],
     );
   }
@@ -2916,74 +3027,36 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
                                     ),
                                   ),
                                 ),
-                                Positioned.fill(
-                                  child: DecoratedBox(
-                                    decoration: BoxDecoration(
-                                      gradient: LinearGradient(
-                                        begin: Alignment.topCenter,
-                                        end: Alignment.bottomCenter,
-                                        colors: <Color>[Colors.transparent, Colors.black.withOpacity(night ? 0.72 : 0.60)],
-                                        stops: const <double>[0.38, 1.0],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                PositionedDirectional(top: 6, start: 6, child: _heartBadge(key, size: 32)),
                                 if (_lab.notes.containsKey(key))
-                                  PositionedDirectional(top: 6, start: 44, child: _noteBadge()),
+                                  PositionedDirectional(top: 6, start: 6, child: _noteBadge()),
                                 if (visited)
                                   PositionedDirectional(end: 7 * u, bottom: 7 * u, child: _visitedBadge()),
-                                PositionedDirectional(
-                                  start: 11 * u,
-                                  end: visited ? 54 * u : 11 * u,
-                                  bottom: 8 * u,
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: <Widget>[
-                                      Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: <Widget>[
-                                          Container(width: 14 * u, height: 1.5, color: ModernTheme.gold),
-                                          SizedBox(width: 6 * u),
-                                          Text(
-                                            _lt('pcFrom'),
-                                            style: TextStyle(
-                                              fontFamily: rtl ? null : 'Georgia',
-                                              fontFamilyFallback: rtl ? null : const <String>['Times New Roman', 'serif'],
-                                              fontStyle: FontStyle.italic,
-                                              color: Colors.white.withOpacity(0.92),
-                                              fontSize: 11.5 * u,
-                                              shadows: const <Shadow>[Shadow(color: Color(0x99000000), blurRadius: 6)],
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      SizedBox(height: 2 * u),
-                                      FittedBox(
-                                        fit: BoxFit.scaleDown,
-                                        alignment: AlignmentDirectional.centerStart,
-                                        child: Text(
-                                          rtl ? _pcBreak(name) : _pcBreak(name).toUpperCase(),
-                                          textAlign: TextAlign.start,
-                                          style: TextStyle(
-                                            fontFamily: rtl ? null : 'Georgia',
-                                            fontFamilyFallback: rtl ? null : const <String>['Times New Roman', 'serif'],
-                                            fontSize: 24 * u,
-                                            fontWeight: FontWeight.w400,
-                                            letterSpacing: rtl ? 0 : 1.0 * u,
-                                            height: 1.04,
-                                            color: const Color(0xFFFFF4D6),
-                                            shadows: const <Shadow>[Shadow(color: Color(0xCC000000), blurRadius: 6, offset: Offset(0, 1))],
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
                               ],
                             ),
                           ),
+                        ),
+                        SizedBox(height: gap),
+                        // ---- titre et favori, sous l'image
+                        Row(
+                          children: <Widget>[
+                            Expanded(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: AlignmentDirectional.centerStart,
+                                child: Text(
+                                  rtl ? _pcBreak(name) : _pcBreak(name).toUpperCase(),
+                                  style: TextStyle(
+                                    fontFamily: rtl ? null : 'Georgia',
+                                    fontSize: 20 * u,
+                                    height: 1.15,
+                                    color: ink,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            SizedBox(width: 8 * u),
+                            _heartBadge(key, size: 34),
+                          ],
                         ),
                         SizedBox(height: gap),
                         // ---- légende : lieu, saison et petit mot manuscrit
@@ -3193,126 +3266,173 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
               end: BorderSide(color: Colors.white.withOpacity(0.12), width: 1),
             ),
           ),
-          child: Padding(
+          child: SingleChildScrollView(
             padding: EdgeInsets.fromLTRB(14, mq.padding.top + 12, 14, mq.padding.bottom + 12),
-            child: LayoutBuilder(
-              builder: (context, box) => FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.topCenter,
-                child: SizedBox(
-                  width: box.maxWidth,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: LuxText((_currentLang == 'ar' ? 'القائمة' : 'Menu'), style: luxDisplay(36, rtl: isRtl, letterSpacing: -1)),
-                          ),
-                          if (!permanent)
-                            LuxPress(
-                              onTap: () => _scaffoldKey.currentState?.closeDrawer(),
-                              child: const LuxGlass(
-                                radius: 21,
-                                width: 42,
-                                height: 42,
-                                alignment: Alignment.center,
-                                child: Icon(Icons.close_rounded, color: ModernTheme.textLight, size: 20),
-                              ),
-                            ),
-                        ],
-                      ),
-                      const SizedBox(height: 18),
-                      Row(
-                        children: [
-                          Container(
-                            width: 52,
-                            height: 52,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              gradient: luxGradient(_themeColor),
-                              boxShadow: [BoxShadow(color: _themeColor.withOpacity(0.45), blurRadius: 18)],
-                            ),
-                            child: Text(_selectedAvatar, style: const TextStyle(fontSize: 26)),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                LuxText(_displayName(), style: luxDisplay(21, rtl: isRtl, letterSpacing: -0.4)),
-                                const SizedBox(height: 3),
-                                LuxText(
-                                  t['explore']!,
-                                  style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 6),
-                      Padding(padding: const EdgeInsets.fromLTRB(10, 12, 10, 6), child: Text(_tr('Les lieux', 'Places', 'الأماكن'), style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5, fontWeight: FontWeight.w700))),
-                      _sidebarItem(
-                        icon: Icons.explore_rounded,
-                        color: _themeColor,
-                        label: t['home']!,
-                        selected: _currentIndex == 1,
-                        onTap: () => go(() => _selectTab(1)),
-                      ),
-                      for (final int f in _families)
-                        _sidebarItem(
-                          icon: _familyIcons[f]!,
-                          color: _familyColors[f]!,
-                          label: t[_familyTitles[f]]!,
-                          count: _categoriesOf(f).fold<int>(0, (n, c) => n + (c['items'] as List).length),
-                          selected: _currentIndex == f,
-                          onTap: () => go(() => _selectTab(f)),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: LuxText((_currentLang == 'ar' ? 'القائمة' : 'Menu'), style: luxDisplay(36, rtl: isRtl, letterSpacing: -1)),
+                    ),
+                    if (!permanent)
+                      LuxPress(
+                        onTap: () => _scaffoldKey.currentState?.closeDrawer(),
+                        child: const LuxGlass(
+                          radius: 21,
+                          width: 42,
+                          height: 42,
+                          alignment: Alignment.center,
+                          child: Icon(Icons.close_rounded, color: ModernTheme.textLight, size: 20),
                         ),
-                      Padding(padding: const EdgeInsets.fromLTRB(10, 12, 10, 6), child: Text(_tr('Les cartes', 'Maps', 'الخرائط'), style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5, fontWeight: FontWeight.w700))),
-                      _sidebarItem(
-                        icon: Icons.map_rounded,
-                        color: const Color(0xFF2DD4BF),
-                        label: _lt('tool_map'),
-                        onTap: () => go(_openMapPage),
                       ),
-                      _sidebarItem(
-                        icon: Icons.public_rounded,
-                        color: const Color(0xFF38BDF8),
-                        label: _lt('tool_overseas'),
-                        onTap: () => go(_openOverseasMapPage),
-                      ),
-                      Padding(padding: const EdgeInsets.fromLTRB(10, 12, 10, 6), child: Text(_tr('Mon espace', 'My space', 'مساحتي'), style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5, fontWeight: FontWeight.w700))),
-                      _sidebarItem(
-                        icon: Icons.favorite_rounded,
-                        color: ModernTheme.secondaryAccent,
-                        label: t['favorisBtn']!,
-                        count: _favoriteKeys.length,
-                        onTap: () => go(_openFavoris),
-                      ),
-                      _sidebarItem(
-                        icon: Icons.auto_awesome_rounded,
-                        color: ModernTheme.gold,
-                        label: _lt('labTitle'),
-                        onTap: () => go(() => _openLab('hub')),
-                      ),
-                      _sidebarItem(
-                        icon: Icons.tune_rounded,
-                        color: _themeColor,
-                        label: t['settings']!,
-                        onTap: () => go(_openSettingsSheet),
-                      ),
-                    ],
-                  ),
+                  ],
                 ),
-              ),
+                const SizedBox(height: 18),
+                Row(
+                  children: [
+                    Container(
+                      width: 52,
+                      height: 52,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: luxGradient(_themeColor),
+                        boxShadow: [BoxShadow(color: _themeColor.withOpacity(0.45), blurRadius: 18)],
+                      ),
+                      child: Text(_selectedAvatar, style: const TextStyle(fontSize: 26)),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          LuxText(_displayName(), style: luxDisplay(21, rtl: isRtl, letterSpacing: -0.4)),
+                          const SizedBox(height: 3),
+                          LuxText(
+                            t['explore']!,
+                            style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Padding(padding: const EdgeInsets.fromLTRB(10, 12, 10, 6), child: Text(_tr('Les lieux', 'Places', 'الأماكن'), style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5, fontWeight: FontWeight.w700))),
+                _sidebarItem(
+                  icon: Icons.explore_rounded,
+                  color: _themeColor,
+                  label: t['home']!,
+                  selected: _currentIndex == 1,
+                  onTap: () => go(() => _selectTab(1)),
+                ),
+                for (final int f in _families) ...[
+                  Row(children: [
+                    Expanded(
+                      child: _sidebarItem(
+                        icon: _familyIcons[f]!,
+                        color: _familyColors[f]!,
+                        label: t[_familyTitles[f]]!,
+                        count: _categoriesOf(f).fold<int>(0, (n, c) => n + (c['items'] as List).length),
+                        selected: _currentIndex == f,
+                        onTap: () => go(() => _selectTab(f)),
+                      ),
+                    ),
+                    IconButton(
+                      icon: Icon(_openFamilies.contains(f) ? Icons.expand_less : Icons.expand_more,
+                          color: ModernTheme.textMuted),
+                      onPressed: () => setState(() {
+                        if (!_openFamilies.remove(f)) _openFamilies.add(f);
+                      }),
+                    ),
+                  ]),
+                  if (_openFamilies.contains(f)) ..._subItems(f, go),
+                ],
+                Padding(padding: const EdgeInsets.fromLTRB(10, 12, 10, 6), child: Text(_tr('Les cartes', 'Maps', 'الخرائط'), style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5, fontWeight: FontWeight.w700))),
+                _sidebarItem(
+                  icon: Icons.map_rounded,
+                  color: const Color(0xFF2DD4BF),
+                  label: _lt('tool_map'),
+                  onTap: () => go(_openMapPage),
+                ),
+                _sidebarItem(
+                  icon: Icons.public_rounded,
+                  color: const Color(0xFF38BDF8),
+                  label: _lt('tool_overseas'),
+                  onTap: () => go(_openOverseasMapPage),
+                ),
+                Padding(padding: const EdgeInsets.fromLTRB(10, 12, 10, 6), child: Text(_tr('Mon espace', 'My space', 'مساحتي'), style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5, fontWeight: FontWeight.w700))),
+                _sidebarItem(
+                  icon: Icons.favorite_rounded,
+                  color: ModernTheme.secondaryAccent,
+                  label: t['favorisBtn']!,
+                  count: _favoriteKeys.length,
+                  onTap: () => go(_openFavoris),
+                ),
+                _sidebarItem(
+                  icon: Icons.auto_awesome_rounded,
+                  color: ModernTheme.gold,
+                  label: _lt('labTitle'),
+                  onTap: () => go(() => _openLab('hub')),
+                ),
+                _sidebarItem(
+                  icon: Icons.tune_rounded,
+                  color: _themeColor,
+                  label: t['settings']!,
+                  onTap: () => go(_openSettingsSheet),
+                ),
+              ],
             ),
           ),
         ),
       ),
     );
+  }
+
+  void _openSection(int tab, String id) {
+    _searchController.clear();
+    _searchFocus.unfocus();
+    setState(() => _query = '');
+    _selectTab(tab);
+    setState(() {});
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final BuildContext? target = _sectionKeys[id]?.currentContext;
+      if (mounted && target != null) {
+        Scrollable.ensureVisible(target, duration: const Duration(milliseconds: 450));
+      }
+    });
+  }
+
+  List<Widget> _subItems(int f, void Function(VoidCallback) go) {
+    final bool byCategory = f == 2 || f == 4;
+    final Set<String?> used = {
+      for (final c in _categoriesOf(f))
+        for (final it in c['items'] as List<Map<String, String>>) _placeRegions[it['key']],
+    };
+    final List<MapEntry<String, String>> subs = byCategory
+        ? [
+      for (final c in _categoriesOf(f))
+        MapEntry(c['categoryKey'] as String,
+            LuxCategory.shortLabel(c['categoryKey'] as String, _currentLang)),
+    ]
+        : [
+      for (final r in _regionOrder)
+        if (used.contains(r)) MapEntry('$f|$r', _regionLabel(r)),
+    ];
+    return [
+      for (final e in subs)
+        LuxPress(
+          onTap: () => go(() => _openSection(f, e.key)),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(56, 8, 8, 8),
+            child: Text(e.value,
+                style: const TextStyle(color: ModernTheme.textMuted, fontSize: 13.5, fontWeight: FontWeight.w600)),
+          ),
+        ),
+    ];
   }
 
   Widget _sidebarItem({
@@ -4511,9 +4631,9 @@ class LabText {
     'rtFavs': ['Favoris', 'Favorites', 'المفضلة'],
     'rtTrip': ['Itinéraire', 'Itinerary', 'المسار'],
     'rtAll': ['Tous les lieux', 'All places', 'كل الأماكن'],
-    'rtLoop': ['Boucle : retour au départ', 'Loop: back to the start', 'حلقة: العودة إلى البداية'],
+    'rtLoop': ['Boucle : retour au départ', 'Loop\u00A0: back to the start', 'حلقة\u00A0: العودة إلى البداية'],
     'rtNeed': ['Choisis au moins 2 lieux sur le continent pour tracer un road-trip.', 'Pick at least 2 mainland places to plan a road trip.', 'اختر مكانين على الأقل في البر الرئيسي لرسم رحلة.'],
-    'rtIsland': ['Hors continent, exclu du tracé :', 'Off the mainland, left out of the route:', 'خارج البر الرئيسي، مستبعد من المسار:'],
+    'rtIsland': ['Hors continent, exclu du tracé :', 'Off the mainland, left out of the route\u00A0:', 'خارج البر الرئيسي، مستبعد من المسار\u00A0:'],
     'rtTotal': ['Distance', 'Distance', 'المسافة'],
     'rtDrive': ['Route', 'Driving', 'القيادة'],
     'rtVisit': ['Visites', 'Visits', 'الزيارات'],
@@ -4546,8 +4666,8 @@ class LabText {
     'stLit': ['{n} allumées', '{n} lit', '{n} مضيئة'],
     'stDim': ['{n} à allumer', '{n} to light up', '{n} لتضيء'],
     'stTap': ['Touche une étoile pour voir le lieu.', 'Tap a star to see the place.', 'المس نجمة لرؤية المكان.'],
-    'stOn': ['Étoile allumée : lieu visité', 'Star lit: place visited', 'نجمة مضيئة: مكان تمت زيارته'],
-    'stOff': ['Étoile éteinte : pas encore visité', 'Star unlit: not visited yet', 'نجمة مطفأة: لم تتم زيارته بعد'],
+    'stOn': ['Étoile allumée : lieu visité', 'Star lit\u00A0: place visited', 'نجمة مضيئة\u00A0: مكان تمت زيارته'],
+    'stOff': ['Étoile éteinte : pas encore visité', 'Star unlit\u00A0: not visited yet', 'نجمة مطفأة\u00A0: لم تتم زيارته بعد'],
     'stReplay': ['Rejouer le tracé', 'Replay the drawing', 'أعد الرسم'],
     'stEmpty': ['Ajoute des favoris pour allumer ta constellation.', 'Add favorites to light up your constellation.', 'أضف مفضلات لتضيء كوكبتك.'],
 
@@ -4588,11 +4708,11 @@ class LabText {
     'tool_trophy_d': ['Débloque des succès en explorant.', 'Unlock achievements as you explore.', 'افتح الإنجازات أثناء الاستكشاف.'],
     'tool_oracle': ['Carte du jour', 'Card of the day', 'بطاقة اليوم'],
     'tool_oracle_d': ['Une carte symbolique, un lieu, une mission.', 'A symbolic card, a place, a mission.', 'بطاقة رمزية ومكان ومهمة.'],
-    'tool_duo': ['Duo : un lieu pour deux', 'Duo match', 'ثنائي: مكان لكما'],
+    'tool_duo': ['Duo : un lieu pour deux', 'Duo match', 'ثنائي\u00A0: مكان لكما'],
     'tool_duo_d': ['Deux envies, un lieu qui plaît aux deux.', 'Two wishes, one place you both enjoy.', 'رغبتان ومكان يعجب الاثنين.'],
 
     // ADN du voyageur
-    'dnaEmpty': ['Ajoute des favoris, marque des lieux « visités » ou compose un itinéraire : ton ADN apparaîtra ici.', 'Add favorites, mark places as visited or build an itinerary: your DNA will appear here.', 'أضف مفضلات أو علّم أماكن كمزارة أو ابنِ مسارًا: سيظهر حمضك النووي هنا.'],
+    'dnaEmpty': ['Ajoute des favoris, marque des lieux « visités » ou compose un itinéraire : ton ADN apparaîtra ici.', 'Add favorites, mark places as visited or build an itinerary\u00A0: your DNA will appear here.', 'أضف مفضلات أو علّم أماكن كمزارة أو ابنِ مسارًا\u00A0: سيظهر حمضك النووي هنا.'],
     'dnaYou': ['Tu es plutôt', 'You are mostly', 'أنت أقرب إلى'],
     'dnaT_calm': ['Contemplatif', 'Contemplative', 'متأمل'],
     'dnaT_adventure': ['Aventurier', 'Adventurer', 'مغامر'],
@@ -4614,7 +4734,7 @@ class LabText {
     'escAdd': ['Ajouter à mon itinéraire', 'Add to my itinerary', 'أضف إلى مساري'],
     'escAdded': ['Ajouté ✓', 'Added ✓', 'تمت الإضافة ✓'],
     'escNone': ['Aucun lieu ne correspond. Essaie une autre ambiance.', 'No place matches. Try another mood.', 'لا يوجد مكان مناسب. جرّب أجواء أخرى.'],
-    'escBalanced': ['Journées équilibrées : 8 h maximum et un seul lieu sportif par jour.', 'Balanced days: 8 h at most and only one sporty place a day.', 'أيام متوازنة: ٨ ساعات كحد أقصى ومكان رياضي واحد يوميًا.'],
+    'escBalanced': ['Journées équilibrées : 8 h maximum et un seul lieu sportif par jour.', 'Balanced days\u00A0: 8 h at most and only one sporty place a day.', 'أيام متوازنة\u00A0: ٨ ساعات كحد أقصى ومكان رياضي واحد يوميًا.'],
 
     // Quand partir ? — toutes les saisons sont traduites dans le même ordre FR / EN / AR.
     'spring': ['Printemps', 'Spring', 'الربيع'],
@@ -4669,9 +4789,9 @@ class LabText {
     'pqStreak': ['jours de défis d’affilée', 'challenge days in a row', 'أيام تحدٍّ متتالية'],
     'pqTotal': ['défis relevés', 'challenges done', 'تحديات منجزة'],
     'pqWhere': ['Un lieu idéal pour ça', 'A great place for it', 'مكان رائع لذلك'],
-    'pq_0': ['Capture un reflet : eau, vitre, flaque ou pierre polie.', 'Capture a reflection: water, glass, a puddle or polished stone.', 'التقط انعكاسًا: ماء أو زجاج أو بركة أو حجرًا مصقولًا.'],
+    'pq_0': ['Capture un reflet : eau, vitre, flaque ou pierre polie.', 'Capture a reflection\u00A0: water, glass, a puddle or polished stone.', 'التقط انعكاسًا\u00A0: ماء أو زجاج أو بركة أو حجرًا مصقولًا.'],
     'pq_1': ['Photographie une ombre plus belle que son objet.', 'Photograph a shadow more beautiful than its object.', 'صوّر ظلًّا أجمل من الشيء نفسه.'],
-    'pq_2': ['Approche-toi d’une texture : pierre, écorce, sable ou mousse.', 'Get close to a texture: stone, bark, sand or moss.', 'اقترب من ملمس: حجر أو لحاء أو رمل أو طحلب.'],
+    'pq_2': ['Approche-toi d’une texture : pierre, écorce, sable ou mousse.', 'Get close to a texture\u00A0: stone, bark, sand or moss.', 'اقترب من ملمس\u00A0: حجر أو لحاء أو رمل أو طحلب.'],
     'pq_3': ['Trouve un détail minuscule que personne ne remarque.', 'Find a tiny detail nobody notices.', 'اعثر على تفصيل صغير لا ينتبه له أحد.'],
     'pq_4': ['Prends le plus grand paysage possible, avec un premier plan.', 'Shoot the widest landscape you can, with a foreground.', 'صوّر أوسع منظر ممكن مع عنصر في المقدمة.'],
     'pq_5': ['Fais une silhouette à contre-jour.', 'Make a backlit silhouette.', 'التقط ظلًّا بالإضاءة الخلفية.'],
@@ -4713,21 +4833,21 @@ class LabText {
     'orMission': ['Ta mission', 'Your mission', 'مهمتك'],
     'orPlace': ['Le lieu qui lui répond', 'The place that answers it', 'المكان الذي يجيبها'],
     'or_water': ['L’Eau', 'Water', 'الماء'],
-    'or_water_d': ['Aujourd’hui, laisse-toi guider par l’eau : trouve un lieu où elle te parle.', 'Today, let water guide you: find a place where it speaks to you.', 'اليوم دع الماء يرشدك: ابحث عن مكان يحدّثك فيه.'],
+    'or_water_d': ['Aujourd’hui, laisse-toi guider par l’eau : trouve un lieu où elle te parle.', 'Today, let water guide you\u00A0: find a place where it speaks to you.', 'اليوم دع الماء يرشدك\u00A0: ابحث عن مكان يحدّثك فيه.'],
     'or_height': ['La Hauteur', 'Height', 'العلو'],
-    'or_height_d': ['Prends de la hauteur : une vue vaut mille détours.', 'Rise above: one view is worth a thousand detours.', 'ارتفع قليلًا: منظر واحد يغني عن ألف طريق.'],
+    'or_height_d': ['Prends de la hauteur : une vue vaut mille détours.', 'Rise above\u00A0: one view is worth a thousand detours.', 'ارتفع قليلًا\u00A0: منظر واحد يغني عن ألف طريق.'],
     'or_stone': ['La Pierre', 'Stone', 'الحجر'],
-    'or_stone_d': ['Touche l’histoire : choisis un lieu que le temps a sculpté.', 'Touch history: pick a place sculpted by time.', 'المس التاريخ: اختر مكانًا نحتَه الزمن.'],
+    'or_stone_d': ['Touche l’histoire : choisis un lieu que le temps a sculpté.', 'Touch history\u00A0: pick a place sculpted by time.', 'المس التاريخ\u00A0: اختر مكانًا نحتَه الزمن.'],
     'or_forest': ['La Forêt', 'The Forest', 'الغابة'],
     'or_forest_d': ['Ralentis sous les arbres et écoute ce qui bruisse.', 'Slow down under the trees and listen to what rustles.', 'أبطئ تحت الأشجار واستمع إلى ما يهمس.'],
     'or_light': ['La Lumière', 'Light', 'الضوء'],
-    'or_light_d': ['Poursuis la lumière : cherche le lieu le plus photogénique.', 'Chase the light: look for the most photogenic place.', 'طارد الضوء: ابحث عن أكثر الأماكن جمالًا للتصوير.'],
+    'or_light_d': ['Poursuis la lumière : cherche le lieu le plus photogénique.', 'Chase the light\u00A0: look for the most photogenic place.', 'طارد الضوء\u00A0: ابحث عن أكثر الأماكن جمالًا للتصوير.'],
     'or_slow': ['La Lenteur', 'Slowness', 'التمهّل'],
-    'or_slow_d': ['Rien ne presse : un lieu doux, sans montre.', 'No rush: a gentle place, no watch.', 'لا استعجال: مكان لطيف بلا ساعة.'],
+    'or_slow_d': ['Rien ne presse : un lieu doux, sans montre.', 'No rush\u00A0: a gentle place, no watch.', 'لا استعجال\u00A0: مكان لطيف بلا ساعة.'],
     'or_wild': ['Le Sauvage', 'The Wild', 'البريّة'],
-    'or_wild_d': ['Ose un peu de sauvage : un lieu qui demande de bonnes chaussures.', 'Dare a little wild: a place that asks for good shoes.', 'اجرؤ على بعض البراري: مكان يحتاج حذاءً جيدًا.'],
+    'or_wild_d': ['Ose un peu de sauvage : un lieu qui demande de bonnes chaussures.', 'Dare a little wild\u00A0: a place that asks for good shoes.', 'اجرؤ على بعض البراري\u00A0: مكان يحتاج حذاءً جيدًا.'],
     'or_love': ['L’Amour', 'Love', 'الحب'],
-    'or_love_d': ['Partage un instant : un lieu fait pour être vu à deux.', 'Share a moment: a place made to be seen together.', 'شارك لحظة: مكان صُنع ليُرى معًا.'],
+    'or_love_d': ['Partage un instant : un lieu fait pour être vu à deux.', 'Share a moment\u00A0: a place made to be seen together.', 'شارك لحظة\u00A0: مكان صُنع ليُرى معًا.'],
 
     // Duo
     'duoYou': ['Toi', 'You', 'أنت'],
@@ -4736,7 +4856,7 @@ class LabText {
     'duoEffort': ['Effort maximum', 'Maximum effort', 'أقصى جهد'],
     'duoResult': ['Vos lieux en commun', 'Your shared places', 'أماكنكما المشتركة'],
     'duoMatch': ['de compatibilité', 'compatible', 'توافق'],
-    'duoHint': ['Choisissez chacun vos envies : vos lieux en commun apparaîtront ici.', 'Each of you pick your wishes: your shared places will appear here.', 'اختر كلٌّ منكما رغباته: ستظهر أماكنكما المشتركة هنا.'],
+    'duoHint': ['Choisissez chacun vos envies : vos lieux en commun apparaîtront ici.', 'Each of you pick your wishes\u00A0: your shared places will appear here.', 'اختر كلٌّ منكما رغباته\u00A0: ستظهر أماكنكما المشتركة هنا.'],
 
     // ===== 10 fonctionnalités de plus (31 → 40) =====
     'tool_fund': ['Cagnotte voyage', 'Trip fund', 'صندوق الرحلة'],
@@ -4773,13 +4893,13 @@ class LabText {
     'fundDayS': ['par jour', 'per day', 'يوميًا'],
     'fundWeekS': ['par semaine', 'per week', 'أسبوعيًا'],
     'fundMonthS': ['par mois', 'per month', 'شهريًا'],
-    'fundTip': ['Astuce : vire cette somme dès que tu es payé, avant la première dépense.', 'Tip: transfer this amount as soon as you get paid, before any spending.', 'نصيحة: حوّل هذا المبلغ فور استلام راتبك، قبل أي إنفاق.'],
+    'fundTip': ['Astuce : vire cette somme dès que tu es payé, avant la première dépense.', 'Tip\u00A0: transfer this amount as soon as you get paid, before any spending.', 'نصيحة\u00A0: حوّل هذا المبلغ فور استلام راتبك، قبل أي إنفاق.'],
     'fundReset': ['Remettre à zéro', 'Reset to zero', 'إعادة الضبط إلى صفر'],
     'fundResetAsk': ['Remettre ton épargne à zéro ? Ton objectif et ta date de départ sont conservés.', 'Reset your savings to zero ? Your goal and departure date are kept.', 'هل تعيد مدخراتك إلى الصفر ؟ سيبقى هدفك وتاريخ مغادرتك.'],
     'fundResetOk': ['Oui, remettre à zéro', 'Yes, reset', 'نعم، إعادة الضبط'],
     'fundCancel': ['Annuler', 'Cancel', 'إلغاء'],
     'resetAllT': ['Remettre l’atelier à zéro', 'Reset the Travel Lab', 'إعادة ورشة السفر إلى الصفر'],
-    'resetAllD': ['Efface les données de l’Atelier Voyage : visites, notes, itinéraire, historique, valise, capsule, défis, scores, cagnotte et réglages. Tes favoris et paramètres de l’application sont conservés. Action irréversible.', 'Clears Travel Lab data: visits, notes, itinerary, history, packing list, time capsule, challenges, scores, trip fund and Lab settings. Your favorites and app settings are kept. Cannot be undone.', 'يمسح بيانات ورشة السفر: الزيارات والملاحظات والمسار والسجل والحقيبة والكبسولة والتحديات والنتائج والميزانية والإعدادات. تبقى المفضلة وإعدادات التطبيق محفوظة. لا يمكن التراجع.'],
+    'resetAllD': ['Efface les données de l’Atelier Voyage : visites, notes, itinéraire, historique, valise, capsule, défis, scores, cagnotte et réglages. Tes favoris et paramètres de l’application sont conservés. Action irréversible.', 'Clears Travel Lab data\u00A0: visits, notes, itinerary, history, packing list, time capsule, challenges, scores, trip fund and Lab settings. Your favorites and app settings are kept. Cannot be undone.', 'يمسح بيانات ورشة السفر\u00A0: الزيارات والملاحظات والمسار والسجل والحقيبة والكبسولة والتحديات والنتائج والميزانية والإعدادات. تبقى المفضلة وإعدادات التطبيق محفوظة. لا يمكن التراجع.'],
     'resetAllOk': ['Oui, tout effacer', 'Yes, erase everything', 'نعم، امسح كل شيء'],
 
     // Bingo
@@ -4844,7 +4964,7 @@ class LabText {
     'wrCalm': ['minutes de calme', 'minutes of calm', 'دقائق هدوء'],
     'wrPhoto': ['défis photo', 'photo challenges', 'تحديات تصوير'],
     'wrTop': ['Ton lieu n°1', 'Your #1 place', 'مكانك الأول'],
-    'wrEmpty': ['Visite quelques lieux : ton bilan se remplira.', 'Visit a few places: your recap will fill in.', 'زر بعض الأماكن: ستمتلئ حصيلتك.'],
+    'wrEmpty': ['Visite quelques lieux : ton bilan se remplira.', 'Visit a few places\u00A0: your recap will fill in.', 'زر بعض الأماكن\u00A0: ستمتلئ حصيلتك.'],
 
     // Journal d'humeur
     'mlQ': ['Comment était ta journée ?', 'How was your day ?', 'كيف كان يومك ؟'],
@@ -14230,12 +14350,12 @@ const Map<String, List<String>> _kFx = <String, List<String>>{
   'fxTripClear': ['Vider le voyage', 'Clear trip', 'امسح الرحلة'],
   'fxTripNext': ['Prochain arrêt', 'Next stop', 'المحطة التالية'],
   'fxTripDays': ['Étapes par jour', 'Stops by day', 'محطات كل يوم'],
-  'fxTripAddHint': ['Mode actif : touche un repère pour l’ajouter à Mon voyage.', 'Active: tap a marker to add it to My trip.', 'نشط: المس علامة لإضافتها إلى رحلتي.'],
-  'fxTripRemoveHint': ['Mode actif : touche un repère pour le retirer du voyage.', 'Active: tap a marker to remove it from the trip.', 'نشط: المس علامة لإزالتها من الرحلة.'],
+  'fxTripAddHint': ['Mode actif : touche un repère pour l’ajouter à Mon voyage.', 'Active\u00A0: tap a marker to add it to My trip.', 'نشط\u00A0: المس علامة لإضافتها إلى رحلتي.'],
+  'fxTripRemoveHint': ['Mode actif : touche un repère pour le retirer du voyage.', 'Active\u00A0: tap a marker to remove it from the trip.', 'نشط\u00A0: المس علامة لإزالتها من الرحلة.'],
   'fxMapAll': ['Tous les lieux', 'All places', 'كل الأماكن'],
   'fxMapVisitedOnly': ['Lieux visités', 'Visited places', 'الأماكن التي تمت زيارتها'],
   'fxMapToSee': ['Lieux à découvrir', 'Places to discover', 'أماكن لاكتشافها'],
-  'fxTripDuration': ['Durée estimée en voiture : {a}', 'Estimated driving time: {a}', 'مدة القيادة التقديرية: {a}'],
+  'fxTripDuration': ['Durée estimée en voiture : {a}', 'Estimated driving time\u00A0: {a}', 'مدة القيادة التقديرية\u00A0: {a}'],
   'fxTripDayCount': ['Jour {a} · {n} étapes', 'Day {a} · {n} stops', 'اليوم {a} · {n} محطات'],
   'fxClearTitle': ['Vider Mon voyage ?', 'Clear My trip ?', 'مسح رحلتي ؟'],
   'fxClearAsk': ['Toutes les étapes enregistrées seront retirées. Cette action ne supprime ni les favoris ni les notes.', 'All saved stops will be removed. Favorites and notes will remain.', 'ستتم إزالة جميع المحطات المحفوظة. ستبقى المفضلة والملاحظات.'],
@@ -14246,8 +14366,8 @@ const Map<String, List<String>> _kFx = <String, List<String>>{
   'fxSeasonCount': ['{n} lieux au top en {a}', '{n} places at their best in {a}', '{n} أماكن في أفضل حالاتها في {a}'],
   'fxSeasonHint': [
     'Fais glisser le mois : les lieux hors saison s’éteignent et la carte prend les couleurs de la saison.',
-    'Slide the month: off-season places fade out and the map takes on the mood of the season.',
-    'حرّك الشهر: تخفت الأماكن خارج موسمها وتتلوّن الخريطة بألوان الموسم.',
+    'Slide the month\u00A0: off-season places fade out and the map takes on the mood of the season.',
+    'حرّك الشهر\u00A0: تخفت الأماكن خارج موسمها وتتلوّن الخريطة بألوان الموسم.',
   ],
 
   // 2 · Rayon
@@ -14257,8 +14377,8 @@ const Map<String, List<String>> _kFx = <String, List<String>>{
     'Tap the map to set your starting point, then adjust the radius.',
     'المس الخريطة لتحديد نقطة انطلاقك ثم اضبط النطاق.',
   ],
-  'fxNearest': ['Le plus proche : {a} · {b} de route', 'Closest: {a} · {b} by road', 'الأقرب: {a} · {b} بالسيارة'],
-  'fxNoneIn': ['Aucun lieu dans ce rayon : agrandis-le.', 'No place within this radius: widen it.', 'لا مكان ضمن هذا النطاق: وسّعه.'],
+  'fxNearest': ['Le plus proche : {a} · {b} de route', 'Closest\u00A0: {a} · {b} by road', 'الأقرب\u00A0: {a} · {b} بالسيارة'],
+  'fxNoneIn': ['Aucun lieu dans ce rayon : agrandis-le.', 'No place within this radius\u00A0: widen it.', 'لا مكان ضمن هذا النطاق\u00A0: وسّعه.'],
 
   // 3 · Boucle
   'fxLoopInfo': [
@@ -14274,16 +14394,16 @@ const Map<String, List<String>> _kFx = <String, List<String>>{
   'fxLoopIsland': ['Les îles sont exclues de la boucle.', 'Islands are left out of the loop.', 'الجزر مستثناة من الحلقة.'],
   'fxLoopHint': [
     'Touche la carte pour déplacer le départ : la meilleure boucle est recalculée.',
-    'Tap the map to move the start: the best loop is recomputed.',
-    'المس الخريطة لنقل الانطلاق: تُعاد حساب أفضل حلقة.',
+    'Tap the map to move the start\u00A0: the best loop is recomputed.',
+    'المس الخريطة لنقل الانطلاق\u00A0: تُعاد حساب أفضل حلقة.',
   ],
 
   // 4 · Voisins
   'fxNbTitle': ['Autour de {a}', 'Around {a}', 'حول {a}'],
   'fxNbHint': [
     'Choisis un lieu : ses 3 plus proches voisins s’illuminent.',
-    'Pick a place: its 3 nearest neighbors light up.',
-    'اختر مكانًا: يضيء أقرب 3 جيران له.',
+    'Pick a place\u00A0: its 3 nearest neighbors light up.',
+    'اختر مكانًا\u00A0: يضيء أقرب 3 جيران له.',
   ],
 
   // 5 · Règle
@@ -14296,8 +14416,8 @@ const Map<String, List<String>> _kFx = <String, List<String>>{
   'fxAsCrow': ['à vol d’oiseau', 'as the crow flies', 'على خط مستقيم'],
   'fxIsland': [
     'Une île est concernée : prévois un bateau ou un vol.',
-    'An island is involved: plan for a boat or a flight.',
-    'تتضمن الرحلة جزيرة: خطّط لقارب أو رحلة جوية.',
+    'An island is involved\u00A0: plan for a boat or a flight.',
+    'تتضمن الرحلة جزيرة\u00A0: خطّط لقارب أو رحلة جوية.',
   ],
 
   // 6 · Vol
@@ -14314,8 +14434,8 @@ const Map<String, List<String>> _kFx = <String, List<String>>{
   // 8 · Humeur
   'fxMoodHint': [
     'Choisis une ambiance et un effort : les lieux qui collent se mettent à pulser.',
-    'Pick a mood and an effort level: matching places start to pulse.',
-    'اختر مزاجًا ومستوى جهد: تبدأ الأماكن المناسبة بالنبض.',
+    'Pick a mood and an effort level\u00A0: matching places start to pulse.',
+    'اختر مزاجًا ومستوى جهد\u00A0: تبدأ الأماكن المناسبة بالنبض.',
   ],
   'fxMoodCount': ['{n} lieux correspondent', '{n} places match', '{n} أماكن مطابقة'],
   'fxEffortAll': ['Tout effort', 'Any effort', 'أي جهد'],
@@ -14328,7 +14448,7 @@ const Map<String, List<String>> _kFx = <String, List<String>>{
   'fxGamePts': ['+{a} pts', '+{a} pts', '+{a} نقطة'],
   'fxGameNext': ['Manche suivante', 'Next round', 'الجولة التالية'],
   'fxGameFinish': ['Voir mon score', 'See my score', 'عرض نتيجتي'],
-  'fxGameEnd': ['Score final : {a} / {b}', 'Final score: {a} / {b}', 'النتيجة النهائية: {a} / {b}'],
+  'fxGameEnd': ['Score final : {a} / {b}', 'Final score\u00A0: {a} / {b}', 'النتيجة النهائية\u00A0: {a} / {b}'],
   'fxGameAgain': ['Rejouer', 'Play again', 'العب مجددًا'],
   'fxRank0': ['Cartographe légendaire', 'Legendary cartographer', 'رسّام خرائط أسطوري'],
   'fxRank1': ['Grand explorateur', 'Great explorer', 'مستكشف كبير'],
@@ -14339,8 +14459,8 @@ const Map<String, List<String>> _kFx = <String, List<String>>{
   'fxTripInfo': ['{n} étapes · {a} km à vol d’oiseau', '{n} stops · {a} km as the crow flies', '{n} محطات · {a} كم على خط مستقيم'],
   'fxTripEmpty': [
     'Aucune étape pour l’instant : ajoute des lieux à ton voyage depuis leur menu (appui long).',
-    'No stops yet: add places to your trip from their menu (long press).',
-    'لا محطات بعد: أضف أماكن إلى رحلتك من قائمتها (ضغط مطوّل).',
+    'No stops yet\u00A0: add places to your trip from their menu (long press).',
+    'لا محطات بعد\u00A0: أضف أماكن إلى رحلتك من قائمتها (ضغط مطوّل).',
   ],
   'fxNotesCount': ['{n} notes sur la carte', '{n} notes on the map', '{n} ملاحظات على الخريطة'],
 };
@@ -16471,6 +16591,226 @@ class _LabMapPainter extends CustomPainter {
     required this.fx,
   });
 
+  static final Map<String, TextPainter> _nameCache = <String, TextPainter>{};
+
+  static const List<(String, double, double)> _regionPoints = [
+    ("nor", 49.15, 0.1),
+    ("hdf", 49.95, 2.8),
+    ("idf", 48.65, 2.55),
+    ("ges", 48.7, 5.7),
+    ("bre", 48.15, -2.9),
+    ("pdl", 47.5, -0.8),
+    ("cvl", 47.45, 1.7),
+    ("bfc", 47.25, 4.8),
+    ("naq", 45.2, 0.2),
+    ("ara", 45.5, 4.5),
+    ("occ", 43.8, 2.2),
+    ("pac", 43.9, 6.0),
+    ("cor", 42.15, 9.05),
+    ("gua", 16.32, -61.45),
+    ("mtq", 14.8, -61.05),
+    ("reu", -20.98, 55.55),
+    ("ncl", -21.3, 165.5),
+  ];
+
+  static const List<(String, double, double)> _cities = [
+    ("Paris", 48.857, 2.352),
+    ("Marseille", 43.296, 5.37),
+    ("Lyon", 45.764, 4.836),
+    ("Toulouse", 43.605, 1.444),
+    ("Nice", 43.71, 7.262),
+    ("Nantes", 47.218, -1.554),
+    ("Strasbourg", 48.573, 7.752),
+    ("Montpellier", 43.611, 3.877),
+    ("Bordeaux", 44.838, -0.579),
+    ("Lille", 50.629, 3.057),
+    ("Rennes", 48.117, -1.678),
+    ("Reims", 49.258, 4.032),
+    ("Dijon", 47.322, 5.041),
+    ("Orléans", 47.903, 1.909),
+    ("Rouen", 49.443, 1.099),
+    ("Caen", 49.183, -0.371),
+    ("Brest", 48.39, -4.486),
+    ("Clermont-Ferrand", 45.777, 3.087),
+    ("Limoges", 45.834, 1.262),
+    ("Grenoble", 45.188, 5.725),
+    ("Besançon", 47.238, 6.024),
+    ("Metz", 49.12, 6.176),
+    ("Amiens", 49.894, 2.296),
+    ("Tours", 47.394, 0.685),
+    ("Poitiers", 46.58, 0.34),
+    ("La Rochelle", 46.16, -1.151),
+    ("Perpignan", 42.699, 2.895),
+    ("Toulon", 43.124, 5.928),
+    ("Avignon", 43.949, 4.806),
+    ("Annecy", 45.899, 6.129),
+    ("Bayonne", 43.493, -1.475),
+    ("Ajaccio", 41.919, 8.739),
+    ("Bastia", 42.697, 9.45),
+    ("Basse-Terre", 15.996, -61.732),
+    ("Pointe-à-Pitre", 16.241, -61.533),
+    ("Fort-de-France", 14.616, -61.059),
+    ("Le Marin", 14.47, -60.87),
+    ("Saint-Pierre", 14.741, -61.176),
+    ("Saint-Denis", -20.882, 55.45),
+    ("Saint-Pierre", -21.339, 55.478),
+    ("Saint-Paul", -21.01, 55.27),
+    ("Nouméa", -22.276, 166.458),
+    ("Koné", -21.06, 164.865),
+    ("Bourail", -21.57, 165.49),
+  ];
+
+  static const List<(String, double, double)> _departments = [
+    ("Ain", 46.1, 5.35),
+    ("Aisne", 49.55, 3.6),
+    ("Allier", 46.4, 3.2),
+    ("Alpes-de-Haute-Provence", 44.1, 6.25),
+    ("Hautes-Alpes", 44.65, 6.35),
+    ("Alpes-Maritimes", 43.95, 7.1),
+    ("Ardèche", 44.75, 4.4),
+    ("Ardennes", 49.6, 4.65),
+    ("Ariège", 42.9, 1.5),
+    ("Aube", 48.3, 4.15),
+    ("Aude", 43.05, 2.4),
+    ("Aveyron", 44.3, 2.7),
+    ("Bouches-du-Rhône", 43.55, 5.05),
+    ("Calvados", 49.1, -0.35),
+    ("Cantal", 45.05, 2.65),
+    ("Charente", 45.7, 0.2),
+    ("Charente-Maritime", 45.8, -0.7),
+    ("Cher", 47.05, 2.5),
+    ("Corrèze", 45.35, 1.85),
+    ("Corse-du-Sud", 41.85, 9.0),
+    ("Haute-Corse", 42.4, 9.2),
+    ("Côte-d’Or", 47.4, 4.75),
+    ("Côtes-d’Armor", 48.4, -2.85),
+    ("Creuse", 46.1, 2.0),
+    ("Dordogne", 45.1, 0.75),
+    ("Doubs", 47.15, 6.35),
+    ("Drôme", 44.7, 5.15),
+    ("Eure", 49.1, 1.0),
+    ("Eure-et-Loir", 48.4, 1.35),
+    ("Finistère", 48.25, -4.05),
+    ("Gard", 44.0, 4.2),
+    ("Haute-Garonne", 43.4, 1.2),
+    ("Gers", 43.7, 0.45),
+    ("Gironde", 44.85, -0.55),
+    ("Hérault", 43.6, 3.35),
+    ("Ille-et-Vilaine", 48.15, -1.65),
+    ("Indre", 46.8, 1.6),
+    ("Indre-et-Loire", 47.25, 0.7),
+    ("Isère", 45.25, 5.6),
+    ("Jura", 46.75, 5.7),
+    ("Landes", 43.95, -0.8),
+    ("Loir-et-Cher", 47.6, 1.4),
+    ("Loire", 45.75, 4.15),
+    ("Haute-Loire", 45.15, 3.8),
+    ("Loire-Atlantique", 47.35, -1.7),
+    ("Loiret", 47.9, 2.3),
+    ("Lot", 44.6, 1.6),
+    ("Lot-et-Garonne", 44.35, 0.45),
+    ("Lozère", 44.5, 3.5),
+    ("Maine-et-Loire", 47.4, -0.55),
+    ("Manche", 49.1, -1.3),
+    ("Marne", 48.95, 4.25),
+    ("Haute-Marne", 48.1, 5.25),
+    ("Mayenne", 48.15, -0.65),
+    ("Meurthe-et-Moselle", 48.8, 6.15),
+    ("Meuse", 49.0, 5.4),
+    ("Morbihan", 47.85, -2.85),
+    ("Moselle", 49.05, 6.65),
+    ("Nièvre", 47.1, 3.5),
+    ("Nord", 50.45, 3.25),
+    ("Oise", 49.4, 2.4),
+    ("Orne", 48.6, 0.1),
+    ("Pas-de-Calais", 50.5, 2.3),
+    ("Puy-de-Dôme", 45.7, 3.15),
+    ("Pyrénées-Atlantiques", 43.25, -0.75),
+    ("Hautes-Pyrénées", 43.05, 0.15),
+    ("Pyrénées-Orientales", 42.6, 2.5),
+    ("Bas-Rhin", 48.7, 7.55),
+    ("Haut-Rhin", 47.85, 7.3),
+    ("Rhône", 45.85, 4.65),
+    ("Haute-Saône", 47.65, 6.1),
+    ("Saône-et-Loire", 46.65, 4.55),
+    ("Sarthe", 48.0, 0.2),
+    ("Savoie", 45.5, 6.45),
+    ("Haute-Savoie", 46.05, 6.45),
+    ("Paris", 48.857, 2.352),
+    ("Seine-Maritime", 49.65, 1.0),
+    ("Seine-et-Marne", 48.6, 2.95),
+    ("Yvelines", 48.8, 1.85),
+    ("Deux-Sèvres", 46.55, -0.3),
+    ("Somme", 49.95, 2.25),
+    ("Tarn", 43.8, 2.15),
+    ("Tarn-et-Garonne", 44.1, 1.3),
+    ("Var", 43.45, 6.25),
+    ("Vaucluse", 44.0, 5.2),
+    ("Vendée", 46.65, -1.3),
+    ("Vienne", 46.55, 0.45),
+    ("Haute-Vienne", 45.9, 1.25),
+    ("Vosges", 48.2, 6.4),
+    ("Yonne", 47.85, 3.6),
+    ("Territoire de Belfort", 47.63, 6.93),
+    ("Essonne", 48.52, 2.25),
+    ("Hauts-de-Seine", 48.84, 2.24),
+    ("Seine-Saint-Denis", 48.92, 2.48),
+    ("Val-de-Marne", 48.77, 2.47),
+    ("Val-d’Oise", 49.08, 2.13),
+    ("Guadeloupe (971)", 16.15, -61.62),
+    ("Martinique (972)", 14.68, -61.02),
+    ("La Réunion (974)", -21.12, 55.55),
+    ("Province Nord", -20.95, 165.0),
+    ("Province Sud", -21.85, 166.2),
+    ("Îles Loyauté", -21.0, 167.4),
+  ];
+
+  /// Noms des régions, villes et départements. Un nom n'est dessiné que s'il
+  /// tient en entier sans en chevaucher un autre : zoomer en révèle davantage.
+  void _geoNames(Canvas canvas, Size size, _MapView v) {
+    final List<Rect> used = <Rect>[
+      for (final _MapDot d in dots) Rect.fromCircle(center: v.project(d.lat, d.lng), radius: 7),
+    ];
+    final Rect view = Offset.zero & size;
+
+    void draw(String text, double lat, double lng, int kind) {
+      final Offset o = v.project(lat, lng);
+      if (!view.contains(o)) return;
+      final TextPainter tp = _nameCache.putIfAbsent('$kind$text', () => TextPainter(
+        text: TextSpan(
+          text: text,
+          style: TextStyle(
+            color: kind == 0 ? ModernTheme.gold : (kind == 1 ? Colors.white : Colors.white70),
+            fontSize: kind == 0 ? 11.5 : (kind == 1 ? 10.5 : 9),
+            fontWeight: kind == 2 ? FontWeight.w500 : FontWeight.w800,
+            shadows: const <Shadow>[Shadow(color: Color(0xFF000000), blurRadius: 3)],
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout());
+      for (final double dy in <double>[0, -14, 14, -26, 26]) {
+        final Rect r = Rect.fromCenter(
+            center: o + Offset(0, dy + (kind == 1 ? 9 : 0)), width: tp.width, height: tp.height);
+        if (r.left < 2 || r.top < 2 || r.right > size.width - 2 || r.bottom > size.height - 2) continue;
+        if (used.any((u) => u.overlaps(r))) continue;
+        used.add(r);
+        if (kind == 1) canvas.drawCircle(o, 2.2, Paint()..color = Colors.white);
+        tp.paint(canvas, r.topLeft);
+        return;
+      }
+    }
+
+    for (final p in _regionPoints) {
+      draw(_AccueilScreenState._regionNames[p.$1]![rtl ? 2 : 0], p.$2, p.$3, 0);
+    }
+    for (final p in _cities) {
+      draw(p.$1, p.$2, p.$3, 1);
+    }
+    for (final p in _departments) {
+      draw(p.$1, p.$2, p.$3, 2);
+    }
+  }
+
   Path _ring(_MapView v, List<double> flat) {
     final Path p = Path();
     for (int i = 0; i + 1 < flat.length; i += 2) {
@@ -16966,6 +17306,7 @@ class _LabMapPainter extends CustomPainter {
         ..strokeJoin = StrokeJoin.round,
     );
 
+    _geoNames(canvas, size, v);
     _particles(canvas, size);
     _ringFx(canvas, v);
     for (final _MapLine l in fx.lines) {

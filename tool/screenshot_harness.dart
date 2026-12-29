@@ -11,7 +11,7 @@ import '../lib/paysages/calanques/calanque_de_sugiton.dart';
 import '../lib/paysages/canyons/dune_du_pilat.dart';
 import '../lib/paysages/eaux/gorges_du_verdon.dart';
 import '../lib/paysages/panoramas/etretat.dart';
-import '../lib/paysages/parcs/mont_saint_michel.dart';
+import '../lib/monuments/mont_saint_michel.dart';
 
 const accent = Color(0xFF7C5CFF);
 

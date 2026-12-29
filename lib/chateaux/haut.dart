@@ -89,7 +89,7 @@ class _ChateauDuHautKoenigsbourgPageState extends State<ChateauDuHautKoenigsbour
   Map<String, dynamic> _getLocalizedChateauData() {
     if (_currentLang == 'ar') {
       return {
-        'pageTitle': 'قلعة هوت كونيغسبورغ: حارسة الألزاس',
+        'pageTitle': 'قلعة هوت كونيغسبورغ : حارسة الألزاس',
         'bestMonthsTitle': 'مستويات الازدحام والفترات المثالية للزيارة',
         'periodStart': 'أول الشهر',
         'periodMid': 'منتصف الشهر',
@@ -151,21 +151,20 @@ class _ChateauDuHautKoenigsbourgPageState extends State<ChateauDuHautKoenigsbour
         'chateauInfo': {
           'titre': 'Château du Haut-Koenigsbourg',
           'titreAffichage': 'قلعة هوت كونيغسبورغ',
-          'image': 'assets/chateaux/haut/2.jpg',
+          'image': 'assets/chateaux/haut_koenigsbourg/3.jpg',
           'typeAcces': 'مدفوع / تذكرة دخول القلعة',
           'histoire': 'شيدت أسرة هوهنشتاوفن القلعة في القرن الثاني عشر على نتوء صخري في جبال الفوج لمراقبة طرق تجارة النبيذ والقمح والملح والفضة. أعاد كونتات تيرشتاين بناءها في أواخر القرن الخامس عشر، ثم أحرقتها القوات السويدية عام 1633 خلال حرب الثلاثين عاماً فهُجرت. وفي عام 1899 أهدت مدينة سيليستا أطلالها إلى الإمبراطور فيلهلم الثاني، الذي كلف المهندس المعماري بودو إبهارت بترميمها. أعادت الأشغال بين 1900 و1908 مظهرها الذي يعود إلى العصور الوسطى، وأصبحت ملكاً لفرنسا عام 1919.',
           'saviezVous': 'صُورت في قلعة هوت كونيغسبورغ مشاهد من فيلم «الوهم الكبير» الشهير للمخرج جان رينوار (1937).',
           'photoAstuce': 'من الحصن الكبير، التقط صورة تجمع البرج الرئيسي وسهل الألزاس في يوم صافٍ. يُمنع استخدام الحامل الثلاثي وعصا السيلفي في مسار الزيارة، ويتطلب استخدام الطائرة المسيرة تصريحاً.',
           'photosVerticales': [
-            'assets/chateaux/haut/1.jpg',
-            'assets/chateaux/haut/3.jpg',
-            'assets/chateaux/haut/4.jpg',
+            'assets/chateaux/haut_koenigsbourg/1.jpg',
+            'assets/chateaux/haut_koenigsbourg/4.jpg',
           ]
         }
       };
     } else if (_currentLang == 'en') {
       return {
-        'pageTitle': 'Château du Haut-Koenigsbourg: Sentinel of Alsace',
+        'pageTitle': 'Château du Haut-Koenigsbourg : Sentinel of Alsace',
         'bestMonthsTitle': 'Crowd Levels & Best Times to Visit',
         'periodStart': 'Early Month',
         'periodMid': 'Mid Month',
@@ -227,15 +226,14 @@ class _ChateauDuHautKoenigsbourgPageState extends State<ChateauDuHautKoenigsbour
         'chateauInfo': {
           'titre': 'Château du Haut-Koenigsbourg',
           'titreAffichage': 'Haut-Koenigsbourg Castle',
-          'image': 'assets/chateaux/haut/2.jpg',
+          'image': 'assets/chateaux/haut_koenigsbourg/3.jpg',
           'typeAcces': 'Paid / Castle Admission',
           'histoire': 'Built in the 12th century by the Hohenstaufen family on a rocky spur of the Vosges, the castle watched over the wine, wheat, salt and silver trade routes. Rebuilt in the late 15th century by the Counts of Thierstein, it was burned by Swedish troops in 1633 during the Thirty Years\' War and then abandoned. In 1899, the town of Sélestat gave the ruins to Emperor Wilhelm II, who entrusted their restoration to architect Bodo Ebhardt. The work, carried out from 1900 to 1908, restored its medieval appearance. The castle became French property in 1919.',
           'saviezVous': 'Scenes from Jean Renoir\'s famous 1937 film “La Grande Illusion” were shot at Haut-Koenigsbourg Castle.',
           'photoAstuce': 'From the Grand Bastion, frame the keep and the Alsace plain on a clear day. Tripods and selfie sticks are not allowed on the visitor route, and drones require permission.',
           'photosVerticales': [
-            'assets/chateaux/haut/1.jpg',
-            'assets/chateaux/haut/3.jpg',
-            'assets/chateaux/haut/4.jpg',
+            'assets/chateaux/haut_koenigsbourg/1.jpg',
+            'assets/chateaux/haut_koenigsbourg/4.jpg',
           ]
         }
       };
@@ -303,15 +301,14 @@ class _ChateauDuHautKoenigsbourgPageState extends State<ChateauDuHautKoenigsbour
         'chateauInfo': {
           'titre': 'Château du Haut-Koenigsbourg',
           'titreAffichage': 'Le château du Haut-Koenigsbourg',
-          'image': 'assets/chateaux/haut/2.jpg',
+          'image': 'assets/chateaux/haut_koenigsbourg/3.jpg',
           'typeAcces': 'Payant / Billet d\'entrée au château',
           'histoire': 'Édifié au XIIe siècle par les Hohenstaufen sur un éperon rocheux des Vosges, le château surveillait les routes du vin, du blé, du sel et de l\'argent. Reconstruit à la fin du XVe siècle par les comtes de Thierstein, il est incendié par les troupes suédoises en 1633, pendant la guerre de Trente Ans, puis abandonné. En 1899, la ville de Sélestat offre les ruines à l\'empereur Guillaume II, qui confie leur restauration à l\'architecte Bodo Ebhardt. Menés de 1900 à 1908, les travaux redonnent à la forteresse son allure médiévale. Elle redevient française en 1919.',
           'saviezVous': 'Saviez-vous que des scènes du célèbre film « La Grande Illusion » de Jean Renoir (1937) ont été tournées au château du Haut-Koenigsbourg ?',
           'photoAstuce': 'Depuis le Grand Bastion, cadrez le donjon et la plaine d\'Alsace par temps clair. Les trépieds et perches à selfie sont interdits sur le circuit de visite, et le drone est soumis à autorisation.',
           'photosVerticales': [
-            'assets/chateaux/haut/1.jpg',
-            'assets/chateaux/haut/3.jpg',
-            'assets/chateaux/haut/4.jpg',
+            'assets/chateaux/haut_koenigsbourg/1.jpg',
+            'assets/chateaux/haut_koenigsbourg/4.jpg',
           ]
         }
       };

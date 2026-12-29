@@ -129,14 +129,14 @@ class _ChateauDePierrefondsPageState extends State<ChateauDePierrefondsPage> {
         'chateauInfo': {
           'titre': 'Château de Pierrefonds, 60350 Pierrefonds, France',
           'titreAffichage': 'قلعة بييرفوند',
-          'image': 'assets/chateaux/pierrefonds/1.jpg',
+          'image': 'assets/chateaux/pierrefonds/5.jpg',
           'typeAcces': 'مدفوع / تذكرة دخول القلعة',
           'histoire': 'تُعد قلعة بييرفوند من أبرز القلاع التاريخية في فرنسا. شُيّدت في أواخر القرن الرابع عشر بأمر من لويس دورليان، ثم هُدمت جزئياً في القرن السابع عشر. وفي القرن التاسع عشر، طلب نابليون الثالث ترميمها، وتولى المعماري أوجين فيوليه لو دوك مشروع إعادة إحيائها بأسلوب يجمع بين الترميم والخيال المعماري. تطل القلعة بأبراجها وأسوارها الضخمة على بلدة بييرفوند، وتُعد مثالاً لافتاً على العمارة القروسطية كما أعاد القرن التاسع عشر تصورها.',
           'saviezVous': 'تشتهر القلعة بأبراجها الكثيرة وأسمائها المستوحاة من شخصيات تاريخية وأسطورية، كما استُخدمت أجواؤها المعمارية في أعمال سينمائية وتلفزيونية.',
           'photoAstuce': 'للحصول على صورة مميزة، التقط الواجهة والأبراج من الساحة الأمامية، ثم تجوّل حول الأسوار لإظهار ارتفاع الأبراج وتفاصيل الحجر. جرّب التصوير في ضوء الصباح أو قبل الغروب لإبراز ملمس الجدران.',
           'photosVerticales': [
-            'assets/chateaux/pierrefonds/2.jpg',
-            'assets/chateaux/pierrefonds/3.jpg',
+            'assets/chateaux/pierrefonds/2.webp',
+            'assets/chateaux/pierrefonds/1.webp',
             'assets/chateaux/pierrefonds/4.jpg',
           ]
         }
@@ -183,14 +183,14 @@ class _ChateauDePierrefondsPageState extends State<ChateauDePierrefondsPage> {
         'chateauInfo': {
           'titre': 'Château de Pierrefonds, 60350 Pierrefonds, France',
           'titreAffichage': 'The Château de Pierrefonds',
-          'image': 'assets/chateaux/pierrefonds/1.jpg',
+          'image': 'assets/chateaux/pierrefonds/5.jpg',
           'typeAcces': 'Paid / Château admission',
           'histoire': 'The Château de Pierrefonds is a remarkable French fortress, built in the late fourteenth century for Louis of Orléans. Partly dismantled in the seventeenth century, it was restored in the nineteenth century at the request of Napoleon III, under the direction of architect Eugène Viollet-le-Duc. The restoration created a striking interpretation of medieval architecture, combining historical references with a romantic nineteenth-century vision of the Middle Ages. Its towers, defensive walls and richly decorated interiors overlook the town of Pierrefonds.',
           'saviezVous': 'The castle is famous for its many towers, imposing defensive walls and imaginative nineteenth-century restoration, which gives it a distinctive storybook appearance.',
           'photoAstuce': 'For a striking photograph, frame the main façade from the square, then walk around the outer walls to capture the towers from different angles. Soft morning or late-afternoon light brings out the texture of the stonework.',
           'photosVerticales': [
-            'assets/chateaux/pierrefonds/2.jpg',
-            'assets/chateaux/pierrefonds/3.jpg',
+            'assets/chateaux/pierrefonds/2.webp',
+            'assets/chateaux/pierrefonds/1.webp',
             'assets/chateaux/pierrefonds/4.jpg',
           ]
         }
@@ -237,14 +237,14 @@ class _ChateauDePierrefondsPageState extends State<ChateauDePierrefondsPage> {
         'chateauInfo': {
           'titre': 'Château de Pierrefonds, 60350 Pierrefonds, France',
           'titreAffichage': 'Le château de Pierrefonds',
-          'image': 'assets/chateaux/pierrefonds/1.jpg',
+          'image': 'assets/chateaux/pierrefonds/5.jpg',
           'typeAcces': 'Payant / Billet d’entrée au château',
           'histoire': 'Le château de Pierrefonds est une remarquable forteresse française, édifiée à la fin du XIVe siècle pour Louis d’Orléans. Partiellement démantelé au XVIIe siècle, il fut restauré au XIXe siècle à la demande de Napoléon III, sous la direction de l’architecte Eugène Viollet-le-Duc. Cette restauration propose une interprétation spectaculaire de l’architecture médiévale, mêlant références historiques et vision romantique du Moyen Âge. Ses tours, ses remparts et ses décors intérieurs dominent le village de Pierrefonds.',
           'saviezVous': 'Le château est particulièrement connu pour ses nombreuses tours, ses remparts imposants et sa restauration spectaculaire du XIXe siècle, qui lui donne une silhouette presque féerique.',
           'photoAstuce': 'Pour une belle photo, commencez par la façade principale depuis la place, puis contournez les remparts afin de photographier les tours sous plusieurs angles. La lumière du matin ou de fin d’après-midi met particulièrement en valeur la texture de la pierre.',
           'photosVerticales': [
-            'assets/chateaux/pierrefonds/2.jpg',
-            'assets/chateaux/pierrefonds/3.jpg',
+            'assets/chateaux/pierrefonds/2.webp',
+            'assets/chateaux/pierrefonds/1.webp',
             'assets/chateaux/pierrefonds/4.jpg',
           ]
         }

@@ -27,22 +27,64 @@ import 'paysages/eaux/lac_d_allos.dart' as lac_d_allos;
 import 'paysages/eaux/plateau_des_1000_etangs.dart' as plateau_des_1000_etangs;
 
 import 'paysages/parcs/buttes_chaumont.dart' as buttes_chaumont;
-import 'paysages/parcs/palais_ideal.dart' as palais_ideal;
+import 'monuments/palais_ideal.dart' as palais_ideal;
 import 'paysages/parcs/parc_monceau.dart' as parc_monceau;
 import 'paysages/parcs/foret_fontainebleau.dart' as foret_fontainebleau;
 import 'paysages/parcs/chemin_des_cimes.dart' as chemin_des_cimes;
-import 'paysages/parcs/mont_saint_michel.dart' as mont_saint_michel;
+import 'monuments/mont_saint_michel.dart' as mont_saint_michel;
 import 'paysages/parcs/foret_de_broceliande.dart' as foret_de_broceliande;
-import 'paysages/parcs/gouffre_de_padirac.dart' as gouffre_de_padirac;
+import 'Curiosites/gouffre_de_padirac.dart' as gouffre_de_padirac;
 
 import 'paysages/panoramas/puy_de_dome.dart' as puy_de_dome;
-import 'paysages/panoramas/pont_du_gard.dart' as pont_du_gard;
+import 'paysages/eaux/pont_du_gard.dart' as pont_du_gard;
 import 'paysages/panoramas/marais_d_aigues_mortes.dart' as marais_d_aigues_mortes;
 import 'paysages/panoramas/etretat.dart' as etretat;
 
 import 'paysages/calanques/calanque_de_sugiton.dart' as sugiton;
 import 'paysages/calanques/calanques_de_cassis.dart' as cassis;
 import 'paysages/calanques/calanques_de_piana.dart' as piana;
+import 'monuments/havre.dart' as havre;
+import 'monuments/dragons.dart' as dragons;
+import 'chateaux/haut.dart' as haut;
+import 'chateaux/chantilly.dart' as chabtilly;
+import 'chateaux/chateau_de_pierrefonds.dart';
+import 'chateaux/chateau_de_marcilly.dart';
+import 'chateaux/chateau_de_menthon_saint_bernard.dart';
+import 'chateaux/chateau_de_duingt.dart';
+import 'chateaux/chateau_de_foix.dart';
+import 'chateaux/chateau_de_vincennes.dart';
+import 'paysages/montagnes/aiguilles_de_bavella.dart' as aiguilles_de_bavella;
+import 'paysages/montagnes/cirque_de_navacelles.dart' as cirque_de_navacelles;
+import 'paysages/calanques/cote_de_granit_rose.dart' as cote_de_granit_rose;
+import 'paysages/montagnes/dentelles_de_montmirail.dart' as dentelles_de_montmirail;
+import 'paysages/calanques/massif_de_l_esterel.dart' as massif_de_l_esterel;
+import 'paysages/montagnes/mont_blanc.dart' as mont_blanc;
+import 'paysages/montagnes/montagne_sainte_victoire.dart' as montagne_sainte_victoire;
+import 'paysages/montagnes/pic_du_canigou.dart' as pic_du_canigou;
+import 'paysages/montagnes/roche_verre_bouteille_dos_dane.dart' as roche_verre_bouteille_dos_dane;
+import 'paysages/montagnes/terrils_jumeaux_haillicourt.dart' as terrils_jumeaux_haillicourt;
+import 'paysages/calanques/anse_castalia_anse_bertrand.dart' as anse_castalia_anse_bertrand;
+import 'paysages/calanques/anse_a_la_fontaine_capesterre.dart' as anse_a_la_fontaine_capesterre;
+import 'package:france/paysages/eaux/cascades_du_herisson.dart' as cascades_du_herisson;
+import 'package:france/paysages/eaux/gorges_de_nouailles.dart' as gorges_de_nouailles;
+import 'package:france/paysages/eaux/gorges_du_tarn.dart' as gorges_du_tarn;
+import 'package:france/paysages/eaux/lac_bleu.dart' as lac_bleu;
+import 'package:france/paysages/eaux/lac_d_annecy.dart' as lac_d_annecy;
+import 'package:france/paysages/eaux/lac_d_oo.dart' as lac_d_oo;
+import 'package:france/paysages/eaux/lac_de_capitello.dart' as lac_de_capitello;
+import 'package:france/paysages/eaux/marais_poitevin.dart' as marais_poitevin;
+import 'Curiosites/pont_d_arc.dart' as pont_d_arc;
+import 'package:france/paysages/eaux/sillans_la_cascade.dart' as sillans_la_cascade;
+import 'paysages/parcs/foret_des_volcans_montagne_pelee.dart' as foret_des_volcans_montagne_pelee;
+import 'paysages/parcs/foret_des_makes.dart' as foret_des_makes;
+import 'paysages/parcs/parc_grandes_fougeres_farino.dart' as parc_grandes_fougeres_farino;
+import 'Curiosites/camargue.dart' as camargue;
+import 'Curiosites/reserve_de_scandola.dart' as reserve_de_scandola;
+import 'Curiosites/puits_tournants_frechencourt.dart' as puits_tournants_frechencourt;
+import 'Curiosites/hottee_du_diable_coincy.dart' as hottee_du_diable_coincy;
+import 'Curiosites/trou_de_bone_mare.dart' as trou_de_bone_mare;
+import 'package:france/paysages/eaux/les_4_lacs.dart' as les_4_lacs;
+import'paysages/eaux/canyon_riviere_moustique_petit_bourg.dart' as canyon_riviere_moustique_petit_bourg;
 
 class FavorisPage extends StatefulWidget {
   final String languageCode;
@@ -284,21 +326,21 @@ class _FavorisPageState extends State<FavorisPage> {
     {
       'key': 'chateau_du_haut_koenigsbourg',
       'categoryKey': 'catChateauxHeritage',
-      'image': 'assets/chateaux/haut_koenigsbourg/1.jpg',
+      'image': 'assets/chateaux/haut_koenigsbourg/2.webp',
       'title': {'fr': '🏰 Château du Haut-Koenigsbourg', 'en': '🏰 Haut-Koenigsbourg Castle', 'ar': '🏰 قلعة أوت كونيغسبورغ'},
       'subtitle': {'fr': 'Alsace', 'en': 'Alsace', 'ar': 'Alsace'},
     },
     {
       'key': 'chateau_de_chantilly',
       'categoryKey': 'catChateauxHeritage',
-      'image': 'assets/chateaux/chantilly/1.jpg',
+      'image': 'assets/chateaux/chantilly/5.jpg',
       'title': {'fr': '🏰 Château de Chantilly', 'en': '🏰 Chantilly Castle', 'ar': '🏰 قلعة شانتيي'},
       'subtitle': {'fr': 'Oise, Hauts-de-France', 'en': 'Oise, Hauts-de-France', 'ar': 'Oise, Hauts-de-France'},
     },
     {
       'key': 'chateau_de_pierrefonds',
       'categoryKey': 'catChateauxHeritage',
-      'image': 'assets/chateaux/pierrefonds/1.jpg',
+      'image': 'assets/chateaux/pierrefonds/3.jpg',
       'title': {'fr': '🏰 Château de Pierrefonds', 'en': '🏰 Pierrefonds Castle', 'ar': '🏰 قلعة بييرفون'},
       'subtitle': {'fr': 'Oise, Hauts-de-France', 'en': 'Oise, Hauts-de-France', 'ar': 'Oise, Hauts-de-France'},
     },
@@ -307,26 +349,26 @@ class _FavorisPageState extends State<FavorisPage> {
       'categoryKey': 'catChateauxHeritage',
       'image': 'assets/chateaux/marcilly/1.jpg',
       'title': {'fr': '🏰 Château de Marcilly', 'en': '🏰 Marcilly Castle', 'ar': '🏰 قلعة مارسِيّي'},
-      'subtitle': {'fr': 'Auvergne-Rhône-Alpes', 'en': 'Auvergne-Rhône-Alpes', 'ar': 'Auvergne-Rhône-Alpes'},
+      'subtitle': {'fr': 'Centre-Val de Loire', 'en': 'Centre-Loire Valley', 'ar': 'وادي اللوار'},
     },
     {
       'key': 'chateau_de_menthon_saint_bernard',
       'categoryKey': 'catChateauxHeritage',
-      'image': 'assets/chateaux/menthon/1.jpg',
+      'image': 'assets/chateaux/menthon/3.webp',
       'title': {'fr': '🏰 Château de Menthon-Saint-Bernard', 'en': '🏰 Menthon-Saint-Bernard Castle', 'ar': '🏰 قلعة منتون سان برنار'},
       'subtitle': {'fr': 'Haute-Savoie', 'en': 'Haute-Savoie', 'ar': 'Haute-Savoie'},
     },
     {
       'key': 'chateau_de_duingt',
       'categoryKey': 'catChateauxHeritage',
-      'image': 'assets/chateaux/duingt/1.jpg',
+      'image': 'assets/chateaux/duingt/2.jpg',
       'title': {'fr': '🏰 Château de Duingt', 'en': '🏰 Duingt Castle', 'ar': '🏰 قلعة دوان'},
       'subtitle': {'fr': 'Haute-Savoie', 'en': 'Haute-Savoie', 'ar': 'Haute-Savoie'},
     },
     {
       'key': 'chateau_de_foix',
       'categoryKey': 'catChateauxHeritage',
-      'image': 'assets/chateaux/foix/1.jpg',
+      'image': 'assets/chateaux/foix/1.webp',
       'title': {'fr': '🏰 Château de Foix', 'en': '🏰 Foix Castle', 'ar': '🏰 قلعة فوا'},
       'subtitle': {'fr': 'Ariège, Occitanie', 'en': 'Ariège, Occitanie', 'ar': 'Ariège, Occitanie'},
     },
@@ -339,190 +381,190 @@ class _FavorisPageState extends State<FavorisPage> {
     },
     {
       'key': 'pic_du_canigou',
-      'categoryKey': 'catPanoramas',
-      'image': 'assets/images/pic_du_canigou.jpg',
+      'categoryKey': 'catMontagnes',
+      'image': 'assets/images/pic_du_canigou/1.jpg',
       'title': {'fr': '⛰️ Pic du Canigou', 'en': '⛰️ Canigou Peak', 'ar': '⛰️ قمة كانيغو'},
       'subtitle': {'fr': 'Pyrénées-Orientales', 'en': 'Pyrénées-Orientales', 'ar': 'Pyrénées-Orientales'},
     },
     {
       'key': 'gorges_du_tarn',
       'categoryKey': 'catGorges',
-      'image': 'assets/images/gorges_du_tarn.jpg',
+      'image': 'assets/images/gorges_du_tarn/5.webp',
       'title': {'fr': '🛶 Gorges du Tarn', 'en': '🛶 Tarn Gorges', 'ar': '🛶 مضيق تارن'},
       'subtitle': {'fr': 'Lozère, Occitanie', 'en': 'Lozère, Occitanie', 'ar': 'Lozère, Occitanie'},
     },
     {
       'key': 'camargue',
       'categoryKey': 'catCuriosites',
-      'image': 'assets/images/camargue.jpg',
+      'image': 'assets/images/camargue/5.jpg',
       'title': {'fr': '🦩 Camargue', 'en': '🦩 Camargue Wetlands', 'ar': '🦩 أراضي كامارغ الرطبة'},
       'subtitle': {'fr': 'Bouches-du-Rhône / Gard', 'en': 'Bouches-du-Rhône / Gard', 'ar': 'Bouches-du-Rhône / Gard'},
     },
     {
       'key': 'cote_de_granit_rose',
-      'categoryKey': 'catPanoramas',
-      'image': 'assets/images/cote_de_granit_rose.jpg',
+      'categoryKey': 'catCalanques',
+      'image': 'assets/images/cote_de_granit_rose/2.webp',
       'title': {'fr': '🌸 Côte de Granit Rose', 'en': '🌸 Pink Granite Coast', 'ar': '🌸 ساحل الغرانيت الوردي'},
       'subtitle': {'fr': 'Côtes-d’Armor, Bretagne', 'en': 'Côtes-d’Armor, Bretagne', 'ar': 'Côtes-d’Armor, Bretagne'},
     },
     {
       'key': 'lac_de_capitello',
       'categoryKey': 'catGorges',
-      'image': 'assets/images/lac_de_capitello.jpg',
+      'image': 'assets/images/lac_de_capitello/1.jpg',
       'title': {'fr': '💙 Lac de Capitello', 'en': '💙 Capitello Lake', 'ar': '💙 بحيرة كابيتيلو'},
       'subtitle': {'fr': 'Corse', 'en': 'Corse', 'ar': 'Corse'},
     },
     {
       'key': 'lac_d_annecy',
       'categoryKey': 'catGorges',
-      'image': 'assets/images/lac_d_annecy.jpg',
+      'image': 'assets/images/lac_d_annecy/1.jpg',
       'title': {'fr': '💎 Lac d’Annecy', 'en': '💎 Lake Annecy', 'ar': '💎 بحيرة أنسي'},
       'subtitle': {'fr': 'Haute-Savoie', 'en': 'Haute-Savoie', 'ar': 'Haute-Savoie'},
     },
     {
       'key': 'region_des_4_lacs',
       'categoryKey': 'catGorges',
-      'image': 'assets/images/region_des_4_lacs.jpg',
+      'image': 'assets/images/region_des_4_lacs/1.jpg',
       'title': {'fr': '🏔️ Région des 4 Lacs', 'en': '🏔️ Region of the 4 Lakes', 'ar': '🏔️ منطقة البحيرات الأربع'},
       'subtitle': {'fr': 'Jura', 'en': 'Jura', 'ar': 'Jura'},
     },
     {
       'key': 'massif_de_l_esterel',
-      'categoryKey': 'catPanoramas',
-      'image': 'assets/images/massif_de_l_esterel.jpg',
+      'categoryKey': 'catCalanques',
+      'image': 'assets/images/massif_de_l_esterel/1.webp',
       'title': {'fr': '🔥 Massif de l’Estérel', 'en': '🔥 Estérel Massif', 'ar': '🔥 كتلة إستيريل'},
       'subtitle': {'fr': 'Var, Provence', 'en': 'Var, Provence', 'ar': 'Var, Provence'},
     },
     {
       'key': 'montagne_sainte_victoire',
-      'categoryKey': 'catPanoramas',
-      'image': 'assets/images/montagne_sainte_victoire.jpg',
+      'categoryKey': 'catMontagnes',
+      'image': 'assets/images/montagne_sainte_victoire/1.png',
       'title': {'fr': '🎨 Montagne Sainte-Victoire', 'en': '🎨 Sainte-Victoire Mountain', 'ar': '🎨 جبل سانت فيكتوار'},
       'subtitle': {'fr': 'Bouches-du-Rhône', 'en': 'Bouches-du-Rhône', 'ar': 'Bouches-du-Rhône'},
     },
     {
       'key': 'pont_d_arc',
       'categoryKey': 'catCuriosites',
-      'image': 'assets/images/pont_d_arc.jpg',
+      'image': 'assets/images/pont_d_arc/1.webp',
       'title': {'fr': '🌉 Pont d’Arc', 'en': '🌉 Arc Natural Bridge', 'ar': '🌉 القوس الصخري الطبيعي'},
       'subtitle': {'fr': 'Ardèche', 'en': 'Ardèche', 'ar': 'Ardèche'},
     },
     {
       'key': 'sillans_la_cascade',
       'categoryKey': 'catGorges',
-      'image': 'assets/images/sillans_la_cascade.jpg',
+      'image': 'assets/images/sillans_la_cascade/2.jpg',
       'title': {'fr': '💧 Sillans-la-Cascade', 'en': '💧 Sillans Waterfall', 'ar': '💧 شلال سيان'},
       'subtitle': {'fr': 'Var, Provence', 'en': 'Var, Provence', 'ar': 'Var, Provence'},
     },
     {
       'key': 'reserve_de_scandola',
       'categoryKey': 'catCuriosites',
-      'image': 'assets/images/reserve_de_scandola.jpg',
+      'image': 'assets/images/reserve_de_scandola/1.jpg',
       'title': {'fr': '🪨 Réserve de Scandola', 'en': '🪨 Scandola Reserve', 'ar': '🪨 محمية سكاندولا'},
       'subtitle': {'fr': 'Corse', 'en': 'Corse', 'ar': 'Corse'},
     },
     {
       'key': 'aiguilles_de_bavella',
-      'categoryKey': 'catPanoramas',
-      'image': 'assets/images/aiguilles_de_bavella.jpg',
+      'categoryKey': 'catMontagnes',
+      'image': 'assets/images/aiguilles_de_bavella/1.webp',
       'title': {'fr': '🗻 Aiguilles de Bavella', 'en': '🗻 Bavella Needles', 'ar': '🗻 إبر بافيلا'},
       'subtitle': {'fr': 'Corse-du-Sud', 'en': 'Corse-du-Sud', 'ar': 'Corse-du-Sud'},
     },
     {
       'key': 'cascades_du_herisson',
       'categoryKey': 'catGorges',
-      'image': 'assets/images/cascades_du_herisson.jpg',
+      'image': 'assets/images/cascades_du_herisson/1.jpg',
       'title': {'fr': '💦 Cascades du Hérisson', 'en': '💦 Hérisson Waterfalls', 'ar': '💦 شلالات هيريسون'},
       'subtitle': {'fr': 'Jura', 'en': 'Jura', 'ar': 'Jura'},
     },
     {
       'key': 'eglise_saint_joseph_du_havre',
       'categoryKey': 'catMonuments',
-      'image': 'assets/images/eglise_saint_joseph_du_havre.jpg',
+      'image': 'assets/havre/5.jpg',
       'title': {'fr': '⛪ Église Saint-Joseph du Havre', 'en': '⛪ St. Joseph’s Church, Le Havre', 'ar': '⛪ كنيسة القديس يوسف في لوهافر'},
       'subtitle': {'fr': 'Le Havre, Normandie', 'en': 'Le Havre, Normandie', 'ar': 'Le Havre, Normandie'},
     },
     {
       'key': 'terrils_jumeaux_haillicourt',
-      'categoryKey': 'catCuriosites',
-      'image': 'assets/images/terrils_jumeaux_haillicourt.jpg',
+      'categoryKey': 'catMontagnes',
+      'image': 'assets/images/terrils_jumeaux_haillicourt/2.webp',
       'title': {'fr': '⛰️ Les Terrils jumeaux – Haillicourt', 'en': '⛰️ Twin Slag Heaps – Haillicourt', 'ar': '⛰️ التلال التوأم – هاييكور'},
       'subtitle': {'fr': 'Pas-de-Calais', 'en': 'Pas-de-Calais', 'ar': 'Pas-de-Calais'},
     },
     {
       'key': 'puits_tournants_frechencourt',
       'categoryKey': 'catCuriosites',
-      'image': 'assets/images/puits_tournants_frechencourt.jpg',
+      'image': 'assets/images/puits_tournants_frechencourt/1.jpg',
       'title': {'fr': '🌀 Les Puits Tournants – Fréchencourt', 'en': '🌀 Spinning Wells – Fréchencourt', 'ar': '🌀 الآبار الدوارة – فريشنكور'},
       'subtitle': {'fr': 'Somme', 'en': 'Somme', 'ar': 'Somme'},
     },
     {
       'key': 'hottee_du_diable_coincy',
       'categoryKey': 'catCuriosites',
-      'image': 'assets/images/hottee_du_diable_coincy.jpg',
+      'image': 'assets/images/hottee_du_diable_coincy/4.jpg',
       'title': {'fr': '🪨 La Hottée du Diable – Coincy', 'en': '🪨 The Devil’s Load – Coincy', 'ar': '🪨 حمولة الشيطان – كوانسي'},
       'subtitle': {'fr': 'Aisne', 'en': 'Aisne', 'ar': 'Aisne'},
     },
     {
       'key': 'anse_castalia_anse_bertrand',
       'categoryKey': 'catCalanques',
-      'image': 'assets/images/anse_castalia_anse_bertrand.jpg',
+      'image': 'assets/images/anse_castalia_anse_bertrand/1.jpg',
       'title': {'fr': '🏝️ Anse Castalia – Anse-Bertrand', 'en': '🏝️ Castalia Cove – Anse-Bertrand', 'ar': '🏝️ خليج كاستاليا – آنس برتران'},
       'subtitle': {'fr': 'Guadeloupe', 'en': 'Guadeloupe', 'ar': 'Guadeloupe'},
     },
     {
       'key': 'canyon_riviere_moustique_petit_bourg',
       'categoryKey': 'catGorges',
-      'image': 'assets/images/canyon_riviere_moustique_petit_bourg.jpg',
+      'image': 'assets/images/canyon_riviere_moustique_petit_bourg/5.webp',
       'title': {'fr': '🌿 Canyon de la rivière Moustique – Petit-Bourg', 'en': '🌿 Moustique River Canyon – Petit-Bourg', 'ar': '🌿 وادي نهر موستيك – بوتي بورغ'},
       'subtitle': {'fr': 'Guadeloupe', 'en': 'Guadeloupe', 'ar': 'Guadeloupe'},
     },
     {
       'key': 'anse_a_la_fontaine_capesterre',
       'categoryKey': 'catCalanques',
-      'image': 'assets/images/anse_a_la_fontaine_capesterre.jpg',
+      'image': 'assets/images/anse_a_la_fontaine_capesterre/1.webp',
       'title': {'fr': '🌊 Anse à la Fontaine – Capesterre-Belle-Eau', 'en': '🌊 Fountain Cove – Capesterre-Belle-Eau', 'ar': '🌊 خليج النافورة – كابستير بيل أو'},
       'subtitle': {'fr': 'Guadeloupe', 'en': 'Guadeloupe', 'ar': 'Guadeloupe'},
     },
     {
       'key': 'foret_des_volcans_montagne_pelee',
       'categoryKey': 'catParks',
-      'image': 'assets/images/foret_des_volcans_montagne_pelee.jpg',
+      'image': 'assets/images/foret_des_volcans_montagne_pelee/1.webp',
       'title': {'fr': '🌋 Forêt des Volcans – Montagne Pelée', 'en': '🌋 Forest of Volcanoes – Mount Pelée', 'ar': '🌋 غابة البراكين – جبل بيليه'},
       'subtitle': {'fr': 'Martinique', 'en': 'Martinique', 'ar': 'Martinique'},
     },
     {
       'key': 'roche_verre_bouteille_dos_dane',
-      'categoryKey': 'catPanoramas',
-      'image': 'assets/images/roche_verre_bouteille_dos_dane.jpg',
-      'title': {'fr': '🟢 Roche Verre Bouteille – Dos-d’Âne', 'en': '🟢 Bottle-Glass Rock – Dos-d’Âne', 'ar': '🟢 صخرة زجاج الزجاجة – دو دان'},
+      'categoryKey': 'catMontagnes',
+      'image': 'assets/image/roche_verre_bouteille_dos_dane/1.webp',
+      'title': {'fr': '🟢 roche_verre_bouteille_dos_dane', 'en': '🟢 Bottle-Glass Rock – Dos-d’Âne', 'ar': '🟢 صخرة زجاج الزجاجة – دو دان'},
       'subtitle': {'fr': 'La Réunion', 'en': 'La Réunion', 'ar': 'La Réunion'},
     },
     {
       'key': 'foret_des_makes',
       'categoryKey': 'catParks',
-      'image': 'assets/images/foret_des_makes.jpg',
+      'image': 'assets/images/foret_des_makes/2.webp',
       'title': {'fr': '🌳 Forêt des Makes', 'en': '🌳 Makes Forest', 'ar': '🌳 غابة ماك'},
       'subtitle': {'fr': 'La Réunion', 'en': 'La Réunion', 'ar': 'La Réunion'},
     },
     {
       'key': 'trou_de_bone_mare',
       'categoryKey': 'catCuriosites',
-      'image': 'assets/images/trou_de_bone_mare.jpg',
+      'image': 'assets/images/trou_de_bone_mare/2.jpg',
       'title': {'fr': '🕳️ Trou de Bone – Maré', 'en': '🕳️ Bone Sinkhole – Maré', 'ar': '🕳️ حفرة بون – ماري'},
       'subtitle': {'fr': 'Nouvelle-Calédonie', 'en': 'Nouvelle-Calédonie', 'ar': 'Nouvelle-Calédonie'},
     },
     {
       'key': 'parc_grandes_fougeres_farino',
       'categoryKey': 'catParks',
-      'image': 'assets/images/parc_grandes_fougeres_farino.jpg',
+      'image': 'assets/images/parc_grandes_fougeres_farino/1.webp',
       'title': {'fr': '🌿 Parc des Grandes Fougères – Farino', 'en': '🌿 Grandes Fougères Park – Farino', 'ar': '🌿 حديقة غراند فوجير – فارينو'},
       'subtitle': {'fr': 'Nouvelle-Calédonie', 'en': 'Nouvelle-Calédonie', 'ar': 'Nouvelle-Calédonie'},
     },
     {
       'key': 'dragon_des_marees',
       'categoryKey': 'catMonuments',
-      'image': 'assets/images/dragon_des_marees.jpg',
+      'image': 'assets/dragon/1.webp',
       'title': {'fr': '🐉 Le Dragon des Marées', 'en': '🐉 The Tide Dragon', 'ar': '🐉 تنين المد والجزر'},
       'subtitle': {
         'fr': 'Saint-Brevin-les-Pins, Loire-Atlantique (Pays de la Loire)',
@@ -533,49 +575,49 @@ class _FavorisPageState extends State<FavorisPage> {
     {
       'key': 'gorges_de_nouailles',
       'categoryKey': 'catGorges',
-      'image': 'assets/images/gorges_de_nouailles.jpg',
+      'image': 'assets/images/gorges_de_nouailles/1.jpg',
       'title': {'fr': '🛶 Gorges de Nouailles', 'en': '🛶 Nouailles Gorges', 'ar': '🛶 مضيق نواي'},
       'subtitle': {'fr': 'Doubs', 'en': 'Doubs', 'ar': 'دو'},
     },
     {
       'key': 'lac_bleu',
       'categoryKey': 'catGorges',
-      'image': 'assets/images/lac_bleu.jpg',
+      'image': 'assets/images/lac_bleu/1.webp',
       'title': {'fr': '💧 Lac Bleu', 'en': '💧 Blue Lake (Lac Bleu)', 'ar': '💧 البحيرة الزرقاء'},
       'subtitle': {'fr': 'Hautes-Pyrénées', 'en': 'Hautes-Pyrénées', 'ar': 'البرانس العليا'},
     },
     {
       'key': 'lac_d_oo',
       'categoryKey': 'catGorges',
-      'image': 'assets/images/lac_d_oo.jpg',
+      'image': 'assets/images/lac_d_oo/3.jpg',
       'title': {'fr': '🏞️ Lac d’Oô', 'en': '🏞️ Lake Oô', 'ar': '🏞️ بحيرة أوو'},
       'subtitle': {'fr': 'Haute-Garonne', 'en': 'Haute-Garonne', 'ar': 'غارون العليا'},
     },
     {
       'key': 'marais_poitevin',
       'categoryKey': 'catGorges',
-      'image': 'assets/images/marais_poitevin.jpg',
+      'image': 'assets/images/marais_poitevin/1.jpg',
       'title': {'fr': '🚣 Marais poitevin', 'en': '🚣 Poitevin Marsh', 'ar': '🚣 مستنقع بواتو'},
       'subtitle': {'fr': 'Nouvelle-Aquitaine', 'en': 'Nouvelle-Aquitaine', 'ar': 'أكيتين الجديدة'},
     },
     {
       'key': 'cirque_de_navacelles',
-      'categoryKey': 'catPanoramas',
-      'image': 'assets/images/cirque_de_navacelles.jpg',
+      'categoryKey': 'catMontagnes',
+      'image': 'assets/images/cirque_de_navacelles/1.jpg',
       'title': {'fr': '🏞️ Cirque de Navacelles', 'en': '🏞️ Cirque de Navacelles', 'ar': '🏞️ حلبة نافاسيل'},
       'subtitle': {'fr': 'Hérault et Gard', 'en': 'Hérault and Gard', 'ar': 'إيرو وغار'},
     },
     {
       'key': 'dentelles_de_montmirail',
-      'categoryKey': 'catPanoramas',
-      'image': 'assets/images/dentelles_de_montmirail.jpg',
+      'categoryKey': 'catMontagnes',
+      'image': 'assets/images/dentelles_de_montmirail/1.webp',
       'title': {'fr': '⛰️ Dentelles de Montmirail', 'en': '⛰️ Dentelles de Montmirail', 'ar': '⛰️ قمم دنتيل دو مونميراي'},
       'subtitle': {'fr': 'Vaucluse', 'en': 'Vaucluse', 'ar': 'فوكلوز'},
     },
     {
       'key': 'mont_blanc',
-      'categoryKey': 'catPanoramas',
-      'image': 'assets/images/mont_blanc.jpg',
+      'categoryKey': 'catMontagnes',
+      'image': 'assets/images/mont_blanc/1.jpeg',
       'title': {'fr': '🏔️ Mont Blanc', 'en': '🏔️ Mont Blanc', 'ar': '🏔️ مون بلان'},
       'subtitle': {'fr': 'Haute-Savoie', 'en': 'Haute-Savoie', 'ar': 'سافوا العليا'},
     },
@@ -584,7 +626,8 @@ class _FavorisPageState extends State<FavorisPage> {
   final Map<String, Map<String, String>> _categoryNames = {
     'catChateauxHeritage': {'fr': '🏰 Châteaux & Patrimoine', 'en': '🏰 Castles & Heritage', 'ar': '🏰 القلاع والتراث'},
     'catCanyons': {'fr': '🏜️ Canyons & Déserts', 'en': '🏜️ Canyons & Deserts', 'ar': '🏜️ الأخدود والصحاري'},
-    'catGorges': {'fr': '🛶 Gorges & Eaux Turquoises', 'en': '🛶 Gorges & Turquoise Waters', 'ar': '🛶 المضايق والمياه الفيروزية'},
+    'catGorges': {'fr': '🛶 Eaux', 'en': '🛶 Waters', 'ar': '🛶 المياه'},
+    'catMontagnes': {'fr': '⛰️ Montagnes', 'en': '⛰️ Mountains', 'ar': '⛰️ الجبال'},
     'catParks': {'fr': '🏛️ Parcs & Monuments Insolites', 'en': '🏛️ Unusual Parks', 'ar': '🏛️ الحدائق والآثار'},
     'catPanoramas': {'fr': '🌋 Panoramas Uniques', 'en': '🌋 Unique Panoramas', 'ar': '🌋 المناظر الطبيعية الفريدة'},
     'catCalanques': {'fr': '🌊 Les Calanques', 'en': '🌊 The Coves', 'ar': '🌊 خلجان فرنسا'},
@@ -990,6 +1033,159 @@ class _FavorisPageState extends State<FavorisPage> {
       case 'sentier_des_ocres':
         page = sentier_des_ocres.SentierDesOcresPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
         break;
+      case 'eglise_saint_joseph_du_havre':
+        page = havre.HavrePage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'dragon_des_marees':
+        page = dragons.DragonsPage(
+          languageCode: widget.languageCode,
+          themeColor: widget.themeColor,
+        );
+        break;
+      case 'chateau_du_haut_koenigsbourg':
+        page = haut.ChateauDuHautKoenigsbourgPage(
+          languageCode: widget.languageCode,
+          themeColor: widget.themeColor,
+        );
+        break;
+      case 'chateau_de_chantilly':
+        page = chabtilly.ChateauDeChantillyPage(
+          languageCode: widget.languageCode,
+          themeColor: widget.themeColor,
+        );
+        break;
+      case 'chateau_de_pierrefonds':
+        page = ChateauDePierrefondsPage(
+          languageCode: widget.languageCode,
+          themeColor: widget.themeColor,
+        );
+        break;
+      case 'chateau_de_marcilly':
+        page = ChateauDeMarcillyPage(
+          languageCode: widget.languageCode,
+          themeColor: widget.themeColor,
+        );
+        break;
+      case 'chateau_de_duingt':
+        page = ChateauDeDuingtPage(
+          languageCode: widget.languageCode,
+          themeColor: widget.themeColor,
+        );
+        break;
+      case 'chateau_de_menthon_saint_bernard':
+        page = ChateauDeMenthonSaintBernardPage(
+          languageCode: widget.languageCode,
+          themeColor: widget.themeColor,
+        );
+        break;
+      case 'chateau_de_foix':
+        page = ChateauDeFoixPage(
+          languageCode: widget.languageCode,
+          themeColor: widget.themeColor,
+        );
+        break;
+      case 'chateau_de_vincennes':
+        page = ChateauDeVincennesPage(
+          languageCode: widget.languageCode,
+          themeColor: widget.themeColor,
+        );
+        break;
+      case 'aiguilles_de_bavella':
+        page = aiguilles_de_bavella.AiguillesDeBavellaPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'cirque_de_navacelles':
+        page = cirque_de_navacelles.CirqueDeNavacellesPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'cote_de_granit_rose':
+        page = cote_de_granit_rose.CoteDeGranitRosePage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'dentelles_de_montmirail':
+        page = dentelles_de_montmirail.DentellesDeMontmirailPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'massif_de_l_esterel':
+        page = massif_de_l_esterel.MassifDeLEsterelPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'mont_blanc':
+        page = mont_blanc.MontBlancPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'montagne_sainte_victoire':
+        page = montagne_sainte_victoire.MontagneSainteVictoirePage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'pic_du_canigou':
+        page = pic_du_canigou.PicDuCanigouPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'roche_verre_bouteille_dos_dane':
+        page = roche_verre_bouteille_dos_dane.RocheVerreBouteilleDosDAnePage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'terrils_jumeaux_haillicourt':
+        page = terrils_jumeaux_haillicourt.TerrilsJumeauxHaillicourtPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'anse_castalia_anse_bertrand':
+        page = anse_castalia_anse_bertrand.AnseCastaliaAnseBertrandPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'anse_a_la_fontaine_capesterre':
+        page = anse_a_la_fontaine_capesterre.AnseALaFontaineCapesterrePage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'cascades_du_herisson':
+        page = cascades_du_herisson.CascadesDuHerissonPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'gorges_de_nouailles':
+        page = gorges_de_nouailles.GorgesDeNouaillesPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'gorges_du_tarn':
+        page = gorges_du_tarn.GorgesDuTarnPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'lac_bleu':
+        page = lac_bleu.LacBleuPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'lac_d_annecy':
+        page = lac_d_annecy.LacDAnnecyPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'lac_d_oo':
+        page = lac_d_oo.LacDOoPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'lac_de_capitello':
+        page = lac_de_capitello.LacDeCapitelloPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'marais_poitevin':
+        page = marais_poitevin.MaraisPoitevinPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'pont_d_arc':
+        page = pont_d_arc.PontDArcPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'sillans_la_cascade':
+        page = sillans_la_cascade.SillansLaCascadePage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'foret_des_volcans_montagne_pelee':
+        page = foret_des_volcans_montagne_pelee.ForetDesVolcansMontagnePeleePage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'foret_des_makes':
+        page = foret_des_makes.ForetDesMakesPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'parc_grandes_fougeres_farino':
+        page = parc_grandes_fougeres_farino.ParcGrandesFougeresFarinoPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'camargue':
+        page = camargue.CamarguePage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'reserve_de_scandola':
+        page = reserve_de_scandola.ReserveDeScandolaPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'puits_tournants_frechencourt':
+        page = puits_tournants_frechencourt.PuitsTournantsFrechencourtPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'hottee_du_diable_coincy':
+        page = hottee_du_diable_coincy.HotteeDuDiableCoincyPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'trou_de_bone_mare':
+        page = trou_de_bone_mare.TrouDeBoneMarePage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'region_des_4_lacs':
+        page = les_4_lacs.Les4LacsPage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
+      case 'canyon_riviere_moustique_petit_bourg':
+        page = canyon_riviere_moustique_petit_bourg.CanyonRiviereMoustiquePage(languageCode: widget.languageCode, themeColor: widget.themeColor);
+        break;
       default:
         await _showNewPlaceInfo(key);
         return;
@@ -1309,7 +1505,7 @@ class _FavorisPageState extends State<FavorisPage> {
               ),
               const SizedBox(height: 16),
               Text(
-                _tr('Effacer toutes les visites ?', 'Delete all visits?', 'حذف جميع الزيارات؟'),
+                _tr('Effacer toutes les visites ?', 'Delete all visits\u00A0?', 'حذف جميع الزيارات\u00A0؟'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w900),
               ),
@@ -1373,7 +1569,7 @@ class _FavorisPageState extends State<FavorisPage> {
     await prefs.setString('user_visited', jsonEncode(_visited));
     if (mounted) {
       _toast(_tr('Historique effacé : ce lieu est maintenant non visité.',
-          'Visit history cleared: this place is now unvisited.',
+          'Visit history cleared\u00A0: this place is now unvisited.',
           'تم مسح سجل الزيارات وأصبح المكان غير مُزار.'));
     }
   }
@@ -1811,7 +2007,7 @@ class _FavorisPageState extends State<FavorisPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          _tr('Quelle envie aujourd’hui ?', 'What are you in the mood for?', 'ما هو مزاجك اليوم؟'),
+          _tr('Quelle envie aujourd’hui ?', 'What are you in the mood for\u00A0?', 'ما هو مزاجك اليوم\u00A0؟'),
           style: const TextStyle(
             color: ModernTheme.textLight,
             fontSize: 15,
@@ -2277,8 +2473,8 @@ class _FavorisPageState extends State<FavorisPage> {
             );
             final String islandNote = _tr(
               'La Corse est exclue du circuit : traversée en ferry ou avion.',
-              'Corsica is excluded from the route: ferry or flight needed.',
-              'تم استبعاد كورسيكا من المسار: يلزم عبّارة أو طائرة.',
+              'Corsica is excluded from the route\u00A0: ferry or flight needed.',
+              'تم استبعاد كورسيكا من المسار\u00A0: يلزم عبّارة أو طائرة.',
             );
             return Directionality(
               textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
@@ -2543,6 +2739,117 @@ class _FavorisPageState extends State<FavorisPage> {
     );
   }
 
+  Widget _buildMistButton(List<Map<String, dynamic>> allFav) {
+    const Color gold = Color(0xFFF4DC8E);
+    // Un nuage flou, posé sur le fond du bouton.
+    Widget puff(double start, double top, double size, double opacity) => PositionedDirectional(
+      start: start,
+      top: top,
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [Colors.white.withOpacity(opacity), Colors.white.withOpacity(0)],
+          ),
+        ),
+      ),
+    );
+
+    return LuxPress(
+      onTap: () => _openMist(allFav),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(26),
+          gradient: const LinearGradient(
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
+            colors: [Color(0xFF2B3A67), Color(0xFF4B3F72), Color(0xFF1F6F78)],
+          ),
+          border: Border.all(color: gold.withOpacity(0.65), width: 1.2),
+          boxShadow: [
+            BoxShadow(color: const Color(0xFF6C7BD9).withOpacity(0.45), blurRadius: 24, offset: const Offset(0, 8)),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(25),
+          child: Stack(
+            children: [
+              puff(-30, -20, 120, 0.22),
+              puff(90, 18, 130, 0.14),
+              puff(210, -45, 150, 0.18),
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 52,
+                      height: 52,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: const LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [Color(0xFFFFF0BC), Color(0xFFD9B458)],
+                        ),
+                        boxShadow: [BoxShadow(color: gold.withOpacity(0.55), blurRadius: 18)],
+                      ),
+                      child: const Icon(Icons.cloud_rounded, size: 28, color: Color(0xFF2B3A67)),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _WholeWordText(
+                            _tr('Brume mystère', 'Mystery mist', 'الضباب الغامض'),
+                            style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900),
+                          ),
+                          const SizedBox(height: 3),
+                          _WholeWordText(
+                            _tr('Frotte et découvre ta destination', 'Rub and discover your destination',
+                                'امسح واكتشف وجهتك'),
+                            style: TextStyle(color: Colors.white.withOpacity(0.82), fontSize: 12.5, height: 1.3),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    const Icon(Icons.auto_awesome_rounded, color: gold, size: 24),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Tire un favori au hasard et le cache sous la brume.
+  void _openMist(List<Map<String, dynamic>> allFav) {
+    if (allFav.isEmpty) return;
+    HapticFeedback.mediumImpact();
+    final item = allFav[Random().nextInt(allFav.length)];
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => _MistDialog(
+        name: luxClean((item['title'] as Map)[widget.languageCode].toString()),
+        image: item['image'] as String,
+        hint: _tr(
+          'Frotte la brume pour découvrir ta destination',
+          'Rub the mist away to discover your destination',
+          'امسح الضباب لتكتشف وجهتك',
+        ),
+        onOpen: () {
+          Navigator.of(dialogContext).pop();
+          _navigateToPage(item['key'] as String);
+        },
+      ),
+    );
+  }
+
   Widget _buildLab(List<Map<String, dynamic>> allFav) {
     final List<Widget> tiles = [
       _labTile(
@@ -2551,8 +2858,8 @@ class _FavorisPageState extends State<FavorisPage> {
         title: _tr('Capsule temporelle', 'Time capsule', 'كبسولة الزمن'),
         desc: _tr(
           'Écrivez à votre futur vous : elle s’ouvre quand la saison du lieu arrive.',
-          'Write to your future self: it opens when the place’s season arrives.',
-          'اكتب لنفسك في المستقبل: تُفتح عند حلول موسم المكان.',
+          'Write to your future self\u00A0: it opens when the place’s season arrives.',
+          'اكتب لنفسك في المستقبل\u00A0: تُفتح عند حلول موسم المكان.',
         ),
         onTap: () => _openCapsules(allFav),
       ),
@@ -2562,8 +2869,8 @@ class _FavorisPageState extends State<FavorisPage> {
         title: _tr('Duel des favoris', 'Favorites duel', 'مواجهة المفضلة'),
         desc: _tr(
           'Choisissez entre deux lieux : votre classement Elo se construit tout seul.',
-          'Pick between two places: your personal Elo ranking builds itself.',
-          'اختر بين مكانين: يُبنى ترتيبك الشخصي تلقائياً.',
+          'Pick between two places\u00A0: your personal Elo ranking builds itself.',
+          'اختر بين مكانين\u00A0: يُبنى ترتيبك الشخصي تلقائياً.',
         ),
         onTap: () => _openDuel(allFav),
       ),
@@ -2653,7 +2960,10 @@ class _FavorisPageState extends State<FavorisPage> {
         height: size,
         fit: BoxFit.cover,
         cacheWidth: (size * 3).round(),
-        errorBuilder: (context, error, stackTrace) => fallback,
+        errorBuilder: (context, error, stackTrace) {
+          debugPrint('IMAGE INTROUVABLE : $path');
+          return fallback;
+        },
       );
     }
     return Image.network(
@@ -2879,7 +3189,7 @@ class _FavorisPageState extends State<FavorisPage> {
                       Text(
                         _tr(
                           'Visites (${_visited[key]!.length}) : ${_visitDatesLabel(key)}',
-                          'Visits (${_visited[key]!.length}): ${_visitDatesLabel(key)}',
+                          'Visits (${_visited[key]!.length})\u00A0: ${_visitDatesLabel(key)}',
                           'الزيارات (${_visited[key]!.length}) : ${_visitDatesLabel(key)}',
                         ),
                         softWrap: true,
@@ -3201,6 +3511,8 @@ class _FavorisPageState extends State<FavorisPage> {
                   const SizedBox(height: 24),
                 ]
                 else ...[
+                  _buildMistButton(allFav),
+                  const SizedBox(height: 16),
                   _buildSummary(allFav, total, isRtl),
                   const SizedBox(height: 16),
                   _buildToolsRow(allFav),
@@ -3366,8 +3678,8 @@ class _DestinySheetState extends State<_DestinySheet> {
               duration: const Duration(milliseconds: 300),
               child: Text(
                 _done
-                    ? _tr('Ta prochaine escapade !', 'Your next getaway!', 'وجهتك القادمة!')
-                    : _tr('Le destin choisit…', 'Destiny is choosing…', 'القدر يختار…'),
+                    ? _tr('Ta prochaine escapade !', 'Your next getaway\u00A0!', 'وجهتك القادمة\u00A0!')
+                    : _tr('Le destin choisit', 'Destiny is choosing', 'القدر يختار'),
                 key: ValueKey<bool>(_done),
                 textAlign: TextAlign.center,
                 style: luxDisplay(24, rtl: isRtl, letterSpacing: -0.4),
@@ -3709,7 +4021,8 @@ class _WholeWordText extends StatelessWidget {
           }
         }
         return Text(
-          text,
+          // U+2060 : interdit de couper la ligne après un trait d'union.
+          text.replaceAll('-', '-\u2060'),
           textAlign: textAlign,
           style: style.copyWith(fontSize: fontSize),
         );
@@ -4029,8 +4342,8 @@ class _CapsuleSheetState extends State<_CapsuleSheet> {
           content: Text(
             _tr(
               'Détruire cette capsule scellée ? Son message sera perdu.',
-              'Destroy this sealed capsule? Its message will be lost.',
-              'هل تريد إتلاف هذه الكبسولة المختومة؟ ستفقد رسالتها.',
+              'Destroy this sealed capsule\u00A0? Its message will be lost.',
+              'هل تريد إتلاف هذه الكبسولة المختومة\u00A0؟ ستفقد رسالتها.',
             ),
             style: const TextStyle(color: ModernTheme.textLight, fontSize: 15, height: 1.4),
           ),
@@ -4088,7 +4401,7 @@ class _CapsuleSheetState extends State<_CapsuleSheet> {
     } else if (ready) {
       accent = const Color(0xFF34D399);
       icon = Icons.mark_email_unread_rounded;
-      status = _tr('Elle est prête à s’ouvrir !', 'It is ready to open!', 'إنها جاهزة للفتح!');
+      status = _tr('Elle est prête à s’ouvrir !', 'It is ready to open\u00A0!', 'إنها جاهزة للفتح\u00A0!');
     } else if (opened) {
       accent = widget.themeColor;
       icon = Icons.mark_email_read_rounded;
@@ -4382,8 +4695,8 @@ class _CapsuleComposerState extends State<_CapsuleComposer> {
               Text(
                 _tr(
                   'Que voulez-vous dire à votre futur vous ?',
-                  'What do you want to tell your future self?',
-                  'ماذا تريد أن تقول لنفسك في المستقبل؟',
+                  'What do you want to tell your future self\u00A0?',
+                  'ماذا تريد أن تقول لنفسك في المستقبل\u00A0؟',
                 ),
                 style: const TextStyle(color: ModernTheme.textMuted, fontSize: 13.5, height: 1.4),
               ),
@@ -4396,9 +4709,9 @@ class _CapsuleComposerState extends State<_CapsuleComposer> {
                 style: const TextStyle(color: ModernTheme.textLight, fontSize: 15, height: 1.4),
                 decoration: InputDecoration(
                   hintText: _tr(
-                    'Quand tu liras ceci, j’espère que…',
-                    'When you read this, I hope that…',
-                    'عندما تقرأ هذا، آمل أن…',
+                    'Quand tu liras ceci, j’espère que',
+                    'When you read this, I hope that',
+                    'عندما تقرأ هذا، آمل أن',
                   ),
                   hintStyle: const TextStyle(color: ModernTheme.textMuted),
                   filled: true,
@@ -4411,7 +4724,7 @@ class _CapsuleComposerState extends State<_CapsuleComposer> {
               ),
               const SizedBox(height: 14),
               Text(
-                _tr('S’ouvrira…', 'Opens…', 'ستُفتح…'),
+                _tr('S’ouvrira…', 'Opens…', 'ستُفتح'),
                 style: const TextStyle(
                   color: ModernTheme.textLight,
                   fontSize: 14,
@@ -4896,7 +5209,7 @@ class _DuelSheetState extends State<_DuelSheet> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          _tr('Quel lieu préférez-vous ?', 'Which place do you prefer?', 'أي مكان تفضّل؟'),
+          _tr('Quel lieu préférez-vous ?', 'Which place do you prefer\u00A0?', 'أي مكان تفضّل\u00A0؟'),
           style: const TextStyle(
             color: ModernTheme.textLight,
             fontSize: 17,
@@ -4997,7 +5310,7 @@ class _DuelSheetState extends State<_DuelSheet> {
         ),
         const SizedBox(height: 6),
         Text(
-          _tr('Score de départ : chaque lieu commence à égalité. Vos choix déterminent ensuite le classement.', 'Starting score: every place begins equally. Your choices shape the ranking.', 'نقطة البداية: تبدأ جميع الأماكن بالتساوي، واختياراتك تحدد الترتيب.'),
+          _tr('Score de départ : chaque lieu commence à égalité. Vos choix déterminent ensuite le classement.', 'Starting score\u00A0: every place begins equally. Your choices shape the ranking.', 'نقطة البداية\u00A0: تبدأ جميع الأماكن بالتساوي، واختياراتك تحدد الترتيب.'),
           style: const TextStyle(
             color: ModernTheme.textMuted,
             fontSize: 12,
@@ -5133,8 +5446,8 @@ class _DuelSheetState extends State<_DuelSheet> {
       title: _tr('Duel des favoris', 'Favorites duel', 'مواجهة المفضلة'),
       intro: _tr(
         'Choisissez entre deux lieux : votre classement se construit tout seul.',
-        'Pick between two places: your ranking builds itself.',
-        'اختر بين مكانين: يُبنى ترتيبك تلقائياً.',
+        'Pick between two places\u00A0: your ranking builds itself.',
+        'اختر بين مكانين\u00A0: يُبنى ترتيبك تلقائياً.',
       ),
       children: _loading
           ? [Center(child: CircularProgressIndicator(color: widget.themeColor))]
@@ -5881,8 +6194,8 @@ class _GoldenSheetState extends State<_GoldenSheet> {
         if ((nowH >= gms && nowH <= gme) || (nowH >= ges && nowH <= gee)) {
           advice = _tr(
             'C’est l’heure dorée en ce moment sur ce lieu. Sortez l’appareil photo !',
-            'It is golden hour right now at this place. Grab your camera!',
-            'إنها الساعة الذهبية الآن في هذا المكان. أخرج الكاميرا!',
+            'It is golden hour right now at this place. Grab your camera\u00A0!',
+            'إنها الساعة الذهبية الآن في هذا المكان. أخرج الكاميرا\u00A0!',
           );
           adviceColor = const Color(0xFF34D399);
         } else if (nowH < gms) {
@@ -6146,4 +6459,147 @@ class _DayBarPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _DayBarPainter old) =>
       old.nowHour != nowHour || old.segs != segs;
+}
+
+// ----------------------------------------------------------------------------
+//  Brume mystère : on frotte du doigt pour découvrir la photo.
+// ----------------------------------------------------------------------------
+class _MistDialog extends StatefulWidget {
+  final String name;
+  final String image;
+  final String hint;
+  final VoidCallback onOpen;
+
+  const _MistDialog({required this.name, required this.image, required this.hint, required this.onOpen});
+
+  @override
+  State<_MistDialog> createState() => _MistDialogState();
+}
+
+class _MistDialogState extends State<_MistDialog> {
+  static const double _radius = 30;
+  final List<List<Offset>> _strokes = [];
+  final Set<int> _cleared = {}; // cases dégagées d'une grille 10 × 10
+  bool _done = false;
+
+  void _rub(Offset p, Size size, {required bool start}) {
+    if (_done) return;
+    final Offset from = start || _strokes.isEmpty ? p : _strokes.last.last;
+    setState(() {
+      if (start || _strokes.isEmpty) _strokes.add([]);
+      _strokes.last.add(p);
+      final int steps = 1 + (p - from).distance ~/ (_radius / 2);
+      for (int s = 0; s <= steps; s++) {
+        final Offset q = Offset.lerp(from, p, s / steps)!;
+        for (int c = 0; c < 100; c++) {
+          final Offset center = Offset((c % 10 + 0.5) * size.width / 10, (c ~/ 10 + 0.5) * size.height / 10);
+          if ((center - q).distance <= _radius) _cleared.add(c);
+        }
+      }
+      // Plus de la moitié dégagée : la brume disparaît.
+      if (_cleared.length >= 55) {
+        _done = true;
+        HapticFeedback.heavyImpact();
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      backgroundColor: ModernTheme.surfaceCard,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _WholeWordText(
+              _done ? widget.name : widget.hint,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Color(0xFFF4E3A8), fontSize: 17, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 16),
+            Flexible(
+              child: AspectRatio(
+                aspectRatio: 0.82,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(22),
+                  child: LayoutBuilder(
+                    builder: (context, box) {
+                      final Size size = box.biggest;
+                      return Listener(
+                        onPointerDown: (e) => _rub(e.localPosition, size, start: true),
+                        onPointerMove: (e) => _rub(e.localPosition, size, start: false),
+                        child: GestureDetector(
+                          onTap: _done ? widget.onOpen : null,
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              Image.asset(
+                                widget.image,
+                                fit: BoxFit.cover,
+                                errorBuilder: (c, e, s) => const Icon(
+                                    Icons.image_not_supported_rounded, color: ModernTheme.textMuted),
+                              ),
+                              IgnorePointer(
+                                child: AnimatedOpacity(
+                                  opacity: _done ? 0 : 1,
+                                  duration: const Duration(milliseconds: 600),
+                                  child: CustomPaint(painter: _MistPainter(_strokes, _radius)),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MistPainter extends CustomPainter {
+  final List<List<Offset>> strokes;
+  final double radius;
+
+  const _MistPainter(this.strokes, this.radius);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.saveLayer(Offset.zero & size, Paint());
+    canvas.drawRect(Offset.zero & size, Paint()..color = const Color(0xFFC0CED2));
+    final Paint eraser = Paint()
+      ..blendMode = BlendMode.dstOut
+      ..color = const Color(0xFF000000)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10);
+    for (final List<Offset> stroke in strokes) {
+      canvas.drawCircle(stroke.first, radius, eraser);
+      final Path path = Path()..moveTo(stroke.first.dx, stroke.first.dy);
+      for (final Offset p in stroke.skip(1)) {
+        path.lineTo(p.dx, p.dy);
+      }
+      canvas.drawPath(
+        path,
+        Paint()
+          ..blendMode = BlendMode.dstOut
+          ..color = const Color(0xFF000000)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = radius * 2
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round,
+      );
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _MistPainter old) => true;
 }

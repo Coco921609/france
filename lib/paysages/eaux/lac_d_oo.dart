@@ -101,7 +101,7 @@ class _LacDOoPageState extends State<LacDOoPage> {
     if (_currentLanguageCode == 'ar') {
       return {
         'title': 'بحيرة أُو 💦',
-        'pageTitle': 'بحيرة أُو: الشلال المعلق في جبال البيرينيه',
+        'pageTitle': 'بحيرة أُو : الشلال المعلق في جبال البيرينيه',
         'introTitle': '🇫🇷 بحيرة جبلية وشلالها المذهل',
         'introText': 'تقع على ارتفاع 1507 أمتار في منطقة لوشون، وتتغذى هذه البحيرة الاصطناعية من شلال مذهل يبلغ ارتفاعه 275 متراً ينحدر من مدرج إسبينغو الجبلي.',
         'translationsTitle': 'التناظر والمنطقة',
@@ -140,14 +140,14 @@ class _LacDOoPageState extends State<LacDOoPage> {
         'periodEnd': 'آخر الشهر',
         'months': _generateDynamicMonths('ar'),
         'legendeNote': '⚠️ تنبيه: يرجى التحقق من حالة الطقس وشروط الوصول لجولة آمنة وممتعة.',
-        'legendeVert': '🟢 أخضر : فترة مثالية ومريحة للزيارة',
-        'legendeOrange': '🟠 برتقالي : ازدحام معتدل، يفضل الحذر أو التبكير',
-        'legendeRouge': '🔴 أحمر : ذروة الزوار والازدحام (خاصة الصيف)',
-        'legendeGris': '⚪ رمادي : موسم منخفض أو طقس بارد',
+        'legendeVert': '🟢 أخضر : فترة مثالية ومريحة للزيارة',
+        'legendeOrange': '🟠 برتقالي : ازدحام معتدل، يفضل الحذر أو التبكير',
+        'legendeRouge': '🔴 أحمر : ذروة الزوار والازدحام (خاصة الصيف)',
+        'legendeGris': '⚪ رمادي : موسم منخفض أو طقس بارد',
         'mapsLabel': 'فتح في الخرائط',
         'avertissementMeteo': '⚠️ تنبيه: يرجى التحقق من حالة الطقس وشروط الوصول لجولة آمنة وممتعة.',
         'histoireLabel': 'قصة الموقع وتاريخه',
-        'saviezVousLabel': 'هل كنت تعلم؟',
+        'saviezVousLabel': 'هل كنت تعلم ؟',
         'photoAstuceLabel': '📸 نصيحة لأفضل صورة',
         'similarPlacesTitle': '🌍 أماكن مشابهة حول العالم (خارج فرنسا)',
         'similarPlaces': [
@@ -158,14 +158,14 @@ class _LacDOoPageState extends State<LacDOoPage> {
         'altInfo': {
           'titre': 'Lac d\'Oô',
           'titreAffichage': 'بحيرة أُو - الشلال المعلق في جبال البيرينيه',
-          'image': 'assets/images/lac_d_oo/main.jpg',
+          'image': 'assets/images/lac_d_oo/3.jpg',
           'typeAcces': 'موقع جبلي طبيعي / سلسلة لوشون',
           'histoire': 'كانت تُعرف ببحيرة سيكوليخو حتى القرن التاسع عشر، وتقع بحيرة أُو على ارتفاع 1507 أمتار في بلدة أُو، قرب بانيير دو لوشون. تتغذى من شلال بارتفاع 275 متراً ينبع من مدرج إسبينغو، ما يجعلها من أكثر المشاهد تصويراً في جبال البيرينيه.',
           'saviezVous': 'هل تعلم أن بحيرة أُو معروفة لدى هواة الكلمات المتقاطعة، إذ يتكرر اسمها القصير في الشبكات بسبب ندرة تهجئته.',
           'photoAstuce': 'استقر على الضفة القريبة من الملجأ في أواخر الصباح لتأطير البحيرة الفيروزية والشلال معاً في الخلفية.',
           'photosVerticales': [
-            'assets/images/lac_d_oo/1.jpg',
-            'assets/images/lac_d_oo/2.jpg',
+            'assets/images/lac_d_oo/1.webp',
+            'assets/images/lac_d_oo/2.webp',
             'assets/images/lac_d_oo/3.jpg',
           ]
         }
@@ -173,7 +173,7 @@ class _LacDOoPageState extends State<LacDOoPage> {
     } else if (_currentLanguageCode == 'en') {
       return {
         'title': 'Lac d\'Oô 💦',
-        'pageTitle': 'Lac d\'Oô: The Pyrenees\' Hanging Waterfall',
+        'pageTitle': 'Lac d\'Oô : The Pyrenees\' Hanging Waterfall',
         'introTitle': '🇫🇷 A mountain lake and its dramatic waterfall',
         'introText': 'Perched at 1,507 metres in the Luchon area, this reservoir lake is fed by an impressive 275-metre waterfall tumbling down from the Cirque d\'Espingo.',
         'translationsTitle': 'Analogy & Region',
@@ -219,7 +219,7 @@ class _LacDOoPageState extends State<LacDOoPage> {
         'mapsLabel': 'Open in Maps',
         'avertissementMeteo': '⚠️ Note: Please check weather conditions and access rules for a safe trip.',
         'histoireLabel': 'Detailed History & Background',
-        'saviezVousLabel': 'Did you know?',
+        'saviezVousLabel': 'Did you know ?',
         'photoAstuceLabel': '📸 Photo Tip',
         'similarPlacesTitle': '🌍 Similar Places Around the World (Outside France)',
         'similarPlaces': [
@@ -230,14 +230,14 @@ class _LacDOoPageState extends State<LacDOoPage> {
         'altInfo': {
           'titre': 'Lac d\'Oô',
           'titreAffichage': 'Lac d\'Oô - The Pyrenees\' Hanging Waterfall',
-          'image': 'assets/images/lac_d_oo/main.jpg',
+          'image': 'assets/images/lac_d_oo/3.jpg',
           'typeAcces': 'Mountain Natural Site / Luchon Massif',
           'histoire': 'Known as Lac de Séculéjo until the 19th century, Lac d\'Oô sits at 1,507 metres in the commune of Oô, near Bagnères-de-Luchon. It is fed by a 275-metre waterfall rising in the Cirque d\'Espingo, offering one of the most photographed sights in the Pyrenees.',
           'saviezVous': 'Did you know Lac d\'Oô is well known to crossword enthusiasts, its short name frequently appearing in grids thanks to its unusual spelling.',
           'photoAstuce': 'Settle on the shore near the refuge in late morning to frame both the turquoise lake and the waterfall in the background.',
           'photosVerticales': [
-            'assets/images/lac_d_oo/1.jpg',
-            'assets/images/lac_d_oo/2.jpg',
+            'assets/images/lac_d_oo/1.webp',
+            'assets/images/lac_d_oo/2.webp',
             'assets/images/lac_d_oo/3.jpg',
           ]
         }
@@ -245,7 +245,7 @@ class _LacDOoPageState extends State<LacDOoPage> {
     } else {
       return {
         'title': 'Lac d\'Oô 💦',
-        'pageTitle': 'Lac d\'Oô : la cascade suspendue des Pyrénées',
+        'pageTitle': 'Lac d\'Oô : la cascade suspendue des Pyrénées',
         'introTitle': '🇫🇷 Un lac de montagne et sa chute vertigineuse',
         'introText': 'Perché à 1 507 mètres d\'altitude dans le Luchonnais, ce lac de retenue est alimenté par une cascade impressionnante de 275 mètres de haut qui dévale du cirque d\'Espingo.',
         'translationsTitle': 'Analogie & Région',
@@ -283,15 +283,15 @@ class _LacDOoPageState extends State<LacDOoPage> {
         'periodMid': 'Milieu de mois',
         'periodEnd': 'Fin de mois',
         'months': _generateDynamicMonths('fr'),
-        'legendeNote': '⚠️ Attention : Vérifiez l\'affluence réelle et la météo pour votre sécurité.',
-        'legendeVert': '🟢 Vert : Période idéale (tranquille, météo agréable)',
+        'legendeNote': '⚠️ Attention : Vérifiez l\'affluence réelle et la météo pour votre sécurité.',
+        'legendeVert': '🟢 Vert : Période idéale (tranquille, météo agréable)',
         'legendeOrange': '🟠 Affluence modérée (période de transition)',
         'legendeRouge': '🔴 Forte affluence / Pic de visiteurs (notamment l\'été)',
         'legendeGris': '⚪ Basse saison / Météo fraîche / Hiver',
         'mapsLabel': 'Ouvrir dans Maps',
-        'avertissementMeteo': '⚠️ Attention : Vérifiez la météo ainsi que les conditions d\'accès avant de visiter le site.',
+        'avertissementMeteo': '⚠️ Attention : Vérifiez la météo ainsi que les conditions d\'accès avant de visiter le site.',
         'histoireLabel': 'Histoire et récit détaillé',
-        'saviezVousLabel': 'Saviez-vous ?',
+        'saviezVousLabel': 'Saviez-vous ?',
         'photoAstuceLabel': '📸 Astuce photo',
         'similarPlacesTitle': '🌍 Endroits similaires à l\'étranger (Hors de France)',
         'similarPlaces': [
@@ -302,14 +302,14 @@ class _LacDOoPageState extends State<LacDOoPage> {
         'altInfo': {
           'titre': 'Lac d\'Oô',
           'titreAffichage': 'Lac d\'Oô - La cascade suspendue des Pyrénées',
-          'image': 'assets/images/lac_d_oo/main.jpg',
+          'image': 'assets/images/lac_d_oo/3.jpg',
           'typeAcces': 'Site naturel de montagne / Massif du Luchonnais',
           'histoire': 'Appelé lac de Séculéjo jusqu\'au XIXe siècle, le lac d\'Oô se situe à 1 507 mètres d\'altitude dans la commune d\'Oô, près de Bagnères-de-Luchon. Il est alimenté par une cascade haute de 275 mètres prenant sa source dans le Cirque d\'Espingo, offrant l\'un des spectacles les plus photographiés des Pyrénées.',
           'saviezVous': 'Saviez-vous que le lac d\'Oô est connu des amateurs de mots croisés, son nom court figurant fréquemment dans les grilles en raison de sa rareté orthographique.',
           'photoAstuce': 'Installez-vous sur la rive proche du refuge en fin de matinée pour cadrer à la fois le lac turquoise et la cascade en arrière-plan.',
           'photosVerticales': [
-            'assets/images/lac_d_oo/1.jpg',
-            'assets/images/lac_d_oo/2.jpg',
+            'assets/images/lac_d_oo/1.webp',
+            'assets/images/lac_d_oo/2.webp',
             'assets/images/lac_d_oo/3.jpg',
           ]
         }
@@ -386,8 +386,8 @@ class _LacDOoPageState extends State<LacDOoPage> {
                             Expanded(
                               child: Text(
                                 data['pageTitle'],
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
+                                softWrap: true,
+                                overflow: TextOverflow.visible,
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 14,
@@ -998,14 +998,30 @@ class _LacDOoPageState extends State<LacDOoPage> {
 
   Widget _buildTranslationLine(String leftVal, String rightVal, Color color) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(leftVal, style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15)),
-          const SizedBox(width: 12),
-          const Icon(Icons.arrow_forward, color: Colors.white24, size: 16),
-          const SizedBox(width: 12),
-          Expanded(child: Text(rightVal, style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15))),
+          Text(
+            leftVal,
+            style: GoogleFonts.montserrat(color: color, fontWeight: FontWeight.bold, fontSize: 15),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.subdirectory_arrow_right, color: Colors.white24, size: 16),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  rightVal,
+                  style: GoogleFonts.montserrat(color: Colors.white70, fontSize: 15),
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

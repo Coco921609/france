@@ -157,15 +157,14 @@ class _DragonsPageState extends State<DragonsPage> {
         'altInfo': {
           'titre': 'Le Serpent d\'Océan Saint-Brevin-les-Pins',
           'titreAffichage': 'تنين المدّ والجزر - سان بريفان لي بان',
-          'image': 'assets/images/dragon_main.jpg',
+          'image': 'assets/dragon/4.jpg',
           'typeAcces': 'عمل فني معاصر في الهواء الطلق / وصول مجاني',
           'histoire': 'منذ 2012، يمتد هيكل الألمنيوم بطول 130 متراً على مصبّ نهر اللوار ليواصل أساطير العصور الوسطى حول الكائنات البحرية التي كانت تظهر على المسطحات الطينية.',
           'saviezVous': 'يظهر الهيكل كاملاً عند الجزر ثم يختفي تدريجياً تحت الأمواج مع تغيّر منسوب المياه.',
           'photoAstuce': 'اصل قبل الجزر بساعة ونصف لالتقاط ظهور التنين تحت إضاءة جانبية وبعيداً عن زحام الظهيرة.',
           'photosVerticales': [
-            'assets/images/dragon_1.jpg',
-            'assets/images/dragon_2.jpg',
-            'assets/images/dragon_3.jpg',
+            'assets/dragon/2.jpg',
+            'assets/dragon/3.jpg',
           ]
         }
       };
@@ -228,15 +227,14 @@ class _DragonsPageState extends State<DragonsPage> {
         'altInfo': {
           'titre': 'Le Serpent d\'Océan Saint-Brevin-les-Pins',
           'titreAffichage': 'Le Dragon des Marées - Saint-Brevin-les-Pins',
-          'image': 'assets/images/dragon_main.jpg',
+          'image': 'assets/dragon/4.jpg',
           'typeAcces': 'Outdoor Contemporary Artwork / Free Access',
           'histoire': 'Installed in 2012 on the Loire estuary, this 130-meter aluminum carcass prolongs medieval local legends of fantastic creatures and sea monsters on the mudflats.',
           'saviezVous': 'At low tide the entire skeleton is visible; as the tide rises, it disappears beneath the ocean.',
           'photoAstuce': 'Arrive 1.5 hours before low tide to see the dragon emerge slowly in raking light, away from afternoon crowds.',
           'photosVerticales': [
-            'assets/images/dragon_1.jpg',
-            'assets/images/dragon_2.jpg',
-            'assets/images/dragon_3.jpg',
+            'assets/dragon/2.jpg',
+            'assets/dragon/3.jpg',
           ]
         }
       };
@@ -299,15 +297,14 @@ class _DragonsPageState extends State<DragonsPage> {
         'altInfo': {
           'titre': 'Le Serpent d\'Océan Saint-Brevin-les-Pins',
           'titreAffichage': 'Le Dragon des Marées - Saint-Brevin-les-Pins',
-          'image': 'assets/images/dragon_main.jpg',
+          'image': 'assets/dragon/4.jpg',
           'typeAcces': 'Œuvre en plein air / Accès libre sur la plage',
           'histoire': 'Sur l\'estuaire de la Loire, cette carcasse d\'aluminium de 130 m ondule depuis 2012. Au Moyen Âge, cet estuaire nourrissait déjà des légendes de créatures fantastiques échouées sur les vasières.',
           'saviezVous': 'Ce serpent marin géant apparaît dans son intégralité à marée basse avant de disparaître mystérieusement sous l\'eau.',
           'photoAstuce': 'Arrivez 1h30 avant la marée basse pour voir le dragon émerger sous une lumière rasante, loin des curieux de l\'après-midi.',
           'photosVerticales': [
-            'assets/images/dragon_1.jpg',
-            'assets/images/dragon_2.jpg',
-            'assets/images/dragon_3.jpg',
+            'assets/dragon/2.jpg',
+            'assets/dragon/3.jpg',
           ]
         }
       };
