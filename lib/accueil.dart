@@ -1614,7 +1614,9 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
   void _unlockWebVoice() {
     if (!kIsWeb || !_webVoicePending) return;
     _webVoicePending = false;
-    unawaited(_speakVoice(_homeVoiceText()));
+    // Le premier geste utilisateur autorise la synthèse vocale dans le navigateur.
+    unawaited(_voice.setLanguage(_voiceLocale));
+    unawaited(_voice.speak(_homeVoiceText()));
   }
 
   Future<void> _loadFavorites() async {
