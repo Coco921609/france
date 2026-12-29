@@ -168,9 +168,9 @@ class _OrguesIlleSurTetPageState extends State<OrguesIlleSurTetPage> {
           'photoAstuce': "التقط الصور من أسفل الأعمدة لإبراز ارتفاع مداخن الجنيات الشاهقة تحت السماء الزرقاء.",
           'photosVerticales': [
             'assets/images/108ff4_bbb7dcb34a5d4da58a2da3b0ff554797~mv2.jpg',
-            'assets/images/orgues-ille-sur-tet-AlbertTorello-004.jpg',
-            'assets/images/orgues-ille-sur-tet-55.jpg',
             'assets/images/visiter-orgues-illes-sur-tet-camping-latour-de-france-commune-pyrenees-orientales.jpg',
+            'assets/images/orgues-ille-sur-tet-55.jpg',
+            'assets/images/orgues-ille-sur-tet-AlbertTorello-004.jpg',
           ]
         }
       };
@@ -243,9 +243,9 @@ class _OrguesIlleSurTetPageState extends State<OrguesIlleSurTetPage> {
           'photoAstuce': "Position yourself at a low angle at the base of the columns to emphasize the height of the organs under the blue Roussillon sky.",
           'photosVerticales': [
             'assets/images/108ff4_bbb7dcb34a5d4da58a2da3b0ff554797~mv2.jpg',
-            'assets/images/orgues-ille-sur-tet-AlbertTorello-004.jpg',
-            'assets/images/orgues-ille-sur-tet-55.jpg',
             'assets/images/visiter-orgues-illes-sur-tet-camping-latour-de-france-commune-pyrenees-orientales.jpg',
+            'assets/images/orgues-ille-sur-tet-55.jpg',
+            'assets/images/orgues-ille-sur-tet-AlbertTorello-004.jpg',
           ]
         }
       };
@@ -318,9 +318,9 @@ class _OrguesIlleSurTetPageState extends State<OrguesIlleSurTetPage> {
           'photoAstuce': "Placez-vous en contre-plongée au pied des colonnes pour accentuer l'effet de hauteur des orgues sous le ciel bleu du Roussillon.",
           'photosVerticales': [
             'assets/images/108ff4_bbb7dcb34a5d4da58a2da3b0ff554797~mv2.jpg',
-            'assets/images/orgues-ille-sur-tet-AlbertTorello-004.jpg',
-            'assets/images/orgues-ille-sur-tet-55.jpg',
             'assets/images/visiter-orgues-illes-sur-tet-camping-latour-de-france-commune-pyrenees-orientales.jpg',
+            'assets/images/orgues-ille-sur-tet-55.jpg',
+            'assets/images/orgues-ille-sur-tet-AlbertTorello-004.jpg',
           ]
         }
       };
@@ -994,9 +994,9 @@ class _OrguesIlleSurTetPageState extends State<OrguesIlleSurTetPage> {
                   Column(
                     children: [
                       _buildGalleryImage('assets/images/108ff4_bbb7dcb34a5d4da58a2da3b0ff554797~mv2.jpg'),
-                      _buildGalleryImage('assets/images/orgues-ille-sur-tet-AlbertTorello-004.jpg'),
-                      _buildGalleryImage('assets/images/orgues-ille-sur-tet-55.jpg'),
                       _buildGalleryImage('assets/images/visiter-orgues-illes-sur-tet-camping-latour-de-france-commune-pyrenees-orientales.jpg'),
+                      _buildGalleryImage('assets/images/orgues-ille-sur-tet-55.jpg'),
+                      _buildGalleryImage('assets/images/orgues-ille-sur-tet-AlbertTorello-004.jpg'),
                     ],
                   ),
                   const SizedBox(height: 16),
