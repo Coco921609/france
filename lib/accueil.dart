@@ -1644,7 +1644,8 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     if (RegExp(r'(female|woman|\bf\d+\b|#f[_-]|[_-]f[_-])').hasMatch(name)) {
       return _tr('Femme', 'Female', 'أنثى');
     }
-    if (RegExp(r'(male|man|\bm\d+\b|#m[_-]|[_-]m[_-])').hasMatch(name)) {
+    // Éviter de détecter "male" à l'intérieur de "female".
+    if (RegExp(r'((^|[^a-z])male([^a-z]|$)|(^|[^a-z])man([^a-z]|$)|\bm\d+\b|#m[_-]|[_-]m[_-])').hasMatch(name)) {
       return _tr('Homme', 'Male', 'ذكر');
     }
 
@@ -1672,7 +1673,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     if (normalized.any(maleNames.contains)) {
       return _tr('Homme', 'Male', 'ذكر');
     }
-    return _tr('Genre à choisir', 'Choose gender', 'اختر الجنس');
+    return _tr('Genre non indiqué', 'Gender not specified', 'الجنس غير محدد');
   }
 
   Future<void> _showVoicePicker() async {
