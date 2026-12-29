@@ -1653,7 +1653,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       'samantha', 'karen', 'moira', 'tessa', 'victoria', 'zira',
       'jenny', 'aria', 'sonia', 'libby', 'natasha', 'joanna',
       'ava', 'allison', 'sara', 'sarah', 'lisa', 'helena',
-      'hoda', 'laila', 'salma', 'mariam', 'fatima', 'fatima',
+      'hoda', 'laila', 'salma', 'mariam', 'fatima',
     };
     const maleNames = {
       'thomas', 'daniel', 'paul', 'henri', 'nicolas', 'antoine',
