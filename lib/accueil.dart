@@ -1622,9 +1622,49 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
 
   String _voiceGender(Map<String, String> voice) {
     final raw = (voice['gender'] ?? voice['Gender'] ?? '').toLowerCase();
-    if (raw.contains('female') || raw == 'f') return _tr('Femme', 'Female', 'أنثى');
-    if (raw.contains('male') || raw == 'm') return _tr('Homme', 'Male', 'ذكر');
-    return _tr('Genre non indiqué', 'Gender not specified', 'الجنس غير محدد');
+    if (raw.contains('female') || raw == 'f' || raw.contains('woman')) {
+      return _tr('Femme', 'Female', 'أنثى');
+    }
+    if (raw.contains('male') || raw == 'm' || raw.contains('man')) {
+      return _tr('Homme', 'Male', 'ذكر');
+    }
+
+    // Certains moteurs (notamment navigateur / Android) ne renvoient
+    // aucun champ gender. On utilise alors les marqueurs connus des noms
+    // de voix Google, Apple et Microsoft, sans deviner pour les autres.
+    final name = _voiceName(voice).toLowerCase();
+    if (RegExp(r'(female|woman|\bf\d+\b|#f[_-]|[_-]f[_-])').hasMatch(name)) {
+      return _tr('Femme', 'Female', 'أنثى');
+    }
+    if (RegExp(r'(male|man|\bm\d+\b|#m[_-]|[_-]m[_-])').hasMatch(name)) {
+      return _tr('Homme', 'Male', 'ذكر');
+    }
+
+    const femaleNames = {
+      'amelie', 'amélie', 'audrey', 'marie', 'julie', 'lea', 'léa',
+      'samantha', 'karen', 'moira', 'tessa', 'victoria', 'zira',
+      'jenny', 'aria', 'sonia', 'libby', 'natasha', 'joanna',
+      'ava', 'allison', 'sara', 'sarah', 'lisa', 'helena',
+      'hoda', 'laila', 'salma', 'mariam', 'fatima', 'fatima',
+    };
+    const maleNames = {
+      'thomas', 'daniel', 'paul', 'henri', 'nicolas', 'antoine',
+      'david', 'alex', 'oliver', 'george', 'rishi', 'guy',
+      'ryan', 'davis', 'mark', 'james', 'fred', 'arthur',
+      'ahmed', 'hamza', 'omar', 'karim', 'tariq', 'hassan',
+    };
+    final normalized = name
+        .replaceAll(RegExp(r'[^a-zà-ÿ0-9 ]'), ' ')
+        .split(RegExp(r'\\s+'))
+        .where((part) => part.isNotEmpty)
+        .toSet();
+    if (normalized.any(femaleNames.contains)) {
+      return _tr('Femme', 'Female', 'أنثى');
+    }
+    if (normalized.any(maleNames.contains)) {
+      return _tr('Homme', 'Male', 'ذكر');
+    }
+    return _tr('Genre à choisir', 'Choose gender', 'اختر الجنس');
   }
 
   Future<void> _showVoicePicker() async {
