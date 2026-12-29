@@ -1,4 +1,4 @@
-name: Deploy France Secrète Website and Flutter App
+name: Deploy Flutter Web
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: 'pages'
   cancel-in-progress: true
 
 jobs:
@@ -20,7 +20,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -28,26 +27,18 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: stable
+          channel: 'stable'
 
-      - name: Install Flutter dependencies
+      - name: Install dependencies
         run: flutter pub get
 
-      - name: Build Flutter application
-        run: flutter build web --release --base-href "/france/app/"
+      - name: Build Web
+        run: flutter build web --base-href "/france/"
 
-      - name: Assemble GitHub Pages website
-        run: |
-          mkdir -p site/app site/screenshots site/images
-          cp -R build/web/. site/app/
-          cp docs/screenshots/*.png site/screenshots/
-          cp docs/images/carte-france-30-merveilles.webp site/images/
-          touch site/.nojekyll
-
-      - name: Upload GitHub Pages artifact
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: 'build/web'
 
       - name: Deploy to GitHub Pages
         id: deployment
