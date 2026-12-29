@@ -61,11 +61,59 @@ L’expérience s’articule autour d’une interface sombre et immersive, de gr
 ## ✦ Le parcours de l’application
 
 <p align="center">
-  <strong>16 CAPTURES AUTHENTIQUES · 1 PAR ÉCRAN · 3 TEMPS DE DÉCOUVERTE</strong><br>
-  <em>Du premier lancement à l’exploration des plus beaux lieux de France.</em>
+  <strong>DE LA PREMIÈRE OUVERTURE À L’EXPLORATION DE LA FRANCE ET DE L’OUTRE-MER</strong><br>
+  <em>Un parcours progressif, personnalisé et disponible en français, anglais et arabe.</em>
 </p>
 
-### 01 / Entrer dans l’expérience
+### 01 / Bienvenue et configuration
+
+L’application adapte son écran de démarrage à votre progression :
+
+1. **Choix de la langue** — sélectionnez le français, l’anglais ou l’arabe.
+2. **Présentation** — découvrez l’univers et les possibilités de France Secrète.
+3. **Création du profil** — renseignez votre nom et choisissez votre avatar.
+4. **Personnalisation** — retrouvez votre profil, votre langue et votre couleur de thème lors de vos prochaines visites.
+
+Au lancement suivant, l’application retrouve les préférences enregistrées et vous conduit vers l’écran correspondant à votre parcours : présentation ou accueil.
+
+### 02 / L’accueil, point de départ de la découverte
+
+L’accueil rassemble les accès essentiels et met en avant les destinations à découvrir. Il permet notamment de retrouver :
+
+- Les lieux recommandés et les sélections mises en avant.
+- Les univers de découverte : châteaux et patrimoine, canyons, gorges et eaux, parcs et monuments insolites, panoramas et calanques.
+- Les accès vers les espaces de découverte et les fiches consacrées aux destinations.
+- L’Atelier Voyage et ses expériences complémentaires.
+
+### 03 / Explorer la carte de France et l’Outre-mer
+
+Le parcours cartographique permet de passer d’une vue d’ensemble à l’exploration des territoires et des lieux :
+
+- **Carte de France** — repérez les destinations et explorez les lieux par catégorie.
+- **Carte de l’Outre-mer** — retrouvez les territoires ultramarins et leurs lieux répertoriés.
+- **Exploration détaillée** — utilisez les cartes, les repères et les outils de navigation disponibles pour découvrir les sites.
+- **Accès aux lieux** — ouvrez une fiche directement depuis les éléments de découverte.
+
+### 04 / Consulter une fiche de lieu
+
+Chaque destination dispose de sa propre page. L’application donne accès aux informations et contenus associés au lieu, afin de préparer et prolonger la découverte.
+
+### 05 / Retrouver son espace personnel
+
+Le parcours se poursuit avec les espaces qui accompagnent l’utilisateur au quotidien :
+
+- **Favoris** — retrouvez les destinations enregistrées et accédez de nouveau à leurs contenus.
+- **Profil** — conservez votre identité visuelle et vos choix personnels.
+- **Paramètres** — gérez les préférences de l’application, notamment la langue et l’apparence.
+
+### Captures authentiques de l’application
+
+<p align="center">
+  <strong>16 CAPTURES · DES ÉCRANS RÉELS DE L’APPLICATION</strong><br>
+  <em>Les images ci-dessous illustrent le démarrage, l’espace personnel et quelques destinations.</em>
+</p>
+
+#### 01 / Entrer dans l’expérience
 
 <sub>CHOIX DE LA LANGUE · PRÉSENTATION · CRÉATION DU PROFIL</sub>
 
@@ -77,7 +125,7 @@ L’expérience s’articule autour d’une interface sombre et immersive, de gr
 | **05 — Prêt à explorer** | **06 — Profil** |
 | <a href="docs/screenshots/05-presentation-exploration.png"><img src="docs/screenshots/05-presentation-exploration.png" alt="05 — Exploration" width="220"></a> | <a href="docs/screenshots/06-profil.png"><img src="docs/screenshots/06-profil.png" alt="06 — Création du profil" width="220"></a> |
 
-### 02 / Votre espace de découverte
+#### 02 / Votre espace de découverte
 
 <sub>ACCUEIL · PERSONNALISATION · FAVORIS</sub>
 
@@ -85,7 +133,7 @@ L’expérience s’articule autour d’une interface sombre et immersive, de gr
 |:---:|:---:|:---:|
 | <a href="docs/screenshots/07-accueil.png"><img src="docs/screenshots/07-accueil.png" alt="07 — Accueil" width="170"></a> | <a href="docs/screenshots/08-parametres.png"><img src="docs/screenshots/08-parametres.png" alt="08 — Paramètres" width="170"></a> | <a href="docs/screenshots/09-favoris.png"><img src="docs/screenshots/09-favoris.png" alt="09 — Favoris" width="170"></a> |
 
-### 03 / Explorer les lieux
+#### 03 / Explorer les lieux
 
 <sub>PATRIMOINE · CALANQUES · PAYSAGES · NATURE</sub>
 
@@ -99,7 +147,7 @@ L’expérience s’articule autour d’une interface sombre et immersive, de gr
 | **16 — Mont-Saint-Michel** | |
 | <a href="docs/screenshots/16-mont-saint-michel.png"><img src="docs/screenshots/16-mont-saint-michel.png" alt="16 — Mont-Saint-Michel" width="220"></a> | |
 
-<sub>Cliquez sur une image pour consulter la capture originale en grand format. Les captures sont générées depuis les véritables écrans Flutter, et non à partir de photographies promotionnelles.</sub>
+<sub>Cliquez sur une image pour consulter la capture originale en grand format. Les captures sont générées depuis les écrans de l’application.</sub>
 
 ## ✦ Carte de France — 55 lieux qui ressemblent à l’étranger
 
