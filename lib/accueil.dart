@@ -1534,10 +1534,6 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     _selectedAvatar = widget.selectedAvatar;
     _themeColor = widget.themeColor;
     unawaited(_configureVoice());
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      if (!kIsWeb) unawaited(_speakVoice(_homeVoiceText()));
-    });
     _loadFavorites();
     _entryAnimController.forward();
     _startHeroTimer();
@@ -1686,13 +1682,20 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
               MapEntry(key.toString(), value?.toString() ?? '')));
         }
       }
-      final lang = _currentLang.toLowerCase();
+      // Afficher ensemble les voix françaises, anglaises et arabes.
       final matching = all.where((voice) {
         final locale = (voice['locale'] ?? voice['language'] ?? '').toLowerCase();
-        return locale.startsWith(lang) ||
-            locale.startsWith(_voiceLocale.toLowerCase());
+        return locale.startsWith('fr') ||
+            locale.startsWith('en') ||
+            locale.startsWith('ar');
       }).toList()
-        ..sort((a, b) => _voiceName(a).compareTo(_voiceName(b)));
+        ..sort((a, b) {
+          final la = (a['locale'] ?? '').toLowerCase();
+          final lb = (b['locale'] ?? '').toLowerCase();
+          int rank(String locale) => locale.startsWith('fr') ? 0 : (locale.startsWith('en') ? 1 : 2);
+          final byLanguage = rank(la).compareTo(rank(lb));
+          return byLanguage != 0 ? byLanguage : _voiceName(a).compareTo(_voiceName(b));
+        });
       if (!mounted) return;
       setState(() => _availableVoices = matching);
       if (matching.isEmpty) {
@@ -1839,7 +1842,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
                           title: Text(_voiceName(voice),
                               style: const TextStyle(color: Colors.white)),
                           subtitle: Text(
-                            '${_voiceGender(voice)} · ${voice['locale'] ?? _voiceLocale}',
+                            voice['locale'] ?? '',
                             style: const TextStyle(color: ModernTheme.textMuted),
                           ),
                           trailing: selected
@@ -1953,21 +1956,6 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       'Hello! This is a preview of the selected voice.',
       'مرحبًا! هذه معاينة للصوت المحدد.',
     ));
-  }
-
-  void _unlockWebVoice() {
-    if (!kIsWeb || !_webVoicePending) return;
-    _webVoicePending = false;
-    // Le premier geste utilisateur autorise la synthèse vocale dans le navigateur.
-    // Appliquer la vitesse avant de démarrer la narration.
-    unawaited(() async {
-      try {
-        await _voice.stop();
-        await _voice.setLanguage(_voiceLocale);
-        await _voice.setSpeechRate(1.15);
-        await _voice.speak(_homeVoiceText());
-      } catch (_) {}
-    }());
   }
 
   Future<void> _loadFavorites() async {
@@ -2791,7 +2779,6 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           }
         },
         child: Listener(
-          onPointerDown: (_) => _unlockWebVoice(),
           child: Scaffold(
           key: _scaffoldKey,
           backgroundColor: ModernTheme.background,
