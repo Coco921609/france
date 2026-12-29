@@ -11280,14 +11280,16 @@ String _pcBreak(String name) {
   return '${w.sublist(0, best).join(' ')}\n${w.sublist(best).join(' ')}';
 }
 
+
 /// Liseré de rayures obliques rouge / crème / bleu façon enveloppe « par avion ».
-/// Les couleurs sont réglables (variante nuit).
+/// Les rayures restent exclusivement sur les quatre bordures.
 class _PcStripeFramePainter extends CustomPainter {
   final double width;
   final double radius;
   final Color red;
   final Color blue;
   final Color gap;
+
   const _PcStripeFramePainter({
     required this.width,
     required this.radius,
@@ -11298,32 +11300,97 @@ class _PcStripeFramePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final RRect outer = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(radius));
-    final RRect inner = outer.deflate(width);
-    final Path frame = Path.combine(
-      ui.PathOperation.difference,
-      Path()..addRRect(outer),
-      Path()..addRRect(inner),
+    if (size.isEmpty || width <= 0) return;
+
+    final double band = math.min(
+      width,
+      math.min(size.width, size.height) / 2,
     );
-    canvas.save();
-    canvas.clipPath(frame);
-    canvas.drawRect(Offset.zero & size, Paint()..color = gap);
-    final List<Color> cols = <Color>[red, gap, blue, gap];
-    final double sw = width * 0.95;
+
+    final RRect outer = RRect.fromRectAndRadius(
+      Offset.zero & size,
+      Radius.circular(radius),
+    );
+
+    final List<Color> colors = [red, gap, blue, gap];
+    final double stripeWidth = math.max(1.0, width * 0.95);
     final double h = size.height;
-    int i = 0;
-    for (double x = -h; x < size.width + h; x += sw) {
-      final Path stripe = Path()
-        ..moveTo(x, 0)
-        ..lineTo(x + sw, 0)
-        ..lineTo(x + sw + h, h)
-        ..lineTo(x + h, h)
-        ..close();
-      canvas.drawPath(stripe, Paint()..color = cols[i % 4]);
-      i++;
+
+    // Dessine les rayures uniquement dans une bande donnée.
+    void drawStripeBand(Rect bandRect) {
+      canvas.save();
+
+      // Limite le dessin à la forme arrondie extérieure.
+      canvas.clipRRect(outer);
+
+      // Limite ensuite le dessin à la bordure concernée.
+      canvas.clipRect(bandRect);
+
+      int index = 0;
+
+      for (double x = -h;
+      x < size.width + h;
+      x += stripeWidth) {
+        final Path stripe = Path()
+          ..moveTo(x, 0)
+          ..lineTo(x + stripeWidth, 0)
+          ..lineTo(x + stripeWidth + h, h)
+          ..lineTo(x + h, h)
+          ..close();
+
+        canvas.drawPath(
+          stripe,
+          Paint()..color = colors[index % colors.length],
+        );
+
+        index++;
+      }
+
+      canvas.restore();
     }
-    canvas.restore();
+
+    // Bordure supérieure.
+    drawStripeBand(
+      Rect.fromLTWH(0, 0, size.width, band),
+    );
+
+    // Bordure inférieure.
+    drawStripeBand(
+      Rect.fromLTWH(
+        0,
+        size.height - band,
+        size.width,
+        band,
+      ),
+    );
+
+    // Bordure gauche.
+    drawStripeBand(
+      Rect.fromLTWH(0, 0, band, size.height),
+    );
+
+    // Bordure droite.
+    drawStripeBand(
+      Rect.fromLTWH(
+        size.width - band,
+        0,
+        band,
+        size.height,
+      ),
+    );
   }
+
+  @override
+  bool shouldRepaint(
+      covariant _PcStripeFramePainter oldDelegate,
+      ) {
+    return oldDelegate.width != width ||
+        oldDelegate.radius != radius ||
+        oldDelegate.red != red ||
+        oldDelegate.blue != blue ||
+        oldDelegate.gap != gap;
+  }
+}
 
   @override
   bool shouldRepaint(covariant _PcStripeFramePainter oldDelegate) =>
