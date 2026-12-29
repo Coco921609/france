@@ -2438,7 +2438,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
         ],
         Expanded(
           child: LuxText(
-            home ? t['welcome']! : t[_familyTitles[_currentIndex]]!,
+            home ? '${t['welcome']!} ${_displayName()}' : t[_familyTitles[_currentIndex]]!,
             style: luxDisplay(22, rtl: _currentLang == 'ar'),
           ),
         ),
