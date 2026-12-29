@@ -1588,7 +1588,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
   Future<void> _configureVoice() async {
     try {
       await _voice.awaitSpeakCompletion(false);
-      await _voice.setSpeechRate(kIsWeb ? 1.0 : 0.5);
+      await _voice.setSpeechRate(kIsWeb ? 1.15 : 0.75);
       await _voice.setPitch(1.0);
       await _voice.setVolume(1.0);
       await _voice.setLanguage(_voiceLocale);
@@ -1606,7 +1606,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     try {
       await _voice.stop();
       await _voice.setLanguage(_voiceLocale);
-      await _voice.setSpeechRate(kIsWeb ? 1.0 : 0.5);
+      await _voice.setSpeechRate(kIsWeb ? 1.15 : 0.75);
       await _voice.speak(text);
     } catch (_) {}
   }
@@ -1615,8 +1615,15 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     if (!kIsWeb || !_webVoicePending) return;
     _webVoicePending = false;
     // Le premier geste utilisateur autorise la synthèse vocale dans le navigateur.
-    unawaited(_voice.setLanguage(_voiceLocale));
-    unawaited(_voice.speak(_homeVoiceText()));
+    // Appliquer la vitesse avant de démarrer la narration.
+    unawaited(() async {
+      try {
+        await _voice.stop();
+        await _voice.setLanguage(_voiceLocale);
+        await _voice.setSpeechRate(1.15);
+        await _voice.speak(_homeVoiceText());
+      } catch (_) {}
+    }());
   }
 
   Future<void> _loadFavorites() async {
