@@ -6,8 +6,6 @@ import 'dart:ui' as ui;
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter_tts/flutter_tts.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -731,15 +729,6 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocus = FocusNode();
   final LabStore _lab = LabStore(); // Atelier Voyage (20 fonctionnalités)
-  final FlutterTts _voice = FlutterTts();
-  bool _webVoicePending = true;
-  Map<String, String>? _selectedVoice;
-  List<Map<String, String>> _availableVoices = [];
-  String _selectedVoiceGender = 'female';
-  double _voiceRate = 1.0;
-  double _voiceVolume = 1.0;
-  bool _voicePaused = false;
-  String _lastVoiceText = '';
 
 
   final Map<String, Map<String, String>> _translations = {
@@ -1533,7 +1522,6 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     _userName = widget.userName;
     _selectedAvatar = widget.selectedAvatar;
     _themeColor = widget.themeColor;
-    unawaited(_configureVoice());
     _loadFavorites();
     _entryAnimController.forward();
     _startHeroTimer();
@@ -1559,7 +1547,6 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     _searchFocus.dispose();
     _lab.removeListener(_onLabChanged);
     _lab.dispose();
-    unawaited(_voice.stop());
     _entryAnimController.dispose();
     _ambientController.dispose();
     super.dispose();
@@ -1585,378 +1572,6 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
   // ==========================================================================
   //  DONNÉES UTILISATEUR / FAVORIS
   // ==========================================================================
-
-  String get _voiceLocale =>
-      _currentLang == 'en' ? 'en-US' : (_currentLang == 'ar' ? 'ar-SA' : 'fr-FR');
-
-  Future<void> _configureVoice() async {
-    try {
-      await _voice.awaitSpeakCompletion(false);
-      await _voice.setSpeechRate(kIsWeb ? 1.15 : 0.75);
-      await _voice.setPitch(1.0);
-      await _voice.setVolume(1.0);
-      await _voice.setLanguage(_voiceLocale);
-      final prefs = await SharedPreferences.getInstance();
-      _selectedVoiceGender = prefs.getString('france_voice_gender') ?? 'female';
-      _voiceRate = prefs.getDouble('france_voice_rate') ?? 1.0;
-      _voiceVolume = prefs.getDouble('france_voice_volume') ?? 1.0;
-      final savedName = prefs.getString('france_voice_name');
-      if (savedName != null && savedName.isNotEmpty) {
-        final voices = await _voice.getVoices;
-        for (final item in (voices as List? ?? const [])) {
-          if (item is Map) {
-            final voice = item.map((key, value) =>
-                MapEntry(key.toString(), value?.toString() ?? ''));
-            final locale = (voice['locale'] ?? voice['language'] ?? '').toLowerCase();
-            if ((voice['name'] ?? '') == savedName &&
-                (locale.startsWith(_currentLang) ||
-                 locale.startsWith(_voiceLocale.toLowerCase()))) {
-              _selectedVoice = voice;
-              await _voice.setVoice(voice);
-              break;
-            }
-          }
-        }
-      }
-    } catch (_) {}
-  }
-
-  String _voiceName(Map<String, String> voice) =>
-      voice['name'] ?? voice['identifier'] ?? 'Voix disponible';
-
-  String _voiceGender(Map<String, String> voice) {
-    final raw = (voice['gender'] ?? voice['Gender'] ?? '').toLowerCase();
-    if (raw.contains('female') || raw == 'f' || raw.contains('woman')) {
-      return _tr('Femme', 'Female', 'أنثى');
-    }
-    if (raw.contains('male') || raw == 'm' || raw.contains('man')) {
-      return _tr('Homme', 'Male', 'ذكر');
-    }
-
-    // Certains moteurs (notamment navigateur / Android) ne renvoient
-    // aucun champ gender. On utilise alors les marqueurs connus des noms
-    // de voix Google, Apple et Microsoft, sans deviner pour les autres.
-    final name = _voiceName(voice).toLowerCase();
-    if (RegExp(r'(female|woman|\bf\d+\b|#f[_-]|[_-]f[_-])').hasMatch(name)) {
-      return _tr('Femme', 'Female', 'أنثى');
-    }
-    // Éviter de détecter "male" à l'intérieur de "female".
-    if (RegExp(r'((^|[^a-z])male([^a-z]|$)|(^|[^a-z])man([^a-z]|$)|\bm\d+\b|#m[_-]|[_-]m[_-])').hasMatch(name)) {
-      return _tr('Homme', 'Male', 'ذكر');
-    }
-
-    const femaleNames = {
-      'amelie', 'amélie', 'audrey', 'marie', 'julie', 'lea', 'léa',
-      'samantha', 'karen', 'moira', 'tessa', 'victoria', 'zira',
-      'jenny', 'aria', 'sonia', 'libby', 'natasha', 'joanna',
-      'ava', 'allison', 'sara', 'sarah', 'lisa', 'helena',
-      'hoda', 'laila', 'salma', 'mariam', 'fatima',
-    };
-    const maleNames = {
-      'thomas', 'daniel', 'paul', 'henri', 'nicolas', 'antoine',
-      'david', 'alex', 'oliver', 'george', 'rishi', 'guy',
-      'ryan', 'davis', 'mark', 'james', 'fred', 'arthur',
-      'ahmed', 'hamza', 'omar', 'karim', 'tariq', 'hassan',
-    };
-    final normalized = name
-        .replaceAll(RegExp(r'[^a-zà-ÿ0-9 ]'), ' ')
-        .split(RegExp(r'\\s+'))
-        .where((part) => part.isNotEmpty)
-        .toSet();
-    if (normalized.any(femaleNames.contains)) {
-      return _tr('Femme', 'Female', 'أنثى');
-    }
-    if (normalized.any(maleNames.contains)) {
-      return _tr('Homme', 'Male', 'ذكر');
-    }
-    return _tr('Genre non indiqué', 'Gender not specified', 'الجنس غير محدد');
-  }
-
-  Future<void> _showVoicePicker() async {
-    try {
-      final rawVoices = await _voice.getVoices;
-      final all = <Map<String, String>>[];
-      for (final item in (rawVoices as List? ?? const [])) {
-        if (item is Map) {
-          all.add(item.map((key, value) =>
-              MapEntry(key.toString(), value?.toString() ?? '')));
-        }
-      }
-      // Afficher ensemble les voix françaises, anglaises et arabes.
-      final matching = all.where((voice) {
-        final locale = (voice['locale'] ?? voice['language'] ?? '').toLowerCase();
-        return locale.startsWith('fr') ||
-            locale.startsWith('en') ||
-            locale.startsWith('ar');
-      }).toList()
-        ..sort((a, b) {
-          final la = (a['locale'] ?? '').toLowerCase();
-          final lb = (b['locale'] ?? '').toLowerCase();
-          int rank(String locale) => locale.startsWith('fr') ? 0 : (locale.startsWith('en') ? 1 : 2);
-          final byLanguage = rank(la).compareTo(rank(lb));
-          return byLanguage != 0 ? byLanguage : _voiceName(a).compareTo(_voiceName(b));
-        });
-      if (!mounted) return;
-      setState(() => _availableVoices = matching);
-      if (matching.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(_tr(
-            'Aucune voix disponible pour cette langue sur cet appareil.',
-            'No voice is available for this language on this device.',
-            'لا يوجد صوت متاح لهذه اللغة على هذا الجهاز.',
-          )),
-        ));
-        return;
-      }
-      await showDialog<void>(
-        context: context,
-        builder: (dialogContext) => StatefulBuilder(
-          builder: (context, refreshDialog) => AlertDialog(
-            backgroundColor: ModernTheme.surface,
-            title: Text(_tr('Choisir une voix', 'Choose a voice', 'اختر صوتًا'),
-                style: const TextStyle(color: Colors.white)),
-            content: SizedBox(
-              width: 440,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    _tr('Type de voix', 'Voice type', 'نوع الصوت'),
-                    style: const TextStyle(
-                      color: ModernTheme.textMuted,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Wrap(
-                    spacing: 10,
-                    children: [
-                      ChoiceChip(
-                        label: Text(_tr('Femme', 'Female', 'أنثى')),
-                        selected: _selectedVoiceGender == 'female',
-                        onSelected: (_) async {
-                          refreshDialog(() => _selectedVoiceGender = 'female');
-                          await _voice.setPitch(1.18);
-                          final prefs = await SharedPreferences.getInstance();
-                          await prefs.setString('france_voice_gender', 'female');
-                        },
-                      ),
-                      ChoiceChip(
-                        label: Text(_tr('Homme', 'Male', 'ذكر')),
-                        selected: _selectedVoiceGender == 'male',
-                        onSelected: (_) async {
-                          refreshDialog(() => _selectedVoiceGender = 'male');
-                          await _voice.setPitch(0.82);
-                          final prefs = await SharedPreferences.getInstance();
-                          await prefs.setString('france_voice_gender', 'male');
-                        },
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Text(_tr('Vitesse de lecture', 'Speaking speed', 'سرعة القراءة'),
-                        style: const TextStyle(color: ModernTheme.textMuted, fontWeight: FontWeight.w600)),
-                  ),
-                  Row(
-                    children: [
-                      Text(_tr('Lente', 'Slow', 'بطيء'), style: const TextStyle(color: ModernTheme.textMuted, fontSize: 11)),
-                      Expanded(
-                        child: Slider(
-                          min: 0.7,
-                          max: 1.3,
-                          divisions: 12,
-                          value: _voiceRate.clamp(0.7, 1.3),
-                          onChanged: (value) => refreshDialog(() => _voiceRate = value),
-                          onChangeEnd: (value) async {
-                            final prefs = await SharedPreferences.getInstance();
-                            await prefs.setDouble('france_voice_rate', value);
-                          },
-                        ),
-                      ),
-                      Text(_tr('Rapide', 'Fast', 'سريع'), style: const TextStyle(color: ModernTheme.textMuted, fontSize: 11)),
-                    ],
-                  ),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Text(_tr('Volume', 'Volume', 'مستوى الصوت'),
-                        style: const TextStyle(color: ModernTheme.textMuted, fontWeight: FontWeight.w600)),
-                  ),
-                  Slider(
-                    min: 0.2,
-                    max: 1.0,
-                    divisions: 8,
-                    value: _voiceVolume.clamp(0.2, 1.0),
-                    onChanged: (value) => refreshDialog(() => _voiceVolume = value),
-                    onChangeEnd: (value) async {
-                      final prefs = await SharedPreferences.getInstance();
-                      await prefs.setDouble('france_voice_volume', value);
-                    },
-                  ),
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 8,
-                    children: [
-                      OutlinedButton.icon(
-                        onPressed: _previewVoice,
-                        icon: const Icon(Icons.play_arrow_rounded),
-                        label: Text(_tr('Tester la voix', 'Test voice', 'اختبار الصوت')),
-                      ),
-                      OutlinedButton.icon(
-                        onPressed: _stopVoice,
-                        icon: const Icon(Icons.stop_rounded),
-                        label: Text(_tr('Arrêter', 'Stop', 'إيقاف')),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Text(
-                      _tr('Choisissez le nom de la voix', 'Choose a voice name', 'اختر اسم الصوت'),
-                      style: const TextStyle(
-                        color: ModernTheme.textMuted,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Flexible(
-                    child: ListView.separated(
-                      shrinkWrap: true,
-                      itemCount: matching.length,
-                      separatorBuilder: (_, __) =>
-                          const Divider(color: ModernTheme.borderLight),
-                      itemBuilder: (context, index) {
-                        final voice = matching[index];
-                        final selected = _selectedVoice?['name'] == voice['name'];
-                        return ListTile(
-                          contentPadding: EdgeInsets.zero,
-                          leading: Icon(
-                            _selectedVoiceGender == 'female'
-                                ? Icons.female_rounded
-                                : Icons.male_rounded,
-                            color: _themeColor,
-                          ),
-                          title: Text(_voiceName(voice),
-                              style: const TextStyle(color: Colors.white)),
-                          subtitle: Text(
-                            voice['locale'] ?? '',
-                            style: const TextStyle(color: ModernTheme.textMuted),
-                          ),
-                          trailing: selected
-                              ? Icon(Icons.check_circle, color: _themeColor)
-                              : null,
-                          onTap: () async {
-                            setState(() => _selectedVoice = voice);
-                            await _voice.stop();
-                            await _voice.setLanguage(_voiceLocale);
-                            await _voice.setVoice(voice);
-                            await _voice.setPitch(
-                                _selectedVoiceGender == 'female' ? 1.18 : 0.82);
-                            final prefs = await SharedPreferences.getInstance();
-                            await prefs.setString('france_voice_name', _voiceName(voice));
-                            await prefs.setString('france_voice_gender', _selectedVoiceGender);
-                            if (dialogContext.mounted) Navigator.pop(dialogContext);
-                          },
-                        );
-                      },
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(top: 10),
-                    child: Text(
-                      _tr(
-                        'Le réglage Femme/Homme ajuste aussi la tonalité si le moteur ne fournit pas de voix genrée.',
-                        'The Female/Male setting also adjusts pitch when the speech engine does not provide gendered voices.',
-                        'يضبط خيار الأنثى/الذكر طبقة الصوت أيضًا إذا لم يوفر محرك النطق أصواتًا محددة الجنس.',
-                      ),
-                      style: const TextStyle(
-                        color: ModernTheme.textMuted,
-                        fontSize: 11,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(dialogContext),
-                child: Text(_tr('Fermer', 'Close', 'إغلاق')),
-              ),
-            ],
-          ),
-        ),
-      );
-    } catch (_) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(_tr(
-          'Impossible de charger les voix disponibles.',
-          'Could not load available voices.',
-          'تعذر تحميل الأصوات المتاحة.',
-        )),
-      ));
-    }
-  }
-
-  String _homeVoiceText() => _tr(
-    'Bienvenue dans France Secrète. Partez à la découverte des trésors de la France et de ses territoires d’outre-mer. Explorez les châteaux, les monuments, les paysages, les montagnes, les lacs, les cascades, les forêts et les curiosités naturelles. Utilisez la recherche pour trouver un endroit, puis ouvrez sa fiche pour découvrir son histoire et ses particularités. Les cartes de France et d’outre-mer vous aident à repérer les destinations. Avec l’Atelier Voyage, préparez vos itinéraires, créez votre carnet de voyage, organisez votre valise et profitez des quiz et des autres activités. Ajoutez vos découvertes à vos favoris et personnalisez votre profil et vos paramètres. France Secrète vous accompagne pour explorer à votre rythme. Bonne découverte !',
-    'Welcome to France Secrète. Set out to discover the treasures of France and its overseas territories. Explore castles, monuments, landscapes, mountains, lakes, waterfalls, forests and natural wonders. Use the search to find a place, then open its page to learn about its history and special features. The maps of France and the overseas territories help you locate destinations. With the Travel Lab, plan itineraries, create your travel journal, organize your luggage and enjoy quizzes and other activities. Save your discoveries to Favorites and personalize your profile and settings. France Secrète helps you explore at your own pace. Enjoy your journey!',
-    'مرحبًا بك في فرنسا السرية. انطلق لاكتشاف كنوز فرنسا وأقاليمها وراء البحار. اكتشف القلاع والمعالم والمناظر الطبيعية والجبال والبحيرات والشلالات والغابات والعجائب الطبيعية. استخدم البحث للعثور على مكان، ثم افتح صفحته للتعرف على تاريخه وميزاته. تساعدك خرائط فرنسا والأقاليم وراء البحار على تحديد الوجهات. ومن خلال ورشة السفر، يمكنك إعداد المسارات وإنشاء دفتر رحلاتك وتنظيم أمتعتك والاستمتاع بالاختبارات والأنشطة الأخرى. أضف اكتشافاتك إلى المفضلة وخصص ملفك الشخصي والإعدادات. ترافقك فرنسا السرية لاكتشاف الأماكن على راحتك. رحلة ممتعة!',
-  );
-
-  Future<void> _speakVoice(String text) async {
-    if (text.trim().isEmpty) return;
-    try {
-      _lastVoiceText = text;
-      _voicePaused = false;
-      await _voice.stop();
-      await _voice.setLanguage(_voiceLocale);
-      if (_selectedVoice != null) {
-        final selectedLocale = (_selectedVoice!['locale'] ?? '').toLowerCase();
-        if (selectedLocale.startsWith(_currentLang.toLowerCase())) {
-          await _voice.setVoice(_selectedVoice!);
-        }
-      }
-      await _voice.setPitch(_selectedVoiceGender == 'female' ? 1.18 : 0.82);
-      await _voice.setSpeechRate(kIsWeb ? (_voiceRate * 1.15) : (_voiceRate * 0.75));
-      await _voice.setVolume(_voiceVolume);
-      await _voice.speak(text);
-    } catch (_) {}
-  }
-
-  Future<void> _pauseVoice() async {
-    try {
-      await _voice.pause();
-      if (mounted) setState(() => _voicePaused = true);
-    } catch (_) {}
-  }
-
-  Future<void> _resumeVoice() async {
-    try {
-      await _voice.speak(_lastVoiceText);
-      if (mounted) setState(() => _voicePaused = false);
-    } catch (_) {}
-  }
-
-  Future<void> _stopVoice() async {
-    try {
-      await _voice.stop();
-      if (mounted) setState(() => _voicePaused = false);
-    } catch (_) {}
-  }
-
-  Future<void> _previewVoice() async {
-    await _speakVoice(_tr(
-      'Bonjour ! Voici un aperçu de la voix sélectionnée.',
-      'Hello! This is a preview of the selected voice.',
-      'مرحبًا! هذه معاينة للصوت المحدد.',
-    ));
-  }
 
   Future<void> _loadFavorites() async {
     final prefs = await SharedPreferences.getInstance();
@@ -2027,36 +1642,6 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       }
     }
     return null;
-  }
-
-  String _destinationVoiceText(String key, Map<String, dynamic> item) {
-    final String name = luxClean(item['name'] as String);
-    final String description = _currentLang == 'fr'
-        ? (_kLongDescFr[key] ?? item['desc'] as String)
-        : item['desc'] as String;
-    final PlaceMeta meta = LabData.of(key);
-    const List<List<String>> seasons = [
-      ['printemps', 'spring', 'الربيع'],
-      ['été', 'summer', 'الصيف'],
-      ['automne', 'autumn', 'الخريف'],
-      ['hiver', 'winter', 'الشتاء'],
-    ];
-    final String recommended = meta.seasons.map((i) => seasons[i][_currentLang == 'en' ? 1 : (_currentLang == 'ar' ? 2 : 0)]).join(', ');
-    final String period = _tr(
-      'Périodes conseillées selon les indications du guide : $recommended.',
-      'Recommended periods according to the guide: $recommended.',
-      'الفترات الموصى بها حسب الدليل: $recommended.',
-    );
-    final String avoid = _tr(
-      'Périodes à éviter : aucune période précise n’est renseignée dans les données de ce lieu. Vérifiez la météo et les conditions d’accès avant votre visite.',
-      'Periods to avoid: no specific period is listed in this place’s data. Check the weather and access conditions before visiting.',
-      'الفترات التي يُفضّل تجنبها: لا توجد فترة محددة مسجلة لهذا المكان. تحقق من الطقس وظروف الوصول قبل الزيارة.',
-    );
-    return _tr(
-      'Bienvenue à $name. $description. $period $avoid',
-      'Welcome to $name. $description. $period $avoid',
-      'مرحباً بكم في $name. $description. $period $avoid',
-    );
   }
 
   Future<void> _navigateToPage(String key) async {
@@ -2337,20 +1922,10 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
         }
     }
 
-    final Map<String, dynamic>? voiceItem = _findItemByKey(key);
-    final String destinationNarration = voiceItem == null
-        ? _tr('Présentation vocale indisponible pour ce lieu.', 'Voice presentation is unavailable for this place.', 'العرض الصوتي غير متاح لهذا المكان.')
-        : _destinationVoiceText(key, voiceItem);
-
     await Navigator.push(
       context,
       PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) => VoiceDestinationShell(
-          child: page,
-          languageCode: _currentLang,
-          onListen: () => unawaited(_speakVoice(destinationNarration)),
-          onStop: () => unawaited(_voice.stop()),
-        ),
+        pageBuilder: (context, animation, secondaryAnimation) => page,
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           return FadeTransition(opacity: animation, child: child);
         },
@@ -2782,30 +2357,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           child: Scaffold(
           key: _scaffoldKey,
           backgroundColor: ModernTheme.background,
-          floatingActionButton: _currentIndex == 1
-              ? Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    FloatingActionButton.small(
-                      heroTag: 'home_voice_picker',
-                      backgroundColor: ModernTheme.surfaceCard,
-                      foregroundColor: Colors.white,
-                      tooltip: _tr('Choisir la voix', 'Choose voice', 'اختيار الصوت'),
-                      onPressed: _showVoicePicker,
-                      child: const Icon(Icons.record_voice_over_rounded),
-                    ),
-                    const SizedBox(width: 10),
-                    FloatingActionButton.extended(
-                      heroTag: 'home_voice_guide',
-                      backgroundColor: _themeColor,
-                      foregroundColor: Colors.white,
-                      onPressed: () => unawaited(_speakVoice(_homeVoiceText())),
-                      icon: const Icon(Icons.volume_up_rounded),
-                      label: Text(_tr('Écouter la présentation', 'Listen to the presentation', 'استمع إلى العرض')),
-                    ),
-                  ],
-                )
-              : null,
+          floatingActionButton: null,
           drawer: wide
               ? null
               : Drawer(
@@ -18688,68 +18240,4 @@ Future<void> openFavorisOverseasMap(BuildContext context, LabEnv env) async {
       builder: (_) => _LabMapPage(env: env, overseas: true),
     ),
   );
-}
-
-/// Commandes vocales superposées aux fiches de destination, sans modifier leur contenu.
-class VoiceDestinationShell extends StatelessWidget {
-  final Widget child;
-  final String languageCode;
-  final VoidCallback onListen;
-  final VoidCallback onStop;
-
-  const VoiceDestinationShell({
-    super.key,
-    required this.child,
-    required this.languageCode,
-    required this.onListen,
-    required this.onStop,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final bool rtl = languageCode == 'ar';
-    final String listen = languageCode == 'en' ? 'Listen to this place' : (rtl ? 'استمع إلى المكان' : 'Écouter ce lieu');
-    final String stop = languageCode == 'en' ? 'Stop' : (rtl ? 'إيقاف' : 'Arrêter');
-    return Directionality(
-      textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          child,
-          Positioned(
-            right: rtl ? null : 16,
-            left: rtl ? 16 : null,
-            bottom: 20,
-            child: SafeArea(
-              child: Material(
-                color: Colors.transparent,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    FloatingActionButton.small(
-                      heroTag: 'destination_voice_listen',
-                      backgroundColor: const Color(0xFF172333),
-                      foregroundColor: Colors.white,
-                      tooltip: listen,
-                      onPressed: onListen,
-                      child: const Icon(Icons.volume_up_rounded),
-                    ),
-                    const SizedBox(width: 8),
-                    FloatingActionButton.small(
-                      heroTag: 'destination_voice_stop',
-                      backgroundColor: const Color(0xFF172333),
-                      foregroundColor: Colors.white,
-                      tooltip: stop,
-                      onPressed: onStop,
-                      child: const Icon(Icons.stop_rounded),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }
