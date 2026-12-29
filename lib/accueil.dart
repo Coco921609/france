@@ -9,12 +9,40 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:france/paysages/eaux/cascades_du_herisson.dart' as cascades_du_herisson;
+import 'package:france/paysages/eaux/gorges_de_nouailles.dart' as gorges_de_nouailles;
+import 'package:france/paysages/eaux/gorges_du_tarn.dart' as gorges_du_tarn;
+import 'package:france/paysages/eaux/lac_bleu.dart' as lac_bleu;
+import 'package:france/paysages/eaux/lac_d_annecy.dart' as lac_d_annecy;
+import 'package:france/paysages/eaux/lac_d_oo.dart' as lac_d_oo;
+import 'package:france/paysages/eaux/lac_de_capitello.dart' as lac_de_capitello;
+import 'package:france/paysages/eaux/les_4_lacs.dart' as les_4_lacs;
+import 'package:france/paysages/eaux/marais_poitevin.dart' as marais_poitevin;
+import 'package:france/paysages/eaux/sillans_la_cascade.dart' as sillans_la_cascade;
+
+import 'chateaux/chantilly.dart' as chabtilly;
+import 'chateaux/chateau_de_pierrefonds.dart';
 import 'chateaux/chateau_de_verseilles.dart';
 import 'chateaux/chateau_de_chambord.dart';
+import 'chateaux/haut.dart' as haut;
+import 'chateaux/chateau_de_marcilly.dart';
+import 'chateaux/chateau_de_menthon_saint_bernard.dart';
+import 'chateaux/chateau_de_duingt.dart';
+import 'chateaux/chateau_de_foix.dart';
+import 'chateaux/chateau_de_vincennes.dart';
+
+import 'monuments/havre.dart' as havre;
+import 'monuments/dragons.dart' as dragons;
+import 'monuments/mont_saint_michel.dart' as mont_saint_michel;
+import 'monuments/palais_ideal.dart' as palais_ideal;
 
 import 'paysages/calanques/calanque_de_sugiton.dart' as sugiton;
 import 'paysages/calanques/calanques_de_cassis.dart' as cassis;
 import 'paysages/calanques/calanques_de_piana.dart' as piana;
+import 'paysages/calanques/anse_castalia_anse_bertrand.dart' as anse_castalia_anse_bertrand;
+import 'paysages/calanques/anse_a_la_fontaine_capesterre.dart' as anse_a_la_fontaine_capesterre;
+import 'paysages/calanques/cote_de_granit_rose.dart' as cote_de_granit_rose;
+import 'paysages/calanques/massif_de_l_esterel.dart' as massif_de_l_esterel;
 
 import 'paysages/canyons/altschlossfelsen.dart' as altschlossfelsen;
 import 'paysages/canyons/dune_du_pilat.dart' as dune_du_pilat;
@@ -30,20 +58,39 @@ import 'paysages/eaux/lac_d_allos.dart' as lac_d_allos;
 import 'paysages/eaux/lac_de_lorceyrette.dart' as lac_de_lorceyrette;
 import 'paysages/eaux/meandre_de_queuille.dart' as meandre_de_queuille;
 import 'paysages/eaux/plateau_des_1000_etangs.dart' as plateau_des_1000_etangs;
+import'paysages/eaux/canyon_riviere_moustique_petit_bourg.dart' as canyon_riviere_moustique_petit_bourg;
+import 'paysages/eaux/pont_du_gard.dart' as pont_du_gard;
 
 import 'paysages/panoramas/etretat.dart' as etretat;
 import 'paysages/panoramas/marais_d_aigues_mortes.dart' as marais_d_aigues_mortes;
-import 'paysages/panoramas/pont_du_gard.dart' as pont_du_gard;
 import 'paysages/panoramas/puy_de_dome.dart' as puy_de_dome;
+
+// Montagnes et grands sites naturels
+import 'paysages/montagnes/mont_blanc.dart' as mont_blanc;
+import 'paysages/montagnes/pic_du_canigou.dart' as pic_du_canigou;
+import 'paysages/montagnes/montagne_sainte_victoire.dart' as montagne_sainte_victoire;
+import 'paysages/montagnes/aiguilles_de_bavella.dart' as aiguilles_de_bavella;
+import 'paysages/montagnes/terrils_jumeaux_haillicourt.dart' as terrils_jumeaux_haillicourt;
+import 'paysages/montagnes/roche_verre_bouteille_dos_dane.dart' as roche_verre_bouteille_dos_dane;
+import 'paysages/montagnes/cirque_de_navacelles.dart' as cirque_de_navacelles;
+import 'paysages/montagnes/dentelles_de_montmirail.dart' as dentelles_de_montmirail;
 
 import 'paysages/parcs/buttes_chaumont.dart' as buttes_chaumont;
 import 'paysages/parcs/chemin_des_cimes.dart' as chemin_des_cimes;
 import 'paysages/parcs/foret_de_broceliande.dart' as foret_de_broceliande;
 import 'paysages/parcs/foret_fontainebleau.dart' as foret_fontainebleau;
-import 'paysages/parcs/gouffre_de_padirac.dart' as gouffre_de_padirac;
-import 'paysages/parcs/mont_saint_michel.dart' as mont_saint_michel;
-import 'paysages/parcs/palais_ideal.dart' as palais_ideal;
 import 'paysages/parcs/parc_monceau.dart' as parc_monceau;
+import 'paysages/parcs/foret_des_volcans_montagne_pelee.dart' as foret_des_volcans_montagne_pelee;
+import 'paysages/parcs/foret_des_makes.dart' as foret_des_makes;
+import 'paysages/parcs/parc_grandes_fougeres_farino.dart' as parc_grandes_fougeres_farino;
+
+import 'Curiosites/camargue.dart' as camargue;
+import 'Curiosites/reserve_de_scandola.dart' as reserve_de_scandola;
+import 'Curiosites/puits_tournants_frechencourt.dart' as puits_tournants_frechencourt;
+import 'Curiosites/hottee_du_diable_coincy.dart' as hottee_du_diable_coincy;
+import 'Curiosites/trou_de_bone_mare.dart' as trou_de_bone_mare;
+import 'Curiosites/gouffre_de_padirac.dart' as gouffre_de_padirac;
+import 'Curiosites/pont_d_arc.dart' as pont_d_arc;
 
 import 'parametres.dart';
 import 'favoris.dart';
@@ -63,6 +110,14 @@ class ModernTheme {
   static const Color textLight = Color(0xFFF4F5FA);
   static const Color textMuted = Color(0xFF9A9FB8);
   static const Color borderLight = Color(0xFF272B47);
+
+  // Palette « carte postale » utilisée par les cartes de lieux.
+  static const Color postcardPaper = Color(0xFFF7F1E3);
+  static const Color postcardPaperShade = Color(0xFFEFE6D1);
+  static const Color postcardInk = Color(0xFF2E2A3D);
+  static const Color postcardInkMuted = Color(0xFF6E6658);
+  static const Color postcardRed = Color(0xFFD8473B);
+  static const Color postcardBlue = Color(0xFF2E5AA8);
 }
 
 /// Retire les emojis / symboles placés au début d'un libellé.
@@ -123,28 +178,37 @@ class LuxCategory {
   static const Map<String, IconData> _icons = {
     'catChateauxHeritage': Icons.fort_rounded,
     'catCanyons': Icons.landscape_rounded,
+    'catMontagnes': Icons.filter_hdr_rounded,
     'catGorges': Icons.water_drop_rounded,
     'catParks': Icons.park_rounded,
     'catPanoramas': Icons.terrain_rounded,
     'catCalanques': Icons.waves_rounded,
+    'catCuriosites': Icons.auto_awesome_rounded,
+    'catMonuments': Icons.account_balance_rounded,
   };
 
   static const Map<String, Color> _colors = {
     'catChateauxHeritage': Color(0xFFFFC857),
     'catCanyons': Color(0xFFFF8A4C),
+    'catMontagnes': Color(0xFFA3B8CC),
     'catGorges': Color(0xFF2DD4BF),
     'catParks': Color(0xFF4ADE80),
     'catPanoramas': Color(0xFF8AB4FF),
     'catCalanques': Color(0xFF22D3EE),
+    'catCuriosites': Color(0xFFF472B6),
+    'catMonuments': Color(0xFFB794F6),
   };
 
   static const Map<String, Map<String, String>> _short = {
     'catChateauxHeritage': {'fr': 'Châteaux', 'en': 'Castles', 'ar': 'القلاع'},
     'catCanyons': {'fr': 'Canyons', 'en': 'Canyons', 'ar': 'الأخدود'},
-    'catGorges': {'fr': 'Gorges & Lacs', 'en': 'Gorges & Lakes', 'ar': 'المضايق والبحيرات'},
-    'catParks': {'fr': 'Parcs', 'en': 'Parks', 'ar': 'الحدائق'},
+    'catGorges': {'fr': 'Eaux', 'en': 'Waters', 'ar': 'المياه'},
+    'catMontagnes': {'fr': 'Montagnes', 'en': 'Mountains', 'ar': 'الجبال'},
+    'catParks': {'fr': 'Parcs & forêts', 'en': 'Parks & forests', 'ar': 'الحدائق والغابات'},
     'catPanoramas': {'fr': 'Panoramas', 'en': 'Panoramas', 'ar': 'المناظر'},
     'catCalanques': {'fr': 'Calanques', 'en': 'Coves', 'ar': 'الخلجان'},
+    'catCuriosites': {'fr': 'Curiosités', 'en': 'Wonders', 'ar': 'العجائب'},
+    'catMonuments': {'fr': 'Monuments', 'en': 'Monuments', 'ar': 'المعالم'},
   };
 
   static IconData icon(String key) => _icons[key] ?? Icons.place_rounded;
@@ -320,19 +384,25 @@ class LuxText extends StatelessWidget {
   // Les mots sont séparés par les espaces, les tirets et les barres obliques.
   static final RegExp _splitter = RegExp(r'[\s\-–—/]+');
 
+  static String _punctuation(String value) {
+    // Espace typographique avant ? et ! dans les trois langues de l’application.
+    return value.replaceAllMapped(RegExp(r'\s*([?!؟！])'), (match) => ' ${match[1]}').replaceAll(RegExp(r' {2,}'), ' ').trim();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final String displayText = _punctuation(text);
     return LayoutBuilder(
       builder: (context, constraints) {
         TextStyle? effective = style;
         final double maxW = constraints.maxWidth;
-        if (softWrap != false && maxW.isFinite && maxW > 0 && text.isNotEmpty) {
+        if (softWrap != false && maxW.isFinite && maxW > 0 && displayText.isNotEmpty) {
           final TextStyle base = DefaultTextStyle.of(context).style.merge(style);
           final double size = base.fontSize ?? 14;
           final TextDirection dir = Directionality.of(context);
           final TextScaler scaler = MediaQuery.textScalerOf(context);
           double widest = 0;
-          for (final String word in text.split(_splitter)) {
+          for (final String word in displayText.split(_splitter)) {
             if (word.isEmpty) continue;
             final TextPainter tp = TextPainter(
               text: TextSpan(text: word, style: base),
@@ -348,7 +418,7 @@ class LuxText extends StatelessWidget {
           }
         }
         return Text(
-          text,
+          displayText,
           style: effective,
           textAlign: textAlign,
           maxLines: maxLines == 1 ? null : maxLines,
@@ -434,6 +504,179 @@ class LuxRingPainter extends CustomPainter {
 }
 
 // ===========================================================================
+//  DÉCOR « CARTE POSTALE »
+//  (liseré « par avion », tampon-timbre et cachet de la poste des cartes
+//  de lieux : purement décoratif, aucun texte traduisible ici.)
+// ===========================================================================
+
+/// Liseré pointillé rouge/bleu façon enveloppe « Par Avion », tout le tour
+/// de la carte, à l'intérieur de ses coins arrondis.
+class _AirmailBorderPainter extends CustomPainter {
+  const _AirmailBorderPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final RRect rrect = RRect.fromRectAndRadius(
+      Rect.fromLTWH(2.2, 2.2, size.width - 4.4, size.height - 4.4),
+      const Radius.circular(17),
+    );
+    final Path path = Path()..addRRect(rrect);
+    final Paint red = Paint()
+      ..color = ModernTheme.postcardRed
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.4;
+    final Paint blue = Paint()
+      ..color = ModernTheme.postcardBlue
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.4;
+    const double dash = 7.5, gap = 5.5;
+    for (final ui.PathMetric metric in path.computeMetrics()) {
+      double d = 0;
+      bool isRed = true;
+      while (d < metric.length) {
+        final double next = math.min(d + dash, metric.length);
+        canvas.drawPath(metric.extractPath(d, next), isRed ? red : blue);
+        d = next + gap;
+        isRed = !isRed;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _AirmailBorderPainter oldDelegate) => false;
+}
+
+/// Petit filet pointillé façon ligne d'adresse d'une carte postale.
+class _DashedDividerPainter extends CustomPainter {
+  final Color color;
+  const _DashedDividerPainter({required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Paint paint = Paint()
+      ..color = color
+      ..strokeWidth = 1.1
+      ..strokeCap = StrokeCap.round;
+    const double dash = 4, gap = 3.5;
+    final double y = size.height / 2;
+    double x = 0;
+    while (x < size.width) {
+      final double next = math.min(x + dash, size.width);
+      canvas.drawLine(Offset(x, y), Offset(next, y), paint);
+      x = next + gap;
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DashedDividerPainter oldDelegate) =>
+      oldDelegate.color != color;
+}
+
+/// Remplit un rectangle arrondi puis « perfore » son contour de petites
+/// encoches de la couleur du papier, façon dentelure de timbre-poste.
+class _StampPerforationPainter extends CustomPainter {
+  final Color fill;
+  final Color holeColor;
+  const _StampPerforationPainter({required this.fill, required this.holeColor});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final RRect base = RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(3));
+    canvas.drawRRect(base, Paint()..color = fill);
+    canvas.drawRRect(
+      base.deflate(2.4),
+      Paint()
+        ..color = Colors.white.withOpacity(0.5)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1,
+    );
+    const double r = 2.1;
+    final double step = r * 2.6;
+    final int nx = math.max(3, (size.width / step).round());
+    final int ny = math.max(3, (size.height / step).round());
+    final Paint hole = Paint()..color = holeColor;
+    for (int i = 0; i <= nx; i++) {
+      final double cx = size.width * i / nx;
+      canvas.drawCircle(Offset(cx, 0), r, hole);
+      canvas.drawCircle(Offset(cx, size.height), r, hole);
+    }
+    for (int j = 1; j < ny; j++) {
+      final double cy = size.height * j / ny;
+      canvas.drawCircle(Offset(0, cy), r, hole);
+      canvas.drawCircle(Offset(size.width, cy), r, hole);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _StampPerforationPainter oldDelegate) =>
+      oldDelegate.fill != fill || oldDelegate.holeColor != holeColor;
+}
+
+/// Mini-timbre décoratif (dentelures + icône de catégorie), posé en coin
+/// de la légende, légèrement incliné comme collé à la main.
+class _PostageStamp extends StatelessWidget {
+  final Color color;
+  final IconData icon;
+  final double size;
+
+  const _PostageStamp({required this.color, required this.icon, this.size = 28});
+
+  @override
+  Widget build(BuildContext context) {
+    final double h = size * 1.2;
+    return Transform.rotate(
+      angle: -0.12,
+      child: DecoratedBox(
+        decoration: const BoxDecoration(color: ModernTheme.postcardPaper),
+        child: SizedBox(
+          width: size,
+          height: h,
+          child: CustomPaint(
+            painter: _StampPerforationPainter(fill: color, holeColor: ModernTheme.postcardPaper),
+            child: Center(
+              child: Icon(icon, size: size * 0.5, color: Colors.white),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Cachet de la poste (deux cercles pointillés + coche), utilisé pour
+/// signaler qu'un lieu a déjà été visité : la carte postale a été « envoyée ».
+class _PostmarkPainter extends CustomPainter {
+  final Color color;
+  const _PostmarkPainter({required this.color});
+
+  void _dashedCircle(Canvas canvas, Offset center, double radius, double strokeWidth, double dashDeg, double gapDeg) {
+    final Paint paint = Paint()
+      ..color = color.withOpacity(0.88)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeWidth
+      ..strokeCap = StrokeCap.round;
+    final double dash = dashDeg * math.pi / 180;
+    final double gap = gapDeg * math.pi / 180;
+    double angle = 0;
+    while (angle < math.pi * 2) {
+      final double sweep = math.min(dash, math.pi * 2 - angle);
+      canvas.drawArc(Rect.fromCircle(center: center, radius: radius), angle, sweep, false, paint);
+      angle += dash + gap;
+    }
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Offset c = size.center(Offset.zero);
+    _dashedCircle(canvas, c, size.width / 2 - 1, 2.2, 11, 6);
+    _dashedCircle(canvas, c, size.width / 2 - 7, 1.5, 7, 5);
+  }
+
+  @override
+  bool shouldRepaint(covariant _PostmarkPainter oldDelegate) => oldDelegate.color != color;
+}
+
+// ===========================================================================
 //  ÉCRAN D'ACCUEIL
 // ===========================================================================
 class AccueilScreen extends StatefulWidget {
@@ -459,14 +702,19 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
   late String _userName;
   late String _selectedAvatar;
   late Color _themeColor;
-  int _currentIndex = 1; // 0: Châteaux, 1: Accueil (centre), 2: Paysages
+  // 0: Châteaux · 1: Accueil · 2: Paysages · 3: Monuments · 4: Sites naturels
+  int _currentIndex = 1;
   List<String> _favoriteKeys = [];
   final List<int> _tabHistory = [1];
 
   String _feedFilter = 'all';
+  final Map<String, GlobalKey> _sectionKeys = {};
+  final Set<int> _openFamilies = {2, 4};
   String _query = '';
   int _heroPage = 0;
   Timer? _heroTimer;
+  Timer? _monthlyRecommendationTimer;
+  int _lastRecommendationMonth = DateTime.now().year * 12 + DateTime.now().month;
 
   late final AnimationController _entryAnimController =
   AnimationController(vsync: this, duration: const Duration(milliseconds: 700));
@@ -477,6 +725,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
 
   final PageController _heroController = PageController(viewportFraction: 0.82);
   final ScrollController _scrollController = ScrollController();
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocus = FocusNode();
   final LabStore _lab = LabStore(); // Atelier Voyage (20 fonctionnalités)
@@ -487,6 +736,10 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       'explore': 'Explore la France',
       'headline': 'La France,\nautrement.',
       'franceIntro': 'Partez à la découverte des plus beaux trésors, monuments historiques et paysages spectaculaires de la France à travers un voyage inoubliable.',
+      'monuments': 'Monuments',
+      'sites': 'Sites naturels',
+      'monumentsIntro': 'Églises, ouvrages romains et palais insolites : les monuments qui racontent la France.',
+      'sitesIntro': 'Gorges, lacs, forêts et curiosités naturelles à explorer.',
       'chateauxIntro': 'Plongez au cœur de l’histoire royale en explorant les plus majestueux châteaux et domaines du patrimoine français.',
       'paysagesIntro': 'Évadez-vous à travers des canyons grandioses, des lacs cristallins et des panoramas naturels d’exception.',
       'chateaux': 'Châteaux',
@@ -499,22 +752,29 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       'changeLangLabel': 'Langue de l’application',
       'discover': 'Découvrir',
       'featured': 'À la une',
-      'searchHint': 'Rechercher un lieu…',
+      'searchHint': 'Rechercher un lieu',
       'all': 'Tous',
       'noResults': 'Aucun résultat',
       'noResultsHint': 'Essayez un autre mot ou changez de catégorie.',
       'catChateauxHeritage': '🏰 Châteaux & Patrimoine Historique',
       'catCanyons': '🏜️ Canyons & Déserts',
-      'catGorges': '🛶 Gorges & Eaux Turquoises',
-      'catParks': '🏛️ Parcs & Monuments Insolites',
-      'catPanoramas': '🌋 Panoramas Uniques',
-      'catCalanques': '🌊 Les Calanques de France',
+      'catGorges': '🛶 Gorges, lacs & cascades',
+      'catMontagnes': '⛰️ Montagnes',
+      'catParks': '🌳 Parcs & forêts',
+      'catPanoramas': '🌋 Panoramas & reliefs',
+      'catCalanques': '🌊 Calanques & côtes',
+      'catCuriosites': '✨ Curiosités naturelles',
+      'catMonuments': '⛪ Monuments & Lieux Historiques',
     },
     'en': {
       'welcome': 'Hello',
       'explore': 'Explore France',
       'headline': 'France,\nreimagined.',
       'franceIntro': 'Set out to discover France’s most beautiful treasures, historical monuments, and spectacular landscapes through an unforgettable journey.',
+      'monuments': 'Monuments',
+      'sites': 'Natural sites',
+      'monumentsIntro': 'Churches, Roman works and unusual palaces\u00A0: the monuments that tell the story of France.',
+      'sitesIntro': 'Gorges, lakes, forests and natural wonders to explore.',
       'chateauxIntro': 'Dive into royal history by exploring the most majestic castles and estates of French heritage.',
       'paysagesIntro': 'Escape through grandiose canyons, crystalline lakes, and exceptional natural panoramas.',
       'chateaux': 'Castles',
@@ -527,22 +787,29 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       'changeLangLabel': 'App language',
       'discover': 'Discover',
       'featured': 'Featured',
-      'searchHint': 'Search a place…',
+      'searchHint': 'Search a place',
       'all': 'All',
       'noResults': 'No results',
       'noResultsHint': 'Try another word or switch category.',
       'catChateauxHeritage': '🏰 Castles & Historical Heritage',
       'catCanyons': '🏜️ Canyons & Deserts',
-      'catGorges': '🛶 Gorges & Turquoise Waters',
-      'catParks': '🏛️ Unusual Parks & Monuments',
-      'catPanoramas': '🌋 Unique Panoramas',
-      'catCalanques': '🌊 The Coves of France',
+      'catGorges': '🛶 Gorges, Lakes & Waterfalls',
+      'catMontagnes': '⛰️ Mountains',
+      'catParks': '🌳 Parks & Forests',
+      'catPanoramas': '🌋 Views & Peaks',
+      'catCalanques': '🌊 Coves & Coasts',
+      'catCuriosites': '✨ Natural Wonders',
+      'catMonuments': '⛪ Monuments & Historical Sites',
     },
     'ar': {
       'welcome': 'أهلاً',
       'explore': 'استكشف فرنسا',
       'headline': 'فرنسا\nبعين جديدة',
       'franceIntro': 'انطلق في اكتشاف أجمل كنوز فرنسا ومعالمها التاريخية ومناظرها الطبيعية الخلابة من خلال رحلة لا تنسى.',
+      'monuments': 'المعالم',
+      'sites': 'المواقع الطبيعية',
+      'monumentsIntro': 'كنائس وآثار رومانية وقصور فريدة\u00A0: معالم تروي تاريخ فرنسا.',
+      'sitesIntro': 'مضايق وبحيرات وغابات وعجائب طبيعية للاستكشاف.',
       'chateauxIntro': 'غوصوا في أعماق التاريخ الملكي من خلال استكشاف أروع القلاع والمعالم التاريخية الفرنسية.',
       'paysagesIntro': 'اهربوا إلى طبيعة خلابة بين الأخدود المذهلة، البحيرات الصافية والمناظر الطبيعية الاستثنائية.',
       'chateaux': 'القلاع',
@@ -555,16 +822,19 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       'changeLangLabel': 'لغة التطبيق',
       'discover': 'اكتشف',
       'featured': 'الأبرز',
-      'searchHint': 'ابحث عن وجهة…',
+      'searchHint': 'ابحث عن وجهة',
       'all': 'الكل',
       'noResults': 'لا توجد نتائج',
       'noResultsHint': 'جرّب كلمة أخرى أو غيّر الفئة.',
       'catChateauxHeritage': '🏰 القلاع والتراث التاريخي',
       'catCanyons': '🏜️ الأخدود والصحاري',
-      'catGorges': '🛶 المضايق والمياه الفيروزية',
-      'catParks': '🏛️ الحدائق والآثار غير التقليدية',
-      'catPanoramas': '🌋 المناظر الطبيعية الفريدة',
-      'catCalanques': '🌊 خلجان فرنسا',
+      'catGorges': '🛶 المضايق والبحيرات والشلالات',
+      'catMontagnes': '⛰️ الجبال',
+      'catParks': '🌳 الحدائق والغابات',
+      'catPanoramas': '🌋 المناظر والقمم',
+      'catCalanques': '🌊 الخلجان والسواحل',
+      'catCuriosites': '✨ عجائب طبيعية',
+      'catMonuments': '⛪ المعالم والمواقع التاريخية',
     },
   };
 
@@ -584,11 +854,97 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           'desc': _getLocalizedDesc('chateau_de_chambord', {'fr': 'Chef-d’œuvre de la Renaissance française.', 'en': 'Masterpiece of the French Renaissance.', 'ar': 'تحفة عصر النهضة الفرنسية.'}),
           'imagepath': 'assets/chateaux/cham/2.jpg'
         },
+        {
+          'key': 'chateau_du_haut_koenigsbourg',
+          'name': {'fr': '🏰 Château du Haut-Kœnigsbourg', 'en': '🏰 Haut-Kœnigsbourg Castle', 'ar': '🏰 قلعة أوت كونيغسبورغ'}[_currentLang]!,
+          'desc': _getLocalizedDesc('chateau_du_haut_koenigsbourg', {'fr': 'Forteresse médiévale restaurée dominant la plaine d’Alsace.', 'en': 'Restored medieval fortress overlooking the Alsace plain.', 'ar': 'قلعة من العصور الوسطى تطل على سهل الألزاس.'}),
+          'imagepath': 'assets/chateaux/haut_koenigsbourg/2.webp'
+        },
+        {
+          'key': 'chateau_de_chantilly',
+          'name': {'fr': '🏰 Château de Chantilly', 'en': '🏰 Chantilly Castle', 'ar': '🏰 قلعة شانتيي'}[_currentLang]!,
+          'desc': _getLocalizedDesc('chateau_de_chantilly', {'fr': 'Domaine royal, musée Condé et jardins à la française.', 'en': 'Royal estate, Condé museum and French gardens.', 'ar': 'ملكية ملكية ومتحف كوندي وحدائق فرنسية.'}),
+          'imagepath': 'assets/chateaux/chantilly/5.jpg'
+        },
+        {
+          'key': 'chateau_de_pierrefonds',
+          'name': {'fr': '🏰 Château de Pierrefonds', 'en': '🏰 Pierrefonds Castle', 'ar': '🏰 قلعة بييرفون'}[_currentLang]!,
+          'desc': _getLocalizedDesc('chateau_de_pierrefonds', {'fr': 'Forteresse romantique restaurée par Viollet-le-Duc.', 'en': 'Romantic fortress restored by Viollet-le-Duc.', 'ar': 'قلعة رومانسية رممها فيوليه لو دوك.'}),
+          'imagepath': 'assets/chateaux/pierrefonds/3.jpg'
+        },
+        {
+          'key': 'chateau_de_marcilly',
+          'name': {'fr': '🏰 Château de Marcilly', 'en': '🏰 Marcilly Castle', 'ar': '🏰 قلعة مارسيي'}[_currentLang]!,
+          'desc': _getLocalizedDesc('chateau_de_marcilly', {'fr': 'Élégante demeure nichée au cœur de la campagne.', 'en': 'Elegant residence nestled in the countryside.', 'ar': 'مقر أنيق وسط الريف.'}),
+          'imagepath': 'assets/chateaux/marcilly/1.jpg'
+        },
+        {
+          'key': 'chateau_de_menthon_saint_bernard',
+          'name': {'fr': '🏰 Château de Menthon-Saint-Bernard', 'en': '🏰 Menthon-Saint-Bernard Castle', 'ar': '🏰 قلعة مونتون سان برنار'}[_currentLang]!,
+          'desc': _getLocalizedDesc('chateau_de_menthon_saint_bernard', {'fr': 'Silhouette féerique au bord du lac d’Annecy.', 'en': 'Fairy-tale silhouette on the shores of Lake Annecy.', 'ar': 'قلعة ساحرة على ضفاف بحيرة أنسي.'}),
+          'imagepath': 'assets/chateaux/menthon/3.webp'
+        },
+        {
+          'key': 'chateau_de_duingt',
+          'name': {'fr': '🏰 Château de Duingt', 'en': '🏰 Duingt Castle', 'ar': '🏰 قلعة دوينت'}[_currentLang]!,
+          'desc': _getLocalizedDesc('chateau_de_duingt', {'fr': 'Petit château posé sur une presqu’île du lac d’Annecy.', 'en': 'Small castle on a peninsula of Lake Annecy.', 'ar': 'قلعة صغيرة على شبه جزيرة في بحيرة أنسي.'}),
+          'imagepath': 'assets/chateaux/duingt/2.jpg'
+        },
+        {
+          'key': 'chateau_de_foix',
+          'name': {'fr': '🏰 Château de Foix', 'en': '🏰 Foix Castle', 'ar': '🏰 قلعة فوا'}[_currentLang]!,
+          'desc': _getLocalizedDesc('chateau_de_foix', {'fr': 'Trois tours médiévales dominant les Pyrénées ariégeoises.', 'en': 'Three medieval towers overlooking the Ariège Pyrenees.', 'ar': 'ثلاثة أبراج من العصور الوسطى تطل على جبال البيرينيه.'}),
+          'imagepath': 'assets/chateaux/foix/1.webp'
+        },
+        {
+          'key': 'chateau_de_vincennes',
+          'name': {'fr': '🏰 Château de Vincennes', 'en': '🏰 Vincennes Castle', 'ar': '🏰 قلعة فانسين'}[_currentLang]!,
+          'desc': _getLocalizedDesc('chateau_de_vincennes', {'fr': 'Plus haut donjon médiéval d’Europe aux portes de Paris.', 'en': 'Tallest medieval keep in Europe at the gates of Paris.', 'ar': 'أعلى برج من العصور الوسطى في أوروبا عند مداخل باريس.'}),
+          'imagepath': 'assets/chateaux/vincennes/1.jpg'
+        },
       ],
     },
   ];
 
-  List<Map<String, dynamic>> get _paysagesCategories => [
+  List<Map<String, dynamic>> get _monumentsCategories => [
+    {
+      'categoryKey': 'catMonuments',
+      'items': [
+        {
+          'key': 'eglise_saint_joseph_du_havre',
+          'name': {'fr': '⛪ Église Saint-Joseph du Havre', 'en': '⛪ St. Joseph’s Church, Le Havre', 'ar': '⛪ كنيسة القديس يوسف في لوهافر'}[_currentLang]!,
+          'desc': _getLocalizedDesc('eglise_saint_joseph_du_havre', {'fr': 'Tour-lanterne emblématique conçue par Auguste Perret.', 'en': 'Iconic lantern tower designed by Auguste Perret.', 'ar': 'برج فانوس شهير من تصميم أوغست بيريه.'}),
+          'imagepath': 'assets/havre/5.jpg'
+        },
+        {
+          'key': 'pont_du_gard',
+          'name': {'fr': '🏛️ Pont du Gard', 'en': '🏛️ Pont du Gard', 'ar': '🏛️ جسر غار'}[_currentLang]!,
+          'desc': _getLocalizedDesc('pont_du_gard', {'fr': 'Chef-d’œuvre de l’architecture romaine.', 'en': 'Masterpiece of Roman architecture.', 'ar': 'تحفة الهندسة المعمارية الرومانية.'}),
+          'imagepath': 'assets/images/pont.webp'
+        },
+        {
+          'key': 'palais_ideal',
+          'name': {'fr': '🏯 Palais Idéal', 'en': '🏯 Ideal Palace', 'ar': '🏯 القصر المثالي'}[_currentLang]!,
+          'desc': _getLocalizedDesc('palais_ideal', {'fr': 'Chef-d’œuvre d’architecture naïve et insolite.', 'en': 'Masterpiece of naïve and unusual architecture.', 'ar': 'تحفة العمارة الساذجة وغير التقليدية.'}),
+          'imagepath': 'assets/images/facteur-cheval.jpg'
+        },
+        {
+          'key': 'mont_saint_michel',
+          'name': {'fr': '🏰 Mont Saint-Michel', 'en': '🏰 Mont Saint-Michel', 'ar': '🏰 مون سان ميشل'}[_currentLang]!,
+          'desc': _getLocalizedDesc('mont_saint_michel', {'fr': 'Merveille de l’Occident entre mer et ciel.', 'en': 'Wonder of the West between sea and sky.', 'ar': 'عجيبة الغرب بين البحر والسماء.'}),
+          'imagepath': 'assets/image/24.webp'
+        },
+        {
+          'key': 'dragon_des_marees',
+          'name': {'fr': '🐉 Le Dragon des Marées', 'en': '🐉 The Tide Dragon', 'ar': '🐉 تنين المد والجزر'}[_currentLang]!,
+          'desc': _getLocalizedDesc('dragon_des_marees', {'fr': 'Squelette marin géant dévoilé par la marée à Saint-Brevin-les-Pins.', 'en': 'Giant sea skeleton revealed by the tide at Saint-Brevin-les-Pins.', 'ar': 'هيكل بحري عملاق يكشفه الجزر في سان بريفان لي بان.'}),
+          'imagepath': 'assets/dragon/1.webp'
+        },
+      ],
+    },
+  ];
+
+  List<Map<String, dynamic>> get _paysagesRaw => [
     {
       'categoryKey': 'catCanyons',
       'items': [
@@ -625,112 +981,6 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       ],
     },
     {
-      'categoryKey': 'catGorges',
-      'items': [
-        {
-          'key': 'gorges_du_verdon',
-          'name': {'fr': '🛶 Gorges du Verdon', 'en': '🛶 Verdon Gorges', 'ar': '🛶 مضيق فيردون'}[_currentLang]!,
-          'desc': _getLocalizedDesc('gorges_du_verdon', {'fr': 'Le Grand Canyon européen aux eaux émeraude.', 'en': 'The European Grand Canyon with emerald waters.', 'ar': 'الأخدود الأوروبي الكبير بمياهه الزمردية.'}),
-          'imagepath': 'assets/images/VERDON.jpg'
-        },
-        {
-          'key': 'ile_de_la_vierge',
-          'name': {'fr': '🏝️ Île de la Vierge', 'en': '🏝️ Virgin Island', 'ar': '🏝️ جزيرة العذراء'}[_currentLang]!,
-          'desc': _getLocalizedDesc('ile_de_la_vierge', {'fr': 'Eaux cristallines et beauté sauvage en Bretagne.', 'en': 'Crystalline waters and wild beauty in Brittany.', 'ar': 'مياه صافية وجمال بري في بريتاني.'}),
-          'imagepath': 'assets/images/crique-ile-vierge-crozon.jpg'
-        },
-        {
-          'key': 'gorges_du_fier',
-          'name': {'fr': '🌉 Gorges du Fier', 'en': '🌉 Fier Gorges', 'ar': '🌉 مضيق فيير'}[_currentLang]!,
-          'desc': _getLocalizedDesc('gorges_du_fier', {'fr': 'Canyon spectaculaire creusé par l’eau.', 'en': 'Spectacular canyon carved by water.', 'ar': 'أخدود رائع حفرته المياه.'}),
-          'imagepath': 'assets/images/gorges-du-fier-annecy-15.jpg'
-        },
-        {
-          'key': 'cascades_des_tufs',
-          'name': {'fr': '💧 Cascades des Tufs', 'en': '💧 Tufs Waterfalls', 'ar': '💧 شلالات توف'}[_currentLang]!,
-          'desc': _getLocalizedDesc('cascades_des_tufs', {'fr': 'Chutes d’eau féeriques et moussues.', 'en': 'Fairy and mossy waterfalls.', 'ar': 'شلالات ساحرة ومغطاة بالطحالب.'}),
-          'imagepath': 'assets/images/Cascade-des-Tuffes-Les-Planches-pres-Arbois.jpg'
-        },
-        {
-          'key': 'meandre_de_queuille',
-          'name': {'fr': '🌿 Méandre de Queuille', 'en': '🌿 Queuille Meander', 'ar': '🌿 منعطف كويي'}[_currentLang]!,
-          'desc': _getLocalizedDesc('meandre_de_queuille', {'fr': 'Boucle spectaculaire de la rivière en Auvergne.', 'en': 'Spectacular river loop in Auvergne.', 'ar': 'حلقة نهر مذهلة في أوفيرني.'}),
-          'imagepath': 'assets/images/4e582873ad7ec56c2ad9a98a3cca8ed8.jpg'
-        },
-        {
-          'key': 'lac_de_lorceyrette',
-          'name': {'fr': '🇨🇦 Lac de l’Orceyrette', 'en': '🇨🇦 Lake Lorceyrette', 'ar': '🇨🇦 بحيرة لورسيريت'}[_currentLang]!,
-          'desc': _getLocalizedDesc('lac_de_lorceyrette', {'fr': 'Écrin d’eau paisible et verdoyant.', 'en': 'Peaceful and green water setting.', 'ar': 'محيط مائي هادئ وخراج.'}),
-          'imagepath': 'assets/images/780_lac-de-lorceyrette-mducroux.jpg'
-        },
-        {
-          'key': 'lac_d_allos',
-          'name': {'fr': '🇳🇴 Lac d’Allos', 'en': '🇳🇴 Lake Allos', 'ar': '🇳🇴 بحيرة ألوس'}[_currentLang]!,
-          'desc': _getLocalizedDesc('lac_d_allos', {'fr': 'Plus grand lac naturel de altitude d’Europe.', 'en': 'Largest high-altitude natural lake in Europe.', 'ar': 'أكبر بحيرة طبيعية عالية السطح في أوروبا.'}),
-          'imagepath': 'assets/images/19.jpg'
-        },
-        {
-          'key': 'plateau_des_1000_etangs',
-          'name': {'fr': '🇫🇮 Plateau des 1000 Étangs', 'en': '🇫🇮 Plateau of 1000 Ponds', 'ar': '🇫🇮 هضبة ألف بركة'}[_currentLang]!,
-          'desc': _getLocalizedDesc('plateau_des_1000_etangs', {'fr': 'Petite Finlande française aux reflets miroirs.', 'en': 'Little French Finland with mirror reflections.', 'ar': 'فنلندا الفرنسية الصغيرة بانعكاسات المرايا.'}),
-          'imagepath': 'assets/image/4.jpg'
-        },
-      ],
-    },
-    {
-      'categoryKey': 'catParks',
-      'items': [
-        {
-          'key': 'buttes_chaumont',
-          'name': {'fr': 'Parc Buttes-Chaumont', 'en': 'Buttes-Chaumont Park', 'ar': 'حديقة بوت شومون'}[_currentLang]!,
-          'desc': _getLocalizedDesc('buttes_chaumont', {'fr': 'Parc vallonné aux vues panoramiques.', 'en': 'Hilly park with panoramic views.', 'ar': 'حديقة تلال ذات مناظر بانورامية.'}),
-          'imagepath': 'assets/images/parc-des-Buttes-Chaumont-de-Paris.jpg'
-        },
-        {
-          'key': 'palais_ideal',
-          'name': {'fr': '🏯 Palais Idéal', 'en': '🏯 Ideal Palace', 'ar': '🏯 القصر المثالي'}[_currentLang]!,
-          'desc': _getLocalizedDesc('palais_ideal', {'fr': 'Chef-d’œuvre d’architecture naïve et insolite.', 'en': 'Masterpiece of naïve and unusual architecture.', 'ar': 'تحفة العمارة الساذجة وغير التقليدية.'}),
-          'imagepath': 'assets/images/facteur-cheval.jpg'
-        },
-        {
-          'key': 'parc_monceau',
-          'name': {'fr': '⛲ Parc Monceau', 'en': '⛲ Monceau Park', 'ar': '⛲ حديقة مونصو'}[_currentLang]!,
-          'desc': _getLocalizedDesc('parc_monceau', {'fr': 'Havre de paix élégant au cœur de la ville.', 'en': 'Elegant haven of peace in the heart of the city.', 'ar': 'ملاذ هادئ وأنيق في قلب المدينة.'}),
-          'imagepath': 'assets/images/597240-visuel-paris-parc-monceau.jpg'
-        },
-        {
-          'key': 'foret_fontainebleau',
-          'name': {'fr': '🌲 Foret Fontainebleau', 'en': '🌲 Fontainebleau Forest', 'ar': '🌲 غابة فونتينبلو'}[_currentLang]!,
-          'desc': _getLocalizedDesc('foret_fontainebleau', {'fr': 'Hêtre majestueux et chaos rocheux légendaires.', 'en': 'Majestic beech and legendary rocky chaos.', 'ar': 'شجر الزان المهيب والفوضى الصخرية الأسطورية.'}),
-          'imagepath': 'assets/images/foret-de-fontainebleau.jpg'
-        },
-        {
-          'key': 'chemin_des_cimes',
-          'name': {'fr': '🌳 Chemin des Cimes', 'en': '🌳 Treetop Walk', 'ar': '🌳 مسار القمم'}[_currentLang]!,
-          'desc': _getLocalizedDesc('chemin_des_cimes', {'fr': 'Promenade suspendue au-dessus de la canopée.', 'en': 'Suspended walk above the canopy.', 'ar': 'نزهة معلقة فوق المظلة.'}),
-          'imagepath': 'assets/images/88.jpg'
-        },
-        {
-          'key': 'mont_saint_michel',
-          'name': {'fr': '🏰 Mont Saint-Michel', 'en': '🏰 Mont Saint-Michel', 'ar': '🏰 مون سان ميشل'}[_currentLang]!,
-          'desc': _getLocalizedDesc('mont_saint_michel', {'fr': 'Merveille de l’Occident entre mer et ciel.', 'en': 'Wonder of the West between sea and sky.', 'ar': 'عجيبة الغرب بين البحر والسماء.'}),
-          'imagepath': 'assets/image/24.webp'
-        },
-        {
-          'key': 'foret_de_broceliande',
-          'name': {'fr': '🧙‍♂️ Forêt de Brocéliande', 'en': '🧙‍♂️ Brocéliande Forest', 'ar': '🧙‍♂️ غابة بروسيلياند'}[_currentLang]!,
-          'desc': _getLocalizedDesc('foret_de_broceliande', {'fr': 'Forêt légendaire des contes arthuriens.', 'en': 'Legendary forest of Arthurian tales.', 'ar': 'غابة الأساطير لقصص الملك آرثر.'}),
-          'imagepath': 'assets/image/51.jpg'
-        },
-        {
-          'key': 'gouffre_de_padirac',
-          'name': {'fr': '🕳️ Le Gouffre de Padirac', 'en': '🕳️ Padirac Cave', 'ar': '🕳️ كهف باديراك'}[_currentLang]!,
-          'desc': _getLocalizedDesc('gouffre_de_padirac', {'fr': 'Immense cavité souterraine et rivière mystérieuse.', 'en': 'Huge underground cavity and mysterious river.', 'ar': 'تجويف أرضي ضخم ونهر غامض.'}),
-          'imagepath': 'assets/image/58.jpg'
-        },
-      ],
-    },
-    {
       'categoryKey': 'catPanoramas',
       'items': [
         {
@@ -740,10 +990,10 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           'imagepath': 'assets/images/dome.webp'
         },
         {
-          'key': 'pont_du_gard',
-          'name': {'fr': '🏛️ Pont du Gard', 'en': '🏛️ Pont du Gard', 'ar': '🏛️ جسر غار'}[_currentLang]!,
-          'desc': _getLocalizedDesc('pont_du_gard', {'fr': 'Chef-d’œuvre de l’architecture romaine.', 'en': 'Masterpiece of Roman architecture.', 'ar': 'تحفة الهندسة المعمارية الرومانية.'}),
-          'imagepath': 'assets/images/pont.webp'
+          'key': 'etretat',
+          'name': {'fr': '🌊 Étretat', 'en': '🌊 Étretat Cliffs', 'ar': '🌊 إتريتا'}[_currentLang]!,
+          'desc': _getLocalizedDesc('etretat', {'fr': 'Falaises crayeuses spectaculaires de Normandie.', 'en': 'Spectacular chalk cliffs of Normandy.', 'ar': 'المنحدرات الطباشيرية المذهلة في نورماندي.'}),
+          'imagepath': 'assets/imag/33.webp'
         },
         {
           'key': 'marais_d_aigues_mortes',
@@ -752,10 +1002,64 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           'imagepath': 'assets/images/5.jpg'
         },
         {
-          'key': 'etretat',
-          'name': {'fr': '🌊 Étretat', 'en': '🌊 Étretat Cliffs', 'ar': '🌊 إتريتا'}[_currentLang]!,
-          'desc': _getLocalizedDesc('etretat', {'fr': 'Falaises crayeuses spectaculaires de Normandie.', 'en': 'Spectacular chalk cliffs of Normandy.', 'ar': 'المنحدرات الطباشيرية المذهلة في نورماندي.'}),
-          'imagepath': 'assets/imag/33.webp'
+          'key': 'pic_du_canigou',
+          'name': {'fr': '⛰️ Pic du Canigou', 'en': '⛰️ Pic du Canigou', 'ar': '⛰️ قمة كانيغو'}[_currentLang]!,
+          'desc': _getLocalizedDesc('pic_du_canigou', {'fr': 'Sommet sacré des Pyrénées-Orientales veillant sur la Catalogne.', 'en': 'Sacred summit of the Eastern Pyrenees overlooking Catalonia.', 'ar': 'قمة مقدسة في جبال البيرينيه الشرقية تطل على كاتالونيا.'}),
+          'imagepath': 'assets/images/pic_du_canigou/1.jpg'
+        },
+        {
+          'key': 'cote_de_granit_rose',
+          'name': {'fr': '🌸 Côte de Granit Rose', 'en': '🌸 Pink Granite Coast', 'ar': '🌸 ساحل الغرانيت الوردي'}[_currentLang]!,
+          'desc': _getLocalizedDesc('cote_de_granit_rose', {'fr': 'Rochers roses sculptés par la mer en Bretagne.', 'en': 'Pink rocks sculpted by the sea in Brittany.', 'ar': 'صخور وردية نحتها البحر في بريتاني.'}),
+          'imagepath': 'assets/images/cote_de_granit_rose/2.webp'
+        },
+        {
+          'key': 'massif_de_l_esterel',
+          'name': {'fr': '🔥 Massif de l’Estérel', 'en': '🔥 Estérel Massif', 'ar': '🔥 كتلة إستيريل'}[_currentLang]!,
+          'desc': _getLocalizedDesc('massif_de_l_esterel', {'fr': 'Roches rouges volcaniques plongeant dans la Méditerranée.', 'en': 'Red volcanic rocks plunging into the Mediterranean.', 'ar': 'صخور بركانية حمراء تنحدر نحو البحر المتوسط.'}),
+          'imagepath': 'assets/images/massif_de_l_esterel/1.webp'
+        },
+        {
+          'key': 'montagne_sainte_victoire',
+          'name': {'fr': '🎨 Montagne Sainte-Victoire', 'en': '🎨 Sainte-Victoire Mountain', 'ar': '🎨 جبل سانت فيكتوار'}[_currentLang]!,
+          'desc': _getLocalizedDesc('montagne_sainte_victoire', {'fr': 'Crête calcaire immortalisée par Cézanne près d’Aix-en-Provence.', 'en': 'Limestone ridge immortalized by Cézanne near Aix-en-Provence.', 'ar': 'سلسلة جيرية خلدها سيزان قرب إيكس أون بروفانس.'}),
+          'imagepath': 'assets/images/montagne_sainte_victoire/1.png'
+        },
+        {
+          'key': 'aiguilles_de_bavella',
+          'name': {'fr': '🗻 Aiguilles de Bavella', 'en': '🗻 Bavella Needles', 'ar': '🗻 إبر بافيلا'}[_currentLang]!,
+          'desc': _getLocalizedDesc('aiguilles_de_bavella', {'fr': 'Crêtes rocheuses spectaculaires au cœur de la Corse.', 'en': 'Spectacular rocky ridges in the heart of Corsica.', 'ar': 'سلاسل صخرية مذهلة في قلب كورسيكا.'}),
+          'imagepath': 'assets/images/aiguilles_de_bavella/1.webp'
+        },
+        {
+          'key': 'terrils_jumeaux_haillicourt',
+          'name': {'fr': '⛰️ Terrils Jumeaux – Haillicourt', 'en': '⛰️ Twin Slag Heaps – Haillicourt', 'ar': '⛰️ التلال التوأم – هاييكور'}[_currentLang]!,
+          'desc': _getLocalizedDesc('terrils_jumeaux_haillicourt', {'fr': 'Anciens terrils miniers reconvertis, classés à l’UNESCO.', 'en': 'Former mining slag heaps, UNESCO-listed.', 'ar': 'تلال مناجم قديمة مدرجة في اليونسكو.'}),
+          'imagepath': 'assets/images/terrils_jumeaux_haillicourt/2.webp'
+        },
+        {
+          'key': 'roche_verre_bouteille_dos_dane',
+          'name': {'fr': '🟢 Roche Verre Bouteille – Dos-d’Âne', 'en': '🟢 Bottle-Glass Rock – Dos-d’Âne', 'ar': '🟢 صخرة زجاج الزجاجة – دو دان'}[_currentLang]!,
+          'desc': _getLocalizedDesc('roche_verre_bouteille_dos_dane', {'fr': 'Point de vue vertigineux sur le cirque de Mafate à La Réunion.', 'en': 'Vertiginous viewpoint over the Mafate cirque in Réunion.', 'ar': 'نقطة مشاهدة مذهلة على حوض مافات في لا ريونيون.'}),
+          'imagepath': 'assets/image/roche_verre_bouteille_dos_dane/1.webp'
+        },
+        {
+          'key': 'cirque_de_navacelles',
+          'name': {'fr': '🏞️ Cirque de Navacelles', 'en': '🏞️ Cirque de Navacelles', 'ar': '🏞️ حلبة نافاسيل'}[_currentLang]!,
+          'desc': _getLocalizedDesc('cirque_de_navacelles', {'fr': 'Immense méandre creusé par la Vis entre Hérault et Gard.', 'en': 'A huge meander carved by the Vis river between Hérault and Gard.', 'ar': 'منعطف هائل حفره نهر فيس بين إيرو وغار.'}),
+          'imagepath': 'assets/images/cirque_de_navacelles/1.jpg'
+        },
+        {
+          'key': 'dentelles_de_montmirail',
+          'name': {'fr': '⛰️ Dentelles de Montmirail', 'en': '⛰️ Dentelles de Montmirail', 'ar': '⛰️ قمم دنتيل دو مونميراي'}[_currentLang]!,
+          'desc': _getLocalizedDesc('dentelles_de_montmirail', {'fr': 'Crêtes calcaires finement découpées au milieu des vignes du Vaucluse.', 'en': 'Jagged limestone ridges among the vineyards of Vaucluse.', 'ar': 'قمم كلسية مسننة وسط كروم فوكلوز.'}),
+          'imagepath': 'assets/images/dentelles_de_montmirail/1.webp'
+        },
+        {
+          'key': 'mont_blanc',
+          'name': {'fr': '🏔️ Mont Blanc', 'en': '🏔️ Mont Blanc', 'ar': '🏔️ مون بلان'}[_currentLang]!,
+          'desc': _getLocalizedDesc('mont_blanc', {'fr': 'Le plus haut sommet des Alpes, à admirer depuis la vallée de Chamonix.', 'en': 'The highest peak in the Alps, best admired from the Chamonix valley.', 'ar': 'أعلى قمة في الألب، تُشاهد من وادي شاموني.'}),
+          'imagepath': 'assets/images/mont_blanc/1.jpeg'
         },
       ],
     },
@@ -780,28 +1084,432 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           'desc': _getLocalizedDesc('calanques_de_piana', {'fr': 'Roches rouges sculptées par le vent en Corse.', 'en': 'Red rocks sculpted by the wind in Corsica.', 'ar': 'الصخور الحمراء المنحوتة بفعل الرياح في كورسيكا.'}),
           'imagepath': 'assets/image/41.webp'
         },
+        {
+          'key': 'ile_de_la_vierge',
+          'name': {'fr': '🏝️ Île de la Vierge', 'en': '🏝️ Virgin Island', 'ar': '🏝️ جزيرة العذراء'}[_currentLang]!,
+          'desc': _getLocalizedDesc('ile_de_la_vierge', {'fr': 'Eaux cristallines et beauté sauvage en Bretagne.', 'en': 'Crystalline waters and wild beauty in Brittany.', 'ar': 'مياه صافية وجمال بري في بريتاني.'}),
+          'imagepath': 'assets/images/crique-ile-vierge-crozon.jpg'
+        },
+        {
+          'key': 'anse_castalia_anse_bertrand',
+          'name': {'fr': '🏝️ Anse Castalia – Anse-Bertrand', 'en': '🏝️ Castalia Cove – Anse-Bertrand', 'ar': '🏝️ خليج كاستاليا – آنس برتران'}[_currentLang]!,
+          'desc': _getLocalizedDesc('anse_castalia_anse_bertrand', {'fr': 'Crique sauvage et préservée au nord de la Guadeloupe.', 'en': 'Wild, unspoiled cove in northern Guadeloupe.', 'ar': 'خليج بري ومحمي في شمال غوادلوب.'}),
+          'imagepath': 'assets/images/anse_castalia_anse_bertrand/1.jpg'
+        },
+        {
+          'key': 'anse_a_la_fontaine_capesterre',
+          'name': {'fr': '🌊 Anse à la Fontaine – Capesterre-Belle-Eau', 'en': '🌊 Anse à la Fontaine – Capesterre-Belle-Eau', 'ar': '🌊 آنس أ لا فونتين – كابستير بيل أو'}[_currentLang]!,
+          'desc': _getLocalizedDesc('anse_a_la_fontaine_capesterre', {'fr': 'Plage confidentielle bordée de cocotiers en Guadeloupe.', 'en': 'Secluded beach lined with coconut trees in Guadeloupe.', 'ar': 'شاطئ هادئ محاط بأشجار النخيل في غوادلوب.'}),
+          'imagepath': 'assets/images/anse_a_la_fontaine_capesterre/1.webp'
+        },
       ],
     },
+  ];
+
+  List<Map<String, dynamic>> get _sitesRaw => [
+    {
+      'categoryKey': 'catGorges',
+      'items': [
+        {
+          'key': 'gorges_du_verdon',
+          'name': {'fr': '🛶 Gorges du Verdon', 'en': '🛶 Verdon Gorges', 'ar': '🛶 مضيق فيردون'}[_currentLang]!,
+          'desc': _getLocalizedDesc('gorges_du_verdon', {'fr': 'Le Grand Canyon européen aux eaux émeraude.', 'en': 'The European Grand Canyon with emerald waters.', 'ar': 'الأخدود الأوروبي الكبير بمياهه الزمردية.'}),
+          'imagepath': 'assets/images/VERDON.jpg'
+        },
+        {
+          'key': 'gorges_du_tarn',
+          'name': {'fr': '🛶 Gorges du Tarn', 'en': '🛶 Tarn Gorges', 'ar': '🛶 مضيق تارن'}[_currentLang]!,
+          'desc': _getLocalizedDesc('gorges_du_tarn', {'fr': 'Canyon spectaculaire creusé entre Causses et falaises.', 'en': 'Spectacular canyon carved between causses and cliffs.', 'ar': 'أخدود مذهل بين الهضاب والمنحدرات.'}),
+          'imagepath': 'assets/images/gorges_du_tarn/5.webp'
+        },
+        {
+          'key': 'gorges_du_fier',
+          'name': {'fr': '🌉 Gorges du Fier', 'en': '🌉 Fier Gorges', 'ar': '🌉 مضيق فيير'}[_currentLang]!,
+          'desc': _getLocalizedDesc('gorges_du_fier', {'fr': 'Canyon spectaculaire creusé par l’eau.', 'en': 'Spectacular canyon carved by water.', 'ar': 'أخدود رائع حفرته المياه.'}),
+          'imagepath': 'assets/images/gorges-du-fier-annecy-15.jpg'
+        },
+        {
+          'key': 'canyon_riviere_moustique_petit_bourg',
+          'name': {'fr': '🌿 Canyon de la Rivière Moustique – Petit-Bourg', 'en': '🌿 Moustique River Canyon – Petit-Bourg', 'ar': '🌿 وادي نهر موستيك – بوتي بورغ'}[_currentLang]!,
+          'desc': _getLocalizedDesc('canyon_riviere_moustique_petit_bourg', {'fr': 'Canyon tropical et bassins naturels en pleine forêt guadeloupéenne.', 'en': 'Tropical canyon and natural pools in the Guadeloupe forest.', 'ar': 'وادٍ استوائي وأحواض طبيعية في غابة غوادلوب.'}),
+          'imagepath': 'assets/images/canyon_riviere_moustique_petit_bourg/5.webp'
+        },
+        {
+          'key': 'cascades_des_tufs',
+          'name': {'fr': '💧 Cascades des Tufs', 'en': '💧 Tufs Waterfalls', 'ar': '💧 شلالات توف'}[_currentLang]!,
+          'desc': _getLocalizedDesc('cascades_des_tufs', {'fr': 'Chutes d’eau féeriques et moussues.', 'en': 'Fairy and mossy waterfalls.', 'ar': 'شلالات ساحرة ومغطاة بالطحالب.'}),
+          'imagepath': 'assets/images/Cascade-des-Tuffes-Les-Planches-pres-Arbois.jpg'
+        },
+        {
+          'key': 'sillans_la_cascade',
+          'name': {'fr': '💧 Cascade de Sillans', 'en': '💧 Sillans Waterfall', 'ar': '💧 شلال سيان'}[_currentLang]!,
+          'desc': _getLocalizedDesc('sillans_la_cascade', {'fr': 'Chute d’eau turquoise nichée dans un écrin provençal.', 'en': 'Turquoise waterfall set in a Provençal landscape.', 'ar': 'شلال فيروزي وسط طبيعة بروفنسالية.'}),
+          'imagepath': 'assets/images/sillans_la_cascade/2.jpg'
+        },
+        {
+          'key': 'cascades_du_herisson',
+          'name': {'fr': '💦 Cascades du Hérisson', 'en': '💦 Hérisson Waterfalls', 'ar': '💦 شلالات هيريسون'}[_currentLang]!,
+          'desc': _getLocalizedDesc('cascades_du_herisson', {'fr': 'Chapelet de cascades et vasques turquoise dans le Jura.', 'en': 'String of waterfalls and turquoise pools in the Jura.', 'ar': 'سلسلة شلالات وبرك فيروزية في جورا.'}),
+          'imagepath': 'assets/images/cascades_du_herisson/1.jpg'
+        },
+        {
+          'key': 'meandre_de_queuille',
+          'name': {'fr': '🌿 Méandre de Queuille', 'en': '🌿 Queuille Meander', 'ar': '🌿 منعطف كويي'}[_currentLang]!,
+          'desc': _getLocalizedDesc('meandre_de_queuille', {'fr': 'Boucle spectaculaire de la rivière en Auvergne.', 'en': 'Spectacular river loop in Auvergne.', 'ar': 'حلقة نهر مذهلة في أوفيرني.'}),
+          'imagepath': 'assets/images/4e582873ad7ec56c2ad9a98a3cca8ed8.jpg'
+        },
+        {
+          'key': 'lac_d_annecy',
+          'name': {'fr': '💎 Lac d’Annecy', 'en': '💎 Lake Annecy', 'ar': '💎 بحيرة أنسي'}[_currentLang]!,
+          'desc': _getLocalizedDesc('lac_d_annecy', {'fr': 'L’un des lacs les plus purs d’Europe, bordé de montagnes.', 'en': 'One of Europe’s purest lakes, surrounded by mountains.', 'ar': 'واحدة من أنقى بحيرات أوروبا محاطة بالجبال.'}),
+          'imagepath': 'assets/images/lac_d_annecy/1.jpg'
+        },
+        {
+          'key': 'region_des_4_lacs',
+          'name': {'fr': '🏔️ Région des 4 Lacs', 'en': '🏔️ Region of the 4 Lakes', 'ar': '🏔️ منطقة البحيرات الأربع'}[_currentLang]!,
+          'desc': _getLocalizedDesc('region_des_4_lacs', {'fr': 'Panorama jurassien sur quatre lacs depuis un belvédère unique.', 'en': 'Jura panorama over four lakes from a unique viewpoint.', 'ar': 'بانوراما جورا على أربع بحيرات من نقطة مشاهدة فريدة.'}),
+          'imagepath': 'assets/images/region_des_4_lacs/1.jpg'
+        },
+        {
+          'key': 'lac_de_capitello',
+          'name': {'fr': '💙 Lacs de Capitello', 'en': '💙 Capitello Lakes', 'ar': '💙 بحيرات كابيتيلو'}[_currentLang]!,
+          'desc': _getLocalizedDesc('lac_de_capitello', {'fr': 'Lacs glaciaires turquoise au cœur du massif corse.', 'en': 'Turquoise glacial lakes in the heart of Corsica.', 'ar': 'بحيرات جليدية فيروزية في قلب جبال كورسيكا.'}),
+          'imagepath': 'assets/images/lac_de_capitello/1.jpg'
+        },
+        {
+          'key': 'lac_d_allos',
+          'name': {'fr': '🇳🇴 Lac d’Allos', 'en': '🇳🇴 Lake Allos', 'ar': '🇳🇴 بحيرة ألوس'}[_currentLang]!,
+          'desc': _getLocalizedDesc('lac_d_allos', {'fr': 'Plus grand lac naturel de altitude d’Europe.', 'en': 'Largest high-altitude natural lake in Europe.', 'ar': 'أكبر بحيرة طبيعية عالية السطح في أوروبا.'}),
+          'imagepath': 'assets/images/19.jpg'
+        },
+        {
+          'key': 'lac_de_lorceyrette',
+          'name': {'fr': '🇨🇦 Lac de l’Orceyrette', 'en': '🇨🇦 Lake Lorceyrette', 'ar': '🇨🇦 بحيرة لورسيريت'}[_currentLang]!,
+          'desc': _getLocalizedDesc('lac_de_lorceyrette', {'fr': 'Écrin d’eau paisible et verdoyant.', 'en': 'Peaceful and green water setting.', 'ar': 'محيط مائي هادئ وخراج.'}),
+          'imagepath': 'assets/images/780_lac-de-lorceyrette-mducroux.jpg'
+        },
+        {
+          'key': 'plateau_des_1000_etangs',
+          'name': {'fr': '🇫🇮 Plateau des 1000 Étangs', 'en': '🇫🇮 Plateau of 1000 Ponds', 'ar': '🇫🇮 هضبة ألف بركة'}[_currentLang]!,
+          'desc': _getLocalizedDesc('plateau_des_1000_etangs', {'fr': 'Petite Finlande française aux reflets miroirs.', 'en': 'Little French Finland with mirror reflections.', 'ar': 'فنلندا الفرنسية الصغيرة بانعكاسات المرايا.'}),
+          'imagepath': 'assets/image/4.jpg'
+        },
+        {
+          'key': 'gorges_de_nouailles',
+          'name': {'fr': '🛶 Gorges de Nouailles', 'en': '🛶 Nouailles Gorges', 'ar': '🛶 مضيق نواي'}[_currentLang]!,
+          'desc': _getLocalizedDesc('gorges_de_nouailles', {'fr': 'Gorges boisées près de la source de la Loue, dans le Doubs.', 'en': 'Wooded gorges near the source of the Loue river, in the Doubs.', 'ar': 'مضيق مشجر قرب منبع نهر لو في إقليم دو.'}),
+          'imagepath': 'assets/images/gorges_de_nouailles/1.jpg'
+        },
+        {
+          'key': 'lac_bleu',
+          'name': {'fr': '💧 Lac Bleu', 'en': '💧 Blue Lake (Lac Bleu)', 'ar': '💧 البحيرة الزرقاء'}[_currentLang]!,
+          'desc': _getLocalizedDesc('lac_bleu', {'fr': 'Grand lac de montagne aux eaux profondes dans les Hautes-Pyrénées.', 'en': 'Deep mountain lake in the Hautes-Pyrénées.', 'ar': 'بحيرة جبلية عميقة في جبال البرانس العليا.'}),
+          'imagepath': 'assets/images/lac_bleu/1.webp'
+        },
+        {
+          'key': 'lac_d_oo',
+          'name': {'fr': '🏞️ Lac d’Oô', 'en': '🏞️ Lake Oô', 'ar': '🏞️ بحيرة أوو'}[_currentLang]!,
+          'desc': _getLocalizedDesc('lac_d_oo', {'fr': 'Lac pyrénéen alimenté par une grande cascade, près de Luchon.', 'en': 'Pyrenean lake fed by a tall waterfall, near Luchon.', 'ar': 'بحيرة في البرانس يغذيها شلال كبير قرب لوشون.'}),
+          'imagepath': 'assets/images/lac_d_oo/3.jpg'
+        },
+        {
+          'key': 'marais_poitevin',
+          'name': {'fr': '🚣 Marais poitevin', 'en': '🚣 Poitevin Marsh', 'ar': '🚣 مستنقع بواتو'}[_currentLang]!,
+          'desc': _getLocalizedDesc('marais_poitevin', {'fr': 'La « Venise Verte » et ses canaux à parcourir en barque.', 'en': 'The “Green Venice” and its canals to explore by boat.', 'ar': '«البندقية الخضراء» وقنواتها التي تُستكشف بالقارب.'}),
+          'imagepath': 'assets/images/marais_poitevin/1.jpg'
+        },
+      ],
+    },
+    {
+      'categoryKey': 'catParks',
+      'items': [
+        {
+          'key': 'foret_fontainebleau',
+          'name': {'fr': '🌲 Foret Fontainebleau', 'en': '🌲 Fontainebleau Forest', 'ar': '🌲 غابة فونتينبلو'}[_currentLang]!,
+          'desc': _getLocalizedDesc('foret_fontainebleau', {'fr': 'Hêtre majestueux et chaos rocheux légendaires.', 'en': 'Majestic beech and legendary rocky chaos.', 'ar': 'شجر الزان المهيب والفوضى الصخرية الأسطورية.'}),
+          'imagepath': 'assets/images/foret-de-fontainebleau.jpg'
+        },
+        {
+          'key': 'foret_de_broceliande',
+          'name': {'fr': '🧙‍♂️ Forêt de Brocéliande', 'en': '🧙‍♂️ Brocéliande Forest', 'ar': '🧙‍♂️ غابة بروسيلياند'}[_currentLang]!,
+          'desc': _getLocalizedDesc('foret_de_broceliande', {'fr': 'Forêt légendaire des contes arthuriens.', 'en': 'Legendary forest of Arthurian tales.', 'ar': 'غابة الأساطير لقصص الملك آرثر.'}),
+          'imagepath': 'assets/image/51.jpg'
+        },
+        {
+          'key': 'chemin_des_cimes',
+          'name': {'fr': '🌳 Chemin des Cimes', 'en': '🌳 Treetop Walk', 'ar': '🌳 مسار القمم'}[_currentLang]!,
+          'desc': _getLocalizedDesc('chemin_des_cimes', {'fr': 'Promenade suspendue au-dessus de la canopée.', 'en': 'Suspended walk above the canopy.', 'ar': 'نزهة معلقة فوق المظلة.'}),
+          'imagepath': 'assets/images/88.jpg'
+        },
+        {
+          'key': 'parc_monceau',
+          'name': {'fr': '⛲ Parc Monceau', 'en': '⛲ Monceau Park', 'ar': '⛲ حديقة مونصو'}[_currentLang]!,
+          'desc': _getLocalizedDesc('parc_monceau', {'fr': 'Havre de paix élégant au cœur de la ville.', 'en': 'Elegant haven of peace in the heart of the city.', 'ar': 'ملاذ هادئ وأنيق في قلب المدينة.'}),
+          'imagepath': 'assets/images/597240-visuel-paris-parc-monceau.jpg'
+        },
+        {
+          'key': 'buttes_chaumont',
+          'name': {'fr': 'Parc Buttes-Chaumont', 'en': 'Buttes-Chaumont Park', 'ar': 'حديقة بوت شومون'}[_currentLang]!,
+          'desc': _getLocalizedDesc('buttes_chaumont', {'fr': 'Parc vallonné aux vues panoramiques.', 'en': 'Hilly park with panoramic views.', 'ar': 'حديقة تلال ذات مناظر بانورامية.'}),
+          'imagepath': 'assets/images/parc-des-Buttes-Chaumont-de-Paris.jpg'
+        },
+        {
+          'key': 'foret_des_volcans_montagne_pelee',
+          'name': {'fr': '🌋 Forêt des Volcans – Montagne Pelée', 'en': '🌋 Forest of Volcanoes – Mount Pelée', 'ar': '🌋 غابة البراكين – جبل بيليه'}[_currentLang]!,
+          'desc': _getLocalizedDesc('foret_des_volcans_montagne_pelee', {'fr': 'Forêt tropicale luxuriante sur les flancs du volcan martiniquais.', 'en': 'Lush tropical forest on the slopes of Martinique’s volcano.', 'ar': 'غابة استوائية كثيفة على سفوح بركان مارتينيك.'}),
+          'imagepath': 'assets/images/foret_des_volcans_montagne_pelee/1.webp'
+        },
+        {
+          'key': 'foret_des_makes',
+          'name': {'fr': '🌳 Forêt des Makes', 'en': '🌳 Makes Forest', 'ar': '🌳 غابة ماك'}[_currentLang]!,
+          'desc': _getLocalizedDesc('foret_des_makes', {'fr': 'Forêt de hauteur avec vue plongeante sur le Piton de la Fournaise.', 'en': 'Highland forest overlooking the Piton de la Fournaise.', 'ar': 'غابة مرتفعة تطل على بيتون دو لا فورنيز.'}),
+          'imagepath': 'assets/images/foret_des_makes/2.webp'
+        },
+        {
+          'key': 'parc_grandes_fougeres_farino',
+          'name': {'fr': '🌿 Parc des Grandes Fougères – Farino', 'en': '🌿 Grandes Fougères Park – Farino', 'ar': '🌿 حديقة غراند فوجير – فارينو'}[_currentLang]!,
+          'desc': _getLocalizedDesc('parc_grandes_fougeres_farino', {'fr': 'Forêt humide calédonienne riche en espèces endémiques.', 'en': 'New Caledonian rainforest rich in endemic species.', 'ar': 'غابة مطيرة في كاليدونيا الجديدة غنية بالأنواع المحلية.'}),
+          'imagepath': 'assets/images/parc_grandes_fougeres_farino/1.webp'
+        },
+      ],
+    },
+    {
+      'categoryKey': 'catCuriosites',
+      'items': [
+        {
+          'key': 'camargue',
+          'name': {'fr': '🦩 Camargue', 'en': '🦩 Camargue', 'ar': '🦩 كامارغ'}[_currentLang]!,
+          'desc': _getLocalizedDesc('camargue', {'fr': 'Delta sauvage aux flamants roses et chevaux blancs.', 'en': 'Wild delta with pink flamingos and white horses.', 'ar': 'دلتا برية بطيور الفلامنغو الوردية والخيول البيضاء.'}),
+          'imagepath': 'assets/images/camargue/5.jpg'
+        },
+        {
+          'key': 'reserve_de_scandola',
+          'name': {'fr': '🪨 Réserve de Scandola', 'en': '🪨 Scandola Reserve', 'ar': '🪨 محمية سكاندولا'}[_currentLang]!,
+          'desc': _getLocalizedDesc('reserve_de_scandola', {'fr': 'Falaises volcaniques classées UNESCO sur la côte corse.', 'en': 'UNESCO-listed volcanic cliffs on the Corsican coast.', 'ar': 'منحدرات بركانية مدرجة في اليونسكو على ساحل كورسيكا.'}),
+          'imagepath': 'assets/images/reserve_de_scandola/1.jpg'
+        },
+        {
+          'key': 'pont_d_arc',
+          'name': {'fr': '🌉 Pont d’Arc', 'en': '🌉 Pont d’Arc', 'ar': '🌉 بون دارك'}[_currentLang]!,
+          'desc': _getLocalizedDesc('pont_d_arc', {'fr': 'Arche naturelle emblématique des gorges de l’Ardèche.', 'en': 'Iconic natural arch in the Ardèche gorges.', 'ar': 'قوس طبيعي شهير في أخاديد أردش.'}),
+          'imagepath': 'assets/images/pont_d_arc/1.webp'
+        },
+        {
+          'key': 'gouffre_de_padirac',
+          'name': {'fr': '🕳️ Le Gouffre de Padirac', 'en': '🕳️ Padirac Cave', 'ar': '🕳️ كهف باديراك'}[_currentLang]!,
+          'desc': _getLocalizedDesc('gouffre_de_padirac', {'fr': 'Immense cavité souterraine et rivière mystérieuse.', 'en': 'Huge underground cavity and mysterious river.', 'ar': 'تجويف أرضي ضخم ونهر غامض.'}),
+          'imagepath': 'assets/image/58.jpg'
+        },
+        {
+          'key': 'puits_tournants_frechencourt',
+          'name': {'fr': '🌀 Puits Tournants – Fréchencourt', 'en': '🌀 Spinning Wells – Fréchencourt', 'ar': '🌀 الآبار الدوارة – فريشنكور'}[_currentLang]!,
+          'desc': _getLocalizedDesc('puits_tournants_frechencourt', {'fr': 'Curiosité géologique rare où l’eau semble tourner sur elle-même.', 'en': 'Rare geological curiosity where the water seems to spin.', 'ar': 'ظاهرة جيولوجية نادرة تبدو فيها المياه وكأنها تدور.'}),
+          'imagepath': 'assets/images/puits_tournants_frechencourt/1.jpg'
+        },
+        {
+          'key': 'hottee_du_diable_coincy',
+          'name': {'fr': '🪨 La Hottée du Diable – Coincy', 'en': '🪨 The Devil’s Load – Coincy', 'ar': '🪨 حمولة الشيطان – كوانسي'}[_currentLang]!,
+          'desc': _getLocalizedDesc('hottee_du_diable_coincy', {'fr': 'Chaos de blocs de grès légendaire perdu en forêt.', 'en': 'Legendary chaos of sandstone blocks lost in the forest.', 'ar': 'فوضى صخرية أسطورية وسط الغابة.'}),
+          'imagepath': 'assets/images/hottee_du_diable_coincy/4.jpg'
+        },
+        {
+          'key': 'trou_de_bone_mare',
+          'name': {'fr': '🕳️ Trou de Bone – Maré', 'en': '🕳️ Trou de Bone – Maré', 'ar': '🕳️ ترو دو بون – ماري'}[_currentLang]!,
+          'desc': _getLocalizedDesc('trou_de_bone_mare', {'fr': 'Piscine naturelle creusée dans le corail de l’île de Maré.', 'en': 'Natural pool carved into the coral of Maré Island.', 'ar': 'بركة طبيعية محفورة في شعاب جزيرة ماري.'}),
+          'imagepath': 'assets/images/trou_de_bone_mare/2.jpg'
+        },
+      ],
+    },
+  ];
+
+  /// Toutes les catégories, famille par famille.
+  static const Map<String, String> _categoryFix = {
+    'mont_blanc': 'catMontagnes', 'pic_du_canigou': 'catMontagnes',
+    'montagne_sainte_victoire': 'catMontagnes', 'aiguilles_de_bavella': 'catMontagnes',
+    'terrils_jumeaux_haillicourt': 'catMontagnes', 'roche_verre_bouteille_dos_dane': 'catMontagnes',
+    'cirque_de_navacelles': 'catMontagnes', 'dentelles_de_montmirail': 'catMontagnes',
+    'cote_de_granit_rose': 'catCalanques', 'massif_de_l_esterel': 'catCalanques',
+    'ile_de_la_vierge': 'catGorges',
+  };
+
+  List<Map<String, dynamic>> _regroup(List<String> cats) {
+    final all = [..._paysagesRaw, ..._sitesRaw];
+    return [
+      for (final cat in cats)
+        {
+          'categoryKey': cat,
+          'items': <Map<String, String>>[
+            for (final c in all)
+              for (final it in c['items'] as List<Map<String, String>>)
+                if ((_categoryFix[it['key']] ?? c['categoryKey']) == cat) it,
+          ],
+        },
+    ];
+  }
+
+  List<Map<String, dynamic>> get _paysagesCategories =>
+      _regroup(['catCanyons', 'catMontagnes', 'catPanoramas', 'catCalanques']);
+
+  List<Map<String, dynamic>> get _sitesCategories =>
+      _regroup(['catGorges', 'catParks', 'catCuriosites']);
+
+  List<Map<String, dynamic>> get _allCategories => [
+    ..._chateauxCategories,
+    ..._monumentsCategories,
+    ..._paysagesCategories,
+    ..._sitesCategories,
+  ];
+
+  /// Catégories d'un onglet (l'accueil les affiche toutes, séparées par famille).
+  List<Map<String, dynamic>> _categoriesOf(int tab) {
+    switch (tab) {
+      case 0:
+        return _chateauxCategories;
+      case 2:
+        return _paysagesCategories;
+      case 3:
+        return _monumentsCategories;
+      case 4:
+        return _sitesCategories;
+      default:
+        return _allCategories;
+    }
+  }
+
+  /// Ordre des familles sur l'accueil (numéros d'onglet).
+  static const List<int> _families = [0, 3, 2, 4];
+
+  static const Map<int, IconData> _familyIcons = {
+    0: Icons.fort_rounded,
+    2: Icons.terrain_rounded,
+    3: Icons.account_balance_rounded,
+    4: Icons.forest_rounded,
+  };
+
+  static const Map<int, Color> _familyColors = {
+    0: Color(0xFFFFC857),
+    2: Color(0xFFFF8A4C),
+    3: Color(0xFFB794F6),
+    4: Color(0xFF4ADE80),
+  };
+
+  static const Map<int, String> _familyTitles = {
+    0: 'chateaux',
+    2: 'paysages',
+    3: 'monuments',
+    4: 'sites',
+  };
+
+  static const Map<String, List<String>> _regionNames = {
+    'ara': ['Auvergne-Rhône-Alpes', 'Auvergne-Rhône-Alpes', 'أوفيرني رون ألب'],
+    'bfc': ['Bourgogne-Franche-Comté', 'Burgundy-Franche-Comté', 'بورغوني فرانش كونتيه'],
+    'bre': ['Bretagne', 'Brittany', 'بريتاني'],
+    'cvl': ['Centre-Val de Loire', 'Centre-Loire Valley', 'وادي اللوار'],
+    'cor': ['Corse', 'Corsica', 'كورسيكا'],
+    'ges': ['Grand Est', 'Grand Est', 'الشرق الكبير'],
+    'hdf': ['Hauts-de-France', 'Hauts-de-France', 'أعالي فرنسا'],
+    'idf': ['Île-de-France', 'Île-de-France', 'إيل دو فرانس'],
+    'nor': ['Normandie', 'Normandy', 'نورماندي'],
+    'pdl': ['Pays de la Loire', 'Pays de la Loire', 'بايي دو لا لوار'],
+    'naq': ['Nouvelle-Aquitaine', 'Nouvelle-Aquitaine', 'أكيتين الجديدة'],
+    'occ': ['Occitanie', 'Occitanie', 'أوكسيتاني'],
+    'pac': ['Provence-Alpes-Côte d’Azur', 'Provence-Alpes-Côte d’Azur', 'بروفنس ألب كوت دازور'],
+    'gua': ['Guadeloupe', 'Guadeloupe', 'غوادلوب'],
+    'mtq': ['Martinique', 'Martinique', 'مارتينيك'],
+    'reu': ['La Réunion', 'Réunion', 'لا ريونيون'],
+    'ncl': ['Nouvelle-Calédonie', 'New Caledonia', 'كاليدونيا الجديدة'],
+  };
+
+  static const Map<String, String> _placeRegions = {
+    'gorges_de_nouailles': 'bfc',
+    'lac_bleu': 'occ',
+    'lac_d_oo': 'occ',
+    'marais_poitevin': 'naq',
+    'cirque_de_navacelles': 'occ',
+    'dentelles_de_montmirail': 'pac',
+    'mont_blanc': 'ara',
+    'chateau_de_menthon_saint_bernard': 'ara',
+    'chateau_de_duingt': 'ara',
+    'palais_ideal': 'ara',
+    'puy_de_dome': 'ara',
+    'gorges_du_fier': 'ara',
+    'meandre_de_queuille': 'ara',
+    'lac_d_annecy': 'ara',
+    'pont_d_arc': 'ara',
+    'cascades_des_tufs': 'bfc',
+    'cascades_du_herisson': 'bfc',
+    'region_des_4_lacs': 'bfc',
+    'plateau_des_1000_etangs': 'bfc',
+    'cote_de_granit_rose': 'bre',
+    'ile_de_la_vierge': 'bre',
+    'foret_de_broceliande': 'bre',
+    'chateau_de_chambord': 'cvl',
+    'chateau_de_marcilly': 'cvl',
+    'aiguilles_de_bavella': 'cor',
+    'calanques_de_piana': 'cor',
+    'lac_de_capitello': 'cor',
+    'reserve_de_scandola': 'cor',
+    'chateau_du_haut_koenigsbourg': 'ges',
+    'altschlossfelsen': 'ges',
+    'chemin_des_cimes': 'ges',
+    'chateau_de_chantilly': 'hdf',
+    'chateau_de_pierrefonds': 'hdf',
+    'terrils_jumeaux_haillicourt': 'hdf',
+    'puits_tournants_frechencourt': 'hdf',
+    'hottee_du_diable_coincy': 'hdf',
+    'chateau_de_verseilles': 'idf',
+    'chateau_de_vincennes': 'idf',
+    'foret_fontainebleau': 'idf',
+    'parc_monceau': 'idf',
+    'buttes_chaumont': 'idf',
+    'mont_saint_michel': 'nor',
+    'etretat': 'nor',
+    'eglise_saint_joseph_du_havre': 'nor',
+    'dragon_des_marees': 'pdl',
+    'dune_du_pilat': 'naq',
+    'chateau_de_foix': 'occ',
+    'pont_du_gard': 'occ',
+    'orgues_d_ille': 'occ',
+    'rougier_de_camares': 'occ',
+    'marais_d_aigues_mortes': 'occ',
+    'pic_du_canigou': 'occ',
+    'gorges_du_tarn': 'occ',
+    'gouffre_de_padirac': 'occ',
+    'sentier_des_ocres': 'pac',
+    'calanque_de_sugiton': 'pac',
+    'calanques_de_cassis': 'pac',
+    'massif_de_l_esterel': 'pac',
+    'montagne_sainte_victoire': 'pac',
+    'gorges_du_verdon': 'pac',
+    'sillans_la_cascade': 'pac',
+    'lac_d_allos': 'pac',
+    'lac_de_lorceyrette': 'pac',
+    'camargue': 'pac',
+    'anse_castalia_anse_bertrand': 'gua',
+    'anse_a_la_fontaine_capesterre': 'gua',
+    'canyon_riviere_moustique_petit_bourg': 'gua',
+    'foret_des_volcans_montagne_pelee': 'mtq',
+    'roche_verre_bouteille_dos_dane': 'reu',
+    'foret_des_makes': 'reu',
+    'parc_grandes_fougeres_farino': 'ncl',
+    'trou_de_bone_mare': 'ncl',
+  };
+
+  String _regionLabel(String code) =>
+      _regionNames[code]?[_currentLang == 'en' ? 1 : (_currentLang == 'ar' ? 2 : 0)] ?? '';
+
+  static const List<String> _regionOrder = [
+    'nor', 'hdf', 'idf', 'ges', 'bre', 'pdl', 'cvl', 'bfc', 'naq', 'ara', 'occ', 'pac', 'cor', 'gua', 'mtq', 'reu', 'ncl',
   ];
 
   String _getLocalizedDesc(String key, Map<String, String> baseDescMap) {
     return baseDescMap[_currentLang] ?? baseDescMap['fr']!;
   }
 
-  List<String> get _allItemKeys {
-    final List<String> keys = [];
-    for (var cat in _chateauxCategories) {
-      for (var item in (cat['items'] as List)) {
-        keys.add(item['key'] as String);
-      }
-    }
-    for (var cat in _paysagesCategories) {
-      for (var item in (cat['items'] as List)) {
-        keys.add(item['key'] as String);
-      }
-    }
-    return keys;
-  }
+  List<String> get _allItemKeys => [
+    for (final c in _allCategories)
+      for (final item in (c['items'] as List)) item['key'] as String,
+  ];
 
   // ==========================================================================
   //  CYCLE DE VIE
@@ -816,6 +1524,13 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     _loadFavorites();
     _entryAnimController.forward();
     _startHeroTimer();
+    _monthlyRecommendationTimer = Timer.periodic(const Duration(minutes: 1), (_) {
+      final DateTime now = DateTime.now();
+      final int month = now.year * 12 + now.month;
+      if (month != _lastRecommendationMonth && mounted) {
+        setState(() => _lastRecommendationMonth = month);
+      }
+    });
     _lab.addListener(_onLabChanged);
     _lab.load();
     _searchFocus.addListener(_onLabChanged);
@@ -824,6 +1539,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
   @override
   void dispose() {
     _heroTimer?.cancel();
+    _monthlyRecommendationTimer?.cancel();
     _heroController.dispose();
     _scrollController.dispose();
     _searchController.dispose();
@@ -913,6 +1629,17 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('user_lang', newLang);
     }
+  }
+
+  /// Retrouve un lieu par sa clé parmi toutes les catégories (utilisé pour
+  /// les nouveaux lieux qui n'ont pas encore de page dédiée sur mesure).
+  Map<String, dynamic>? _findItemByKey(String key) {
+    for (final c in _allCategories) {
+      for (final it in (c['items'] as List)) {
+        if (it['key'] == key) return it as Map<String, dynamic>;
+      }
+    }
+    return null;
   }
 
   Future<void> _navigateToPage(String key) async {
@@ -1008,12 +1735,189 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       case 'sentier_des_ocres':
         page = sentier_des_ocres.SentierDesOcresPage(languageCode: _currentLang, themeColor: _themeColor);
         break;
-      default:
-        page = const Scaffold(
-          body: Center(
-            child: LuxText('Page introuvable'),
-          ),
+      case 'eglise_saint_joseph_du_havre':
+        page = havre.HavrePage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'dragon_des_marees':
+      case 'Le Dragon des Marées':
+        page = dragons.DragonsPage(
+          languageCode: _currentLang,
+          themeColor: _themeColor,
         );
+        break;
+      case 'chateau_du_haut_koenigsbourg':
+        page = haut.ChateauDuHautKoenigsbourgPage(
+          languageCode: _currentLang,
+          themeColor: _themeColor,
+        );
+        break;
+      case 'chateau_de_chantilly':
+      case 'Château de Chantilly: Art & Heritage':
+        page = chabtilly.ChateauDeChantillyPage(
+          languageCode: _currentLang,
+          themeColor: _themeColor,
+        );
+        break;
+      case 'chateau_de_pierrefonds':
+      case 'Château de Pierrefonds : histoire et architecture':
+        page = ChateauDePierrefondsPage(
+          languageCode: _currentLang,
+          themeColor: _themeColor,
+        );
+        break;
+      case 'chateau_de_marcilly':
+      case 'chateau de marcilly : Secret de Touraine':
+        page = ChateauDeMarcillyPage(
+          languageCode: _currentLang,
+          themeColor: _themeColor,
+        );
+        break;
+      case 'chateau_de_duingt':
+      case 'Château de Duingt : Sentinelle du lac d’Annecy':
+        page = ChateauDeDuingtPage(
+          languageCode: _currentLang,
+          themeColor: _themeColor,
+        );
+        break;
+      case 'chateau_de_menthon_saint_bernard':
+      case 'Château de Menthon-Saint-Bernard : Balcon du lac d’Annecy':
+        page = ChateauDeMenthonSaintBernardPage(
+          languageCode: _currentLang,
+          themeColor: _themeColor,
+        );
+        break;
+      case 'chateau_de_foix':
+      case 'Château de Foix : Forteresse des comtes':
+        page = ChateauDeFoixPage(
+          languageCode: _currentLang,
+          themeColor: _themeColor,
+        );
+        break;
+      case 'chateau_de_vincennes':
+      case 'Château de Vincennes : Résidence des rois':
+        page = ChateauDeVincennesPage(
+          languageCode: _currentLang,
+          themeColor: _themeColor,
+        );
+        break;
+      case 'aiguilles_de_bavella':
+        page = aiguilles_de_bavella.AiguillesDeBavellaPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'cirque_de_navacelles':
+        page = cirque_de_navacelles.CirqueDeNavacellesPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'cote_de_granit_rose':
+        page = cote_de_granit_rose.CoteDeGranitRosePage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'dentelles_de_montmirail':
+        page = dentelles_de_montmirail.DentellesDeMontmirailPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'massif_de_l_esterel':
+        page = massif_de_l_esterel.MassifDeLEsterelPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'mont_blanc':
+        page = mont_blanc.MontBlancPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'montagne_sainte_victoire':
+        page = montagne_sainte_victoire.MontagneSainteVictoirePage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'pic_du_canigou':
+        page = pic_du_canigou.PicDuCanigouPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'roche_verre_bouteille_dos_dane':
+        page = roche_verre_bouteille_dos_dane.RocheVerreBouteilleDosDAnePage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'terrils_jumeaux_haillicourt':
+        page = terrils_jumeaux_haillicourt.TerrilsJumeauxHaillicourtPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'anse_castalia_anse_bertrand':
+        page = anse_castalia_anse_bertrand.AnseCastaliaAnseBertrandPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'anse_a_la_fontaine_capesterre':
+        page = anse_a_la_fontaine_capesterre.AnseALaFontaineCapesterrePage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'cascades_du_herisson':
+        page = cascades_du_herisson.CascadesDuHerissonPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'gorges_de_nouailles':
+        page = gorges_de_nouailles.GorgesDeNouaillesPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'gorges_du_tarn':
+        page = gorges_du_tarn.GorgesDuTarnPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'lac_bleu':
+        page = lac_bleu.LacBleuPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'lac_d_annecy':
+        page = lac_d_annecy.LacDAnnecyPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'lac_d_oo':
+        page = lac_d_oo.LacDOoPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'lac_de_capitello':
+        page = lac_de_capitello.LacDeCapitelloPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'les_4_lacs':
+        page = les_4_lacs.Les4LacsPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'marais_poitevin':
+        page = marais_poitevin.MaraisPoitevinPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'pont_d_arc':
+        page = pont_d_arc.PontDArcPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'sillans_la_cascade':
+        page = sillans_la_cascade.SillansLaCascadePage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'foret_des_volcans_montagne_pelee':
+        page = foret_des_volcans_montagne_pelee.ForetDesVolcansMontagnePeleePage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'foret_des_makes':
+        page = foret_des_makes.ForetDesMakesPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'parc_grandes_fougeres_farino':
+        page = parc_grandes_fougeres_farino.ParcGrandesFougeresFarinoPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'camargue':
+        page = camargue.CamarguePage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'reserve_de_scandola':
+        page = reserve_de_scandola.ReserveDeScandolaPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'puits_tournants_frechencourt':
+        page = puits_tournants_frechencourt.PuitsTournantsFrechencourtPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'hottee_du_diable_coincy':
+        page = hottee_du_diable_coincy.HotteeDuDiableCoincyPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'trou_de_bone_mare':
+        page = trou_de_bone_mare.TrouDeBoneMarePage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'region_des_4_lacs':
+        page = les_4_lacs.Les4LacsPage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      case 'canyon_riviere_moustique_petit_bourg':
+        page = canyon_riviere_moustique_petit_bourg.CanyonRiviereMoustiquePage(languageCode: _currentLang, themeColor: _themeColor);
+        break;
+      default:
+        final Map<String, dynamic>? item = _findItemByKey(key);
+        if (item != null) {
+          page = _GenericDestinationPage(
+            name: item['name'] as String,
+            desc: _currentLang == 'fr'
+                ? (_kLongDescFr[key] ?? item['desc'] as String)
+                : item['desc'] as String,
+            image: item['imagepath'] as String,
+            themeColor: _themeColor,
+            languageCode: _currentLang,
+          );
+        } else {
+          page = Scaffold(
+            body: Center(
+              child: LuxText(_currentLang == 'ar' ? 'الصفحة غير موجودة' : (_currentLang == 'en' ? 'Page not found' : 'Page introuvable')),
+            ),
+          );
+        }
     }
 
     await Navigator.push(
@@ -1276,7 +2180,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       ),
       PositionedDirectional(
         end: 22,
-        bottom: mq.padding.bottom + 14 + 70 + 16,
+        bottom: mq.padding.bottom + 18,
         child: AnimatedBuilder(
           animation: _scrollController,
           builder: (context, _) {
@@ -1328,52 +2232,53 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     return b.toString();
   }
 
-  String _displayName() => _userName.isNotEmpty ? _userName : 'Coco';
+  String _displayName() => _userName.isNotEmpty ? _userName : (_currentLang == 'ar' ? 'كوكو' : 'Coco');
 
-  /// Un lieu par catégorie pour le carrousel « À la une ».
-  /// Il change chaque mois et tourne dans l'ordre de la liste de la catégorie.
+  /// Recommandations du mois : elles utilisent exactement les saisons de
+  /// « Quand partir ? ». Un lieu n'est proposé que si sa fiche indique que
+  /// la saison actuelle est une bonne période pour le visiter. Le choix
+  /// tourne encore d'un mois à l'autre parmi les lieux compatibles.
   List<Map<String, String>> get _heroItems {
     final DateTime now = DateTime.now();
     final int monthIndex = now.year * 12 + now.month;
+    final int currentSeason = labSeasonForMonth(now.month);
     final List<Map<String, String>> out = [];
-    final List<Map<String, dynamic>> cats = [..._chateauxCategories, ..._paysagesCategories];
-    for (final c in cats) {
-      final items = c['items'] as List<Map<String, String>>;
-      if (items.isNotEmpty) {
-        out.add({
-          ...items[monthIndex % items.length],
-          'categoryKey': c['categoryKey'] as String,
-        });
-      }
+
+    for (final Map<String, dynamic> category in _allCategories) {
+      final List<Map<String, String>> items =
+      category['items'] as List<Map<String, String>>;
+      final List<Map<String, String>> inSeason = items.where((item) {
+        final String? key = item['key'];
+        return key != null && LabData.of(key).seasons.contains(currentSeason);
+      }).toList();
+
+      if (inSeason.isEmpty) continue;
+      final Map<String, String> chosen = inSeason[monthIndex % inSeason.length];
+      out.add({
+        ...chosen,
+        'categoryKey': category['categoryKey'] as String,
+        'recommendedSeason': LabData.seasonKeys[currentSeason],
+      });
     }
-    return out.take(6).toList();
+    return out;
   }
 
-  /// Catégories visibles selon l'onglet, le filtre, la recherche (tolérante),
+  /// Catégories visibles selon l'onglet et le filtre :
   /// les filtres saison / effort / durée et le tri choisi.
   List<Map<String, dynamic>> _visibleGroups() {
-    final List<Map<String, dynamic>> source = _currentIndex == 0
-        ? _chateauxCategories
-        : _currentIndex == 2
-        ? _paysagesCategories
-        : [..._chateauxCategories, ..._paysagesCategories];
-    final String q = _norm(_query.trim());
+    final bool home = _currentIndex == 1;
     final List<Map<String, dynamic>> out = [];
-    for (final c in source) {
-      final String key = c['categoryKey'] as String;
-      if (_feedFilter != 'all' && _feedFilter != key) continue;
-      List<Map<String, String>> items =
-      (c['items'] as List<Map<String, String>>).where((it) {
-        if (!labPassesFilters(_lab, it['key']!)) return false;
-        if (q.isEmpty) return true;
-        final String name = _norm(luxClean(it['name']!));
-        final String desc = _norm(it['desc']!);
-        if (name.contains(q) || desc.contains(q)) return true;
-        return _lab.fuzzy && labFuzzyContains(name, q);
-      }).toList();
-      items = _sortItems(items);
-      if (items.isNotEmpty) {
-        out.add({'categoryKey': key, 'items': items});
+    for (final int family in home ? _families : [_currentIndex]) {
+      for (final c in _categoriesOf(family)) {
+        final String key = c['categoryKey'] as String;
+        List<Map<String, String>> items =
+        (c['items'] as List<Map<String, String>>).where((it) {
+          return labPassesFilters(_lab, it['key']!);
+        }).toList();
+        items = _sortItems(items);
+        if (items.isNotEmpty) {
+          out.add({'categoryKey': key, 'items': items, 'family': family});
+        }
       }
     }
     return out;
@@ -1408,21 +2313,6 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     return [for (final e in idx) e.value];
   }
 
-  List<List<String>> _filterChips(Map<String, String> t) {
-    final List<Map<String, dynamic>> cats = _currentIndex == 0
-        ? _chateauxCategories
-        : _currentIndex == 2
-        ? _paysagesCategories
-        : [..._chateauxCategories, ..._paysagesCategories];
-    final List<List<String>> chips = [
-      ['all', t['all'] ?? 'Tous'],
-    ];
-    for (final c in cats) {
-      final String key = c['categoryKey'] as String;
-      chips.add([key, LuxCategory.shortLabel(key, _currentLang)]);
-    }
-    return chips;
-  }
 
   // ==========================================================================
   //  BUILD
@@ -1433,6 +2323,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     final bool isRtl = _currentLang == 'ar';
     final MediaQueryData mq = MediaQuery.of(context);
     final bool keyboardOpen = mq.viewInsets.bottom > 0;
+    final bool wide = mq.size.width >= 900; // tablette, ordinateur
     final TargetPlatform pf = Theme.of(context).platform;
     final bool desktopLike = pf == TargetPlatform.windows ||
         pf == TargetPlatform.linux ||
@@ -1443,6 +2334,11 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       child: PopScope(
         canPop: _tabHistory.length <= 1,
         onPopInvokedWithResult: (didPop, result) {
+          // Retour : on ferme d'abord la barre latérale si elle est ouverte.
+          if (!didPop && (_scaffoldKey.currentState?.isDrawerOpen ?? false)) {
+            _scaffoldKey.currentState?.closeDrawer();
+            return;
+          }
           if (!didPop && _tabHistory.length > 1) {
             setState(() {
               _tabHistory.removeLast();
@@ -1452,85 +2348,27 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           }
         },
         child: Scaffold(
+          key: _scaffoldKey,
           backgroundColor: ModernTheme.background,
+          drawer: wide
+              ? null
+              : Drawer(
+            width: math.min(300.0, mq.size.width * 0.82),
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            child: _buildSidebar(t, permanent: false),
+          ),
           body: LuxBackdrop(
             color: _themeColor,
-            child: Stack(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Focus(
-                  autofocus: true,
-                  onKeyEvent: _onSiteKey,
-                  child: FadeTransition(
-                    opacity: _fadeAnimation,
-                    child: ScrollConfiguration(
-                      behavior: const LuxSiteScrollBehavior(),
-                      child: Scrollbar(
-                        controller: _scrollController,
-                        thumbVisibility: desktopLike,
-                        interactive: true,
-                        thickness: 5,
-                        radius: const Radius.circular(6),
-                        child: SingleChildScrollView(
-                          controller: _scrollController,
-                          physics: const ClampingScrollPhysics(),
-                          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-                          padding: EdgeInsets.only(bottom: 160 + mq.padding.bottom),
-                          child: TweenAnimationBuilder<double>(
-                            key: ValueKey<int>(_currentIndex),
-                            tween: Tween<double>(begin: 0, end: 1),
-                            duration: const Duration(milliseconds: 420),
-                            curve: Curves.easeOutCubic,
-                            child: _currentIndex == 1
-                                ? _buildHomeTab(t, isRtl, mq)
-                                : _buildListTab(t, isRtl, mq),
-                            builder: (context, v, child) => Opacity(
-                              opacity: v.clamp(0.0, 1.0).toDouble(),
-                              child: child,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-
-                // ---- Voile sous la barre de navigation ----
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  height: 150 + mq.padding.bottom,
-                  child: IgnorePointer(
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            ModernTheme.background.withOpacity(0.0),
-                            ModernTheme.background.withOpacity(0.82),
-                            ModernTheme.background,
-                          ],
-                          stops: const [0.0, 0.6, 1.0],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-
-                // ---- Barre de navigation flottante ----
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: AnimatedSlide(
-                    duration: const Duration(milliseconds: 260),
-                    curve: Curves.easeOutCubic,
-                    offset: keyboardOpen ? const Offset(0, 1.8) : Offset.zero,
-                    child: Padding(
-                      padding: EdgeInsets.fromLTRB(22, 0, 22, mq.padding.bottom + 14),
-                      child: _buildDock(t),
-                    ),
+                if (wide) SizedBox(width: 264, child: _buildSidebar(t, permanent: true)),
+                Expanded(
+                  child: Stack(
+                    children: [
+                      FadeTransition(opacity: _fadeAnimation, child: _buildStage(t, isRtl, mq)),
+                    ],
                   ),
                 ),
               ],
@@ -1542,177 +2380,343 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
   }
 
   // ==========================================================================
-  //  ONGLET ACCUEIL
+  //  ÉCRAN PRINCIPAL : tient sur une page
   // ==========================================================================
-  Widget _buildHomeTab(Map<String, String> t, bool isRtl, MediaQueryData mq) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: EdgeInsetsDirectional.fromSTEB(20, mq.padding.top + 12, 20, 0),
-          child: _buildTopBar(t),
+  String _tr(String fr, String en, String ar) =>
+      _currentLang == 'ar' ? ar : (_currentLang == 'en' ? en : fr);
+
+  Widget _buildStage(Map<String, String> t, bool isRtl, MediaQueryData mq) {
+    final bool home = _currentIndex == 1;
+    final bool browsing = !home || _query.trim().isNotEmpty || _searchFocus.hasFocus;
+    return Scrollbar(
+      controller: _scrollController,
+      thumbVisibility: false,
+      child: SingleChildScrollView(
+        controller: _scrollController,
+        physics: const ClampingScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(16, mq.padding.top + 10, 16, mq.padding.bottom + 28),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _buildHeader(t, mq.size.width >= 900),
+            const SizedBox(height: 12),
+            _buildSearchField(t),
+            const SizedBox(height: 12),
+            browsing ? _buildBrowser(t) : _buildHub(t),
+          ],
         ),
-        // Haut de page façon site : le titre défile à la même vitesse que le reste de la page.
-        Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(24, 30, 24, 0),
-          child: _buildHeadline(t, isRtl),
-        ),
-        const SizedBox(height: 32),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: _buildSearchField(t),
-        ),
-        if (!_lab.zen) ...[
-          const SizedBox(height: 34),
-          _buildLabRail(t),
-        ],
-        if (_showHero) ...[
-          const SizedBox(height: 32),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: LuxText(
-              t['featured']!,
-              style: luxDisplay(26, rtl: isRtl, letterSpacing: -0.5),
-            ),
-          ),
-          const SizedBox(height: 16),
-          _buildCarousel(t, isRtl),
-        ],
-        const SizedBox(height: 38),
-        _buildCategoryRail(t),
-        const SizedBox(height: 32),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: _buildGroups(t, isRtl),
-        ),
-      ],
+      ),
     );
   }
 
-  Widget _buildHeadline(Map<String, String> t, bool isRtl) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        LuxText(
-          t['headline']!,
-          style: luxDisplay(46, rtl: isRtl, height: 1.04, letterSpacing: -1.5),
-        ),
-        if (!_lab.zen) ...[
-          const SizedBox(height: 20),
-          LuxText(
-            t['franceIntro']!,
-            style: const TextStyle(
-              color: ModernTheme.textMuted,
-              fontSize: 14,
-              height: 1.6,
-            ),
-          ),
-        ],
-      ],
+  Widget _roundButton(IconData icon, VoidCallback onTap, [Color color = ModernTheme.textLight]) {
+    return LuxPress(
+      onTap: onTap,
+      child: LuxGlass(radius: 22, width: 44, height: 44, alignment: Alignment.center,
+          child: Icon(icon, color: color, size: 21)),
     );
   }
 
-  // ---- Barre du haut : avatar, favoris, réglages ---------------------------
-  Widget _buildTopBar(Map<String, String> t) {
+  Widget _buildHeader(Map<String, String> t, bool wide) {
+    final bool home = _currentIndex == 1;
     return Row(
       children: [
-        SizedBox(
-          width: 56,
-          height: 56,
-          child: AnimatedBuilder(
-            animation: _ambientController,
-            builder: (context, _) {
-              return Stack(
-                alignment: Alignment.center,
-                children: [
-                  CustomPaint(
-                    size: const Size(56, 56),
-                    painter: LuxRingPainter(
-                      angle: _ambientController.value * 2 * math.pi,
-                      color: _themeColor,
-                    ),
-                  ),
-                  Container(
-                    width: 42,
-                    height: 42,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [ModernTheme.surfaceCard, ModernTheme.surface],
-                      ),
-                    ),
-                    child: Center(
-                      child: LuxText(_selectedAvatar, style: const TextStyle(fontSize: 22)),
-                    ),
-                  ),
-                ],
-              );
-            },
+        if (!home || _query.isNotEmpty || _searchFocus.hasFocus) ...[
+          _roundButton(Icons.arrow_back_rounded, () {
+            _searchController.clear();
+            _searchFocus.unfocus();
+            setState(() => _query = '');
+            _selectTab(1);
+          }),
+          const SizedBox(width: 8),
+        ] else if (!wide) ...[
+          _roundButton(Icons.menu_rounded, () {
+            FocusScope.of(context).unfocus();
+            _scaffoldKey.currentState?.openDrawer();
+          }),
+          const SizedBox(width: 10),
+        ],
+        Expanded(
+          child: LuxText(
+            home ? '${t['welcome']} ${_displayName()}' : t[_familyTitles[_currentIndex]]!,
+            style: luxDisplay(22, rtl: _currentLang == 'ar'),
           ),
         ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
+        _roundButton(Icons.favorite_rounded, _openFavoris, ModernTheme.secondaryAccent),
+        const SizedBox(width: 8),
+        _roundButton(Icons.tune_rounded, _openSettingsSheet),
+      ],
+    );
+  }
+
+  /// Accueil : à la une, puis « Les lieux », puis les cartes et l'Atelier.
+  Widget _buildHub(Map<String, String> t) {
+    final List<Map<String, String>> hero = _heroItems;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _hubTitle(_tr('Recommandés ce mois-ci', 'Recommended this month', 'توصيات هذا الشهر')),
+        // Hauteur libre : la rangée suit la carte la plus haute.
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(vertical: 14),
+          child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
             children: [
-              LuxText(
-                t['welcome']!,
-                style: const TextStyle(
-                  color: ModernTheme.textMuted,
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w600,
+              for (final Map<String, String> item in hero.take(4))
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 16),
+                  child: SizedBox(
+                    width: 298,
+                    child: _buildTileCore(item, item['categoryKey']!, height: double.infinity, big: true),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 1),
-              LuxText(
-                _displayName(),
-                style: const TextStyle(
-                  color: ModernTheme.textLight,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.2,
-                ),
-              ),
             ],
           ),
         ),
-        LuxPress(
-          onTap: _openFavoris,
-          child: LuxGlass(
-            radius: 22,
-            height: 44,
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
+        _hubTitle(_tr('Les lieux', 'Places', 'الأماكن')),
+        for (int i = 0; i < _families.length; i += 2) ...[
+          if (i > 0) const SizedBox(height: 8),
+          Row(children: [
+            Expanded(child: _familyTile(t, _families[i])),
+            const SizedBox(width: 8),
+            Expanded(child: _familyTile(t, _families[i + 1])),
+          ]),
+        ],
+        _hubTitle(_tr('Cartes et outils', 'Maps and tools', 'الخرائط والأدوات')),
+        Row(children: [
+          Expanded(child: _hubTile(Icons.map_rounded, const Color(0xFF2DD4BF), _lt('tool_map'), _openMapPage)),
+          const SizedBox(width: 8),
+          Expanded(child: _hubTile(Icons.public_rounded, const Color(0xFF38BDF8), _lt('tool_overseas'), _openOverseasMapPage)),
+          const SizedBox(width: 8),
+          Expanded(child: _hubTile(Icons.auto_awesome_rounded, ModernTheme.gold, _lt('labTitle'), () => _openLab('hub'))),
+        ]),
+      ],
+    );
+  }
+
+  Widget _hubTitle(String text) => Padding(
+    padding: const EdgeInsets.only(top: 14, bottom: 8),
+    child: Text(text, style: const TextStyle(color: ModernTheme.textLight, fontSize: 15, fontWeight: FontWeight.w800)),
+  );
+
+  Widget _familyTile(Map<String, String> t, int f) {
+    final int n = _categoriesOf(f).fold<int>(0, (a, c) => a + (c['items'] as List).length);
+    return LuxPress(
+      onTap: () => _selectTab(f),
+      child: LuxGlass(
+        radius: 18,
+        height: 62,
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        child: Row(children: [
+          Icon(_familyIcons[f], color: _familyColors[f], size: 24),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.favorite_rounded, color: ModernTheme.secondaryAccent, size: 18),
-                const SizedBox(width: 7),
-                LuxText(
-                  '${_favoriteKeys.length}',
-                  style: const TextStyle(
-                    color: ModernTheme.textLight,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
+                LuxText(t[_familyTitles[f]]!,
+                    style: const TextStyle(color: ModernTheme.textLight, fontSize: 13.5, fontWeight: FontWeight.w700)),
+                LuxText(luxPlaces(n, _currentLang),
+                    style: const TextStyle(color: ModernTheme.textMuted, fontSize: 11.5)),
               ],
             ),
           ),
-        ),
-        const SizedBox(width: 8),
-        LuxPress(
-          onTap: _openSettingsSheet,
-          child: const LuxGlass(
-            radius: 22,
-            width: 44,
-            height: 44,
-            alignment: Alignment.center,
-            child: Icon(Icons.tune_rounded, color: ModernTheme.textLight, size: 21),
+        ]),
+      ),
+    );
+  }
+
+  Widget _hubTile(IconData icon, Color color, String label, VoidCallback onTap) {
+    return LuxPress(
+      onTap: onTap,
+      child: LuxGlass(
+        radius: 18,
+        height: 78,
+        padding: const EdgeInsets.all(6),
+        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Icon(icon, color: color, size: 24),
+          const SizedBox(height: 6),
+          LuxText(label, textAlign: TextAlign.center,
+              style: const TextStyle(color: ModernTheme.textLight, fontSize: 11.5, height: 1.15, fontWeight: FontWeight.w700)),
+        ]),
+      ),
+    );
+  }
+
+  /// Lieux en pages que l'on tourne (aucun défilement vertical).
+  // ---- Résultats de recherche : tous les lieux, les plus pertinents -------
+  static const Set<String> _skipWords = {
+    'a', 'au', 'aux', 'd', 'de', 'des', 'du', 'en', 'l', 'la', 'le', 'les', 'of', 'sur', 'the',
+  };
+
+  /// Mots d'un texte, sans emoji, accents ni ponctuation.
+  List<String> _words(String s) => _norm(luxClean(s))
+      .split(RegExp(r'[^\p{L}\p{M}\p{N}]+', unicode: true))
+      .where((w) => w.isNotEmpty)
+      .toList();
+
+  /// Faute de frappe acceptée : seulement à partir de 5 lettres.
+  bool _isTypo(String q, String w) {
+    if (q.length < 5) return false;
+    final int tol = q.length >= 8 ? 2 : 1;
+    if (labLevenshtein(q, w) <= tol) return true;
+    return w.length > q.length && labLevenshtein(q, w.substring(0, q.length)) <= tol;
+  }
+
+  /// Cherche dans TOUS les lieux, quels que soient l'onglet et les filtres.
+  /// Priorité : 1) le nom, 2) la région ou la catégorie, 3) les fautes de frappe.
+  /// Un niveau n'est utilisé que si les précédents ne donnent rien.
+  List<Map<String, String>> _searchPlaces(Map<String, String> t) {
+    final List<String> all = _words(_query);
+    final List<String> useful = all.where((w) => !_skipWords.contains(w)).toList();
+    final List<String> terms = useful.isEmpty ? all : useful;
+
+    final List<Map<String, String>> byName = [];
+    final List<Map<String, String>> byPlace = [];
+    final List<Map<String, String>> byTypo = [];
+
+    for (final Map<String, dynamic> c in _allCategories) {
+      final String catKey = c['categoryKey'] as String;
+      final String category = luxClean(t[catKey] ?? '');
+      for (final Map<String, String> it in c['items'] as List<Map<String, String>>) {
+        final String? code = _placeRegions[it['key']];
+        final String region = code == null ? '' : _regionLabel(code);
+        final Map<String, String> result = {
+          ...it,
+          'cat': catKey,
+          'info': region.isEmpty ? category : '$region · $category',
+        };
+        final List<String> name = _words(it['name']!);
+        final List<String> wide = [...name, ..._words(region), ..._words(category)];
+
+        if (terms.every((q) => name.any((w) => w.startsWith(q)))) {
+          byName.add(result);
+        } else if (terms.every((q) => wide.any((w) => w.startsWith(q)))) {
+          byPlace.add(result);
+        } else if (_lab.fuzzy &&
+            terms.every((q) => wide.any((w) => w.startsWith(q) || _isTypo(q, w)))) {
+          byTypo.add(result);
+        }
+      }
+    }
+
+    final List<Map<String, String>> out =
+    byName.isNotEmpty ? byName : (byPlace.isNotEmpty ? byPlace : byTypo);
+
+    // Les noms qui commencent par le mot tapé d'abord, puis de A à Z.
+    int rank(Map<String, String> p) {
+      final List<String> name = _words(p['name']!);
+      return terms.isNotEmpty && name.isNotEmpty && name.first.startsWith(terms.first) ? 0 : 1;
+    }
+
+    out.sort((a, b) {
+      final int r = rank(a) - rank(b);
+      return r != 0 ? r : _norm(luxClean(a['name']!)).compareTo(_norm(luxClean(b['name']!)));
+    });
+    return out;
+  }
+
+  Widget _buildSearchResults(Map<String, String> t) {
+    final List<Map<String, String>> items = _searchPlaces(t);
+    if (items.isEmpty) return _buildEmpty(t);
+    final int n = items.length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: LuxText(
+            _query.trim().isEmpty
+                ? _tr('Tous les lieux ($n)', 'All places ($n)', 'كل الأماكن ($n)')
+                : _tr(n == 1 ? '1 lieu trouvé' : '$n lieux trouvés',
+                n == 1 ? '1 place found' : '$n places found', 'عدد النتائج\u00A0: $n'),
+            style: const TextStyle(
+              color: ModernTheme.textMuted,
+              fontSize: 12.5,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
+        for (final Map<String, String> item in items)
+          _buildCompactList([item], item['cat']!),
+      ],
+    );
+  }
+
+  Widget _buildBrowser(Map<String, String> t) {
+    if (_searchFocus.hasFocus || _query.trim().isNotEmpty) return _buildSearchResults(t);
+    final List<Map<String, String>> items = [
+      for (final g in _visibleGroups())
+        for (final it in g['items'] as List<Map<String, String>>)
+          {...it, 'cat': g['categoryKey'] as String},
+    ];
+    final bool list = _lab.layout == 'list';
+
+    Widget cards(List<Map<String, String>> part) {
+      if (list) {
+        return Column(children: [
+          for (final item in part)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: _buildCompactList([item], item['cat']!),
+            ),
+        ]);
+      }
+      return LayoutBuilder(builder: (context, constraints) {
+        final int columns = constraints.maxWidth >= 900 ? 2 : 1;
+        return Wrap(spacing: 18, runSpacing: 18, children: [
+          for (final item in part)
+            SizedBox(
+              width: (constraints.maxWidth - 18 * (columns - 1)) / columns,
+              child: _buildTile(item, item['cat']!, height: double.infinity, big: false),
+            ),
+        ]);
+      });
+    }
+
+    Widget heading(String id, String text, double size, Color color) => Padding(
+      key: _sectionKeys.putIfAbsent(id, () => GlobalKey()),
+      padding: const EdgeInsets.only(top: 18, bottom: 10),
+      child: Text(text, style: TextStyle(color: color, fontSize: size, fontWeight: FontWeight.w800)),
+    );
+
+    final bool byCategory = _currentIndex == 2 || _currentIndex == 4;
+    final List<Widget> sections = [];
+    void addRegions(List<Map<String, String>> pool, String prefix, double size) {
+      for (final String r in _regionOrder) {
+        final part = [for (final it in pool) if (_placeRegions[it['key']] == r) it];
+        if (part.isEmpty) continue;
+        sections.add(heading('$prefix$r', _regionLabel(r), size, ModernTheme.gold));
+        sections.add(cards(part));
+      }
+      final rest = [for (final it in pool) if (!_regionOrder.contains(_placeRegions[it['key']])) it];
+      if (rest.isNotEmpty) sections.add(cards(rest));
+    }
+    if (byCategory) {
+      for (final c in _categoriesOf(_currentIndex)) {
+        final String cat = c['categoryKey'] as String;
+        final pool = [for (final it in items) if (it['cat'] == cat) it];
+        if (pool.isEmpty) continue;
+        sections.add(heading(cat, LuxCategory.shortLabel(cat, _currentLang), 24, LuxCategory.color(cat)));
+        addRegions(pool, '$cat|', 16);
+      }
+    } else {
+      addRegions(items, '$_currentIndex|', 20);
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (items.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 48),
+            child: Center(child: Text(t['noResults']!, style: const TextStyle(color: ModernTheme.textMuted))),
+          )
+        else
+          ...sections,
       ],
     );
   }
@@ -1763,6 +2767,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
                 hintText: t['searchHint'],
+                hintMaxLines: 2,
                 hintStyle: const TextStyle(
                   color: ModernTheme.textMuted,
                   fontSize: 15,
@@ -1795,58 +2800,10 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       ),
     );
 
-    // Bouton « Affichage & filtres » (tri, disposition, saison, effort, Zen…)
-    final Widget optionsBtn = LuxPress(
-      onTap: () => _openLab('display'),
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          LuxGlass(
-            radius: 20,
-            width: 54,
-            height: 54,
-            fillOpacity: 0.06,
-            borderOpacity: 0.12,
-            alignment: Alignment.center,
-            child: Icon(
-              Icons.dashboard_customize_rounded,
-              size: 22,
-              color: _lab.hasCustomDisplay ? _themeColor : ModernTheme.textMuted,
-            ),
-          ),
-          if (_lab.activeFilters > 0)
-            PositionedDirectional(
-              top: -4,
-              end: -4,
-              child: Container(
-                width: 20,
-                height: 20,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(shape: BoxShape.circle, color: _themeColor),
-                child: LuxText(
-                  '${_lab.activeFilters}',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Expanded(child: field),
-            const SizedBox(width: 10),
-            optionsBtn,
-          ],
-        ),
+        field,
         if (showHistory) ...[
           const SizedBox(height: 14),
           Row(
@@ -1888,7 +2845,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final String h in _lab.history)
+              for (final String h in _lab.history.take(3))
                 LabChip(
                   label: h,
                   selected: false,
@@ -1913,505 +2870,57 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
   }
 
   // ==========================================================================
-  //  CARROUSEL « À LA UNE »
-  // ==========================================================================
-  Widget _buildCarousel(Map<String, String> t, bool isRtl) {
-    final List<Map<String, String>> items = _heroItems;
-    return Column(
-      children: [
-        SizedBox(
-          height: 470,
-          child: PageView.builder(
-            controller: _heroController,
-            itemCount: items.length,
-            onPageChanged: (i) => setState(() => _heroPage = i),
-            itemBuilder: (context, index) => _buildHeroCard(items[index], index, t, isRtl),
-          ),
-        ),
-        const SizedBox(height: 22),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: List.generate(items.length, (i) {
-            final bool sel = i == _heroPage;
-            return AnimatedContainer(
-              duration: const Duration(milliseconds: 320),
-              curve: Curves.easeOutCubic,
-              margin: const EdgeInsets.symmetric(horizontal: 3),
-              width: sel ? 26 : 7,
-              height: 7,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(7),
-                color: sel ? _themeColor : Colors.white.withOpacity(0.2),
-                boxShadow: sel
-                    ? [BoxShadow(color: _themeColor.withOpacity(0.6), blurRadius: 10)]
-                    : [],
-              ),
-            );
-          }),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildHeroCard(Map<String, String> item, int index, Map<String, String> t, bool isRtl) {
-    final String key = item['key']!;
-    final String title = luxClean(item['name']!);
-    final String desc = item['desc']!;
-    final String catKey = item['categoryKey']!;
-    final Color catColor = LuxCategory.color(catKey);
-    final String category = LuxCategory.shortLabel(catKey, _currentLang);
-
-    return AnimatedBuilder(
-      animation: _heroController,
-      builder: (context, _) {
-        double page = _heroPage.toDouble();
-        if (_heroController.hasClients && _heroController.position.haveDimensions) {
-          page = _heroController.page ?? page;
-        }
-        final double d = (page - index).clamp(-1.0, 1.0).toDouble();
-        final double a = d.abs();
-
-        return Transform.scale(
-          scale: 1 - a * 0.09,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            child: LuxPress(
-              onTap: () => _navigateToPage(key),
-              pressedScale: 0.985,
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(36),
-                  border: Border.all(color: Colors.white.withOpacity(0.12), width: 1),
-                  boxShadow: [
-                    BoxShadow(
-                      color: _themeColor.withOpacity(0.30 * (1 - a)),
-                      blurRadius: 34,
-                      offset: const Offset(0, 16),
-                    ),
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.45),
-                      blurRadius: 20,
-                      offset: const Offset(0, 10),
-                    ),
-                  ],
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(36),
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      Image.asset(
-                        item['imagepath']!,
-                        fit: BoxFit.cover,
-                        cacheWidth: 1000,
-                        alignment: Alignment(d * 0.8 * (isRtl ? -1 : 1), 0),
-                        errorBuilder: (context, error, stackTrace) => Container(
-                          color: ModernTheme.surface,
-                          child: const Center(
-                            child: Icon(Icons.image_not_supported_rounded, color: ModernTheme.textMuted, size: 48),
-                          ),
-                        ),
-                      ),
-                      DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [
-                              Colors.black.withOpacity(0.28),
-                              Colors.black.withOpacity(0.0),
-                              Colors.black.withOpacity(0.55),
-                              Colors.black.withOpacity(0.92),
-                            ],
-                            stops: const [0.0, 0.32, 0.64, 1.0],
-                          ),
-                        ),
-                      ),
-                      PositionedDirectional(
-                        top: 22,
-                        start: 22,
-                        end: 86,
-                        child: Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: LuxGlass(
-                            radius: 16,
-                            blur: 0,
-                            fillOpacity: 0.0,
-                            borderOpacity: 0.22,
-                            gradient: LinearGradient(
-                              colors: [
-                                Colors.black.withOpacity(0.42),
-                                Colors.black.withOpacity(0.32),
-                              ],
-                            ),
-                            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(LuxCategory.icon(catKey), color: catColor, size: 15),
-                                const SizedBox(width: 7),
-                                Flexible(
-                                  child: LuxText(
-                                    category,
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                      PositionedDirectional(
-                        top: 18,
-                        end: 20,
-                        child: _heartBadge(key, size: 44),
-                      ),
-                      PositionedDirectional(
-                        start: 28,
-                        end: 28,
-                        bottom: 28,
-                        child: Opacity(
-                          opacity: (1 - a * 1.5).clamp(0.0, 1.0).toDouble(),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              LuxText(
-                                title,
-                                style: luxDisplay(
-                                  29,
-                                  rtl: isRtl,
-                                  height: 1.1,
-                                  letterSpacing: -0.6,
-                                ).copyWith(
-                                  shadows: [Shadow(color: Colors.black.withOpacity(0.55), blurRadius: 14)],
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              LuxText(
-                                desc,
-                                style: TextStyle(
-                                  color: Colors.white.withOpacity(0.78),
-                                  fontSize: 13.5,
-                                  height: 1.45,
-                                ),
-                              ),
-                              const SizedBox(height: 16),
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(22),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    LuxText(
-                                      t['discover']!,
-                                      style: const TextStyle(
-                                        color: Color(0xFF0A0B14),
-                                        fontSize: 13.5,
-                                        fontWeight: FontWeight.w800,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Icon(
-                                      isRtl ? Icons.north_west_rounded : Icons.north_east_rounded,
-                                      color: const Color(0xFF0A0B14),
-                                      size: 16,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  // ==========================================================================
-  //  ONGLETS CHÂTEAUX / PAYSAGES
-  // ==========================================================================
-  Widget _buildListTab(Map<String, String> t, bool isRtl, MediaQueryData mq) {
-    final bool chateaux = _currentIndex == 0;
-    final String title = chateaux ? t['chateaux']! : t['paysages']!;
-    final String intro = chateaux ? t['chateauxIntro']! : t['paysagesIntro']!;
-    final List<Map<String, dynamic>> cats = chateaux ? _chateauxCategories : _paysagesCategories;
-    int total = 0;
-    for (final c in cats) {
-      total += (c['items'] as List).length;
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          width: double.infinity,
-          child: Stack(
-            fit: StackFit.passthrough,
-            children: [
-              PositionedDirectional(
-                top: mq.padding.top + 70,
-                end: -36,
-                child: Icon(
-                  chateaux ? Icons.fort_rounded : Icons.terrain_rounded,
-                  size: 220,
-                  color: Colors.white.withOpacity(0.045),
-                ),
-              ),
-              Padding(
-                padding: EdgeInsetsDirectional.fromSTEB(20, mq.padding.top + 12, 20, 0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildTopBar(t),
-                    const SizedBox(height: 34),
-                    LuxGlass(
-                      radius: 14,
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            chateaux ? Icons.fort_rounded : Icons.terrain_rounded,
-                            size: 15,
-                            color: _themeColor,
-                          ),
-                          const SizedBox(width: 7),
-                          LuxText(
-                            luxPlaces(total, _currentLang),
-                            style: const TextStyle(
-                              color: ModernTheme.textLight,
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    LuxText(
-                      title,
-                      style: luxDisplay(54, rtl: isRtl, height: 1.0, letterSpacing: -2.0),
-                    ),
-                    const SizedBox(height: 12),
-                    LuxText(
-                      intro,
-                      style: const TextStyle(
-                        color: ModernTheme.textMuted,
-                        fontSize: 14,
-                        height: 1.6,
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    _buildSearchField(t),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-        if (!chateaux) ...[
-          const SizedBox(height: 24),
-          _buildCategoryRail(t),
-        ],
-        const SizedBox(height: 32),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: _buildGroups(t, isRtl),
-        ),
-      ],
-    );
-  }
-
-  // ==========================================================================
   //  FILTRES PAR CATÉGORIE
   // ==========================================================================
-  Widget _buildCategoryRail(Map<String, String> t) {
-    final List<List<String>> chips = _filterChips(t);
-    if (chips.length <= 2) return const SizedBox.shrink();
-
-    return SizedBox(
-      height: 46,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        itemCount: chips.length,
-        separatorBuilder: (context, index) => const SizedBox(width: 8),
-        itemBuilder: (context, index) {
-          final String key = chips[index][0];
-          final bool selected = _feedFilter == key;
-          final bool isAll = key == 'all';
-          return LuxPress(
-            onTap: () {
-              HapticFeedback.selectionClick();
-              setState(() {
-                _feedFilter = key;
-                _heroPage = 0;
-              });
-            },
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 260),
-              curve: Curves.easeOutCubic,
-              height: 46,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(23),
-                gradient: selected ? luxGradient(_themeColor) : null,
-                color: selected ? null : Colors.white.withOpacity(0.06),
-                border: Border.all(
-                  color: selected ? Colors.transparent : Colors.white.withOpacity(0.11),
-                  width: 1,
-                ),
-                boxShadow: selected
-                    ? [
-                  BoxShadow(
-                    color: _themeColor.withOpacity(0.45),
-                    blurRadius: 16,
-                    offset: const Offset(0, 5),
-                  ),
-                ]
-                    : [],
+  Widget _discoverButton(String key, {required Color color, double fontSize = 11}) {
+    const Color gold = Color(0xFFB08A3E);
+    final bool rtl = _currentLang == 'ar';
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: LuxPress(
+          onTap: () {
+            HapticFeedback.selectionClick();
+            _navigateToPage(key);
+          },
+          child: Padding(
+            // zone tactile confortable, sans alourdir le dessin
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(2, 0, 2, 3),
+              decoration: const BoxDecoration(
+                border: Border(bottom: BorderSide(color: gold, width: 1)),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    isAll ? Icons.grid_view_rounded : LuxCategory.icon(key),
-                    size: 18,
-                    color: selected
-                        ? Colors.white
-                        : (isAll ? ModernTheme.textMuted : LuxCategory.color(key)),
-                  ),
-                  const SizedBox(width: 8),
-                  LuxText(
-                    chips[index][1],
+                children: <Widget>[
+                  Text(
+                    _lt('clickToDiscover'),
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.visible,
                     style: TextStyle(
-                      color: selected ? Colors.white : ModernTheme.textMuted,
-                      fontSize: 13.5,
-                      fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                      color: color,
+                      fontSize: fontSize * 1.2,
+                      fontFamily: rtl ? null : 'Georgia',
+                      fontFamilyFallback: rtl ? null : const <String>['Times New Roman', 'serif'],
+                      fontStyle: rtl ? FontStyle.normal : FontStyle.italic,
+                      fontWeight: FontWeight.w400,
                     ),
                   ),
+                  const SizedBox(width: 8),
+                  Icon(Icons.arrow_forward_rounded, size: fontSize * 1.3, color: gold),
                 ],
               ),
             ),
-          );
-        },
+          ),
+        ),
       ),
     );
   }
 
-  // ==========================================================================
-  //  SECTIONS + MOSAÏQUE
-  // ==========================================================================
-  Widget _buildGroups(Map<String, String> t, bool isRtl) {
-    final List<Map<String, dynamic>> groups = _visibleGroups();
-    if (groups.isEmpty) return _buildEmpty(t);
-
-    final List<Widget> children = [];
-    for (final g in groups) {
-      final String catKey = g['categoryKey'] as String;
-      final List<Map<String, String>> items = g['items'] as List<Map<String, String>>;
-      children.add(_buildSectionHeader(catKey, items.length, t));
-      children.add(const SizedBox(height: 18));
-      children.add(
-        _lab.layout == 'list'
-            ? _buildCompactList(items, catKey)
-            : _lab.layout == 'grid'
-            ? _buildGridTiles(items, catKey)
-            : _buildBento(items, catKey),
-      );
-      children.add(const SizedBox(height: 34));
-    }
-
-    return Column(
-      key: ValueKey<String>('feed$_currentIndex$_feedFilter$_currentLang'),
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: children,
-    );
-  }
-
-  Widget _buildSectionHeader(String catKey, int count, Map<String, String> t) {
-    final Color c = LuxCategory.color(catKey);
-    return Row(
-      children: [
-        Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            color: c.withOpacity(0.15),
-            border: Border.all(color: c.withOpacity(0.4), width: 1),
-          ),
-          child: Icon(LuxCategory.icon(catKey), color: c, size: 21),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: LuxText(
-            luxClean(t[catKey] ?? catKey),
-            style: const TextStyle(
-              color: ModernTheme.textLight,
-              fontSize: 16.5,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.2,
-            ),
-          ),
-        ),
-        const SizedBox(width: 8),
-        LuxText(
-          luxPlaces(count, _currentLang),
-          style: const TextStyle(
-            color: ModernTheme.textMuted,
-            fontSize: 12.5,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ],
-    );
-  }
-
-  /// Premier lieu en grande carte, puis deux petites cartes côte à côte.
-  Widget _buildBento(List<Map<String, String>> items, String catKey) {
-    final List<Widget> rows = [];
-    int i = 0;
-    while (i < items.length) {
-      final bool big = i == 0 || items.length - i == 1;
-      if (big) {
-        rows.add(_buildTile(items[i], catKey, height: i == 0 ? 240 : 190, big: true));
-        i += 1;
-      } else {
-        rows.add(
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(child: _buildTile(items[i], catKey, height: 210, big: false)),
-              const SizedBox(width: 14),
-              Expanded(child: _buildTile(items[i + 1], catKey, height: 210, big: false)),
-            ],
-          ),
-        );
-        i += 2;
-      }
-      if (i < items.length) rows.add(const SizedBox(height: 14));
-    }
-    return Column(children: rows);
-  }
-
-  /// Appui long = menu rapide (visité · itinéraire · note).
   Widget _buildTile(Map<String, String> item, String catKey, {required double height, required bool big}) {
     return GestureDetector(
       onLongPress: () => _openQuickMenu(item['key']!),
@@ -2421,161 +2930,233 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
 
   Widget _buildTileCore(Map<String, String> item, String catKey, {required double height, required bool big}) {
     final String key = item['key']!;
-    final String title = luxClean(item['name']!);
+    final String cat = item['cat'] ?? catKey;
     final bool isFav = _favoriteKeys.contains(key);
-    final bool isRtl = _currentLang == 'ar';
-    final BorderRadius radius = BorderRadius.circular(big ? 30 : 24);
-    final Color catColor = LuxCategory.color(catKey);
+    final Color catColor = LuxCategory.color(cat);
+    final bool night = _lab.postcardTheme != 'day';
+    final bool rtl = _currentLang == 'ar';
+    final bool visited = _lab.visited.contains(key);
+    final String name = luxClean(item['name']!);
+    final String where = _placeRegions[key] == null
+        ? LuxCategory.shortLabel(cat, _currentLang)
+        : _regionLabel(_placeRegions[key]!);
+    final String desc = _currentLang == 'fr'
+        ? (_kLongDescFr[key] ?? item['desc'] ?? '')
+        : (item['desc'] ?? '');
+    final String? season = item['recommendedSeason'];
+
+    // Palette : papier crème le jour, papier d'encre teinté par la catégorie la nuit.
+    final Color paperTop = night
+        ? Color.lerp(const Color(0xFF1B1E3B), catColor, 0.30)!
+        : Color.lerp(ModernTheme.postcardPaper, catColor, 0.08)!;
+    final Color paperBottom = night
+        ? Color.lerp(const Color(0xFF0B0C1C), catColor, 0.12)!
+        : ModernTheme.postcardPaperShade;
+    final Color ink = night ? const Color(0xFFF4EBD6) : ModernTheme.postcardInk;
+    final Color inkMuted = night ? const Color(0xFFF4EBD6).withOpacity(0.74) : ModernTheme.postcardInkMuted;
+    final Color accent = night ? luxShade(catColor, -0.12) : luxShade(catColor, 0.10);
 
     return LuxPress(
       onTap: () => _navigateToPage(key),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 300),
-        height: height,
-        decoration: BoxDecoration(
-          borderRadius: radius,
-          border: Border.all(
-            color: isFav ? _themeColor.withOpacity(0.85) : Colors.white.withOpacity(0.08),
-            width: isFav ? 1.6 : 1,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: isFav ? _themeColor.withOpacity(0.32) : Colors.black.withOpacity(0.4),
-              blurRadius: isFav ? 22 : 16,
-              offset: const Offset(0, 8),
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints bc) {
+          final double u = bc.maxWidth / 340;
+          final double padSide = 13 * u;
+          final double padBottom = 10 * u;
+          final double gap = 7 * u;
+          return Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10 * u),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: <Color>[paperTop, paperBottom],
+              ),
+              boxShadow: <BoxShadow>[
+                if (night) BoxShadow(color: catColor.withOpacity(0.30), blurRadius: 26 * u, offset: Offset(0, 8 * u)),
+                BoxShadow(color: Colors.black.withOpacity(night ? 0.55 : 0.30), blurRadius: 16 * u, offset: Offset(0, 8 * u)),
+              ],
             ),
-          ],
-        ),
-        child: ClipRRect(
-          borderRadius: radius,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              Image.asset(
-                item['imagepath']!,
-                fit: BoxFit.cover,
-                cacheWidth: big ? 1000 : 640,
-                errorBuilder: (context, error, stackTrace) => Container(
-                  color: ModernTheme.surface,
-                  child: const Center(
-                    child: Icon(Icons.image_not_supported_rounded, color: ModernTheme.textMuted, size: 34),
-                  ),
-                ),
+            foregroundDecoration: isFav
+                ? BoxDecoration(
+              borderRadius: BorderRadius.circular(10 * u),
+              border: Border.all(color: _themeColor, width: 2),
+            )
+                : null,
+            child: CustomPaint(
+              foregroundPainter: _PcStripeFramePainter(
+                width: 5 * u,
+                radius: 10 * u,
+                red: night ? const Color(0xFFD65A4F) : ModernTheme.postcardRed,
+                blue: night ? const Color(0xFF5C84DA) : ModernTheme.postcardBlue,
+                gap: night ? const Color(0xFF12142B) : ModernTheme.postcardPaper,
               ),
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.black.withOpacity(0.18),
-                      Colors.black.withOpacity(0.0),
-                      Colors.black.withOpacity(0.55),
-                      Colors.black.withOpacity(0.9),
-                    ],
-                    stops: const [0.0, 0.38, 0.7, 1.0],
-                  ),
-                ),
-              ),
-              PositionedDirectional(
-                top: 12,
-                end: 12,
-                child: _heartBadge(key, size: 36),
-              ),
-              if (_lab.visited.contains(key))
-                PositionedDirectional(
-                  top: 12,
-                  end: 56,
-                  child: _visitedBadge(),
-                ),
-              if (_lab.notes.containsKey(key))
-                PositionedDirectional(
-                  top: 12,
-                  start: 12,
-                  child: _noteBadge(),
-                ),
-              PositionedDirectional(
-                start: big ? 22 : 16,
-                end: big ? 22 : 16,
-                bottom: big ? 22 : 16,
-                child: big
-                    ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          LuxText(
-                            title,
-                            style: luxDisplay(
-                              22,
-                              rtl: isRtl,
-                              height: 1.12,
-                              letterSpacing: -0.4,
-                            ).copyWith(
-                              shadows: [Shadow(color: Colors.black.withOpacity(0.55), blurRadius: 10)],
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: <Widget>[
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(padSide, padSide, padSide, padBottom),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        // ---- recto : la photo, comme un tirage glissé dans la carte
+                        AspectRatio(
+                          aspectRatio: 1.6,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(4 * u),
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: <Widget>[
+                                Image.asset(
+                                  item['imagepath']!,
+                                  fit: BoxFit.cover,
+                                  cacheWidth: big ? 1000 : 720,
+                                  errorBuilder: (c, e, s) =>
+                                  const Icon(Icons.image_not_supported_rounded, color: ModernTheme.textMuted),
+                                ),
+                                Positioned.fill(
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.topLeft,
+                                        end: Alignment.bottomRight,
+                                        colors: <Color>[catColor.withOpacity(night ? 0.22 : 0.10), Colors.transparent],
+                                        stops: const <double>[0.0, 0.6],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                if (_lab.notes.containsKey(key))
+                                  PositionedDirectional(top: 6, start: 6, child: _noteBadge()),
+                                if (visited)
+                                  PositionedDirectional(end: 7 * u, bottom: 7 * u, child: _visitedBadge()),
+                              ],
                             ),
                           ),
-                          const SizedBox(height: 6),
-                          LuxText(
-                            item['desc']!,
-                            style: TextStyle(
-                              color: Colors.white.withOpacity(0.74),
-                              fontSize: 12.5,
-                              height: 1.4,
+                        ),
+                        SizedBox(height: gap),
+                        // ---- titre et favori, sous l'image
+                        Row(
+                          children: <Widget>[
+                            Expanded(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: AlignmentDirectional.centerStart,
+                                child: Text(
+                                  rtl ? _pcBreak(name) : _pcBreak(name).toUpperCase(),
+                                  style: TextStyle(
+                                    fontFamily: rtl ? null : 'Georgia',
+                                    fontSize: 20 * u,
+                                    height: 1.15,
+                                    color: ink,
+                                  ),
+                                ),
+                              ),
                             ),
+                            SizedBox(width: 8 * u),
+                            _heartBadge(key, size: 34),
+                          ],
+                        ),
+                        SizedBox(height: gap),
+                        // ---- légende : lieu, saison et petit mot manuscrit
+                        SizedBox(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              SizedBox(
+                                height: 14 * u,
+                                child: Row(
+                                  children: <Widget>[
+                                    Icon(LuxCategory.icon(cat), size: 12 * u, color: accent),
+                                    SizedBox(width: 5 * u),
+                                    Expanded(
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        alignment: AlignmentDirectional.centerStart,
+                                        child: Text(
+                                          rtl ? where : where.toUpperCase(),
+                                          style: TextStyle(
+                                            color: accent,
+                                            fontSize: 9.5 * u,
+                                            fontWeight: FontWeight.w400,
+                                            letterSpacing: rtl ? 0 : 1.4,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    if (season != null) ...<Widget>[
+                                      SizedBox(width: 6 * u),
+                                      Container(
+                                        padding: EdgeInsets.symmetric(horizontal: 7 * u),
+                                        decoration: BoxDecoration(
+                                          color: catColor.withOpacity(night ? 0.20 : 0.16),
+                                          borderRadius: BorderRadius.circular(20),
+                                          border: Border.all(color: catColor.withOpacity(0.5)),
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: <Widget>[
+                                            Icon(Icons.calendar_month_rounded, size: 9 * u, color: ink),
+                                            SizedBox(width: 3 * u),
+                                            Text(
+                                              labTpl(_lt('recommendedInSeason'), a: _lt(season)),
+                                              style: TextStyle(color: ink, fontSize: 8.5 * u, fontWeight: FontWeight.w400),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                              SizedBox(height: 3 * u),
+                              LuxText(
+                                desc,
+                                style: TextStyle(
+                                  fontFamily: rtl ? null : 'Georgia',
+                                  fontFamilyFallback: rtl ? null : const <String>['Times New Roman', 'serif'],
+                                  fontStyle: rtl ? FontStyle.normal : FontStyle.italic,
+                                  color: inkMuted,
+                                  fontSize: 12.5 * u,
+                                  height: 1.4,
+                                ),
+                              ),
+                              SizedBox(height: 5 * u),
+                              _discoverButton(key, color: ink, fontSize: 10.5 * u),
+                            ],
                           ),
-                        ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  // ---- léger reflet de papier glacé
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10 * u),
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: <Color>[
+                              Colors.white.withOpacity(night ? 0.10 : 0.18),
+                              Colors.white.withOpacity(0.0),
+                              Colors.white.withOpacity(0.0),
+                              Colors.white.withOpacity(0.05),
+                            ],
+                            stops: const <double>[0.0, 0.32, 0.72, 1.0],
+                          ),
+                        ),
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    Container(
-                      width: 40,
-                      height: 40,
-                      decoration: const BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.white,
-                      ),
-                      child: Icon(
-                        isRtl ? Icons.north_west_rounded : Icons.north_east_rounded,
-                        color: const Color(0xFF0A0B14),
-                        size: 19,
-                      ),
-                    ),
-                  ],
-                )
-                    : Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      width: 26,
-                      height: 3,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(3),
-                        color: catColor,
-                      ),
-                    ),
-                    const SizedBox(height: 9),
-                    LuxText(
-                      title,
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 15.5,
-                        fontWeight: FontWeight.w800,
-                        height: 1.2,
-                        letterSpacing: isRtl ? 0 : -0.2,
-                        shadows: [Shadow(color: Colors.black.withOpacity(0.6), blurRadius: 8)],
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -2654,112 +3235,270 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
   }
 
   // ==========================================================================
-  //  BARRE DE NAVIGATION : capsule en verre, pastille active qui s'étend
+  //  BARRE LATÉRALE : fixe sur grand écran, coulissante sur téléphone
   // ==========================================================================
-  Widget _buildDock(Map<String, String> t) {
-    final List<Map<String, dynamic>> tabs = [
-      {'i': 0, 'icon': Icons.fort_rounded, 'label': t['chateaux']!},
-      {'i': 1, 'icon': Icons.explore_rounded, 'label': t['home']!},
-      {'i': 2, 'icon': Icons.terrain_rounded, 'label': t['paysages']!},
-      // i == 3 : pas un onglet, ouvre la page « Carte de France ».
-      {'i': 3, 'icon': Icons.map_rounded, 'label': ''},
-    ];
+  Widget _buildSidebar(Map<String, String> t, {required bool permanent}) {
+    final bool isRtl = _currentLang == 'ar';
+    final MediaQueryData mq = MediaQuery.of(context);
+    final BorderRadiusGeometry radius = const BorderRadiusDirectional.horizontal(end: Radius.circular(32));
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(36),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.55),
-            blurRadius: 30,
-            offset: const Offset(0, 12),
-          ),
-          BoxShadow(
-            color: _themeColor.withOpacity(0.18),
-            blurRadius: 44,
-            spreadRadius: -8,
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(36),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-          child: Container(
-            height: 70,
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(36),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Colors.white.withOpacity(0.15),
-                  Colors.white.withOpacity(0.05),
-                ],
-              ),
-              border: Border.all(color: Colors.white.withOpacity(0.17), width: 1),
+    // Ferme d'abord le volet (téléphone), puis lance l'action.
+    void go(VoidCallback action) {
+      if (!permanent) _scaffoldKey.currentState?.closeDrawer();
+      action();
+    }
+
+    return ClipRRect(
+      borderRadius: radius.resolve(isRtl ? TextDirection.rtl : TextDirection.ltr),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color.alphaBlend(_themeColor.withOpacity(0.20), ModernTheme.surfaceCard).withOpacity(0.94),
+                ModernTheme.background.withOpacity(0.97),
+              ],
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: tabs.map((tab) {
-                final int i = tab['i'] as int;
-                final bool isMap = i == 3;
-                final bool selected = !isMap && _currentIndex == i;
-                return GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => isMap ? _openMapPage() : _selectTab(i),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 340),
-                    curve: Curves.easeOutCubic,
-                    height: 54,
-                    padding: EdgeInsets.symmetric(horizontal: selected ? 18 : 14),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(28),
-                      gradient: selected ? luxGradient(_themeColor) : null,
-                      boxShadow: selected
-                          ? [
-                        BoxShadow(
-                          color: _themeColor.withOpacity(0.55),
-                          blurRadius: 18,
-                          offset: const Offset(0, 5),
-                        ),
-                      ]
-                          : [],
+            border: BorderDirectional(
+              end: BorderSide(color: Colors.white.withOpacity(0.12), width: 1),
+            ),
+          ),
+          child: SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(14, mq.padding.top + 12, 14, mq.padding.bottom + 12),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: LuxText((_currentLang == 'ar' ? 'القائمة' : 'Menu'), style: luxDisplay(36, rtl: isRtl, letterSpacing: -1)),
                     ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          tab['icon'] as IconData,
-                          color: selected ? Colors.white : ModernTheme.textMuted,
-                          size: 24,
+                    if (!permanent)
+                      LuxPress(
+                        onTap: () => _scaffoldKey.currentState?.closeDrawer(),
+                        child: const LuxGlass(
+                          radius: 21,
+                          width: 42,
+                          height: 42,
+                          alignment: Alignment.center,
+                          child: Icon(Icons.close_rounded, color: ModernTheme.textLight, size: 20),
                         ),
-                        AnimatedSize(
-                          duration: const Duration(milliseconds: 340),
-                          curve: Curves.easeOutCubic,
-                          child: selected
-                              ? Padding(
-                            padding: const EdgeInsetsDirectional.only(start: 8),
-                            child: LuxText(
-                              tab['label'] as String,
-                              // Le libellé peut passer à la ligne : aucun mot coupé
-                              // et aucune troncature avec des points de suspension.
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 13.5,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          )
-                              : const SizedBox.shrink(),
-                        ),
-                      ],
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 18),
+                Row(
+                  children: [
+                    Container(
+                      width: 52,
+                      height: 52,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: luxGradient(_themeColor),
+                        boxShadow: [BoxShadow(color: _themeColor.withOpacity(0.45), blurRadius: 18)],
+                      ),
+                      child: Text(_selectedAvatar, style: const TextStyle(fontSize: 26)),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          LuxText(_displayName(), style: luxDisplay(21, rtl: isRtl, letterSpacing: -0.4)),
+                          const SizedBox(height: 3),
+                          LuxText(
+                            t['explore']!,
+                            style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Padding(padding: const EdgeInsets.fromLTRB(10, 12, 10, 6), child: Text(_tr('Les lieux', 'Places', 'الأماكن'), style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5, fontWeight: FontWeight.w700))),
+                _sidebarItem(
+                  icon: Icons.explore_rounded,
+                  color: _themeColor,
+                  label: t['home']!,
+                  selected: _currentIndex == 1,
+                  onTap: () => go(() => _selectTab(1)),
+                ),
+                for (final int f in _families) ...[
+                  Row(children: [
+                    Expanded(
+                      child: _sidebarItem(
+                        icon: _familyIcons[f]!,
+                        color: _familyColors[f]!,
+                        label: t[_familyTitles[f]]!,
+                        count: _categoriesOf(f).fold<int>(0, (n, c) => n + (c['items'] as List).length),
+                        selected: _currentIndex == f,
+                        onTap: () => go(() => _selectTab(f)),
+                      ),
+                    ),
+                    IconButton(
+                      icon: Icon(_openFamilies.contains(f) ? Icons.expand_less : Icons.expand_more,
+                          color: ModernTheme.textMuted),
+                      onPressed: () => setState(() {
+                        if (!_openFamilies.remove(f)) _openFamilies.add(f);
+                      }),
+                    ),
+                  ]),
+                  if (_openFamilies.contains(f)) ..._subItems(f, go),
+                ],
+                Padding(padding: const EdgeInsets.fromLTRB(10, 12, 10, 6), child: Text(_tr('Les cartes', 'Maps', 'الخرائط'), style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5, fontWeight: FontWeight.w700))),
+                _sidebarItem(
+                  icon: Icons.map_rounded,
+                  color: const Color(0xFF2DD4BF),
+                  label: _lt('tool_map'),
+                  onTap: () => go(_openMapPage),
+                ),
+                _sidebarItem(
+                  icon: Icons.public_rounded,
+                  color: const Color(0xFF38BDF8),
+                  label: _lt('tool_overseas'),
+                  onTap: () => go(_openOverseasMapPage),
+                ),
+                Padding(padding: const EdgeInsets.fromLTRB(10, 12, 10, 6), child: Text(_tr('Mon espace', 'My space', 'مساحتي'), style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5, fontWeight: FontWeight.w700))),
+                _sidebarItem(
+                  icon: Icons.favorite_rounded,
+                  color: ModernTheme.secondaryAccent,
+                  label: t['favorisBtn']!,
+                  count: _favoriteKeys.length,
+                  onTap: () => go(_openFavoris),
+                ),
+                _sidebarItem(
+                  icon: Icons.auto_awesome_rounded,
+                  color: ModernTheme.gold,
+                  label: _lt('labTitle'),
+                  onTap: () => go(() => _openLab('hub')),
+                ),
+                _sidebarItem(
+                  icon: Icons.tune_rounded,
+                  color: _themeColor,
+                  label: t['settings']!,
+                  onTap: () => go(_openSettingsSheet),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _openSection(int tab, String id) {
+    _searchController.clear();
+    _searchFocus.unfocus();
+    setState(() => _query = '');
+    _selectTab(tab);
+    setState(() {});
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final BuildContext? target = _sectionKeys[id]?.currentContext;
+      if (mounted && target != null) {
+        Scrollable.ensureVisible(target, duration: const Duration(milliseconds: 450));
+      }
+    });
+  }
+
+  List<Widget> _subItems(int f, void Function(VoidCallback) go) {
+    final bool byCategory = f == 2 || f == 4;
+    final Set<String?> used = {
+      for (final c in _categoriesOf(f))
+        for (final it in c['items'] as List<Map<String, String>>) _placeRegions[it['key']],
+    };
+    final List<MapEntry<String, String>> subs = byCategory
+        ? [
+      for (final c in _categoriesOf(f))
+        MapEntry(c['categoryKey'] as String,
+            LuxCategory.shortLabel(c['categoryKey'] as String, _currentLang)),
+    ]
+        : [
+      for (final r in _regionOrder)
+        if (used.contains(r)) MapEntry('$f|$r', _regionLabel(r)),
+    ];
+    return [
+      for (final e in subs)
+        LuxPress(
+          onTap: () => go(() => _openSection(f, e.key)),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(56, 8, 8, 8),
+            child: Text(e.value,
+                style: const TextStyle(color: ModernTheme.textMuted, fontSize: 13.5, fontWeight: FontWeight.w600)),
+          ),
+        ),
+    ];
+  }
+
+  Widget _sidebarItem({
+    required IconData icon,
+    required Color color,
+    required String label,
+    required VoidCallback onTap,
+    bool selected = false,
+    int? count,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 2),
+      child: LuxPress(
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOutCubic,
+          padding: const EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            gradient: selected ? luxGradient(_themeColor) : null,
+            boxShadow: selected
+                ? [
+              BoxShadow(
+                color: _themeColor.withOpacity(0.45),
+                blurRadius: 18,
+                offset: const Offset(0, 5),
+              ),
+            ]
+                : [],
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(13),
+                  color: selected ? Colors.white.withOpacity(0.2) : color.withOpacity(0.15),
+                ),
+                child: Icon(icon, size: 21, color: selected ? Colors.white : color),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: LuxText(
+                  label,
+                  style: TextStyle(
+                    color: ModernTheme.textLight,
+                    fontSize: 14.5,
+                    fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                  ),
+                ),
+              ),
+              if (count != null)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 8, end: 6),
+                  child: Text(
+                    '$count',
+                    style: TextStyle(
+                      color: selected ? Colors.white : ModernTheme.textMuted,
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
-                );
-              }).toList(),
-            ),
+                ),
+            ],
           ),
         ),
       ),
@@ -2966,7 +3705,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
 
   List<LabPlace> get _labPlaces {
     final List<LabPlace> out = [];
-    for (final c in [..._chateauxCategories, ..._paysagesCategories]) {
+    for (final c in _allCategories) {
       final String cat = c['categoryKey'] as String;
       for (final it in (c['items'] as List<Map<String, String>>)) {
         out.add(LabPlace(
@@ -3020,6 +3759,28 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     );
   }
 
+  /// Navbar → page plein écran « Carte d'Outre-mer » (Guadeloupe, Martinique,
+  /// La Réunion, Nouvelle-Calédonie).
+  void _openOverseasMapPage() {
+    HapticFeedback.selectionClick();
+    FocusScope.of(context).unfocus();
+    Navigator.of(context).push(
+      PageRouteBuilder<void>(
+        transitionDuration: const Duration(milliseconds: 320),
+        reverseTransitionDuration: const Duration(milliseconds: 240),
+        pageBuilder: (ctx, anim, secAnim) => _LabMapPage(env: _labEnv(), overseas: true),
+        transitionsBuilder: (ctx, anim, secAnim, child) => FadeTransition(
+          opacity: CurvedAnimation(parent: anim, curve: Curves.easeOutCubic),
+          child: SlideTransition(
+            position: Tween<Offset>(begin: const Offset(0, 0.04), end: Offset.zero)
+                .animate(CurvedAnimation(parent: anim, curve: Curves.easeOutCubic)),
+            child: child,
+          ),
+        ),
+      ),
+    );
+  }
+
   void _openQuickMenu(String key) {
     final LabEnv env = _labEnv();
     final LabPlace? p = env.place(key);
@@ -3039,16 +3800,24 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
   }
 
   Widget _visitedBadge() {
+    // Cachet de la poste : la carte postale a déjà été « envoyée » (lieu visité).
     return Container(
       width: 36,
       height: 36,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: const Color(0xFF4ADE80),
-        border: Border.all(color: Colors.white.withOpacity(0.5), width: 1.2),
-        boxShadow: [BoxShadow(color: const Color(0xFF4ADE80).withOpacity(0.45), blurRadius: 14)],
+        color: Colors.white.withOpacity(0.94),
+        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.28), blurRadius: 10)],
       ),
-      child: const Icon(Icons.check_rounded, color: Colors.white, size: 19),
+      child: Transform.rotate(
+        angle: -0.2,
+        child: CustomPaint(
+          painter: const _PostmarkPainter(color: ModernTheme.postcardRed),
+          child: const Center(
+            child: Icon(Icons.check_rounded, color: ModernTheme.postcardRed, size: 17),
+          ),
+        ),
+      ),
     );
   }
 
@@ -3151,7 +3920,9 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
                 _labStatusChip(
                   Icons.local_fire_department_rounded,
                   const Color(0xFFFF6B3D),
-                  '${_lab.streak} ${_lt('streakDays')}',
+                  _lab.streak == 1
+                      ? (_currentLang == 'ar' ? 'يوم واحد' : (_currentLang == 'en' ? '1 day in a row' : '1 jour de suite'))
+                      : '${_lab.streak} ${_lt('streakDays')}',
                       () => _openLab('streak'),
                 ),
               if (cd.isNotEmpty)
@@ -3178,22 +3949,20 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           ),
         ),
         const SizedBox(height: 14),
-        SizedBox(
-          height: 136,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            itemCount: kLabTools.length,
-            separatorBuilder: (context, i) => const SizedBox(width: 10),
-            itemBuilder: (context, i) => SizedBox(
-              width: 150,
-              child: LabToolCard(
-                env: env,
-                def: kLabTools[i],
-                compact: true,
-                onTap: () => _openLab(kLabTools[i].id),
-              ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: LayoutBuilder(
+            builder: (context, c) => Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                for (final LabToolDef d in kLabTools.take(4))
+                  SizedBox(
+                    width: (c.maxWidth - 10) / 2,
+                    height: 136,
+                    child: LabToolCard(env: env, def: d, compact: true, onTap: () => _openLab(d.id)),
+                  ),
+              ],
             ),
           ),
         ),
@@ -3252,13 +4021,15 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
                             ),
                             const SizedBox(height: 4),
                             LuxText(
-                              it['desc']!,
+                              it['info'] ?? it['desc']!,
                               style: const TextStyle(
                                 color: ModernTheme.textMuted,
                                 fontSize: 12,
                                 height: 1.35,
                               ),
                             ),
+                            const SizedBox(height: 4),
+                            _discoverButton(it['key']!, color: _themeColor, fontSize: 10.5),
                           ],
                         ),
                       ),
@@ -3277,29 +4048,6 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           ),
       ],
     );
-  }
-
-  /// Disposition « grille » : deux colonnes de même taille.
-  Widget _buildGridTiles(List<Map<String, String>> items, String catKey) {
-    final List<Widget> rows = [];
-    for (int i = 0; i < items.length; i += 2) {
-      rows.add(
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(child: _buildTile(items[i], catKey, height: 210, big: false)),
-            const SizedBox(width: 14),
-            Expanded(
-              child: i + 1 < items.length
-                  ? _buildTile(items[i + 1], catKey, height: 210, big: false)
-                  : const SizedBox.shrink(),
-            ),
-          ],
-        ),
-      );
-      if (i + 2 < items.length) rows.add(const SizedBox(height: 14));
-    }
-    return Column(children: rows);
   }
 
   Widget _sheetLabel(IconData icon, String text) {
@@ -3425,6 +4173,260 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
 //  regroupées dans LabData.meta : modifie-les à ta guise.
 // ===========================================================================
 
+// Explications longues affichées sur la page de chaque lieu (français).
+const Map<String, String> _kLongDescFr = {
+  'gorges_de_nouailles':
+  "Au-dessus de Mouthier-Haute-Pierre, dans le Doubs, les gorges de Nouailles mènent vers la source de la Loue. Le sentier traverse la forêt entre falaises calcaires, cascades et belvédères. Certains passages sont raides et la rive gauche a été signalée comme interdite : vérifiez l’accès avant de partir et suivez le balisage.",
+  'lac_bleu':
+  "Au fond de la vallée de Lesponne, près de Bagnères-de-Bigorre, le lac Bleu se mérite au terme d’une longue montée à pied. Entouré de pentes rocheuses, il offre une eau profonde aux reflets intenses. Partez tôt, bien chaussé, et surveillez la météo en montagne.",
+  'lac_d_oo':
+  "Près de Bagnères-de-Luchon, le lac d’Oô s’atteint à pied depuis les granges d’Astau. Une haute cascade se jette dans ses eaux, au milieu d’un cirque de montagnes. La montée est régulière et très appréciée en été.",
+  'marais_poitevin':
+  "Entre Niort et l’océan, le Marais poitevin déploie un réseau de canaux bordés de frênes et de peupliers. Dans la partie surnommée la Venise Verte, on glisse en barque sous les arbres depuis des villages comme Coulon ou Arçais. Le vélo est aussi un bon moyen de le découvrir.",
+  'cirque_de_navacelles':
+  "Entre Hérault et Gard, la rivière Vis a creusé dans le causse un vaste amphithéâtre autour d’un ancien méandre. Depuis les belvédères, on domine le hameau de Navacelles, niché tout au fond. Des sentiers permettent d’y descendre, avec une remontée à prévoir.",
+  'dentelles_de_montmirail':
+  "Près de Gigondas et de Beaumes-de-Venise, les Dentelles de Montmirail dressent leurs crêtes calcaires au-dessus des vignes. Les sentiers offrent de beaux points de vue vers le mont Ventoux et la vallée du Rhône. Le site est aussi apprécié des grimpeurs.",
+  'mont_blanc':
+  "Le mont Blanc domine la vallée de Chamonix et les Alpes. On peut l’admirer sans être alpiniste, par exemple depuis le téléphérique de l’aiguille du Midi ou les sentiers du Brévent. Son ascension est en revanche une vraie course d’alpinisme, à préparer avec un guide.",
+  'chateau_de_verseilles':
+  "Ancienne résidence des rois de France, Versailles déploie un palais immense autour de la cour de Marbre. La galerie des Glaces, les Grands Appartements et la chapelle royale racontent le faste de la cour. Dehors, les jardins dessinés par Le Nôtre alignent bassins, bosquets et statues jusqu’au Grand Canal. Plus loin, les Trianons et le hameau de la Reine offrent une atmosphère plus intime. Prévoyez une journée entière et de bonnes chaussures.",
+  'chateau_de_chambord':
+  "Au milieu d’une vaste forêt close, Chambord est le rêve de pierre de François Ier. Son célèbre escalier à double révolution permet à deux personnes de monter sans se croiser, et son dessin est souvent rapproché des idées de Léonard de Vinci. Sur les terrasses, cheminées, lucarnes et tourelles composent une ville miniature. Le parc se découvre à pied, à vélo ou en barque, avec parfois des cerfs au crépuscule.",
+  'sentier_des_ocres':
+  "À Roussillon, dans le Luberon, le Sentier des ocres serpente entre falaises jaunes, orangées et rouges. Ces couleurs viennent d’anciens sables marins transformés au fil du temps, puis exploités par les hommes pour fabriquer des pigments. Deux boucles faciles permettent de découvrir aiguilles, vallons et pins verts qui font ressortir les teintes. La poussière d’ocre tache : évitez les vêtements clairs. Le village, lui aussi coloré, prolonge la visite.",
+  'orgues_d_ille':
+  "Près d’Ille-sur-Têt, face au Canigou, les Orgues forment un étonnant amphithéâtre de cheminées de fées. La pluie et le ruissellement ont sculpté ces colonnes claires de sable et d’argile, parfois coiffées d’une couche plus dure. Un court sentier mène au cœur du décor, qui évoque des tuyaux d’orgue ou les murailles d’une cité. La lumière de fin de journée réchauffe les reliefs. En été, la chaleur y est forte : prenez de l’eau.",
+  'rougier_de_camares':
+  "Dans le sud de l’Aveyron, le Rougier de Camarès étale ses terres d’un rouge intense, dues à l’oxyde de fer. La pluie y creuse des ravines et des collines arrondies qui donnent au paysage un air lunaire. Champs verts, haies et fermes de pierre accentuent le contraste. On l’explore par de petites routes et des sentiers, autour de Camarès et du château de Montaigut. Après la pluie, l’argile devient très glissante.",
+  'altschlossfelsen':
+  "À la frontière, côté allemand, près de Roppeviller en Moselle, les Altschlossfelsen dressent une longue barrière de grès rouge au cœur de la forêt. Le vent, l’eau et le gel ont creusé la roche en alvéoles, arches et surplombs aux motifs fascinants. Un sentier longe ces parois, qui prennent des teintes flamboyantes quand le soleil est bas. L’endroit est paisible et mystérieux. Le grès étant fragile, évitez de grimper dessus ou de le graver.",
+  'dune_du_pilat':
+  "À l’entrée du bassin d’Arcachon, la dune du Pilat, la plus haute d’Europe, sépare l’océan de la grande forêt des Landes. Sa hauteur change au gré du vent, autour d’une centaine de mètres. Au sommet, la vue embrasse le banc d’Arguin, le Cap Ferret et la mer de pins. La montée se fait dans le sable ou par un escalier installé en saison. Le coucher du soleil y est magnifique ; emportez de l’eau.",
+  'gorges_du_verdon':
+  "Entre Castellane et le lac de Sainte-Croix, le Verdon a taillé des gorges spectaculaires, avec des falaises de plusieurs centaines de mètres. La rivière aux reflets émeraude se découvre en canoë ou depuis la route des Crêtes. Les marcheurs expérimentés suivent le sentier Blanc-Martel, au fond du canyon. Des vautours fauves planent souvent au-dessus des belvédères. Le niveau de l’eau pouvant varier brusquement, respectez les consignes locales.",
+  'ile_de_la_vierge':
+  "Sur la presqu’île de Crozon, l’île Vierge est un rocher couvert de verdure, entouré d’une eau turquoise et de falaises claires bordées de pins. Ce paysage évoque des rivages lointains, tout en restant profondément breton. La descente vers la crique est interdite à cause de l’érosion : on l’admire depuis le sentier côtier, au départ de Saint-Hernot. Restez sur les chemins balisés, à distance du bord, et profitez des panoramas.",
+  'gorges_du_fier':
+  "Près d’Annecy, à Lovagny, le Fier a creusé un défilé étroit et profond dans la roche calcaire. Une passerelle accrochée à la paroi permet d’avancer à plusieurs dizaines de mètres au-dessus de l’eau, entre marmites de géants et végétation suspendue. La visite se termine près de la « Mer des Rochers », un chaos sculpté par le courant. Fraîche et facile, la promenade plaît aux familles, hors périodes de crue.",
+  'cascades_des_tufs':
+  "Aux Planches-près-Arbois, dans le Jura, la Cascade des Tufs glisse sur des gradins arrondis couverts de mousse. Le calcaire dissous dans l’eau se dépose peu à peu et construit ces roches appelées tufs. L’ensemble se niche au fond d’une reculée, grand cirque de falaises typique de la région, près de la source de la Cuisance. Le lieu est fragile : admirez-le sans marcher sur les vasques ni les concrétions.",
+  'meandre_de_queuille':
+  "Dans les Combrailles, en Auvergne, la Sioule décrit une large boucle autour d’une presqu’île boisée. Depuis le belvédère du Paradis, à Queuille, ce ruban d’eau sombre enlaçant la forêt évoque les grands paysages canadiens. La scène change avec les saisons : verts profonds en été, ors et roux en automne, nappes de brume au petit matin. Des sentiers descendent vers la rivière ; la remontée demande un peu d’effort.",
+  'lac_de_lorceyrette':
+  "Au-dessus de Villar-Saint-Pancrace, près de Briançon, le lac de l’Orceyrette repose dans un vallon entouré de mélèzes et de sommets. Ses eaux calmes reflètent les pentes, et les prairies invitent à la pause. Le site sert de point de départ à plusieurs randonnées, et une promenade facile permet d’en faire le tour. En automne, les mélèzes deviennent dorés. La route d’accès est étroite et peut être fermée quand la neige arrive.",
+  'lac_d_allos':
+  "Dans le parc national du Mercantour, le lac d’Allos est réputé comme le plus grand lac naturel d’altitude d’Europe. Installé à plus de deux mille mètres, il occupe un cirque dominé par de hauts sommets. Ses eaux bleues changent avec le ciel, et les marmottes se montrent souvent dans les prairies. Depuis le parking du Laus, un sentier accessible mène à la rive. La baignade et les chiens y sont interdits.",
+  'plateau_des_1000_etangs':
+  "Au sud des Vosges, en Haute-Saône, le plateau des Mille Étangs est une mosaïque d’eaux, de tourbières, de prairies et de forêts. Les glaciers ont laissé des creux que les habitants ont aménagés au fil des générations. Brumes matinales, reflets et nénuphars lui donnent un air de petite Finlande. On le parcourt à pied, à vélo ou par la route. Beaucoup d’étangs sont privés : restez sur les itinéraires balisés.",
+  'buttes_chaumont':
+  "Dans l’est de Paris, le parc des Buttes-Chaumont a transformé d’anciennes carrières en paysage romantique. Un lac entoure une île rocheuse surmontée du temple de la Sibylle, d’où la vue porte vers Montmartre. Grotte, cascade, passerelle suspendue et grandes pelouses en pente multiplient les découvertes. Les arbres remarquables et les allées sinueuses font oublier la ville. C’est un lieu très apprécié pour pique-niquer, courir ou contempler le soir.",
+  'palais_ideal':
+  "À Hauterives, dans la Drôme, le facteur Ferdinand Cheval a bâti seul un monument sorti de ses rêves, à partir de pierres ramassées pendant ses tournées. Géants, animaux, temples, coquillages et inscriptions couvrent les façades, mêlant des influences venues du monde entier. Longtemps jugée folle, son œuvre est aujourd’hui classée monument historique et a fasciné les surréalistes. Chaque recoin révèle un détail nouveau : prenez le temps d’en faire plusieurs fois le tour.",
+  'parc_monceau':
+  "Au cœur d’un quartier élégant de Paris, le parc Monceau mêle pelouses, allées courbes et fantaisies d’architecture. On y découvre une colonnade au bord d’un bassin, une petite pyramide, un pont d’inspiration italienne et la rotonde qui marque l’une des entrées. Grands arbres, massifs fleuris et statues d’écrivains et de musiciens invitent à la flânerie. Entouré de beaux hôtels particuliers, ce jardin offre une parenthèse calme, idéale pour lire.",
+  'foret_fontainebleau':
+  "Vaste massif au sud-est de Paris, la forêt de Fontainebleau alterne chênes, hêtres, pins, landes et étonnants chaos de grès sur du sable blanc. Les grimpeurs viennent du monde entier pour ses blocs, tandis que les marcheurs suivent les sentiers balisés des gorges de Franchard ou d’Apremont. Les peintres de Barbizon y ont trouvé une grande source d’inspiration. Le château de Fontainebleau, tout proche, complète agréablement la journée.",
+  'chemin_des_cimes':
+  "En Alsace, dans les Vosges du Nord, le Chemin des Cimes propose une promenade sur passerelle à hauteur de la canopée. La montée douce permet d’observer les arbres sous un angle inhabituel, avec des stations pédagogiques et des passages ludiques. Au bout, une haute tour offre un vaste panorama sur la forêt et, par temps clair, sur la plaine du Rhin. Le parcours convient aux familles ; vérifiez les horaires avant de venir.",
+  'mont_saint_michel':
+  "Entre Normandie et Bretagne, le Mont Saint-Michel surgit d’une baie immense, couronné par son abbaye dédiée à l’archange. Remparts, ruelles en pente et escaliers mènent au cloître suspendu et à l’église abbatiale. La baie connaît des marées parmi les plus fortes d’Europe, qui transforment sans cesse le paysage. La traversée à pied doit se faire avec un guide, à cause des sables mouvants. Venez tôt ou en soirée.",
+  'foret_de_broceliande':
+  "Associée à la forêt de Paimpont, en Bretagne, Brocéliande est le royaume des légendes arthuriennes. On y cherche le tombeau de Merlin, la fontaine de Barenton et le Val sans Retour, domaine de la fée Morgane. L’Arbre d’or, les landes violettes, les étangs et les vieux chênes entretiennent le mystère. Une partie du massif est privée : suivez les sentiers autorisés ou laissez un conteur vous guider.",
+  'gouffre_de_padirac':
+  "Dans le Lot, le gouffre de Padirac ouvre un immense puits dans le causse. Ascenseurs et escaliers conduisent sous terre jusqu’à une rivière, que l’on parcourt en barque avec un batelier. La visite continue à pied parmi les lacs suspendus, la Grande Pendeloque et la salle du Grand Dôme, à la voûte vertigineuse. La température reste fraîche toute l’année : prévoyez un vêtement chaud et pensez à réserver en haute saison.",
+  'puy_de_dome':
+  "Point culminant de la chaîne des Puys, le puy de Dôme veille sur Clermont-Ferrand. Ce volcan endormi fait partie d’un alignement inscrit au patrimoine mondial de l’UNESCO. On atteint son sommet à pied par le chemin des Muletiers ou à bord du train à crémaillère. Là-haut se trouvent les vestiges du temple de Mercure et un panorama sur les cratères voisins. Le vent peut surprendre, même en été.",
+  'pont_du_gard':
+  "Dans le Gard, ce pont-aqueduc romain enjambe le Gardon avec trois étages d’arches. Il faisait partie de l’ouvrage qui conduisait l’eau de la région d’Uzès jusqu’à Nîmes, grâce à une pente extraordinairement faible et précise. Ses énormes blocs de pierre blonde témoignent du savoir-faire des bâtisseurs. Un musée, des sentiers dans la garrigue et les berges de la rivière permettent d’y passer la journée, surtout aux beaux jours.",
+  'marais_d_aigues_mortes':
+  "Au pied des remparts d’Aigues-Mortes, en Camargue gardoise, les salins dessinent de grands bassins géométriques. Certains prennent une étonnante couleur rose, due à une microalgue et à de petits organismes qui aiment l’eau très salée. Des montagnes de sel blanc contrastent avec ces miroirs, fréquentés par les flamants. La visite se fait à pied, à vélo ou en petit train. Les couleurs sont souvent les plus vives en été.",
+  'etretat':
+  "Sur la côte d’Albâtre, en Normandie, Étretat est célèbre pour ses falaises de craie blanche percées d’arches. La porte d’Aval, l’Aiguille et la porte d’Amont encadrent une plage de galets. Des sentiers grimpent de chaque côté vers des points de vue qui ont inspiré les peintres, dont Monet. Les falaises s’effondrent parfois : restez éloigné du bord, surveillez la marée et laissez les galets sur place.",
+  'calanque_de_sugiton':
+  "Au sud de Marseille, près du campus de Luminy, la calanque de Sugiton abrite une eau turquoise au pied de hautes falaises blanches, face au rocher du Torpilleur. La descente traverse les pins et la roche calcaire, puis la remontée réclame de l’énergie. En été, l’accès peut nécessiter une réservation et le massif fermer en cas de risque d’incendie. Emportez beaucoup d’eau, de bonnes chaussures et remportez vos déchets.",
+  'calanques_de_cassis':
+  "Depuis le port coloré de Cassis, les calanques de Port-Miou, Port-Pin et En-Vau entaillent le calcaire blanc. La première accueille des bateaux, la deuxième une petite plage ombragée de pins, la troisième un décor grandiose de parois plongeant dans une eau claire. On les découvre à pied, en bateau ou en kayak. Les sentiers sont caillouteux et parfois raides ; renseignez-vous sur les fermetures estivales avant de partir.",
+  'calanques_de_piana':
+  "Sur la côte ouest de la Corse, entre Piana et Porto, les Calanche dressent des rochers de granit rouge aux formes fantastiques au-dessus du golfe. Têtes, animaux et arches se devinent au fil de la route sinueuse, dont le célèbre rocher en forme de cœur. Plusieurs sentiers offrent des points de vue, comme celui du Château Fort. Au coucher du soleil, la pierre s’embrase et contraste avec le bleu profond de la mer.",
+  'dragon_des_marees':
+  "Sur la plage de Mindin, à Saint-Brevin-les-Pins, là où l’estuaire de la Loire rejoint l’océan, un immense squelette semble surgir des flots. Cette sculpture en aluminium de l’artiste Huang Yong Ping, appelée « Serpent d’océan », déroule ses vertèbres sur plus de cent vingt mètres, jusqu’à une gueule grande ouverte. Son ondulation répond à la courbe du pont de Saint-Nazaire, visible en face. À marée haute, seuls la tête et le haut du dos émergent. À marée basse, la créature se découvre et l’on peut l’approcher à pied. Lumière, vase et coquillages la transforment sans cesse.",
+  'chateau_du_haut_koenigsbourg':
+  "Perché sur un éperon rocheux des Vosges, le Haut-Kœnigsbourg domine la plaine d’Alsace. Cette forteresse de grès rose surveillait les routes du vin, du blé et du sel. Longtemps restée en ruine, elle a été relevée à la demande de l’empereur Guillaume II par l’architecte Bodo Ebhardt. Pont-levis, cour intérieure, salles meublées, collection d’armes et grand bastion font revivre la vie d’une place forte. Par temps clair, la vue porte jusqu’à la Forêt-Noire et parfois jusqu’aux Alpes.",
+  'chateau_de_chantilly':
+  "Entouré de ses douves et posé sur l’eau, le domaine de Chantilly doit beaucoup au duc d’Aumale, grand collectionneur, qui l’a légué à l’Institut de France. Son musée Condé conserve une remarquable collection de peintures anciennes, avec des œuvres de Raphaël, ainsi qu’une bibliothèque précieuse. Le parc associe les jardins à la française dessinés par Le Nôtre, un jardin anglais et un hameau champêtre. Les Grandes Écuries, majestueuses, abritent le musée du Cheval et accueillent des spectacles équestres.",
+  'chateau_de_pierrefonds':
+  "En lisière de la forêt de Compiègne, Pierrefonds dresse ses tours, ses mâchicoulis et ses toitures au-dessus du village. La forteresse, démantelée et tombée en ruine, a été reconstruite par Viollet-le-Duc à la demande de Napoléon III. L’architecte y a mêlé rigueur médiévale et imagination : cour d’honneur ornée, salle des Preuses, bestiaire sculpté et chemin de ronde. Son allure de château de légende en fait un décor apprécié des tournages et des familles.",
+  'chateau_de_marcilly':
+  "Le château de Marcilly est une demeure élégante, au cœur d’un paysage de campagne paisible. Ses façades, ses toitures et son environnement de verdure composent un tableau harmonieux, loin de l’agitation des grands sites. C’est une halte pour les amateurs de vieilles pierres, de calme et de photographie. Avant de vous y rendre, renseignez-vous sur les conditions d’accès, car les demeures de ce type ne sont pas toujours ouvertes au public.",
+  'chateau_de_menthon_saint_bernard':
+  "Dressé sur une hauteur au-dessus du lac d’Annecy, le château de Menthon-Saint-Bernard semble sorti d’un conte avec ses tourelles et ses toits pointus. La même famille l’occupe depuis de très nombreuses générations, et la tradition y fait naître saint Bernard, fondateur des hospices des cols alpins. La visite conduit à travers des salons meublés, une riche bibliothèque et de vieilles cuisines. Depuis les terrasses, la vue sur le lac et les montagnes est superbe.",
+  'chateau_de_duingt':
+  "Installé sur une petite presqu’île boisée qui s’avance dans le lac d’Annecy, le château de Duingt, aussi appelé Châteauvieux, forme l’une des images les plus romantiques de la région. Sa tour et ses murs clairs se reflètent dans une eau aux teintes turquoise, face aux montagnes. Propriété privée, il s’admire depuis l’extérieur : depuis les rives, le village de Duingt, la voie verte ou un bateau. La lumière du matin et du soir le met particulièrement en valeur.",
+  'chateau_de_foix':
+  "Posé sur un rocher qui domine la ville, le château de Foix se reconnaît à ses trois tours, deux carrées et une ronde. Résidence des puissants comtes de Foix, dont le célèbre Gaston Fébus, il a ensuite servi de garnison puis de prison. Aujourd’hui, des salles reconstituées, des animations et des démonstrations d’armes anciennes racontent la vie de cette époque. La montée est un peu raide, mais le panorama sur les toits, l’Ariège et les Pyrénées récompense l’effort.",
+  'chateau_de_vincennes':
+  "Aux portes de Paris, le château de Vincennes est une véritable cité fortifiée, ancienne résidence des rois de France. Son donjon, haut d’une cinquantaine de mètres, compte parmi les plus élevés d’Europe. Le roi Charles V a fait de l’ensemble un lieu de pouvoir entouré d’une vaste enceinte. La Sainte-Chapelle, aux voûtes élancées et aux beaux vitraux, fait face au donjon. Devenu ensuite prison puis site militaire, le monument raconte plusieurs vies, à quelques pas du bois de Vincennes.",
+  'eglise_saint_joseph_du_havre':
+  "Au cœur du Havre reconstruit après les destructions de la guerre, l’église Saint-Joseph s’élève comme un phare de béton. Imaginée par Auguste Perret et son atelier, elle est surmontée d’une tour-lanterne octogonale d’environ cent sept mètres, visible depuis la mer. À l’intérieur, des milliers de verres colorés composés par Marguerite Huré transforment la lumière au fil des heures. L’autel, placé au centre sous la tour, invite à lever les yeux vers ce puits de couleurs.",
+  'pic_du_canigou':
+  "Montagne emblématique du pays catalan, le Canigou domine les Pyrénées-Orientales et se voit de très loin, depuis la plaine du Roussillon jusqu’à la mer. À la Saint-Jean, une flamme venue de son sommet sert à allumer les feux des villages. On l’approche par des pistes et des sentiers, notamment depuis le refuge des Cortalets ou celui de Mariailles. L’ascension demande de bonnes chaussures, une météo favorable et de l’endurance, mais offre un panorama immense.",
+  'cote_de_granit_rose':
+  "Autour de Perros-Guirec, Ploumanac’h et Trégastel, la côte bretonne se couvre d’énormes blocs de granit rose. La mer, le vent et la pluie les ont arrondis, fendus et empilés en formes étonnantes, auxquelles l’imagination donne des noms d’animaux ou d’objets. Le sentier des douaniers serpente entre criques, landes et chaos rocheux jusqu’au phare de Ploumanac’h. Au coucher du soleil, la pierre prend des tons chauds qui contrastent avec le bleu de l’eau.",
+  'massif_de_l_esterel':
+  "Entre Saint-Raphaël et Mandelieu, le massif de l’Estérel plonge ses roches rouges d’origine volcanique dans le bleu de la Méditerranée. La route de la corniche d’Or enchaîne calanques, pointes et petites plages. Dans l’intérieur, les sentiers traversent le maquis, les chênes-lièges et les pins, vers le pic de l’Ours ou le mont Vinaigre. En période de chaleur et de vent, l’accès peut être limité à cause du risque d’incendie : renseignez-vous avant de partir.",
+  'montagne_sainte_victoire':
+  "Longue muraille de calcaire clair à l’est d’Aix-en-Provence, la Sainte-Victoire a inspiré à Cézanne une série de tableaux célèbres. Sa silhouette change de couleur selon l’heure, passant du blanc éclatant au rose et au bleuté. Les randonneurs montent vers la Croix de Provence et le prieuré, ou font le tour par le barrage de Bimont. Les sentiers sont rocailleux et exposés : prévoyez eau, chaussures solides et vérifiez les restrictions estivales liées aux incendies.",
+  'aiguilles_de_bavella':
+  "En Corse-du-Sud, au col de Bavella, de grandes pointes de granit se dressent au-dessus des pins laricio tordus par le vent. Leurs teintes passent du gris à l’orangé selon la lumière. Près du col, la statue de Notre-Dame-des-Neiges veille sur les visiteurs. Plusieurs itinéraires partent de là, comme la balade vers le Trou de la Bombe ou la variante alpine du GR20, réservée aux marcheurs aguerris. Les vasques des environs complètent la découverte.",
+  'terrils_jumeaux_haillicourt':
+  "À Haillicourt, deux cônes sombres rappellent le passé minier du Nord et du Pas-de-Calais. Formés par les roches remontées avec le charbon, ces terrils font partie du paysage du bassin minier inscrit au patrimoine mondial de l’UNESCO. La nature y a repris ses droits, et l’un des versants accueille même une vigne qui donne un vin blanc surnommé « Charbonnay ». La montée offre une large vue sur les villes, les champs et les autres terrils des alentours.",
+  'roche_verre_bouteille_dos_dane':
+  "Depuis le hameau de Dos-d’Âne, sur les hauteurs de La Possession, un sentier mène à la Roche Verre Bouteille, balcon naturel sur le cirque de Mafate. Face à vous se découpent des remparts immenses, des ravines profondes, la rivière des Galets et les îlets isolés, sans accès par la route. La vue est généralement plus dégagée tôt le matin, avant l’arrivée des nuages. Le parcours comporte des passages raides et proches du vide : soyez prudent.",
+  'anse_castalia_anse_bertrand':
+  "Au nord de la Grande-Terre, sur la commune d’Anse-Bertrand, l’anse Castalia se cache entre des falaises calcaires et une végétation sèche battue par les alizés. Son sable clair et son eau lumineuse composent un décor sauvage, loin des grandes plages aménagées. C’est un lieu agréable pour contempler la mer, pique-niquer et photographier la côte. La houle et les courants peuvent être forts : observez la mer avant toute baignade et n’oubliez pas l’eau potable.",
+  'anse_a_la_fontaine_capesterre':
+  "Sur la côte au vent de la Basse-Terre, à Capesterre-Belle-Eau, l’anse à la Fontaine offre une atmosphère discrète, entre cocotiers, végétation généreuse et océan Atlantique. On y vient pour le calme, l’ombre et le bruit des vagues plus que pour les grandes installations. La commune, réputée pour ses bananeraies, ses rivières et ses chutes, permet de prolonger la sortie. Renseignez-vous sur les conditions de baignade, car la mer peut être agitée.",
+  'gorges_du_tarn':
+  "Entre les causses Méjean et de Sauveterre, le Tarn a creusé un long canyon bordé de hautes falaises calcaires. La route relie des villages de caractère comme Sainte-Énimie et La Malène, tandis que les canoës glissent entre plages de galets et passages resserrés comme les Détroits. Depuis le Point Sublime, on embrasse les méandres de la rivière. Vautours dans le ciel, hameaux de pierre et sentiers en balcon font de ce site un grand terrain de découverte.",
+  'canyon_riviere_moustique_petit_bourg':
+  "Dans la forêt humide de Petit-Bourg, la rivière Moustique dévale entre rochers, fougères et grands arbres. Son lit forme des toboggans naturels, des petits sauts et des bassins d’eau fraîche, appréciés pour le canyoning. L’ambiance est verte et intense, avec le chant des oiseaux et des grenouilles. Il est fortement conseillé de partir avec un guide qualifié : après la pluie, même tombée en amont, le niveau de l’eau peut monter très vite.",
+  'sillans_la_cascade':
+  "Dans le Haut-Var, près du village provençal de Sillans, la Bresque se jette d’une falaise de tuf d’une quarantaine de mètres dans un bassin aux reflets turquoise. Un sentier ombragé conduit du village jusqu’au belvédère, entre végétation et vieilles restanques. Le site est fragile et des risques d’éboulement existent : la baignade et l’accès au pied de la chute sont réglementés, il faut donc respecter la signalisation. Les ruelles du village prolongent joliment la promenade.",
+  'cascades_du_herisson':
+  "Au cœur du Jura, la rivière du Hérisson descend en une succession de chutes, de gradins de calcaire et de vasques aux tons turquoise. Un sentier les relie, avec notamment l’Éventail, en larges marches d’eau, et le Grand Saut, qui tombe d’un seul jet. La Maison des Cascades aide à comprendre la formation du site. Le spectacle est plus puissant après des pluies ; en été sec, le débit peut être très faible. Les passages humides sont glissants.",
+  'lac_d_annecy':
+  "Entouré de montagnes, le lac d’Annecy est réputé pour la clarté de son eau, fruit d’un important effort de protection. On en fait le tour à vélo sur la voie verte et la route, on s’y baigne, on y navigue ou l’on survole ses rives en parapente depuis le col de la Forclaz. La vieille ville d’Annecy, avec ses canaux et le palais de l’Isle, et les villages de Talloires et Duingt offrent de belles étapes.",
+  'region_des_4_lacs':
+  "Dans le Jura, le belvédère des Quatre Lacs réunit dans un même regard les lacs d’Ilay, de Narlay, du Petit Maclu et du Grand Maclu. Nichés entre forêts, prairies et barres rocheuses, ils changent de couleur avec le ciel et les saisons. Des sentiers parcourent les environs, vers le pic de l’Aigle ou les cascades du Hérisson toutes proches. L’automne, avec ses feuillages dorés, et les matins de brume sont particulièrement photogéniques.",
+  'lac_de_capitello':
+  "Au fond de la vallée de la Restonica, près de Corte, le lac de Capitello repose dans un cirque de granit creusé par d’anciens glaciers. Son eau sombre et bleutée contraste avec les parois abruptes et les névés qui persistent parfois tard dans la saison. On l’atteint par une randonnée depuis les bergeries de Grotelle, en passant par le lac de Melo. Le sentier comporte des passages rocheux équipés : prévoyez de bonnes chaussures et surveillez la météo.",
+  'foret_des_volcans_montagne_pelee':
+  "Sur les flancs de la montagne Pelée, au nord de la Martinique, une forêt tropicale dense s’élève vers un sommet souvent coiffé de nuages. Fougères arborescentes, mousses, lianes et orchidées profitent de l’humidité, puis la végétation devient plus basse en altitude. Le volcan, dont l’éruption a détruit la ville de Saint-Pierre, reste surveillé. Les sentiers, comme celui de l’Aileron, peuvent être boueux et ventés : partez tôt, bien équipé et informez-vous sur les accès.",
+  'foret_des_makes':
+  "Sur les hauteurs de Saint-Louis, à La Réunion, la forêt des Makes offre fraîcheur, grands arbres et sentiers paisibles. La route sinueuse mène au belvédère de la Fenêtre des Makes, qui s’ouvre sur le cirque de Cilaos et ses remparts, avec le piton des Neiges en toile de fond. L’aire forestière se prête au pique-nique, très apprécié des familles. Le ciel nocturne, peu pollué par les lumières, attire aussi les amateurs d’étoiles à l’observatoire voisin.",
+  'parc_grandes_fougeres_farino':
+  "À Farino, dans la chaîne centrale de la Grande Terre, le parc des Grandes Fougères protège une forêt humide où les fougères arborescentes déploient leurs larges couronnes. Des sentiers balisés de différentes longueurs traversent cet univers vert, entre ruisseaux, palmiers et grands arbres. Avec un peu de patience et de discrétion, on peut entendre ou apercevoir le notou, grand pigeon calédonien, et parfois le cagou. Des chaussures adaptées à la boue sont recommandées.",
+  'camargue':
+  "Entre les bras du Rhône et la Méditerranée, la Camargue étend ses étangs, ses marais, ses rizières et ses salins. Les flamants roses y côtoient de nombreux oiseaux, les chevaux blancs et les taureaux élevés par les manadiers et leurs gardians. Le parc ornithologique du Pont-de-Gau, les Saintes-Maries-de-la-Mer et la digue à la mer sont de belles portes d’entrée. À pied, à vélo ou à cheval, on découvre des horizons immenses et une nature fragile.",
+  'reserve_de_scandola':
+  "Sur la côte ouest de la Corse, la réserve de Scandola dresse ses falaises volcaniques rouges au-dessus d’une eau très claire. Grottes, orgues rocheuses, aiguilles et îlots abritent une faune précieuse, dont le balbuzard pêcheur, et des fonds marins riches. Le site, inscrit à l’UNESCO avec le golfe de Porto, se découvre uniquement depuis la mer, en bateau, souvent au départ de Porto, Calvi ou Galéria. Les règles de protection y sont strictes.",
+  'pont_d_arc':
+  "À l’entrée des gorges de l’Ardèche, le Pont d’Arc forme une arche naturelle monumentale, large d’une soixantaine de mètres, sous laquelle passe la rivière. L’eau a percé peu à peu la paroi calcaire pour abandonner son ancien méandre. En canoë, à la nage aux beaux jours ou depuis le belvédère routier, le spectacle reste saisissant. Tout près, la grotte Chauvet 2 restitue les remarquables peintures préhistoriques d’une cavité voisine.",
+  'puits_tournants_frechencourt':
+  "À Fréchencourt, dans la vallée de l’Hallue, en Picardie, les Puits Tournants sont une curiosité liée à l’eau. Dans un cadre humide et verdoyant, des sources alimentent des bassins où la surface paraît animée de mouvements circulaires, ce qui a nourri la curiosité et les récits locaux. La visite est une promenade tranquille, à faire avec attention : les berges peuvent être meubles et les milieux humides sont sensibles. Restez sur les accès autorisés.",
+  'hottee_du_diable_coincy':
+  "Près de Coincy, dans l’Aisne, la Hottée du Diable rassemble d’étranges blocs de grès posés sur une lande sableuse. L’érosion leur a donné des formes d’animaux ou de géants. La légende raconte que le diable aurait renversé là le contenu de sa hotte. Ce décor a marqué Camille et Paul Claudel, qui ont grandi dans la région. Les sentiers permettent de flâner entre pins, bruyères et rochers, dans une ambiance mystérieuse, surtout par temps de brume.",
+  'trou_de_bone_mare':
+  "Sur l’île de Maré, aux Loyauté, le Trou de Bone est une cavité naturelle ouverte dans l’ancien récif de corail. Au fond, une eau limpide dessine un bassin aux nuances bleues et vertes, entouré de parois rocheuses et de végétation. Le lieu illustre la façon dont l’eau creuse ce calcaire. Les terres de l’île relèvent souvent du droit coutumier : demandez l’autorisation sur place, suivez les indications des habitants et respectez le site.",
+};
+
+// ===========================================================================
+//  PAGE DE DESTINATION GÉNÉRIQUE
+//  Utilisée pour tout lieu qui n'a pas (encore) sa propre page sur mesure :
+//  affiche l'image, le nom et la description du lieu dans le même langage
+//  visuel que le reste de l'application.
+// ===========================================================================
+class _GenericDestinationPage extends StatelessWidget {
+  final String name;
+  final String desc;
+  final String image;
+  final Color themeColor;
+  final String languageCode;
+
+  const _GenericDestinationPage({
+    required this.name,
+    required this.desc,
+    required this.image,
+    required this.themeColor,
+    required this.languageCode,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final bool rtl = languageCode == 'ar';
+    return Directionality(
+      textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+      child: Scaffold(
+        backgroundColor: ModernTheme.background,
+        body: CustomScrollView(
+          slivers: [
+            SliverAppBar(
+              expandedHeight: 320,
+              pinned: false,
+              backgroundColor: ModernTheme.background,
+              iconTheme: const IconThemeData(color: ModernTheme.textLight),
+              flexibleSpace: FlexibleSpaceBar(
+                background: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Image.asset(
+                      image,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => Container(
+                        color: ModernTheme.surfaceCard,
+                        child: const Icon(
+                          Icons.image_not_supported_rounded,
+                          size: 56,
+                          color: ModernTheme.textMuted,
+                        ),
+                      ),
+                    ),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.transparent,
+                            ModernTheme.background.withOpacity(0.95),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(22, 22, 22, 40),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    LuxText(
+                      luxClean(name),
+                      style: luxDisplay(28, color: ModernTheme.textLight, rtl: rtl),
+                    ),
+                    const SizedBox(height: 16),
+                    Container(
+                      padding: const EdgeInsets.all(18),
+                      decoration: BoxDecoration(
+                        color: ModernTheme.surfaceCard,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: themeColor.withOpacity(0.35)),
+                      ),
+                      child: LuxText(
+                        desc,
+                        style: TextStyle(
+                          color: ModernTheme.textMuted,
+                          fontSize: 15.5,
+                          height: 1.5,
+                        ),
+                        textAlign: rtl ? TextAlign.right : TextAlign.left,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 // ---------------------------------------------------------------------------
 //  TEXTES (FR / EN / AR)
 // ---------------------------------------------------------------------------
@@ -3440,6 +4442,7 @@ class LabText {
 
   static const Map<String, List<String>> _s = {
     // Hub
+    'kmUnit': ['km', 'km', 'كم'],
     'labTitle': ['Atelier Voyage', 'Travel Lab', 'ورشة السفر'],
     'labSub': ['44 fonctionnalités pour explorer autrement', '44 features to explore differently', '44 ميزة لاستكشاف مختلف'],
     'seeAll': ['Tout voir', 'See all', 'عرض الكل'],
@@ -3459,51 +4462,39 @@ class LabText {
     'tool_compare': ['Comparateur', 'Compare', 'مقارنة'],
     'tool_compare_d': ['Deux lieux face à face.', 'Two places side by side.', 'مكانان وجهًا لوجه.'],
     'tool_countdown': ['Compte à rebours', 'Countdown', 'العد التنازلي'],
-    'tool_countdown_d': ['Combien de jours avant le départ ?', 'How many days until you leave?', 'كم يوم تبقّى للمغادرة؟'],
+    'tool_countdown_d': ['Combien de jours avant le départ ?', 'How many days until you leave ?', 'كم يوم تبقّى للمغادرة ؟'],
     'tool_packing': ['Valise intelligente', 'Smart packing', 'حقيبة ذكية'],
     'tool_packing_d': ['Une checklist adaptée à tes lieux.', 'A checklist tailored to your places.', 'قائمة مناسبة لأماكنك.'],
     'tool_streak': ['Série & lieu du jour', 'Streak & daily pick', 'السلسلة ومكان اليوم'],
     'tool_streak_d': ['Ta série de jours et une idée par jour.', 'Your daily streak and one idea a day.', 'سلسلة أيامك وفكرة كل يوم.'],
     'tool_export': ['Partager mon voyage', 'Share my trip', 'شارك رحلتي'],
     'tool_export_d': ['Un texte prêt à envoyer à tes proches.', 'A ready-to-send text for your friends.', 'نص جاهز للإرسال لأحبائك.'],
-    'tool_display': ['Affichage & filtres', 'Display & filters', 'العرض والتصفية'],
-    'tool_display_d': ['Tri, disposition, saison, effort, mode Zen…', 'Sorting, layout, season, effort, Zen mode…', 'الترتيب والتخطيط والموسم والجهد ووضع الهدوء…'],
-
-    // Affichage & filtres
-    'zen': ['Mode Zen', 'Zen mode', 'وضع الهدوء'],
-    'zenDesc': ['Masque le carrousel et les raccourcis pour un écran épuré.', 'Hides the carousel and shortcuts for a cleaner screen.', 'يخفي الشريط والاختصارات لشاشة أنقى.'],
-    'fuzzy': ['Recherche tolérante', 'Forgiving search', 'بحث متسامح'],
-    'fuzzyDesc': ['Trouve un lieu même avec une faute de frappe.', 'Finds a place even with a typo.', 'يجد المكان حتى مع خطأ إملائي.'],
-    'sortLabel': ['Tri', 'Sort', 'الترتيب'],
-    'sortDefault': ['Par défaut', 'Default', 'افتراضي'],
-    'sortAz': ['A → Z', 'A → Z', 'أ ← ي'],
-    'sortZa': ['Z → A', 'Z → A', 'ي ← أ'],
-    'sortFav': ['Favoris d’abord', 'Favorites first', 'المفضلة أولًا'],
-    'sortNew': ['Non visités d’abord', 'Unvisited first', 'غير المزارة أولًا'],
-    'layoutLabel': ['Disposition', 'Layout', 'التخطيط'],
-    'layoutBento': ['Mosaïque', 'Mosaic', 'فسيفساء'],
-    'layoutList': ['Liste', 'List', 'قائمة'],
-    'layoutGrid': ['Grille', 'Grid', 'شبكة'],
-    'seasonLabel': ['Saison idéale', 'Best season', 'الموسم المثالي'],
-    'filterAny': ['Tous', 'Any', 'الكل'],
-    'nowSeason': ['En ce moment', 'Right now', 'الآن'],
-    'spring': ['Printemps', 'Spring', 'الربيع'],
-    'summer': ['Été', 'Summer', 'الصيف'],
-    'autumn': ['Automne', 'Autumn', 'الخريف'],
-    'winter': ['Hiver', 'Winter', 'الشتاء'],
-    'effortLabel': ['Niveau d’effort', 'Effort level', 'مستوى الجهد'],
-    'effort1': ['Facile', 'Easy', 'سهل'],
-    'effort2': ['Modéré', 'Moderate', 'متوسط'],
-    'effort3': ['Sportif', 'Sporty', 'رياضي'],
-    'durationLabel': ['Durée de visite', 'Visit length', 'مدة الزيارة'],
-    'dur1': ['≤ 2 h', '≤ 2 h', '≤ 2 س'],
-    'dur2': ['Demi-journée', 'Half day', 'نصف يوم'],
-    'dur3': ['Journée', 'Full day', 'يوم كامل'],
-    'resetFilters': ['Réinitialiser les filtres', 'Reset filters', 'إعادة تعيين المرشحات'],
-
     // Recherche
     'recent': ['Recherches récentes', 'Recent searches', 'عمليات البحث الأخيرة'],
     'clear': ['Effacer', 'Clear', 'مسح'],
+
+    // Affichage, recherche et filtres — toutes les options sont traduites.
+    'zen': ['Mode Zen', 'Zen mode', 'الوضع الهادئ'],
+    'zenDesc': ['Masque les éléments secondaires pour une exploration plus calme.', 'Hide secondary elements for a calmer browsing experience.', 'إخفاء العناصر الثانوية لتجربة تصفح أكثر هدوءًا.'],
+    'fuzzy': ['Recherche tolérante', 'Fuzzy search', 'بحث مرن'],
+    'fuzzyDesc': ['Retrouve un lieu même si le nom est écrit approximativement.', 'Find a place even when its name is typed approximately.', 'اعثر على المكان حتى عند كتابة اسمه بشكل تقريبي.'],
+    'sortLabel': ['Trier les lieux', 'Sort places', 'ترتيب الأماكن'],
+    'layoutLabel': ['Présentation', 'Display layout', 'طريقة العرض'],
+    'layoutBento': ['Mosaïque', 'Bento layout', 'عرض فسيفسائي'],
+    'layoutList': ['Liste', 'List', 'قائمة'],
+    'layoutGrid': ['Grille', 'Grid', 'شبكة'],
+    'seasonLabel': ['Période de visite', 'Best season', 'موسم الزيارة'],
+    'filterAny': ['Toutes', 'Any', 'الكل'],
+    'nowSeason': ['En ce moment', 'Current season', 'الموسم الحالي'],
+    'effortLabel': ['Niveau d’effort', 'Effort level', 'مستوى الجهد'],
+    'effort1': ['Facile', 'Easy', 'سهل'],
+    'effort2': ['Modéré', 'Moderate', 'متوسط'],
+    'effort3': ['Sportif', 'Strenuous', 'شاق'],
+    'durationLabel': ['Durée de visite', 'Visit duration', 'مدة الزيارة'],
+    'dur1': ['Jusqu’à 2 h', 'Up to 2 hours', 'حتى ساعتين'],
+    'dur2': ['De 2 à 4 h', '2 to 4 hours', 'من ساعتين إلى 4 ساعات'],
+    'dur3': ['Plus de 4 h', 'More than 4 hours', 'أكثر من 4 ساعات'],
+    'resetFilters': ['Réinitialiser les filtres', 'Reset filters', 'إعادة ضبط عوامل التصفية'],
 
     // Menu rapide
     'visited': ['Visité', 'Visited', 'تمت الزيارة'],
@@ -3519,7 +4510,8 @@ class LabText {
     'spin': ['Lancer la roulette', 'Spin the wheel', 'شغّل العجلة'],
     'spinAgain': ['Relancer', 'Spin again', 'أعد التدوير'],
     'discoverPlace': ['Découvrir ce lieu', 'Discover this place', 'اكتشف هذا المكان'],
-    'moodQ': ['Comment te sens-tu aujourd’hui ?', 'How do you feel today?', 'كيف تشعر اليوم؟'],
+    'clickToDiscover': ['Cliquez pour découvrir', 'Tap to discover', 'اضغط لاكتشاف المكان'],
+    'moodQ': ['Comment te sens-tu aujourd’hui ?', 'How do you feel today ?', 'كيف تشعر اليوم ؟'],
     'moodFor': ['Pour toi', 'For you', 'مقترحات لك'],
     'mood_calm': ['Zen', 'Calm', 'هادئ'],
     'mood_adventure': ['Aventure', 'Adventure', 'مغامرة'],
@@ -3528,11 +4520,11 @@ class LabText {
     'mood_family': ['En famille', 'Family', 'عائلي'],
 
     // Quiz
-    'quizQ': ['De quel lieu parle-t-on ?', 'Which place is this?', 'عن أي مكان نتحدث؟'],
+    'quizQ': ['De quel lieu parle-t-on ?', 'Which place is this ?', 'عن أي مكان نتحدث ؟'],
     'quizQuestion': ['Question', 'Question', 'سؤال'],
     'quizScore': ['Score', 'Score', 'النتيجة'],
     'quizBest': ['Meilleur score', 'Best score', 'أفضل نتيجة'],
-    'quizDone': ['Terminé !', 'Finished!', 'انتهى!'],
+    'quizDone': ['Terminé !', 'Finished !', 'انتهى !'],
     'quizReplay': ['Rejouer', 'Play again', 'العب مجددًا'],
     'next': ['Suivant', 'Next', 'التالي'],
     'finish': ['Terminer', 'Finish', 'إنهاء'],
@@ -3546,7 +4538,7 @@ class LabText {
 
     // Notes
     'notesEmpty': ['Aucune note pour l’instant. Appui long sur un lieu pour en ajouter une.', 'No notes yet. Long-press a place to add one.', 'لا توجد ملاحظات بعد. اضغط مطولًا على مكان لإضافة واحدة.'],
-    'noteHint': ['Écris tes impressions, conseils, horaires…', 'Write your impressions, tips, opening hours…', 'اكتب انطباعاتك ونصائحك ومواعيدك…'],
+    'noteHint': ['Écris tes impressions, conseils, horaires', 'Write your impressions, tips, opening hours', 'اكتب انطباعاتك ونصائحك ومواعيدك'],
     'addNoteBtn': ['Nouvelle note', 'New note', 'ملاحظة جديدة'],
     'save': ['Enregistrer', 'Save', 'حفظ'],
     'cancel': ['Annuler', 'Cancel', 'إلغاء'],
@@ -3577,12 +4569,12 @@ class LabText {
     // Compte à rebours
     'cdPick': ['Choisir la date du départ', 'Pick the departure date', 'اختر تاريخ المغادرة'],
     'cdLeft': ['jours avant le départ', 'days until departure', 'يوم حتى المغادرة'],
-    'cdToday': ['C’est aujourd’hui !', 'It’s today!', 'إنه اليوم!'],
+    'cdToday': ['C’est aujourd’hui !', 'It’s today !', 'إنه اليوم !'],
     'cdPast': ['Voyage passé', 'Trip is over', 'انتهت الرحلة'],
     'cdRemove': ['Retirer la date', 'Remove the date', 'إزالة التاريخ'],
     'cdNone': ['Aucun voyage planifié.', 'No trip planned.', 'لا توجد رحلة مخططة.'],
     'daysShort': ['j', 'd', 'يوم'],
-    'cdTodayShort': ['Départ !', 'Go!', 'انطلاق!'],
+    'cdTodayShort': ['Départ !', 'Go !', 'انطلاق !'],
 
     // Valise
     'packEmpty': ['Ajoute des lieux à ton itinéraire (ou en favoris) pour générer ta valise.', 'Add places to your itinerary (or favorites) to generate your packing list.', 'أضف أماكن إلى مسارك أو مفضلتك لإنشاء قائمة الحقيبة.'],
@@ -3639,9 +4631,9 @@ class LabText {
     'rtFavs': ['Favoris', 'Favorites', 'المفضلة'],
     'rtTrip': ['Itinéraire', 'Itinerary', 'المسار'],
     'rtAll': ['Tous les lieux', 'All places', 'كل الأماكن'],
-    'rtLoop': ['Boucle : retour au départ', 'Loop: back to the start', 'حلقة: العودة إلى البداية'],
+    'rtLoop': ['Boucle : retour au départ', 'Loop\u00A0: back to the start', 'حلقة\u00A0: العودة إلى البداية'],
     'rtNeed': ['Choisis au moins 2 lieux sur le continent pour tracer un road-trip.', 'Pick at least 2 mainland places to plan a road trip.', 'اختر مكانين على الأقل في البر الرئيسي لرسم رحلة.'],
-    'rtIsland': ['Hors continent, exclu du tracé :', 'Off the mainland, left out of the route:', 'خارج البر الرئيسي، مستبعد من المسار:'],
+    'rtIsland': ['Hors continent, exclu du tracé :', 'Off the mainland, left out of the route\u00A0:', 'خارج البر الرئيسي، مستبعد من المسار\u00A0:'],
     'rtTotal': ['Distance', 'Distance', 'المسافة'],
     'rtDrive': ['Route', 'Driving', 'القيادة'],
     'rtVisit': ['Visites', 'Visits', 'الزيارات'],
@@ -3665,7 +4657,7 @@ class LabText {
     'ghBlueAm': ['Heure bleue du matin', 'Morning blue hour', 'الساعة الزرقاء صباحاً'],
     'ghBluePm': ['Heure bleue du soir', 'Evening blue hour', 'الساعة الزرقاء مساءً'],
     'ghLength': ['Durée du jour', 'Day length', 'طول النهار'],
-    'ghNowIn': ['C’est l’heure dorée en ce moment. Sors l’appareil photo !', 'It is golden hour right now. Grab your camera!', 'إنها الساعة الذهبية الآن. أخرج الكاميرا!'],
+    'ghNowIn': ['C’est l’heure dorée en ce moment. Sors l’appareil photo !', 'It is golden hour right now. Grab your camera !', 'إنها الساعة الذهبية الآن. أخرج الكاميرا !'],
     'ghNext': ['Prochaine heure dorée à {a}, dans {b}.', 'Next golden hour at {a}, in {b}.', 'الساعة الذهبية القادمة عند {a}، بعد {b}.'],
     'ghGone': ['La lumière du jour est passée. Rendez-vous demain vers {a}.', 'Today’s light is gone. See you tomorrow around {a}.', 'انتهى ضوء اليوم. موعدنا غداً حوالي {a}.'],
     'ghTip': ['Arrive 20 minutes avant l’heure dorée pour être prêt quand la lumière devient magique.', 'Arrive 20 minutes before golden hour to be ready when the light turns magical.', 'احضر قبل الساعة الذهبية بـ 20 دقيقة لتكون جاهزاً عندما يصبح الضوء ساحراً.'],
@@ -3674,12 +4666,15 @@ class LabText {
     'stLit': ['{n} allumées', '{n} lit', '{n} مضيئة'],
     'stDim': ['{n} à allumer', '{n} to light up', '{n} لتضيء'],
     'stTap': ['Touche une étoile pour voir le lieu.', 'Tap a star to see the place.', 'المس نجمة لرؤية المكان.'],
-    'stOn': ['Étoile allumée : lieu visité', 'Star lit: place visited', 'نجمة مضيئة: مكان تمت زيارته'],
-    'stOff': ['Étoile éteinte : pas encore visité', 'Star unlit: not visited yet', 'نجمة مطفأة: لم تتم زيارته بعد'],
+    'stOn': ['Étoile allumée : lieu visité', 'Star lit\u00A0: place visited', 'نجمة مضيئة\u00A0: مكان تمت زيارته'],
+    'stOff': ['Étoile éteinte : pas encore visité', 'Star unlit\u00A0: not visited yet', 'نجمة مطفأة\u00A0: لم تتم زيارته بعد'],
     'stReplay': ['Rejouer le tracé', 'Replay the drawing', 'أعد الرسم'],
     'stEmpty': ['Ajoute des favoris pour allumer ta constellation.', 'Add favorites to light up your constellation.', 'أضف مفضلات لتضيء كوكبتك.'],
 
     // ===== Carte de France (44) =====
+    'tool_overseas': ['Carte d’Outre-mer', 'Overseas map', 'خريطة ما وراء البحار'],
+    'tool_overseas_d': ['Guadeloupe, Martinique, La Réunion, Nouvelle-Calédonie.', 'Guadeloupe, Martinique, Réunion, New Caledonia.', 'غوادلوب ومارتينيك ولا ريونيون وكاليدونيا الجديدة.'],
+    'mpIntroOm': ['Tes lieux d’Outre-mer. Touche un repère pour le découvrir, zoome pour mieux voir.', 'Your overseas places. Tap a pin to discover it, zoom in for a closer look.', 'أماكنك فيما وراء البحار. المس علامة لاكتشافها، وقرّب لرؤية أفضل.'],
     'tool_map': ['Carte de France', 'Map of France', 'خريطة فرنسا'],
     'tool_map_d': ['Tous tes lieux placés sur la carte.', 'All your places pinned on the map.', 'كل أماكنك على الخريطة.'],
     'mpIntro': ['Tous les lieux de l’appli sur la carte de France. Touche un repère pour le découvrir, zoome pour séparer les lieux voisins.', 'Every place in the app on the map of France. Tap a pin to discover it, zoom in to separate nearby places.', 'كل أماكن التطبيق على خريطة فرنسا. المس علامة لاكتشافها، وقرّب لفصل الأماكن المتقاربة.'],
@@ -3701,8 +4696,8 @@ class LabText {
     'tool_twin_d': ['Choisis un lieu, trouve ses trois sosies.', 'Pick a place, find its three look-alikes.', 'اختر مكانًا واعثر على ثلاثة أماكن تشبهه.'],
     'tool_escape': ['Escapade express', 'Express getaway', 'رحلة خاطفة'],
     'tool_escape_d': ['Un programme équilibré généré en un geste.', 'A balanced plan generated in one tap.', 'برنامج متوازن بلمسة واحدة.'],
-    'tool_month': ['Quand partir ?', 'When to go?', 'متى نسافر؟'],
-    'tool_month_d': ['La meilleure saison pour tes lieux enregistrés.', 'The best season for your saved places.', 'أفضل موسم لأماكنك المحفوظة.'],
+    'tool_month': ['Quand partir ?', 'When to go ?', 'متى نسافر ؟'],
+    'tool_month_d': ['Les destinations idéales selon le mois et la saison.', 'Ideal destinations for the current month and season.', 'الوجهات المثالية حسب الشهر والموسم.'],
     'tool_capsule': ['Capsule temporelle', 'Time capsule', 'كبسولة الزمن'],
     'tool_capsule_d': ['Une lettre à ton futur toi, scellée jusqu’à la date choisie.', 'A letter to your future self, sealed until the date you choose.', 'رسالة إلى نفسك المستقبلية، مختومة حتى التاريخ الذي تختاره.'],
     'tool_photoq': ['Défi photo du jour', 'Daily photo quest', 'تحدي صورة اليوم'],
@@ -3713,12 +4708,12 @@ class LabText {
     'tool_trophy_d': ['Débloque des succès en explorant.', 'Unlock achievements as you explore.', 'افتح الإنجازات أثناء الاستكشاف.'],
     'tool_oracle': ['Carte du jour', 'Card of the day', 'بطاقة اليوم'],
     'tool_oracle_d': ['Une carte symbolique, un lieu, une mission.', 'A symbolic card, a place, a mission.', 'بطاقة رمزية ومكان ومهمة.'],
-    'tool_duo': ['Duo : un lieu pour deux', 'Duo match', 'ثنائي: مكان لكما'],
+    'tool_duo': ['Duo : un lieu pour deux', 'Duo match', 'ثنائي\u00A0: مكان لكما'],
     'tool_duo_d': ['Deux envies, un lieu qui plaît aux deux.', 'Two wishes, one place you both enjoy.', 'رغبتان ومكان يعجب الاثنين.'],
 
     // ADN du voyageur
-    'dnaEmpty': ['Ajoute des favoris, marque des lieux « visités » ou compose un itinéraire : ton ADN apparaîtra ici.', 'Add favorites, mark places as visited or build an itinerary: your DNA will appear here.', 'أضف مفضلات أو علّم أماكن كمزارة أو ابنِ مسارًا: سيظهر حمضك النووي هنا.'],
-    'dnaYou': ['Tu es plutôt…', 'You are mostly…', 'أنت أقرب إلى…'],
+    'dnaEmpty': ['Ajoute des favoris, marque des lieux « visités » ou compose un itinéraire : ton ADN apparaîtra ici.', 'Add favorites, mark places as visited or build an itinerary\u00A0: your DNA will appear here.', 'أضف مفضلات أو علّم أماكن كمزارة أو ابنِ مسارًا\u00A0: سيظهر حمضك النووي هنا.'],
+    'dnaYou': ['Tu es plutôt', 'You are mostly', 'أنت أقرب إلى'],
     'dnaT_calm': ['Contemplatif', 'Contemplative', 'متأمل'],
     'dnaT_adventure': ['Aventurier', 'Adventurer', 'مغامر'],
     'dnaT_romance': ['Romantique', 'Romantic', 'رومانسي'],
@@ -3739,12 +4734,26 @@ class LabText {
     'escAdd': ['Ajouter à mon itinéraire', 'Add to my itinerary', 'أضف إلى مساري'],
     'escAdded': ['Ajouté ✓', 'Added ✓', 'تمت الإضافة ✓'],
     'escNone': ['Aucun lieu ne correspond. Essaie une autre ambiance.', 'No place matches. Try another mood.', 'لا يوجد مكان مناسب. جرّب أجواء أخرى.'],
-    'escBalanced': ['Journées équilibrées : 8 h maximum et un seul lieu sportif par jour.', 'Balanced days: 8 h at most and only one sporty place a day.', 'أيام متوازنة: ٨ ساعات كحد أقصى ومكان رياضي واحد يوميًا.'],
+    'escBalanced': ['Journées équilibrées : 8 h maximum et un seul lieu sportif par jour.', 'Balanced days\u00A0: 8 h at most and only one sporty place a day.', 'أيام متوازنة\u00A0: ٨ ساعات كحد أقصى ومكان رياضي واحد يوميًا.'],
 
-    // Quand partir ?
-    'monthBest': ['Meilleure saison', 'Best season', 'أفضل موسم'],
+    // Quand partir ? — toutes les saisons sont traduites dans le même ordre FR / EN / AR.
+    'spring': ['Printemps', 'Spring', 'الربيع'],
+    'summer': ['Été', 'Summer', 'الصيف'],
+    'autumn': ['Automne', 'Autumn', 'الخريف'],
+    'winter': ['Hiver', 'Winter', 'الشتاء'],
+    'recommendedInSeason': ['Idéal en {a}', 'Ideal in {a}', 'مثالي في {a}'],
+    'monthCurrentLabel': ['Mois actuel', 'Current month', 'الشهر الحالي'],
+    'monthBest': ['Saison actuelle', 'Current season', 'الموسم الحالي'],
     'monthCover': ['{a} lieux sur {b} sont idéaux', '{a} of {b} places are ideal', '{a} من {b} أماكن مثالية'],
-    'monthMissed': ['À remplacer ou à éviter à cette saison', 'Swap or skip in this season', 'يُفضّل استبدالها أو تجنبها في هذا الموسم'],
+    'monthMissed': ['À remplacer ou à éviter à cette saison', 'Places to replace or avoid this season', 'أماكن يُفضّل استبدالها أو تجنّبها هذا الموسم'],
+    'monthMissedDesc': [
+      'Ces lieux ne sont pas dans leur saison idéale en ce moment. Les saisons indiquées sous chaque lieu te montrent quand il vaut mieux les visiter.',
+      'These places are not in their ideal season right now. The seasons shown under each place tell you when it is better to visit.',
+      'هذه الأماكن ليست في موسمها المثالي حاليًا. تُوضّح المواسم المكتوبة أسفل كل مكان الوقت الأفضل لزيارته.',
+    ],
+    'monthRecommendedSeason': ['Périodes conseillées', 'Best seasons to visit', 'أفضل مواسم الزيارة'],
+    'monthSeasonPlaces': ['Destinations idéales par saison', 'Ideal destinations by season', 'الوجهات المثالية حسب الموسم'],
+    'monthNoSeasonPlaces': ['Aucune destination indiquée pour cette saison.', 'No destinations listed for this season.', 'لا توجد وجهات مسجلة لهذا الموسم.'],
     'monthBasis': ['D’après ton itinéraire et tes favoris', 'Based on your itinerary and favorites', 'استنادًا إلى مسارك ومفضلتك'],
     'monthBasisAll': ['D’après tous les lieux de l’application', 'Based on every place in the app', 'استنادًا إلى كل أماكن التطبيق'],
     'monthNow': ['en ce moment', 'right now', 'الآن'],
@@ -3752,16 +4761,16 @@ class LabText {
     'mon1': ['juin – août', 'June – August', 'يونيو – أغسطس'],
     'mon2': ['septembre – novembre', 'September – November', 'سبتمبر – نوفمبر'],
     'mon3': ['décembre – février', 'December – February', 'ديسمبر – فبراير'],
-    'monthInfoTitle': ['Comment ça marche ?', 'How does this work?', 'كيف يعمل هذا؟'],
+    'monthInfoTitle': ['Comment ça marche ?', 'How does this work ?', 'كيف يعمل هذا ؟'],
     'monthInfoBody': [
-      'Chaque saison de l’année regroupe 3 mois. On regarde le nombre de lieux enregistrés qui sont idéaux pour chacune, et on te montre celle qui en couvre le plus.',
-      'Each season of the year groups 3 months. We look at how many of your saved places are ideal for each one, and show you the one that covers the most.',
-      'يضم كل موسم من السنة 3 أشهر. ننظر إلى عدد الأماكن المحفوظة المثالية لكل موسم، ونعرض لك الموسم الذي يغطي أكبر عدد منها.',
+      'Chaque saison regroupe 3 mois. On compte les lieux de l’application indiqués comme adaptés à chaque saison, puis on met en avant les destinations idéales pour la saison en cours.',
+      'Each season covers 3 months. We count the places in the app marked as suitable for each season, then highlight destinations ideal for the current season.',
+      'يضم كل موسم 3 أشهر. نحصي الأماكن في التطبيق المحددة على أنها مناسبة لكل موسم، ثم نعرض الوجهات المثالية للموسم الحالي.',
     ],
 
     // Capsule temporelle
     'capWrite': ['Écris à ton futur toi', 'Write to your future self', 'اكتب إلى نفسك المستقبلية'],
-    'capHint': ['Ce que tu espères vivre, ressentir, retrouver…', 'What you hope to live, feel, find again…', 'ما تأمل أن تعيشه أو تشعر به أو تجده من جديد…'],
+    'capHint': ['Ce que tu espères vivre, ressentir, retrouver', 'What you hope to live, feel, find again', 'ما تأمل أن تعيشه أو تشعر به أو تجده من جديد'],
     'capDate': ['Choisir la date d’ouverture', 'Pick the opening date', 'اختر تاريخ الفتح'],
     'capSeal': ['Sceller la capsule', 'Seal the capsule', 'اختم الكبسولة'],
     'capLocked': ['Capsule scellée', 'Capsule sealed', 'الكبسولة مختومة'],
@@ -3780,9 +4789,9 @@ class LabText {
     'pqStreak': ['jours de défis d’affilée', 'challenge days in a row', 'أيام تحدٍّ متتالية'],
     'pqTotal': ['défis relevés', 'challenges done', 'تحديات منجزة'],
     'pqWhere': ['Un lieu idéal pour ça', 'A great place for it', 'مكان رائع لذلك'],
-    'pq_0': ['Capture un reflet : eau, vitre, flaque ou pierre polie.', 'Capture a reflection: water, glass, a puddle or polished stone.', 'التقط انعكاسًا: ماء أو زجاج أو بركة أو حجرًا مصقولًا.'],
+    'pq_0': ['Capture un reflet : eau, vitre, flaque ou pierre polie.', 'Capture a reflection\u00A0: water, glass, a puddle or polished stone.', 'التقط انعكاسًا\u00A0: ماء أو زجاج أو بركة أو حجرًا مصقولًا.'],
     'pq_1': ['Photographie une ombre plus belle que son objet.', 'Photograph a shadow more beautiful than its object.', 'صوّر ظلًّا أجمل من الشيء نفسه.'],
-    'pq_2': ['Approche-toi d’une texture : pierre, écorce, sable ou mousse.', 'Get close to a texture: stone, bark, sand or moss.', 'اقترب من ملمس: حجر أو لحاء أو رمل أو طحلب.'],
+    'pq_2': ['Approche-toi d’une texture : pierre, écorce, sable ou mousse.', 'Get close to a texture\u00A0: stone, bark, sand or moss.', 'اقترب من ملمس\u00A0: حجر أو لحاء أو رمل أو طحلب.'],
     'pq_3': ['Trouve un détail minuscule que personne ne remarque.', 'Find a tiny detail nobody notices.', 'اعثر على تفصيل صغير لا ينتبه له أحد.'],
     'pq_4': ['Prends le plus grand paysage possible, avec un premier plan.', 'Shoot the widest landscape you can, with a foreground.', 'صوّر أوسع منظر ممكن مع عنصر في المقدمة.'],
     'pq_5': ['Fais une silhouette à contre-jour.', 'Make a backlit silhouette.', 'التقط ظلًّا بالإضاءة الخلفية.'],
@@ -3793,7 +4802,7 @@ class LabText {
     'palTap': ['Touche une couleur pour copier son code.', 'Tap a color to copy its code.', 'المس لونًا لنسخ رمزه.'],
     'palCopied': ['Copié', 'Copied', 'تم النسخ'],
     'palFail': ['Impossible de lire la photo de ce lieu.', 'Couldn’t read this place’s photo.', 'تعذّرت قراءة صورة هذا المكان.'],
-    'palReading': ['Analyse de la photo…', 'Analysing the photo…', 'جارٍ تحليل الصورة…'],
+    'palReading': ['Analyse de la photo', 'Analysing the photo', 'جارٍ تحليل الصورة'],
 
     // Trophées
     'trSummary': ['{a} sur {b} débloqués', '{a} of {b} unlocked', '{a} من {b} مفتوحة'],
@@ -3824,21 +4833,21 @@ class LabText {
     'orMission': ['Ta mission', 'Your mission', 'مهمتك'],
     'orPlace': ['Le lieu qui lui répond', 'The place that answers it', 'المكان الذي يجيبها'],
     'or_water': ['L’Eau', 'Water', 'الماء'],
-    'or_water_d': ['Aujourd’hui, laisse-toi guider par l’eau : trouve un lieu où elle te parle.', 'Today, let water guide you: find a place where it speaks to you.', 'اليوم دع الماء يرشدك: ابحث عن مكان يحدّثك فيه.'],
+    'or_water_d': ['Aujourd’hui, laisse-toi guider par l’eau : trouve un lieu où elle te parle.', 'Today, let water guide you\u00A0: find a place where it speaks to you.', 'اليوم دع الماء يرشدك\u00A0: ابحث عن مكان يحدّثك فيه.'],
     'or_height': ['La Hauteur', 'Height', 'العلو'],
-    'or_height_d': ['Prends de la hauteur : une vue vaut mille détours.', 'Rise above: one view is worth a thousand detours.', 'ارتفع قليلًا: منظر واحد يغني عن ألف طريق.'],
+    'or_height_d': ['Prends de la hauteur : une vue vaut mille détours.', 'Rise above\u00A0: one view is worth a thousand detours.', 'ارتفع قليلًا\u00A0: منظر واحد يغني عن ألف طريق.'],
     'or_stone': ['La Pierre', 'Stone', 'الحجر'],
-    'or_stone_d': ['Touche l’histoire : choisis un lieu que le temps a sculpté.', 'Touch history: pick a place sculpted by time.', 'المس التاريخ: اختر مكانًا نحتَه الزمن.'],
+    'or_stone_d': ['Touche l’histoire : choisis un lieu que le temps a sculpté.', 'Touch history\u00A0: pick a place sculpted by time.', 'المس التاريخ\u00A0: اختر مكانًا نحتَه الزمن.'],
     'or_forest': ['La Forêt', 'The Forest', 'الغابة'],
     'or_forest_d': ['Ralentis sous les arbres et écoute ce qui bruisse.', 'Slow down under the trees and listen to what rustles.', 'أبطئ تحت الأشجار واستمع إلى ما يهمس.'],
     'or_light': ['La Lumière', 'Light', 'الضوء'],
-    'or_light_d': ['Poursuis la lumière : cherche le lieu le plus photogénique.', 'Chase the light: look for the most photogenic place.', 'طارد الضوء: ابحث عن أكثر الأماكن جمالًا للتصوير.'],
+    'or_light_d': ['Poursuis la lumière : cherche le lieu le plus photogénique.', 'Chase the light\u00A0: look for the most photogenic place.', 'طارد الضوء\u00A0: ابحث عن أكثر الأماكن جمالًا للتصوير.'],
     'or_slow': ['La Lenteur', 'Slowness', 'التمهّل'],
-    'or_slow_d': ['Rien ne presse : un lieu doux, sans montre.', 'No rush: a gentle place, no watch.', 'لا استعجال: مكان لطيف بلا ساعة.'],
+    'or_slow_d': ['Rien ne presse : un lieu doux, sans montre.', 'No rush\u00A0: a gentle place, no watch.', 'لا استعجال\u00A0: مكان لطيف بلا ساعة.'],
     'or_wild': ['Le Sauvage', 'The Wild', 'البريّة'],
-    'or_wild_d': ['Ose un peu de sauvage : un lieu qui demande de bonnes chaussures.', 'Dare a little wild: a place that asks for good shoes.', 'اجرؤ على بعض البراري: مكان يحتاج حذاءً جيدًا.'],
+    'or_wild_d': ['Ose un peu de sauvage : un lieu qui demande de bonnes chaussures.', 'Dare a little wild\u00A0: a place that asks for good shoes.', 'اجرؤ على بعض البراري\u00A0: مكان يحتاج حذاءً جيدًا.'],
     'or_love': ['L’Amour', 'Love', 'الحب'],
-    'or_love_d': ['Partage un instant : un lieu fait pour être vu à deux.', 'Share a moment: a place made to be seen together.', 'شارك لحظة: مكان صُنع ليُرى معًا.'],
+    'or_love_d': ['Partage un instant : un lieu fait pour être vu à deux.', 'Share a moment\u00A0: a place made to be seen together.', 'شارك لحظة\u00A0: مكان صُنع ليُرى معًا.'],
 
     // Duo
     'duoYou': ['Toi', 'You', 'أنت'],
@@ -3847,7 +4856,7 @@ class LabText {
     'duoEffort': ['Effort maximum', 'Maximum effort', 'أقصى جهد'],
     'duoResult': ['Vos lieux en commun', 'Your shared places', 'أماكنكما المشتركة'],
     'duoMatch': ['de compatibilité', 'compatible', 'توافق'],
-    'duoHint': ['Choisissez chacun vos envies : vos lieux en commun apparaîtront ici.', 'Each of you pick your wishes: your shared places will appear here.', 'اختر كلٌّ منكما رغباته: ستظهر أماكنكما المشتركة هنا.'],
+    'duoHint': ['Choisissez chacun vos envies : vos lieux en commun apparaîtront ici.', 'Each of you pick your wishes\u00A0: your shared places will appear here.', 'اختر كلٌّ منكما رغباته\u00A0: ستظهر أماكنكما المشتركة هنا.'],
 
     // ===== 10 fonctionnalités de plus (31 → 40) =====
     'tool_fund': ['Cagnotte voyage', 'Trip fund', 'صندوق الرحلة'],
@@ -3876,7 +4885,7 @@ class LabText {
     'fundSaved': ['Déjà économisé', 'Saved so far', 'المدّخر حتى الآن'],
     'fundPerDay': ['à mettre de côté par jour', 'to set aside per day', 'للادخار يوميًا'],
     'fundNoDate': ['Choisis une date de départ dans « Compte à rebours » pour calculer la somme par jour.', 'Pick a departure date in “Countdown” to compute the daily amount.', 'اختر تاريخ المغادرة في «العد التنازلي» لحساب المبلغ اليومي.'],
-    'fundDone': ['Objectif atteint !', 'Goal reached!', 'تم بلوغ الهدف!'],
+    'fundDone': ['Objectif atteint !', 'Goal reached !', 'تم بلوغ الهدف !'],
     'fundLeft': ['Il reste {n} € à économiser.', '{n} € left to save.', 'تبقّى {n} € للادخار.'],
     'fundPct': ['{n} % atteint', '{n} % reached', '{n} % مكتمل'],
     'fundOf': ['sur {n} €', 'of {n} €', 'من {n} €'],
@@ -3884,19 +4893,19 @@ class LabText {
     'fundDayS': ['par jour', 'per day', 'يوميًا'],
     'fundWeekS': ['par semaine', 'per week', 'أسبوعيًا'],
     'fundMonthS': ['par mois', 'per month', 'شهريًا'],
-    'fundTip': ['Astuce : vire cette somme dès que tu es payé, avant la première dépense.', 'Tip: transfer this amount as soon as you get paid, before any spending.', 'نصيحة: حوّل هذا المبلغ فور استلام راتبك، قبل أي إنفاق.'],
+    'fundTip': ['Astuce : vire cette somme dès que tu es payé, avant la première dépense.', 'Tip\u00A0: transfer this amount as soon as you get paid, before any spending.', 'نصيحة\u00A0: حوّل هذا المبلغ فور استلام راتبك، قبل أي إنفاق.'],
     'fundReset': ['Remettre à zéro', 'Reset to zero', 'إعادة الضبط إلى صفر'],
-    'fundResetAsk': ['Remettre ton épargne à zéro ? Ton objectif et ta date de départ sont conservés.', 'Reset your savings to zero? Your goal and departure date are kept.', 'هل تعيد مدخراتك إلى الصفر؟ سيبقى هدفك وتاريخ مغادرتك.'],
+    'fundResetAsk': ['Remettre ton épargne à zéro ? Ton objectif et ta date de départ sont conservés.', 'Reset your savings to zero ? Your goal and departure date are kept.', 'هل تعيد مدخراتك إلى الصفر ؟ سيبقى هدفك وتاريخ مغادرتك.'],
     'fundResetOk': ['Oui, remettre à zéro', 'Yes, reset', 'نعم، إعادة الضبط'],
     'fundCancel': ['Annuler', 'Cancel', 'إلغاء'],
     'resetAllT': ['Remettre l’atelier à zéro', 'Reset the Travel Lab', 'إعادة ورشة السفر إلى الصفر'],
-    'resetAllD': ['Efface les données de l’Atelier Voyage : visites, notes, itinéraire, historique, valise, capsule, défis, scores, cagnotte et réglages. Tes favoris et paramètres de l’application sont conservés. Action irréversible.', 'Clears Travel Lab data: visits, notes, itinerary, history, packing list, time capsule, challenges, scores, trip fund and Lab settings. Your favorites and app settings are kept. Cannot be undone.', 'يمسح بيانات ورشة السفر: الزيارات والملاحظات والمسار والسجل والحقيبة والكبسولة والتحديات والنتائج والميزانية والإعدادات. تبقى المفضلة وإعدادات التطبيق محفوظة. لا يمكن التراجع.'],
+    'resetAllD': ['Efface les données de l’Atelier Voyage : visites, notes, itinéraire, historique, valise, capsule, défis, scores, cagnotte et réglages. Tes favoris et paramètres de l’application sont conservés. Action irréversible.', 'Clears Travel Lab data\u00A0: visits, notes, itinerary, history, packing list, time capsule, challenges, scores, trip fund and Lab settings. Your favorites and app settings are kept. Cannot be undone.', 'يمسح بيانات ورشة السفر\u00A0: الزيارات والملاحظات والمسار والسجل والحقيبة والكبسولة والتحديات والنتائج والميزانية والإعدادات. تبقى المفضلة وإعدادات التطبيق محفوظة. لا يمكن التراجع.'],
     'resetAllOk': ['Oui, tout effacer', 'Yes, erase everything', 'نعم، امسح كل شيء'],
 
     // Bingo
     'bingoLines': ['lignes complètes', 'complete lines', 'خطوط مكتملة'],
     'bingoHint': ['Touche une case pour la cocher comme visitée. Nouvelle grille chaque semaine.', 'Tap a cell to mark it visited. New grid every week.', 'المس خانة لتعليمها كمزارة. شبكة جديدة كل أسبوع.'],
-    'bingoFull': ['Grille complète, bravo !', 'Full grid, well done!', 'الشبكة مكتملة، أحسنت!'],
+    'bingoFull': ['Grille complète, bravo !', 'Full grid, well done !', 'الشبكة مكتملة، أحسنت !'],
 
     // Journée type
     'dayStart': ['Heure d’arrivée', 'Arrival time', 'وقت الوصول'],
@@ -3916,23 +4925,33 @@ class LabText {
     'duelLast': ['Dernier champion', 'Last champion', 'البطل السابق'],
 
     // Carte postale
-    'pcHint': ['Écris un petit mot…', 'Write a short note…', 'اكتب كلمة قصيرة…'],
+    'pcHint': ['Écris un petit mot', 'Write a short note', 'اكتب كلمة قصيرة'],
     'pcCopy': ['Copier la carte', 'Copy the card', 'انسخ البطاقة'],
     'pcCopied': ['Copié ✓', 'Copied ✓', 'تم النسخ ✓'],
     'pcTitle': ['Carte postale de {a}', 'Postcard from {a}', 'بطاقة بريدية من {a}'],
+    'pcFrom': ['Souvenir de', 'Greetings from', 'تحية من'],
+    'pcModeLabel': ['Cartes postales', 'Postcards', 'البطاقات البريدية'],
+    'pcModeNight': ['Nuit', 'Night', 'ليل'],
+    'pcModeDay': ['Jour', 'Day', 'نهار'],
+    'pcFlip': ['Retourner', 'Flip', 'اقلب'],
+    'pcTapHint': ['Touche la carte pour la retourner', 'Tap the card to flip it', 'المس البطاقة لقلبها'],
+    'pcCountry': ['France', 'France', 'فرنسا'],
+    'pcStyleClassic': ['Classique', 'Classic', 'كلاسيكي'],
+    'pcStyleVintage': ['Rétro', 'Vintage', 'عتيق'],
+    'pcStyleModern': ['Chic', 'Chic', 'أنيق'],
 
     // Paires
     'memMoves': ['coups', 'moves', 'حركات'],
     'memBest': ['Meilleur score', 'Best score', 'أفضل نتيجة'],
-    'memWin': ['Bravo, toutes les paires !', 'Well done, all pairs found!', 'أحسنت، وجدت كل الأزواج!'],
+    'memWin': ['Bravo, toutes les paires !', 'Well done, all pairs found !', 'أحسنت، وجدت كل الأزواج !'],
     'memNew': ['Nouvelle partie', 'New game', 'لعبة جديدة'],
 
     // Contemplation
     'calmStart': ['Commencer', 'Start', 'ابدأ'],
     'calmStop': ['Arrêter', 'Stop', 'إيقاف'],
-    'calmIn': ['Inspire…', 'Breathe in…', 'شهيق…'],
-    'calmOut': ['Expire…', 'Breathe out…', 'زفير…'],
-    'calmDone': ['Pause terminée. Bien joué !', 'Break finished. Well done!', 'انتهت الاستراحة. أحسنت!'],
+    'calmIn': ['Inspire', 'Breathe in', 'شهيق'],
+    'calmOut': ['Expire', 'Breathe out', 'زفير'],
+    'calmDone': ['Pause terminée. Bien joué !', 'Break finished. Well done !', 'انتهت الاستراحة. أحسنت !'],
     'calmTotal': ['minutes de calme au total', 'minutes of calm in total', 'دقائق هدوء إجمالًا'],
     'calmMin': ['min', 'min', 'د'],
 
@@ -3945,10 +4964,10 @@ class LabText {
     'wrCalm': ['minutes de calme', 'minutes of calm', 'دقائق هدوء'],
     'wrPhoto': ['défis photo', 'photo challenges', 'تحديات تصوير'],
     'wrTop': ['Ton lieu n°1', 'Your #1 place', 'مكانك الأول'],
-    'wrEmpty': ['Visite quelques lieux : ton bilan se remplira.', 'Visit a few places: your recap will fill in.', 'زر بعض الأماكن: ستمتلئ حصيلتك.'],
+    'wrEmpty': ['Visite quelques lieux : ton bilan se remplira.', 'Visit a few places\u00A0: your recap will fill in.', 'زر بعض الأماكن\u00A0: ستمتلئ حصيلتك.'],
 
     // Journal d'humeur
-    'mlQ': ['Comment était ta journée ?', 'How was your day?', 'كيف كان يومك؟'],
+    'mlQ': ['Comment était ta journée ?', 'How was your day ?', 'كيف كان يومك ؟'],
     'ml_joy': ['Joie', 'Joy', 'فرح'],
     'ml_calm': ['Sérénité', 'Serenity', 'سكينة'],
     'ml_wow': ['Émerveillement', 'Wonder', 'دهشة'],
@@ -4001,6 +5020,13 @@ class LabData {
   static const List<String> gearOrder = ['base', 'water', 'sun', 'hike', 'warm', 'rain', 'culture', 'photo'];
 
   static const Map<String, PlaceMeta> meta = {
+    'gorges_de_nouailles': PlaceMeta([0, 1, 2], 2, 4, ['adventure', 'calm'], ['hike', 'water']),
+    'lac_bleu': PlaceMeta([1, 2], 3, 6, ['adventure', 'calm'], ['hike', 'warm', 'water']),
+    'lac_d_oo': PlaceMeta([1, 2], 2, 4, ['adventure', 'family'], ['hike', 'sun', 'warm']),
+    'marais_poitevin': PlaceMeta([0, 1, 2], 1, 4, ['calm', 'family'], ['sun', 'photo']),
+    'cirque_de_navacelles': PlaceMeta([0, 1, 2], 2, 4, ['adventure', 'calm'], ['hike', 'sun', 'photo']),
+    'dentelles_de_montmirail': PlaceMeta([0, 1, 2], 2, 5, ['adventure', 'calm'], ['hike', 'sun', 'photo']),
+    'mont_blanc': PlaceMeta([0, 1, 2, 3], 1, 4, ['adventure', 'romance'], ['warm', 'sun', 'photo']),
     'chateau_de_verseilles': PlaceMeta([0, 1, 2], 1, 6, ['romance', 'family'], ['culture', 'photo']),
     'chateau_de_chambord': PlaceMeta([0, 1, 2], 1, 4, ['romance', 'family'], ['culture', 'photo']),
     'sentier_des_ocres': PlaceMeta([0, 1, 2], 1, 2, ['family', 'calm'], ['sun', 'photo']),
@@ -4031,6 +5057,42 @@ class LabData {
     'calanque_de_sugiton': PlaceMeta([0, 1, 2], 2, 4, ['adventure', 'calm'], ['hike', 'water', 'sun']),
     'calanques_de_cassis': PlaceMeta([0, 1, 2], 1, 4, ['romance', 'family'], ['water', 'sun', 'photo']),
     'calanques_de_piana': PlaceMeta([0, 1, 2], 2, 4, ['adventure', 'romance'], ['hike', 'water', 'sun', 'photo']),
+    // --- Lieux ajoutés (valeurs indicatives, à ajuster) ---
+    'chateau_du_haut_koenigsbourg': PlaceMeta([0, 1, 2, 3], 1, 3, ['family', 'mystery'], ['culture', 'photo']),
+    'chateau_de_chantilly': PlaceMeta([0, 1, 2], 1, 4, ['romance', 'family'], ['culture', 'photo']),
+    'chateau_de_pierrefonds': PlaceMeta([0, 1, 2, 3], 1, 2, ['mystery', 'family'], ['culture', 'photo']),
+    'chateau_de_marcilly': PlaceMeta([0, 1, 2], 1, 2, ['calm', 'romance'], ['culture', 'photo']),
+    'chateau_de_menthon_saint_bernard': PlaceMeta([0, 1, 2], 1, 2, ['romance', 'family'], ['culture', 'photo']),
+    'chateau_de_duingt': PlaceMeta([0, 1, 2], 1, 1, ['romance', 'calm'], ['photo']),
+    'chateau_de_foix': PlaceMeta([0, 1, 2, 3], 2, 2, ['adventure', 'family'], ['culture', 'hike']),
+    'chateau_de_vincennes': PlaceMeta([0, 1, 2, 3], 1, 2, ['family', 'mystery'], ['culture', 'photo']),
+    'pic_du_canigou': PlaceMeta([1, 2], 3, 8, ['adventure'], ['hike', 'warm', 'sun']),
+    'gorges_du_tarn': PlaceMeta([0, 1, 2], 2, 6, ['adventure', 'family'], ['water', 'sun', 'hike']),
+    'camargue': PlaceMeta([0, 1, 2], 1, 5, ['calm', 'family'], ['sun', 'photo']),
+    'cote_de_granit_rose': PlaceMeta([0, 1, 2], 1, 4, ['calm', 'romance'], ['hike', 'rain', 'photo']),
+    'lac_de_capitello': PlaceMeta([1, 2], 3, 6, ['adventure'], ['hike', 'warm', 'sun']),
+    'lac_d_annecy': PlaceMeta([0, 1, 2], 1, 5, ['romance', 'family', 'calm'], ['water', 'sun', 'photo']),
+    'region_des_4_lacs': PlaceMeta([0, 1, 2], 2, 3, ['calm'], ['hike', 'photo']),
+    'massif_de_l_esterel': PlaceMeta([0, 2, 3], 2, 4, ['adventure', 'romance'], ['hike', 'sun', 'photo']),
+    'montagne_sainte_victoire': PlaceMeta([0, 2], 3, 6, ['adventure'], ['hike', 'sun']),
+    'pont_d_arc': PlaceMeta([0, 1, 2], 1, 2, ['family', 'adventure'], ['water', 'sun', 'photo']),
+    'sillans_la_cascade': PlaceMeta([0, 1], 1, 2, ['calm', 'family'], ['hike', 'photo']),
+    'reserve_de_scandola': PlaceMeta([0, 1, 2], 1, 4, ['adventure', 'romance'], ['sun', 'photo']),
+    'aiguilles_de_bavella': PlaceMeta([0, 1, 2], 3, 5, ['adventure'], ['hike', 'sun', 'warm']),
+    'cascades_du_herisson': PlaceMeta([0, 1, 2], 2, 3, ['calm', 'family'], ['hike', 'rain', 'photo']),
+    'dragon_des_marees': PlaceMeta([0, 1, 2, 3], 1, 1, ['mystery', 'family'], ['photo', 'rain']),
+    'eglise_saint_joseph_du_havre': PlaceMeta([0, 1, 2, 3], 1, 1, ['calm', 'mystery'], ['culture', 'photo']),
+    'terrils_jumeaux_haillicourt': PlaceMeta([0, 1, 2, 3], 2, 2, ['adventure', 'family'], ['hike', 'photo']),
+    'puits_tournants_frechencourt': PlaceMeta([0, 1, 2], 1, 1, ['mystery', 'calm'], ['rain', 'photo']),
+    'hottee_du_diable_coincy': PlaceMeta([0, 1, 2, 3], 1, 2, ['mystery', 'family'], ['hike', 'photo']),
+    'anse_castalia_anse_bertrand': PlaceMeta([0, 1, 2, 3], 1, 2, ['calm', 'romance'], ['water', 'sun']),
+    'canyon_riviere_moustique_petit_bourg': PlaceMeta([0, 3], 3, 4, ['adventure'], ['water', 'hike', 'rain']),
+    'anse_a_la_fontaine_capesterre': PlaceMeta([0, 1, 2, 3], 1, 2, ['calm', 'romance'], ['water', 'sun']),
+    'foret_des_volcans_montagne_pelee': PlaceMeta([0, 3], 3, 5, ['adventure', 'mystery'], ['hike', 'rain']),
+    'roche_verre_bouteille_dos_dane': PlaceMeta([1, 2], 2, 3, ['adventure'], ['hike', 'warm', 'photo']),
+    'foret_des_makes': PlaceMeta([1, 2], 1, 3, ['calm', 'mystery'], ['hike', 'warm']),
+    'trou_de_bone_mare': PlaceMeta([0, 1, 2, 3], 1, 2, ['calm', 'adventure'], ['water', 'sun', 'photo']),
+    'parc_grandes_fougeres_farino': PlaceMeta([1, 2, 3], 2, 3, ['calm', 'family'], ['hike', 'rain']),
   };
 }
 
@@ -4063,6 +5125,7 @@ class LabToolDef {
 const List<LabToolDef> kLabTools = [
   // ---- Carte de France (43 → 44) ----
   LabToolDef('map', Icons.map_rounded, Color(0xFF2DD4BF), isNew: true),
+  LabToolDef('overseas', Icons.public_rounded, Color(0xFF38BDF8), isNew: true),
   // ---- 3 fonctionnalités de plus (41 → 43) ----
   LabToolDef('roadtrip', Icons.alt_route_rounded, Color(0xFF22D3EE), isNew: true),
   LabToolDef('golden', Icons.wb_twilight_rounded, Color(0xFFFF9F43), isNew: true),
@@ -4101,7 +5164,6 @@ const List<LabToolDef> kLabTools = [
   LabToolDef('packing', Icons.luggage_rounded, Color(0xFF2DD4BF)),
   LabToolDef('streak', Icons.local_fire_department_rounded, Color(0xFFFF6B3D)),
   LabToolDef('export', Icons.ios_share_rounded, Color(0xFF8AB4FF)),
-  LabToolDef('display', Icons.dashboard_customize_rounded, Color(0xFF7C5CFF)),
 ];
 
 class LabEnv {
@@ -4151,13 +5213,27 @@ class LabEnv {
 /// Saisons renvoyées (voir LabData.seasonKeys) :
 ///   0 = printemps (mars–mai)   · 1 = été (juin–août)
 ///   2 = automne (sept.–nov.)   · 3 = hiver (déc.–févr.)
-int labCurrentSeason() {
-  final int m = DateTime.now().month; // 1 (janvier) … 12 (décembre)
-  if (m >= 3 && m <= 5) return 0; // mars, avril, mai          → printemps
-  if (m >= 6 && m <= 8) return 1; // juin, juillet, août       → été
-  if (m >= 9 && m <= 11) return 2; // septembre à novembre     → automne
-  return 3; // décembre, janvier, février                       → hiver
+String labCurrentMonthLabel(DateTime date, String lang) {
+  const List<List<String>> names = [
+    ['janvier', 'January', 'يناير'], ['février', 'February', 'فبراير'],
+    ['mars', 'March', 'مارس'], ['avril', 'April', 'أبريل'],
+    ['mai', 'May', 'مايو'], ['juin', 'June', 'يونيو'],
+    ['juillet', 'July', 'يوليو'], ['août', 'August', 'أغسطس'],
+    ['septembre', 'September', 'سبتمبر'], ['octobre', 'October', 'أكتوبر'],
+    ['novembre', 'November', 'نوفمبر'], ['décembre', 'December', 'ديسمبر'],
+  ];
+  final int column = lang == 'ar' ? 2 : (lang == 'en' ? 1 : 0);
+  return '${names[date.month - 1][column]} ${date.year}';
 }
+
+int labSeasonForMonth(int m) {
+  if (m >= 3 && m <= 5) return 0; // mars, avril, mai → printemps
+  if (m >= 6 && m <= 8) return 1; // juin, juillet, août → été
+  if (m >= 9 && m <= 11) return 2; // septembre à novembre → automne
+  return 3; // décembre, janvier, février → hiver
+}
+
+int labCurrentSeason() => labSeasonForMonth(DateTime.now().month);
 
 int labDurationBucket(double h) => h <= 2 ? 1 : (h <= 4 ? 2 : 3);
 
@@ -4246,6 +5322,7 @@ class LabStore extends ChangeNotifier {
   List<String> packed = <String>[];
   String sort = 'default'; // default · az · za · fav · unvisited
   String layout = 'bento'; // bento · list · grid
+  String postcardTheme = 'night'; // night · day (cartes postales de l'accueil)
   bool zen = false;
   bool fuzzy = true;
   int quizBest = 0;
@@ -4282,7 +5359,7 @@ class LabStore extends ChangeNotifier {
   int get activeFilters =>
       (seasonFilter != null ? 1 : 0) + (effortFilter != 0 ? 1 : 0) + (durationFilter != 0 ? 1 : 0);
 
-  bool get hasCustomDisplay => activeFilters > 0 || sort != 'default' || layout != 'bento' || zen;
+  bool get hasCustomDisplay => activeFilters > 0 || sort != 'default' || layout != 'bento' || postcardTheme != 'night' || zen;
 
   /// Les badges « Nouveau » ne s'affichent que lors du tout premier
   /// lancement de l'appli. Dès la deuxième ouverture, ils disparaissent
@@ -4312,6 +5389,7 @@ class LabStore extends ChangeNotifier {
     packed = List<String>.from(p.getStringList('lab_packed') ?? const <String>[]);
     sort = p.getString('lab_sort') ?? 'default';
     layout = p.getString('lab_layout') ?? 'bento';
+    postcardTheme = p.getString('lab_postcard_theme') ?? 'night';
     zen = p.getBool('lab_zen') ?? false;
     fuzzy = p.getBool('lab_fuzzy') ?? true;
     quizBest = p.getInt('lab_quiz_best') ?? 0;
@@ -4505,6 +5583,13 @@ class LabStore extends ChangeNotifier {
     await p.setString('lab_sort', v);
   }
 
+  Future<void> setPostcardTheme(String v) async {
+    postcardTheme = v;
+    notifyListeners();
+    final SharedPreferences p = await SharedPreferences.getInstance();
+    await p.setString('lab_postcard_theme', v);
+  }
+
   Future<void> setLayout(String v) async {
     layout = v;
     notifyListeners();
@@ -4639,6 +5724,7 @@ class LabStore extends ChangeNotifier {
     packed = <String>[];
     sort = 'default';
     layout = 'bento';
+    postcardTheme = 'night';
     zen = false;
     fuzzy = true;
     quizBest = 0;
@@ -4812,7 +5898,8 @@ class LabChip extends StatelessWidget {
               Icon(icon, size: 16, color: selected ? color : ModernTheme.textMuted),
               const SizedBox(width: 6),
             ],
-            Flexible(
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 220),
               child: LuxText(
                 label,
                 style: TextStyle(
@@ -5421,7 +6508,9 @@ Future<void> labOpenTool(BuildContext context, LabEnv env, String tool) async {
     case 'map':
       builder = (ctx) => _LabMap(env: env, initialTrip: env.store.trip.isNotEmpty);
       break;
-    case 'display':
+    case 'overseas':
+      builder = (ctx) => _LabOverseasMap(env: env);
+      break;
     default:
       builder = (ctx) => _LabDisplay(env: env);
       break;
@@ -5605,47 +6694,184 @@ class _LabNoteDialogState extends State<_LabNoteDialog> {
 // ---------------------------------------------------------------------------
 //  HUB
 // ---------------------------------------------------------------------------
-class _LabHub extends StatelessWidget {
+class _LabHub extends StatefulWidget {
   final LabEnv env;
   final BuildContext rootContext;
   const _LabHub({required this.env, required this.rootContext});
 
   @override
+  State<_LabHub> createState() => _LabHubState();
+}
+
+class _LabHubState extends State<_LabHub> {
+  int _theme = 0;
+
+  static const List<List<String>> _names = [
+    ['Préparer', 'Prepare', 'استعدّ'],
+    ['Explorer', 'Explore', 'استكشف'],
+    ['Jouer', 'Play', 'العب'],
+    ['Souvenirs', 'Memories', 'ذكريات'],
+  ];
+  static const List<String> _ids = [
+    'roadtrip planner countdown packing fund compare duo export',
+    'map overseas golden stars month roulette mood day duel oracle',
+    'quiz bingo memory escape photoq twin dna palette',
+    'passport notes postcard capsule wrapped moodlog rating trophy streak calm display',
+  ];
+
+  @override
   Widget build(BuildContext context) {
+    final LabEnv env = widget.env;
+    final int l = env.lang == 'en' ? 1 : (env.lang == 'ar' ? 2 : 0);
+    final List<LabToolDef> tools = [
+      for (final String id in _ids[_theme].split(' '))
+        ...kLabTools.where((d) => d.id == id),
+    ];
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Accès direct à la remise à zéro, visible dès l'ouverture de l'Atelier.
-        _LabResetAll(env: env),
-        const SizedBox(height: 18),
-        LayoutBuilder(
-          builder: (ctx, cons) {
-            final double w = (cons.maxWidth - 12) / 2;
-            return Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              children: [
-                for (final LabToolDef d in kLabTools)
-                  SizedBox(
-                    width: w,
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(minHeight: 176),
-                      child: LabToolCard(
-                        env: env,
-                        def: d,
-                        onTap: () {
-                          Navigator.of(ctx).pop();
-                          labOpenTool(rootContext, env, d.id);
-                        },
+        Wrap(spacing: 6, runSpacing: 6, children: [
+          for (int i = 0; i < _names.length; i++)
+            ChoiceChip(label: Text(_names[i][l]), selected: i == _theme, onSelected: (_) => setState(() => _theme = i)),
+        ]),
+        const SizedBox(height: 12),
+        GridView.builder(
+          key: ValueKey<int>(_theme),
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          padding: EdgeInsets.zero,
+          itemCount: tools.length,
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: MediaQuery.of(context).size.width >= 700 ? 3 : 2,
+            crossAxisSpacing: 8,
+            mainAxisSpacing: 8,
+            mainAxisExtent: 68,
+          ),
+          itemBuilder: (context, i) {
+            final LabToolDef def = tools[i];
+            final bool showNew = def.isNew && env.store.showNewBadges;
+            return LuxPress(
+              onTap: () {
+                HapticFeedback.selectionClick();
+                Navigator.of(context).pop();
+                labOpenTool(widget.rootContext, env, def.id);
+              },
+              child: LuxGlass(
+                radius: 16,
+                fillOpacity: 0.055,
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        color: def.color.withOpacity(0.16),
+                        border: Border.all(color: def.color.withOpacity(0.42)),
+                      ),
+                      child: Icon(def.icon, color: def.color, size: 19),
+                    ),
+                    const SizedBox(width: 9),
+                    Expanded(
+                      child: LuxText(
+                        env.tr('tool_${def.id}'),
+                        maxLines: 2,
+                        style: const TextStyle(
+                          color: ModernTheme.textLight,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w800,
+                          height: 1.15,
+                        ),
                       ),
                     ),
-                  ),
-              ],
+                    if (showNew) ...[
+                      const SizedBox(width: 3),
+                      Icon(Icons.fiber_new_rounded, color: ModernTheme.gold, size: 17),
+                    ],
+                  ],
+                ),
+              ),
             );
           },
         ),
+        const SizedBox(height: 8),
+        _LabResetAll(env: env),
       ],
     );
+  }
+}
+
+/// Grille découpée en pages, avec flèches : remplace le défilement vertical.
+class LuxPager extends StatefulWidget {
+  final int count;
+  final int? columns;
+  final double minHeight;
+  final Color color;
+  final Widget Function(int index, double height) builder;
+  const LuxPager({super.key, required this.count, required this.color, required this.minHeight, required this.builder, this.columns});
+
+  @override
+  State<LuxPager> createState() => _LuxPagerState();
+}
+
+class _LuxPagerState extends State<LuxPager> {
+  final PageController _c = PageController();
+  int _page = 0;
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  void _go(int p) => _c.animateToPage(p, duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, box) {
+      final int cols = widget.columns ?? (box.maxWidth >= 700 ? 4 : 2);
+      final double h = math.max(0, box.maxHeight - 48);
+      final int rows = math.max(1, h ~/ widget.minHeight);
+      final int per = rows * cols;
+      final int pages = (widget.count / per).ceil();
+      final double cell = math.max(0, (h - (rows - 1) * 8) / rows);
+      final int page = math.min(_page, math.max(0, pages - 1));
+      return Column(children: [
+        SizedBox(
+          height: h,
+          child: PageView.builder(
+            controller: _c,
+            itemCount: pages,
+            onPageChanged: (p) => setState(() => _page = p),
+            itemBuilder: (context, p) => Column(children: [
+              for (int r = 0; r < rows; r++) ...[
+                if (r > 0) const SizedBox(height: 8),
+                SizedBox(
+                  height: cell,
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    for (int k = 0; k < cols; k++) ...[
+                      if (k > 0) const SizedBox(width: 8),
+                      Expanded(
+                        child: p * per + r * cols + k < widget.count
+                            ? widget.builder(p * per + r * cols + k, cell)
+                            : const SizedBox.shrink(),
+                      ),
+                    ],
+                  ]),
+                ),
+              ],
+            ]),
+          ),
+        ),
+        SizedBox(
+          height: 48,
+          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            IconButton(onPressed: page > 0 ? () => _go(page - 1) : null, icon: const Icon(Icons.chevron_left_rounded), color: widget.color),
+            IconButton(onPressed: page < pages - 1 ? () => _go(page + 1) : null, icon: const Icon(Icons.chevron_right_rounded), color: widget.color),
+          ]),
+        ),
+      ]);
+    });
   }
 }
 
@@ -5853,6 +7079,28 @@ class _LabDisplay extends StatelessWidget {
                   selected: s.layout == 'grid',
                   color: c,
                   onTap: () => s.setLayout('grid'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 22),
+            labLabel(Icons.local_post_office_rounded, env.tr('pcModeLabel'), c),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                LabChip(
+                  label: env.tr('pcModeNight'),
+                  icon: Icons.nightlight_round,
+                  selected: s.postcardTheme == 'night',
+                  color: c,
+                  onTap: () => s.setPostcardTheme('night'),
+                ),
+                LabChip(
+                  label: env.tr('pcModeDay'),
+                  icon: Icons.wb_sunny_rounded,
+                  selected: s.postcardTheme == 'day',
+                  color: c,
+                  onTap: () => s.setPostcardTheme('day'),
                 ),
               ],
             ),
@@ -7999,9 +9247,49 @@ class _LabEscapeState extends State<_LabEscape> {
 // ---------------------------------------------------------------------------
 //  24  QUAND PARTIR ?
 // ---------------------------------------------------------------------------
-class _LabMonth extends StatelessWidget {
+class _LabMonth extends StatefulWidget {
   final LabEnv env;
   const _LabMonth({required this.env});
+
+  @override
+  State<_LabMonth> createState() => _LabMonthState();
+}
+
+class _LabMonthState extends State<_LabMonth> with WidgetsBindingObserver {
+  Timer? _monthRefresh;
+  int _displayedMonth = DateTime.now().month;
+  int _displayedYear = DateTime.now().year;
+
+  LabEnv get env => widget.env;
+
+  void _syncDisplayedMonth() {
+    final DateTime now = DateTime.now();
+    if (mounted && (now.month != _displayedMonth || now.year != _displayedYear)) {
+      setState(() {
+        _displayedMonth = now.month;
+        _displayedYear = now.year;
+      });
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _monthRefresh = Timer.periodic(const Duration(minutes: 1), (_) => _syncDisplayedMonth());
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _syncDisplayedMonth();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _monthRefresh?.cancel();
+    super.dispose();
+  }
 
   static const List<IconData> _icons = [
     Icons.local_florist_rounded,
@@ -8015,6 +9303,108 @@ class _LabMonth extends StatelessWidget {
     Color(0xFFFF8A4C),
     Color(0xFF8AB4FF),
   ];
+
+  Widget _seasonSection({
+    required int season,
+    required int currentSeason,
+    required List<LabPlace> places,
+  }) {
+    final List<LabPlace> matches = places
+        .where((LabPlace place) => LabData.of(place.key).seasons.contains(season))
+        .toList();
+    final bool isCurrent = season == currentSeason;
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 9),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white.withOpacity(isCurrent ? 0.065 : 0.035),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: _colors[season].withOpacity(isCurrent ? 0.42 : 0.18),
+          ),
+        ),
+        child: Theme(
+          data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+          child: ExpansionTile(
+            // La clé change avec la saison courante : à chaque bascule de saison,
+            // le nouveau groupe courant se rouvre automatiquement.
+            key: ValueKey<String>('month-season-$currentSeason-$season'),
+            initiallyExpanded: isCurrent,
+            tilePadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
+            childrenPadding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
+            leading: Icon(_icons[season], color: _colors[season], size: 22),
+            title: Row(
+              children: [
+                Expanded(
+                  child: LuxText(
+                    env.tr(LabData.seasonKeys[season]),
+                    style: TextStyle(
+                      color: isCurrent ? _colors[season] : ModernTheme.textLight,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                if (isCurrent) ...[
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: _colors[season].withOpacity(0.16),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: LuxText(
+                      env.tr('monthNow'),
+                      style: TextStyle(
+                        color: _colors[season],
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                ],
+                LuxText(
+                  '${matches.length}',
+                  style: TextStyle(
+                    color: _colors[season],
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ],
+            ),
+            subtitle: LuxText(
+              env.tr('mon$season'),
+              style: const TextStyle(color: ModernTheme.textMuted, fontSize: 11.5),
+            ),
+            children: [
+              if (matches.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
+                  child: LuxText(
+                    env.tr('monthNoSeasonPlaces'),
+                    style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5),
+                  ),
+                )
+              else
+                for (final LabPlace place in matches)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: LabPlaceRow(
+                      env: env,
+                      place: place,
+                      subtitle: '${env.tr('monthRecommendedSeason')} : ${LabData.of(place.key).seasons.map((int i) => env.tr(LabData.seasonKeys[i])).join(' · ')}',
+                      trailing: labArrow(env),
+                      onTap: () => env.open(context, place.key),
+                    ),
+                  ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 
   /// Petite feuille d'aide : rappelle que chaque saison correspond à
   /// 3 mois précis de l'année, pour que « été », « hiver »… ne soient
@@ -8062,14 +9452,9 @@ class _LabMonth extends StatelessWidget {
     return AnimatedBuilder(
       animation: s,
       builder: (context, _) {
-        final Set<String> keys = <String>{...s.trip, ...env.favorites};
-        final List<LabPlace> saved = <LabPlace>[];
-        for (final String k in keys) {
-          final LabPlace? p = env.place(k);
-          if (p != null) saved.add(p);
-        }
-        final bool usesSaved = saved.isNotEmpty;
-        final List<LabPlace> pool = usesSaved ? saved : env.places;
+        // Les recommandations saisonnières portent sur tous les lieux de l'application,
+        // pas seulement sur les favoris ou l'itinéraire en cours.
+        final List<LabPlace> pool = env.places;
         final int total = pool.length;
         if (total == 0) return labNote(env.tr('dnaEmpty'));
 
@@ -8079,15 +9464,12 @@ class _LabMonth extends StatelessWidget {
             cnt[se]++;
           }
         }
-        final int now = labCurrentSeason();
-        int best = 0;
-        for (int i = 1; i < 4; i++) {
-          if (cnt[i] > cnt[best] || (cnt[i] == cnt[best] && i == now)) best = i;
-        }
-        final List<LabPlace> missed = <LabPlace>[
-          for (final LabPlace p in pool) if (!LabData.of(p.key).seasons.contains(best)) p,
-        ];
-
+        // « Quand partir ? » suit le mois civil réel, et non la saison
+        // qui contient statistiquement le plus de lieux. Le mois affiché
+        // est rafraîchi automatiquement dans _monthRefresh.
+        final DateTime displayedDate = DateTime(_displayedYear, _displayedMonth);
+        final int now = labSeasonForMonth(_displayedMonth);
+        final int best = now;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -8140,14 +9522,19 @@ class _LabMonth extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     LuxText(
-                      usesSaved ? env.tr('monthBasis') : env.tr('monthBasisAll'),
+                      env.tr('monthBasisAll'),
                       style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12),
                     ),
                   ],
                 ),
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 14),
+            LuxText(
+              '${env.tr('monthCurrentLabel')} : ${labCurrentMonthLabel(displayedDate, env.lang)}',
+              style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5, fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 12),
             for (int i = 0; i < 4; i++)
               Padding(
                 padding: const EdgeInsets.only(bottom: 14),
@@ -8186,21 +9573,15 @@ class _LabMonth extends StatelessWidget {
                   ],
                 ),
               ),
-            if (missed.isNotEmpty) ...[
-              const SizedBox(height: 10),
-              labLabel(Icons.swap_horiz_rounded, env.tr('monthMissed'), ModernTheme.secondaryAccent),
-              for (final LabPlace p in missed)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: LabPlaceRow(
-                    env: env,
-                    place: p,
-                    subtitle: LabData.of(p.key).seasons.map((int i) => env.tr(LabData.seasonKeys[i])).join(' · '),
-                    trailing: labArrow(env),
-                    onTap: () => env.open(context, p.key),
-                  ),
-                ),
-            ],
+            const SizedBox(height: 18),
+            labLabel(Icons.travel_explore_rounded, env.tr('monthSeasonPlaces'), env.color),
+            const SizedBox(height: 10),
+            for (int offset = 0; offset < 4; offset++)
+              _seasonSection(
+                season: (now + offset) % 4,
+                currentSeason: now,
+                places: pool,
+              ),
           ],
         );
       },
@@ -9875,7 +11256,278 @@ class _LabDuelState extends State<_LabDuel> {
 
 // ---------------------------------------------------------------------------
 //  35  CARTE POSTALE
+//  Vraie carte recto / verso qui se retourne en 3D : trois styles (classique,
+//  rétro « par avion », chic), timbre dentelé, cachet de la poste ondulé,
+//  message écrit « au stylo » et lignes d'adresse.
 // ---------------------------------------------------------------------------
+
+/// Coupe un nom long en deux lignes équilibrées (toujours entre les mots).
+String _pcBreak(String name) {
+  final String n = name.trim();
+  if (n.length <= 13 || !n.contains(' ')) return n;
+  final List<String> w = n.split(RegExp(r'\s+'));
+  int best = 1;
+  int bestDiff = 1 << 30;
+  for (int i = 1; i < w.length; i++) {
+    final int a = w.sublist(0, i).join(' ').length;
+    final int b = w.sublist(i).join(' ').length;
+    final int d = (a - b).abs();
+    if (d < bestDiff) {
+      bestDiff = d;
+      best = i;
+    }
+  }
+  return '${w.sublist(0, best).join(' ')}\n${w.sublist(best).join(' ')}';
+}
+
+
+/// Liseré de rayures obliques rouge / crème / bleu façon enveloppe « par avion ».
+/// Les rayures restent exclusivement sur les quatre bordures.
+class _PcStripeFramePainter extends CustomPainter {
+  final double width;
+  final double radius;
+  final Color red;
+  final Color blue;
+  final Color gap;
+
+  const _PcStripeFramePainter({
+    required this.width,
+    required this.radius,
+    this.red = ModernTheme.postcardRed,
+    this.blue = ModernTheme.postcardBlue,
+    this.gap = ModernTheme.postcardPaper,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.isEmpty || width <= 0) return;
+
+    final double band = math.min(
+      width,
+      math.min(size.width, size.height) / 2,
+    );
+
+    final RRect outer = RRect.fromRectAndRadius(
+      Offset.zero & size,
+      Radius.circular(radius),
+    );
+
+    final List<Color> colors = [red, gap, blue, gap];
+    final double stripeWidth = math.max(1.0, width * 0.95);
+    final double h = size.height;
+
+    // Dessine les rayures uniquement dans une bande donnée.
+    void drawStripeBand(Rect bandRect) {
+      canvas.save();
+
+      // Limite le dessin à la forme arrondie extérieure.
+      canvas.clipRRect(outer);
+
+      // Limite ensuite le dessin à la bordure concernée.
+      canvas.clipRect(bandRect);
+
+      int index = 0;
+
+      for (double x = -h;
+      x < size.width + h;
+      x += stripeWidth) {
+        final Path stripe = Path()
+          ..moveTo(x, 0)
+          ..lineTo(x + stripeWidth, 0)
+          ..lineTo(x + stripeWidth + h, h)
+          ..lineTo(x + h, h)
+          ..close();
+
+        canvas.drawPath(
+          stripe,
+          Paint()..color = colors[index % colors.length],
+        );
+
+        index++;
+      }
+
+      canvas.restore();
+    }
+
+    // Bordure supérieure.
+    drawStripeBand(
+      Rect.fromLTWH(0, 0, size.width, band),
+    );
+
+    // Bordure inférieure.
+    drawStripeBand(
+      Rect.fromLTWH(
+        0,
+        size.height - band,
+        size.width,
+        band,
+      ),
+    );
+
+    // Bordure gauche.
+    drawStripeBand(
+      Rect.fromLTWH(0, 0, band, size.height),
+    );
+
+    // Bordure droite.
+    drawStripeBand(
+      Rect.fromLTWH(
+        size.width - band,
+        0,
+        band,
+        size.height,
+      ),
+    );
+  }
+
+  @override
+  bool shouldRepaint(
+      covariant _PcStripeFramePainter oldDelegate,
+      ) {
+    return oldDelegate.width != width ||
+        oldDelegate.radius != radius ||
+        oldDelegate.red != red ||
+        oldDelegate.blue != blue ||
+        oldDelegate.gap != gap;
+  }
+}
+
+/// Cachet de la poste : deux cercles, petit motif central et (optionnel)
+/// quatre lignes ondulées d'oblitération vers la droite. Aucun texte.
+class _PcPostmarkPainter extends CustomPainter {
+  final Color color;
+  final bool waves;
+
+  const _PcPostmarkPainter({
+    required this.color,
+    this.waves = true,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double d = size.height;
+    final Offset c = Offset(d / 2, d / 2);
+    final double r = d / 2 - 1.5;
+    final double ri = r - d * 0.16;
+    final Paint ring = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(1.1, d * 0.03);
+    canvas.drawCircle(c, r, ring);
+    canvas.drawCircle(c, ri, ring..strokeWidth = math.max(0.8, d * 0.02));
+
+    // Petite étoile à huit branches au centre.
+    final Paint ray = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(1.0, d * 0.025)
+      ..strokeCap = StrokeCap.round;
+    for (int k = 0; k < 8; k++) {
+      final double ang = k * math.pi / 4;
+      final double r0 = d * 0.05;
+      final double r1 = d * (k.isEven ? 0.21 : 0.15);
+      canvas.drawLine(
+        Offset(c.dx + r0 * math.cos(ang), c.dy + r0 * math.sin(ang)),
+        Offset(c.dx + r1 * math.cos(ang), c.dy + r1 * math.sin(ang)),
+        ray,
+      );
+    }
+
+    if (waves) {
+      final Paint wp = Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.3
+        ..strokeCap = StrokeCap.round;
+      for (int k = 0; k < 4; k++) {
+        final double y = d * 0.30 + k * d * 0.14;
+        final Path p = Path()..moveTo(d - 3, y);
+        for (double x = d - 3; x <= size.width; x += 2) {
+          p.lineTo(x, y + math.sin((x - d) * 0.42) * 2.0);
+        }
+        canvas.drawPath(p, wp);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _PcPostmarkPainter oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.waves != waves;
+}
+
+/// Contour de timbre : rectangle dont le bord est vraiment découpé de
+/// petits demi-cercles (les trous laissent voir ce qu'il y a dessous).
+class _PcStampShapePainter extends CustomPainter {
+  final Color fill;
+  const _PcStampShapePainter({required this.fill});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double r = math.max(1.5, size.width * 0.04);
+    final double step = r * 2.7;
+    final int nx = math.max(4, (size.width / step).round());
+    final int ny = math.max(4, (size.height / step).round());
+    final Path holes = Path();
+    for (int i = 0; i <= nx; i++) {
+      final double cx = size.width * i / nx;
+      holes.addOval(Rect.fromCircle(center: Offset(cx, 0), radius: r));
+      holes.addOval(Rect.fromCircle(center: Offset(cx, size.height), radius: r));
+    }
+    for (int j = 1; j < ny; j++) {
+      final double cy = size.height * j / ny;
+      holes.addOval(Rect.fromCircle(center: Offset(0, cy), radius: r));
+      holes.addOval(Rect.fromCircle(center: Offset(size.width, cy), radius: r));
+    }
+    final Path stamp = Path.combine(
+      ui.PathOperation.difference,
+      Path()..addRect(Offset.zero & size),
+      holes,
+    );
+    canvas.drawShadow(stamp, Colors.black.withOpacity(0.7), 2.2, false);
+    canvas.drawPath(stamp, Paint()..color = fill);
+  }
+
+  @override
+  bool shouldRepaint(covariant _PcStampShapePainter oldDelegate) => oldDelegate.fill != fill;
+}
+
+/// Timbre-poste dentelé : cadre crème et vignette colorée avec l'icône de la catégorie.
+class _PcStamp extends StatelessWidget {
+  final double width;
+  final Color color;
+  final IconData icon;
+
+  const _PcStamp({
+    required this.width,
+    required this.color,
+    required this.icon,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final double h = width * 1.22;
+    return SizedBox(
+      width: width,
+      height: h,
+      child: CustomPaint(
+        painter: const _PcStampShapePainter(fill: Color(0xFFFFFCF3)),
+        child: Padding(
+          padding: EdgeInsets.all(width * 0.13),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: luxGradient(color),
+              borderRadius: BorderRadius.circular(1.5),
+            ),
+            child: Center(
+              child: Icon(icon, size: width * 0.46, color: Colors.white),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _LabPostcard extends StatefulWidget {
   final LabEnv env;
   const _LabPostcard({required this.env});
@@ -9884,21 +11536,785 @@ class _LabPostcard extends StatefulWidget {
   State<_LabPostcard> createState() => _LabPostcardState();
 }
 
-class _LabPostcardState extends State<_LabPostcard> {
+class _LabPostcardState extends State<_LabPostcard> with SingleTickerProviderStateMixin {
   final TextEditingController _c = TextEditingController();
+  final FocusNode _focus = FocusNode();
+  late final AnimationController _flip =
+  AnimationController(vsync: this, duration: const Duration(milliseconds: 650));
   LabPlace? _p;
   bool _copied = false;
+  int _style = 0; // 0 classique · 1 rétro · 2 chic
+
+  static const Color _pen = Color(0xFF27407E);
+
+  @override
+  void initState() {
+    super.initState();
+    // Dès que l'on écrit, la carte se retourne pour montrer le verso en direct.
+    _focus.addListener(() {
+      if (_focus.hasFocus) _setBack(true);
+    });
+  }
 
   @override
   void dispose() {
+    _focus.dispose();
+    _flip.dispose();
     _c.dispose();
     super.dispose();
+  }
+
+  bool get _isBack => _flip.status == AnimationStatus.completed || _flip.status == AnimationStatus.forward;
+
+  void _setBack(bool back) {
+    if (back) {
+      _flip.forward();
+    } else {
+      _flip.reverse();
+    }
+  }
+
+  void _toggle() {
+    HapticFeedback.selectionClick();
+    _setBack(!_isBack);
   }
 
   Future<void> _choose() async {
     final LabPlace? p = await labPickPlace(context, widget.env);
     if (p == null || !mounted) return;
-    setState(() => _p = p);
+    setState(() {
+      _p = p;
+      _copied = false;
+    });
+    _flip.reverse();
+  }
+
+  double _ls(LabEnv env, double v) => env.rtl ? 0.0 : v;
+
+  List<BoxShadow> _shadow(double u) => <BoxShadow>[
+    BoxShadow(color: Colors.black.withOpacity(0.45), blurRadius: 28 * u, offset: Offset(0, 16 * u)),
+    BoxShadow(color: Colors.black.withOpacity(0.25), blurRadius: 6 * u, offset: Offset(0, 2 * u)),
+  ];
+
+  Widget _photo(LabPlace p) => labImage(p.image, width: double.infinity, height: double.infinity, radius: 0);
+
+  Widget _gloss() {
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: <Color>[
+                Colors.white.withOpacity(0.20),
+                Colors.white.withOpacity(0.0),
+                Colors.white.withOpacity(0.0),
+                Colors.white.withOpacity(0.07),
+              ],
+              stops: const <double>[0.0, 0.35, 0.7, 1.0],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _seal(LabPlace p, double u, {double size = 34}) {
+    return Container(
+      width: size * u,
+      height: size * u,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: <Color>[Color(0xFFFFE08A), ModernTheme.gold, Color(0xFFE8A93A)],
+        ),
+        border: Border.all(color: Colors.white.withOpacity(0.85), width: 1.6),
+        boxShadow: <BoxShadow>[
+          BoxShadow(color: Colors.black.withOpacity(0.35), blurRadius: 8 * u, offset: Offset(0, 3 * u)),
+        ],
+      ),
+      child: Icon(LuxCategory.icon(p.cat), size: size * 0.5 * u, color: ModernTheme.postcardInk),
+    );
+  }
+
+  // ------------------------------------------------------------------ RECTO
+  Widget _frontFace(LabEnv env, LabPlace p) {
+    return AspectRatio(
+      aspectRatio: 1.5,
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints bc) {
+          final double u = bc.maxWidth / 340;
+          switch (_style) {
+            case 1:
+              return _frontVintage(env, p, u);
+            case 2:
+              return _frontModern(env, p, u);
+            default:
+              return _frontClassic(env, p, u);
+          }
+        },
+      ),
+    );
+  }
+
+  /// Style 0 : tirage photo dans une bordure de papier crème.
+  Widget _frontClassic(LabEnv env, LabPlace p, double u) {
+    return Container(
+      padding: EdgeInsets.all(10 * u),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8 * u),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: <Color>[ModernTheme.postcardPaper, ModernTheme.postcardPaperShade],
+        ),
+        boxShadow: _shadow(u),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(3 * u),
+        child: Stack(
+          fit: StackFit.expand,
+          children: <Widget>[
+            _photo(p),
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: <Color>[Colors.black.withOpacity(0.18), Colors.transparent, Colors.black.withOpacity(0.72)],
+                    stops: const <double>[0.0, 0.4, 1.0],
+                  ),
+                ),
+              ),
+            ),
+            PositionedDirectional(
+              top: 10 * u,
+              start: 12 * u,
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 8 * u, vertical: 3.5 * u),
+                decoration: BoxDecoration(
+                  color: Colors.black.withOpacity(0.28),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: Colors.white.withOpacity(0.35)),
+                ),
+                child: Text(
+                  env.tr('tool_postcard').toUpperCase(),
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 8.5 * u,
+                    fontWeight: FontWeight.w400,
+                    letterSpacing: _ls(env, 1.8),
+                  ),
+                ),
+              ),
+            ),
+            PositionedDirectional(top: 9 * u, end: 10 * u, child: _seal(p, u)),
+            PositionedDirectional(
+              start: 14 * u,
+              end: 14 * u,
+              bottom: 12 * u,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Row(
+                    children: <Widget>[
+                      Container(width: 18 * u, height: 1.5, color: ModernTheme.gold),
+                      SizedBox(width: 8 * u),
+                      Text(
+                        env.tr('pcFrom'),
+                        style: TextStyle(
+                          fontFamily: env.rtl ? null : 'Georgia',
+                          fontFamilyFallback: env.rtl ? null : const <String>['Times New Roman', 'serif'],
+                          fontStyle: FontStyle.italic,
+                          color: Colors.white.withOpacity(0.92),
+                          fontSize: 14 * u,
+                          shadows: const <Shadow>[Shadow(color: Color(0x99000000), blurRadius: 6, offset: Offset(0, 1))],
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 3 * u),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      _pcBreak(p.name),
+                      style: luxDisplay(31 * u, rtl: env.rtl, height: 1.02, letterSpacing: -0.5).copyWith(
+                        fontWeight: FontWeight.w400,
+                        shadows: const <Shadow>[Shadow(color: Color(0xAA000000), blurRadius: 10, offset: Offset(0, 2))],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            _gloss(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Style 1 : enveloppe « par avion », photo sépia, lettrage rétro.
+  Widget _frontVintage(LabEnv env, LabPlace p, double u) {
+    final String name = _pcBreak(p.name).toUpperCase();
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8 * u),
+        color: ModernTheme.postcardPaper,
+        boxShadow: _shadow(u),
+      ),
+      child: CustomPaint(
+        foregroundPainter: _PcStripeFramePainter(width: 7 * u, radius: 8 * u),
+        child: Padding(
+          padding: EdgeInsets.all(12 * u),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(2 * u),
+            child: Stack(
+              fit: StackFit.expand,
+              children: <Widget>[
+                ColorFiltered(
+                  colorFilter: const ColorFilter.matrix(<double>[
+                    0.666, 0.423, 0.104, 0, 0,
+                    0.192, 0.827, 0.092, 0, 0,
+                    0.150, 0.294, 0.522, 0, 0,
+                    0, 0, 0, 1, 0,
+                  ]),
+                  child: _photo(p),
+                ),
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: RadialGradient(
+                        radius: 1.05,
+                        colors: <Color>[Colors.transparent, Colors.black.withOpacity(0.40)],
+                        stops: const <double>[0.55, 1.0],
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: <Color>[Colors.transparent, Colors.black.withOpacity(0.55)],
+                        stops: const <double>[0.4, 1.0],
+                      ),
+                    ),
+                  ),
+                ),
+                PositionedDirectional(
+                  top: 10 * u,
+                  start: 8 * u,
+                  child: Transform.rotate(
+                    angle: -0.05,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 8 * u, vertical: 3 * u),
+                      decoration: BoxDecoration(
+                        color: ModernTheme.postcardRed,
+                        borderRadius: BorderRadius.circular(2 * u),
+                        border: Border.all(color: Colors.white.withOpacity(0.85), width: 1),
+                      ),
+                      child: Text(
+                        'PAR AVION',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 8.5 * u,
+                          fontWeight: FontWeight.w400,
+                          letterSpacing: 1.8,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                PositionedDirectional(
+                  top: 6 * u,
+                  end: 8 * u,
+                  child: SizedBox(
+                    width: 54 * u,
+                    height: 54 * u,
+                    child: CustomPaint(
+                      painter: _PcPostmarkPainter(
+                        color: ModernTheme.postcardPaper.withOpacity(0.92),
+                        waves: false,
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  left: 8 * u,
+                  right: 8 * u,
+                  bottom: 9 * u,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Text(
+                        env.tr('pcFrom'),
+                        style: TextStyle(
+                          fontFamily: env.rtl ? null : 'Georgia',
+                          fontFamilyFallback: env.rtl ? null : const <String>['Times New Roman', 'serif'],
+                          fontStyle: FontStyle.italic,
+                          color: ModernTheme.postcardPaper,
+                          fontSize: 13 * u,
+                          shadows: const <Shadow>[Shadow(color: Color(0xAA000000), blurRadius: 6, offset: Offset(0, 1))],
+                        ),
+                      ),
+                      SizedBox(height: 2 * u),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          name,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: env.rtl ? null : 'Georgia',
+                            fontFamilyFallback: env.rtl ? null : const <String>['Times New Roman', 'serif'],
+                            fontSize: 34 * u,
+                            fontWeight: FontWeight.w400,
+                            letterSpacing: env.rtl ? 0 : 1.2 * u,
+                            height: 1.04,
+                            color: const Color(0xFFFFF4D6),
+                            shadows: const <Shadow>[Shadow(color: Color(0xCC000000), blurRadius: 8, offset: Offset(0, 2))],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                _gloss(),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Style 2 : photo plein cadre, filet blanc et étiquette de verre dépoli.
+  Widget _frontModern(LabEnv env, LabPlace p, double u) {
+    final Color cat = LuxCategory.color(p.cat);
+    return Container(
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(22 * u), boxShadow: _shadow(u)),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(22 * u),
+        child: Stack(
+          fit: StackFit.expand,
+          children: <Widget>[
+            _photo(p),
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: <Color>[Colors.black.withOpacity(0.28), Colors.transparent, Colors.black.withOpacity(0.55)],
+                    stops: const <double>[0.0, 0.45, 1.0],
+                  ),
+                ),
+              ),
+            ),
+            Positioned.fill(
+              child: IgnorePointer(
+                child: Padding(
+                  padding: EdgeInsets.all(9 * u),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(15 * u),
+                      border: Border.all(color: Colors.white.withOpacity(0.5), width: 1),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            PositionedDirectional(
+              top: 19 * u,
+              start: 21 * u,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Container(
+                    width: 7 * u,
+                    height: 7 * u,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: cat,
+                      boxShadow: <BoxShadow>[BoxShadow(color: cat.withOpacity(0.8), blurRadius: 6)],
+                    ),
+                  ),
+                  SizedBox(width: 7 * u),
+                  Text(
+                    env.catLabel(p.cat).toUpperCase(),
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 9 * u,
+                      fontWeight: FontWeight.w400,
+                      letterSpacing: _ls(env, 2.2),
+                      shadows: const <Shadow>[Shadow(color: Color(0x99000000), blurRadius: 6)],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            PositionedDirectional(
+              start: 17 * u,
+              end: 17 * u,
+              bottom: 17 * u,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16 * u),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+                  child: Container(
+                    padding: EdgeInsetsDirectional.fromSTEB(14 * u, 10 * u, 10 * u, 10 * u),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.16),
+                      borderRadius: BorderRadius.circular(16 * u),
+                      border: Border.all(color: Colors.white.withOpacity(0.35)),
+                    ),
+                    child: Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Text(
+                                env.tr('pcFrom').toUpperCase(),
+                                style: TextStyle(
+                                  color: ModernTheme.gold,
+                                  fontSize: 8.5 * u,
+                                  fontWeight: FontWeight.w400,
+                                  letterSpacing: _ls(env, 2.2),
+                                ),
+                              ),
+                              SizedBox(height: 3 * u),
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: AlignmentDirectional.centerStart,
+                                child: Text(
+                                  _pcBreak(p.name),
+                                  style: luxDisplay(21 * u, rtl: env.rtl, height: 1.1, letterSpacing: -0.3)
+                                      .copyWith(fontWeight: FontWeight.w400),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(width: 8 * u),
+                        _seal(p, u, size: 32),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            _gloss(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ------------------------------------------------------------------ VERSO
+  Widget _addressLine(String text, double u) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        SizedBox(
+          height: 20 * u,
+          width: double.infinity,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.bottomStart,
+            child: Text(
+              text,
+              style: TextStyle(
+                fontFamily: 'Georgia',
+                fontFamilyFallback: const <String>['Times New Roman', 'serif'],
+                fontStyle: FontStyle.italic,
+                fontWeight: FontWeight.w400,
+                color: _pen,
+                fontSize: 12.5 * u,
+                height: 1.0,
+              ),
+            ),
+          ),
+        ),
+        SizedBox(height: 4 * u),
+        SizedBox(
+          height: 2,
+          width: double.infinity,
+          child: CustomPaint(
+            painter: _DashedDividerPainter(color: ModernTheme.postcardInkMuted.withOpacity(0.55)),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _backFace(LabEnv env, LabPlace p) {
+    final Color cat = LuxCategory.color(p.cat);
+    return AspectRatio(
+      aspectRatio: 1.5,
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints bc) {
+          final double u = bc.maxWidth / 340;
+          final String msg = _c.text.trim();
+          final int n = msg.length;
+          final double fs = (n <= 40 ? 15.0 : (n <= 90 ? 13.2 : 11.6)) * u;
+          return Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10 * u),
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: <Color>[Color(0xFFFBF6EA), ModernTheme.postcardPaper, ModernTheme.postcardPaperShade],
+                stops: <double>[0.0, 0.55, 1.0],
+              ),
+              boxShadow: _shadow(u),
+            ),
+            child: CustomPaint(
+              foregroundPainter: _PcStripeFramePainter(width: 5 * u, radius: 10 * u),
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(20 * u, 18 * u, 20 * u, 16 * u),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    // ---- message
+                    Expanded(
+                      flex: 11,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            env.tr('tool_postcard').toUpperCase(),
+                            style: TextStyle(
+                              color: ModernTheme.postcardRed,
+                              fontSize: 8.5 * u,
+                              fontWeight: FontWeight.w400,
+                              letterSpacing: _ls(env, 2.4),
+                            ),
+                          ),
+                          SizedBox(height: 8 * u),
+                          Expanded(
+                            child: ClipRect(
+                              child: Align(
+                                alignment: AlignmentDirectional.topStart,
+                                child: Text(
+                                  msg.isEmpty ? env.tr('pcHint') : msg,
+                                  style: TextStyle(
+                                    fontFamily: 'Georgia',
+                                    fontFamilyFallback: const <String>['Times New Roman', 'serif'],
+                                    fontStyle: FontStyle.italic,
+                                    color: msg.isEmpty ? _pen.withOpacity(0.35) : _pen,
+                                    fontSize: msg.isEmpty ? 13 * u : fs,
+                                    height: 1.35,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          Icon(Icons.favorite_rounded, size: 12 * u, color: ModernTheme.postcardRed),
+                        ],
+                      ),
+                    ),
+                    // ---- séparateur
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 10 * u, vertical: 2 * u),
+                      child: Container(width: 1, color: ModernTheme.postcardInkMuted.withOpacity(0.35)),
+                    ),
+                    // ---- timbre, cachet et adresse
+                    Expanded(
+                      flex: 9,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          SizedBox(
+                            height: 64 * u,
+                            child: Stack(
+                              children: <Widget>[
+                                PositionedDirectional(
+                                  top: 0,
+                                  end: 0,
+                                  child: Transform.rotate(
+                                    angle: 0.04,
+                                    child: _PcStamp(
+                                      width: 46 * u,
+                                      color: cat,
+                                      icon: LuxCategory.icon(p.cat),
+                                    ),
+                                  ),
+                                ),
+                                PositionedDirectional(
+                                  top: 8 * u,
+                                  end: 6 * u,
+                                  child: Transform(
+                                    alignment: Alignment.center,
+                                    transform: Matrix4.diagonal3Values(env.rtl ? -1.0 : 1.0, 1.0, 1.0),
+                                    child: SizedBox(
+                                      width: 92 * u,
+                                      height: 54 * u,
+                                      child: CustomPaint(
+                                        painter: _PcPostmarkPainter(
+                                          color: const Color(0xFF3A3F63).withOpacity(0.8),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Spacer(),
+                          _addressLine(p.name, u),
+                          SizedBox(height: 2 * u),
+                          _addressLine(env.catLabel(p.cat), u),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  // ------------------------------------------------------- COMPOSANTS DE PAGE
+  Widget _flipper(LabEnv env, LabPlace p) {
+    return LuxPress(
+      onTap: _toggle,
+      child: AnimatedBuilder(
+        animation: _flip,
+        builder: (BuildContext context, Widget? _) {
+          final double t = Curves.easeInOutCubic.transform(_flip.value);
+          final double angle = t * math.pi;
+          final bool showBack = angle > math.pi / 2;
+          final double lift = 1 - 0.05 * math.sin(angle);
+          return Transform.rotate(
+            angle: -0.012,
+            child: Transform.scale(
+              scale: lift,
+              child: Transform(
+                alignment: Alignment.center,
+                transform: Matrix4.identity()
+                  ..setEntry(3, 2, 0.0011)
+                  ..rotateY(angle),
+                child: showBack
+                    ? Transform(
+                  alignment: Alignment.center,
+                  transform: Matrix4.identity()..rotateY(math.pi),
+                  child: _backFace(env, p),
+                )
+                    : _frontFace(env, p),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _styleChips(LabEnv env) {
+    final List<String> labels = <String>[
+      env.tr('pcStyleClassic'),
+      env.tr('pcStyleVintage'),
+      env.tr('pcStyleModern'),
+    ];
+    const List<IconData> icons = <IconData>[
+      Icons.photo_rounded,
+      Icons.flight_rounded,
+      Icons.auto_awesome_rounded,
+    ];
+    return SizedBox(
+      height: 44,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        physics: const BouncingScrollPhysics(),
+        children: <Widget>[
+          for (int i = 0; i < labels.length; i++) ...<Widget>[
+            LabChip(
+              label: labels[i],
+              icon: icons[i],
+              selected: _style == i,
+              color: env.color,
+              onTap: () {
+                setState(() => _style = i);
+                _setBack(false);
+              },
+            ),
+            const SizedBox(width: 8),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _emptyCard(LabEnv env) {
+    return LuxPress(
+      onTap: _choose,
+      child: AspectRatio(
+        aspectRatio: 1.5,
+        child: LayoutBuilder(
+          builder: (BuildContext context, BoxConstraints bc) {
+            final double u = bc.maxWidth / 340;
+            return Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10 * u),
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: <Color>[Color(0xFFFBF6EA), ModernTheme.postcardPaper, ModernTheme.postcardPaperShade],
+                  stops: <double>[0.0, 0.55, 1.0],
+                ),
+                boxShadow: _shadow(u),
+              ),
+              child: CustomPaint(
+                foregroundPainter: _PcStripeFramePainter(width: 5 * u, radius: 10 * u),
+                child: Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Transform.rotate(
+                        angle: 0.05,
+                        child: _PcStamp(
+                          width: 48 * u,
+                          color: env.color,
+                          icon: Icons.add_photo_alternate_rounded,
+                        ),
+                      ),
+                      SizedBox(height: 14 * u),
+                      Text(
+                        env.tr('tool_postcard').toUpperCase(),
+                        style: TextStyle(
+                          color: ModernTheme.postcardRed,
+                          fontSize: 9 * u,
+                          fontWeight: FontWeight.w400,
+                          letterSpacing: _ls(env, 2.6),
+                        ),
+                      ),
+                      SizedBox(height: 4 * u),
+                      Text(
+                        env.tr('pick'),
+                        style: luxDisplay(20 * u, color: ModernTheme.postcardInk, rtl: env.rtl, letterSpacing: -0.2)
+                            .copyWith(fontWeight: FontWeight.w400),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
   }
 
   @override
@@ -9909,74 +12325,33 @@ class _LabPostcardState extends State<_LabPostcard> {
       padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (p == null)
-            LabButton(label: env.tr('pick'), icon: Icons.add_photo_alternate_rounded, color: env.color, onTap: _choose)
-          else ...[
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: Colors.white.withOpacity(0.5), width: 5),
-                boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.4), blurRadius: 18, offset: const Offset(0, 8))],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(19),
-                child: Stack(
-                  children: [
-                    labImage(p.image, width: double.infinity, height: 250, radius: 0),
-                    Positioned.fill(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [Colors.black.withOpacity(0.15), Colors.transparent, Colors.black.withOpacity(0.82)],
-                            stops: const [0.0, 0.4, 1.0],
-                          ),
-                        ),
-                      ),
-                    ),
-                    PositionedDirectional(
-                      top: 12,
-                      end: 12,
-                      child: Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: Colors.white.withOpacity(0.8), width: 1.5),
-                        ),
-                        child: const Icon(Icons.local_post_office_rounded, color: Colors.white, size: 22),
-                      ),
-                    ),
-                    PositionedDirectional(
-                      start: 16,
-                      end: 16,
-                      bottom: 14,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          LuxText(
-                            labTpl(env.tr('pcTitle'), a: p.name),
-                            style: luxDisplay(19, rtl: env.rtl, height: 1.15, letterSpacing: -0.3),
-                          ),
-                          if (_c.text.trim().isNotEmpty) ...[
-                            const SizedBox(height: 6),
-                            LuxText(
-                              _c.text.trim(),
-                              style: TextStyle(color: Colors.white.withOpacity(0.9), fontSize: 13.5, height: 1.4, fontStyle: FontStyle.italic),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+        children: <Widget>[
+          if (p == null) ...<Widget>[
+            _emptyCard(env),
+            const SizedBox(height: 16),
+            Center(
+              child: LabButton(
+                label: env.tr('pick'),
+                icon: Icons.add_photo_alternate_rounded,
+                color: env.color,
+                onTap: _choose,
               ),
             ),
-            const SizedBox(height: 14),
+          ] else ...<Widget>[
+            _styleChips(env),
+            const SizedBox(height: 16),
+            _flipper(env, p),
+            const SizedBox(height: 12),
+            Center(
+              child: Text(
+                env.tr('pcTapHint'),
+                style: const TextStyle(color: ModernTheme.textMuted, fontSize: 11.5, fontWeight: FontWeight.w600),
+              ),
+            ),
+            const SizedBox(height: 12),
             TextField(
               controller: _c,
+              focusNode: _focus,
               minLines: 2,
               maxLines: 4,
               maxLength: 140,
@@ -9999,13 +12374,20 @@ class _LabPostcardState extends State<_LabPostcard> {
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: [
+              children: <Widget>[
                 LabButton(
                   label: env.tr('cmpChange'),
                   icon: Icons.swap_horiz_rounded,
                   color: env.color,
                   filled: false,
                   onTap: _choose,
+                ),
+                LabButton(
+                  label: env.tr('pcFlip'),
+                  icon: Icons.flip_rounded,
+                  color: env.color,
+                  filled: false,
+                  onTap: _toggle,
                 ),
                 LabButton(
                   label: _copied ? env.tr('pcCopied') : env.tr('pcCopy'),
@@ -10666,6 +13048,13 @@ class LabGeo {
 
   // Coordonnées approximatives (latitude, longitude) : à ajuster librement.
   static const Map<String, List<double>> coords = {
+    'gorges_de_nouailles': [47.0400, 6.2900],
+    'lac_bleu': [42.9700, 0.0800],
+    'lac_d_oo': [42.6830, 0.4940],
+    'marais_poitevin': [46.3240, -0.5860],
+    'cirque_de_navacelles': [43.8940, 3.5130],
+    'dentelles_de_montmirail': [44.1700, 5.0300],
+    'mont_blanc': [45.8326, 6.8652],
     'chateau_de_verseilles': [48.8049, 2.1204],
     'chateau_de_chambord': [47.6162, 1.5170],
     'sentier_des_ocres': [43.9020, 5.2930],
@@ -10696,7 +13085,84 @@ class LabGeo {
     'calanque_de_sugiton': [43.2100, 5.4400],
     'calanques_de_cassis': [43.2150, 5.5390],
     'calanques_de_piana': [42.2560, 8.6370],
+    // --- Châteaux ajoutés ---
+    'chateau_du_haut_koenigsbourg': [48.2495, 7.3444],
+    'chateau_de_chantilly': [49.1934, 2.4874],
+    'chateau_de_pierrefonds': [49.3465, 2.9765],
+    'chateau_de_marcilly': [45.7700, 3.9700],
+    'chateau_de_menthon_saint_bernard': [45.8601, 6.2126],
+    'chateau_de_duingt': [45.8217, 6.2168],
+    'chateau_de_foix': [42.9656, 1.6050],
+    'chateau_de_vincennes': [48.8431, 2.4335],
+    // --- Paysages & sites naturels ajoutés ---
+    'pic_du_canigou': [42.5190, 2.4560],
+    'gorges_du_tarn': [44.3167, 3.2000],
+    'camargue': [43.4522, 4.4283],
+    'cote_de_granit_rose': [48.8333, -3.4667],
+    'lac_de_capitello': [42.1167, 9.1333],
+    'lac_d_annecy': [45.8492, 6.1550],
+    'region_des_4_lacs': [46.6333, 5.8167],
+    'massif_de_l_esterel': [43.4500, 6.8333],
+    'montagne_sainte_victoire': [43.5333, 5.6167],
+    'pont_d_arc': [44.3998, 4.3978],
+    'sillans_la_cascade': [43.5853, 6.1119],
+    'reserve_de_scandola': [42.3660, 8.5460],
+    'aiguilles_de_bavella': [41.7833, 9.2167],
+    'cascades_du_herisson': [46.6333, 5.8333],
+    // --- Monuments ajoutés ---
+    'eglise_saint_joseph_du_havre': [49.4905, 0.1065],
+    'dragon_des_marees': [47.2678, -2.1708],
+    // --- Nouveaux endroits ajoutés (métropole) ---
+    'terrils_jumeaux_haillicourt': [50.4667, 2.5833],
+    'puits_tournants_frechencourt': [49.9833, 2.3667],
+    'hottee_du_diable_coincy': [49.2333, 3.3167],
+    // --- Nouveaux endroits ajoutés (Outre-mer : coordonnées réelles,
+    // utilisées pour les distances et la carte d'Outre-mer dédiée,
+    // en dehors du cadre de la carte de France métropolitaine) ---
+    'anse_castalia_anse_bertrand': [16.4833, -61.5000],
+    'canyon_riviere_moustique_petit_bourg': [16.1942, -61.5967],
+    'anse_a_la_fontaine_capesterre': [16.0447, -61.5664],
+    'foret_des_volcans_montagne_pelee': [14.8086, -61.1652],
+    'roche_verre_bouteille_dos_dane': [-21.0333, 55.3833],
+    'foret_des_makes': [-21.1833, 55.3833],
+    'trou_de_bone_mare': [-21.5167, 168.0167],
+    'parc_grandes_fougeres_farino': [-21.7167, 165.8000],
   };
+
+  /// Territoire d'Outre-mer de chaque lieu concerné (absent = métropole).
+  static const Map<String, String> overseasTerritory = {
+    'anse_castalia_anse_bertrand': 'guadeloupe',
+    'canyon_riviere_moustique_petit_bourg': 'guadeloupe',
+    'anse_a_la_fontaine_capesterre': 'guadeloupe',
+    'foret_des_volcans_montagne_pelee': 'martinique',
+    'roche_verre_bouteille_dos_dane': 'reunion',
+    'foret_des_makes': 'reunion',
+    'trou_de_bone_mare': 'nouvelle_caledonie',
+    'parc_grandes_fougeres_farino': 'nouvelle_caledonie',
+  };
+
+  /// Décalage horaire (UTC) de chaque territoire : heures de soleil locales.
+  static const Map<String, double> territoryUtcOffset = {
+    'guadeloupe': -4,
+    'martinique': -4,
+    'reunion': 4,
+    'nouvelle_caledonie': 11,
+  };
+
+  /// Libellé affichable (emoji inclus) de chaque territoire, par langue.
+  static const Map<String, Map<String, String>> territoryLabel = {
+    'guadeloupe': {'fr': '🏝️ Guadeloupe', 'en': '🏝️ Guadeloupe', 'ar': '🏝️ غوادلوب'},
+    'martinique': {'fr': '🌺 Martinique', 'en': '🌺 Martinique', 'ar': '🌺 مارتينيك'},
+    'reunion': {'fr': '🌋 La Réunion', 'en': '🌋 Réunion', 'ar': '🌋 لا ريونيون'},
+    'nouvelle_caledonie': {'fr': '🪸 Nouvelle-Calédonie', 'en': '🪸 New Caledonia', 'ar': '🪸 كاليدونيا الجديدة'},
+  };
+
+  static const List<String> territoryOrder = [
+    'guadeloupe',
+    'martinique',
+    'reunion',
+    'nouvelle_caledonie',
+  ];
 
   static final Map<String, double> _kmCache = <String, double>{};
 
@@ -10796,7 +13262,8 @@ class LabGeo {
 
   /// Heure locale (0 à 24) à laquelle le soleil atteint l'angle zénithal donné.
   /// Zénith 90,833° = lever/coucher · 84° = soleil à +6° · 94° = -4° · 98° = -8°.
-  static double? sun(DateTime date, double lat, double lng, double zenith, bool rising) {
+  static double? sun(DateTime date, double lat, double lng, double zenith, bool rising,
+      [double? utcOffset]) {
     final int n = DateTime.utc(date.year, date.month, date.day)
         .difference(DateTime.utc(date.year, 1, 1))
         .inDays +
@@ -10821,7 +13288,7 @@ class LabGeo {
     h = h / 15.0;
     final double tt = h + ra - 0.06571 * t - 6.622;
     final double ut = _mod(tt - lngHour, 24.0);
-    final double offset =
+    final double offset = utcOffset ??
         DateTime(date.year, date.month, date.day, 12).timeZoneOffset.inMinutes / 60.0;
     return _mod(ut + offset, 24.0);
   }
@@ -10861,7 +13328,11 @@ class _LabRoadTripState extends State<_LabRoadTrip> {
         : <String>[for (final LabPlace p in env.places) p.key]);
     final List<String> out = <String>[];
     for (final String k in raw) {
-      if (!out.contains(k) && LabGeo.coords.containsKey(k) && env.place(k) != null) {
+      // Pas de road-trip en voiture vers l'Outre-mer.
+      if (!out.contains(k) &&
+          LabGeo.coords.containsKey(k) &&
+          !LabGeo.overseasTerritory.containsKey(k) &&
+          env.place(k) != null) {
         out.add(k);
       }
     }
@@ -11045,7 +13516,7 @@ class _LabRoadTripState extends State<_LabRoadTrip> {
         const SizedBox(height: 18),
         Row(
           children: [
-            _stat(Icons.straighten_rounded, '${optKm.round()} km', env.tr('rtTotal'), env.color),
+            _stat(Icons.straighten_rounded, '${optKm.round()} ${env.tr('kmUnit')}', env.tr('rtTotal'), env.color),
             const SizedBox(width: 10),
             _stat(Icons.directions_car_rounded, LabGeo.dur(driveH), env.tr('rtDrive'), const Color(0xFF22D3EE)),
             const SizedBox(width: 10),
@@ -11281,7 +13752,8 @@ class _LabGoldenState extends State<_LabGolden> {
     final DateTime now = DateTime.now();
     final DateTime date = DateTime(now.year, now.month, now.day + _day);
 
-    double? ev(double z, bool rising) => LabGeo.sun(date, c[0], c[1], z, rising);
+    final double? utc = LabGeo.territoryUtcOffset[LabGeo.overseasTerritory[key]];
+    double? ev(double z, bool rising) => LabGeo.sun(date, c[0], c[1], z, rising, utc);
     final double? sunrise = ev(90.833, true);
     final double? sunset = ev(90.833, false);
     final double? goldMS = ev(94.0, true);
@@ -11579,7 +14051,11 @@ class _LabStarsState extends State<_LabStars> with TickerProviderStateMixin {
     final Set<String> seen = env.store.visited.toSet();
     final List<String> keys = <String>[];
     for (final String k in env.favorites) {
-      if (!keys.contains(k) && LabGeo.coords.containsKey(k) && env.place(k) != null) {
+      // La constellation est tracée sur la métropole seulement.
+      if (!keys.contains(k) &&
+          LabGeo.coords.containsKey(k) &&
+          !LabGeo.overseasTerritory.containsKey(k) &&
+          env.place(k) != null) {
         keys.add(k);
       }
     }
@@ -11899,13 +14375,6 @@ class _LabStarsPainter extends CustomPainter {
 
 // Projection : plan équirectangulaire corrigé par cos(46,5°), pour que la
 // France garde ses vraies proportions (pas d'étirement horizontal).
-const double _kMapLngScale = 0.6884;
-const double _kMapMinLat = 41.2;
-const double _kMapMaxLat = 51.3;
-const double _kMapMinLng = -5.4;
-const double _kMapMaxLng = 9.9;
-const double _kMapWorldW = (_kMapMaxLng - _kMapMinLng) * _kMapLngScale;
-const double _kMapWorldH = _kMapMaxLat - _kMapMinLat;
 const double _kMapMaxZoom = 12.0;
 const double _kMapPad = 14.0;
 
@@ -11939,14 +14408,14 @@ const Map<String, List<String>> _kFx = <String, List<String>>{
   'fxTripClear': ['Vider le voyage', 'Clear trip', 'امسح الرحلة'],
   'fxTripNext': ['Prochain arrêt', 'Next stop', 'المحطة التالية'],
   'fxTripDays': ['Étapes par jour', 'Stops by day', 'محطات كل يوم'],
-  'fxTripAddHint': ['Mode actif : touche un repère pour l’ajouter à Mon voyage.', 'Active: tap a marker to add it to My trip.', 'نشط: المس علامة لإضافتها إلى رحلتي.'],
-  'fxTripRemoveHint': ['Mode actif : touche un repère pour le retirer du voyage.', 'Active: tap a marker to remove it from the trip.', 'نشط: المس علامة لإزالتها من الرحلة.'],
+  'fxTripAddHint': ['Mode actif : touche un repère pour l’ajouter à Mon voyage.', 'Active\u00A0: tap a marker to add it to My trip.', 'نشط\u00A0: المس علامة لإضافتها إلى رحلتي.'],
+  'fxTripRemoveHint': ['Mode actif : touche un repère pour le retirer du voyage.', 'Active\u00A0: tap a marker to remove it from the trip.', 'نشط\u00A0: المس علامة لإزالتها من الرحلة.'],
   'fxMapAll': ['Tous les lieux', 'All places', 'كل الأماكن'],
   'fxMapVisitedOnly': ['Lieux visités', 'Visited places', 'الأماكن التي تمت زيارتها'],
   'fxMapToSee': ['Lieux à découvrir', 'Places to discover', 'أماكن لاكتشافها'],
-  'fxTripDuration': ['Durée estimée en voiture : {a}', 'Estimated driving time: {a}', 'مدة القيادة التقديرية: {a}'],
+  'fxTripDuration': ['Durée estimée en voiture : {a}', 'Estimated driving time\u00A0: {a}', 'مدة القيادة التقديرية\u00A0: {a}'],
   'fxTripDayCount': ['Jour {a} · {n} étapes', 'Day {a} · {n} stops', 'اليوم {a} · {n} محطات'],
-  'fxClearTitle': ['Vider Mon voyage ?', 'Clear My trip?', 'مسح رحلتي؟'],
+  'fxClearTitle': ['Vider Mon voyage ?', 'Clear My trip ?', 'مسح رحلتي ؟'],
   'fxClearAsk': ['Toutes les étapes enregistrées seront retirées. Cette action ne supprime ni les favoris ni les notes.', 'All saved stops will be removed. Favorites and notes will remain.', 'ستتم إزالة جميع المحطات المحفوظة. ستبقى المفضلة والملاحظات.'],
   'fxCancel': ['Annuler', 'Cancel', 'إلغاء'],
   'fxClear': ['Vider', 'Clear', 'مسح'],
@@ -11955,8 +14424,8 @@ const Map<String, List<String>> _kFx = <String, List<String>>{
   'fxSeasonCount': ['{n} lieux au top en {a}', '{n} places at their best in {a}', '{n} أماكن في أفضل حالاتها في {a}'],
   'fxSeasonHint': [
     'Fais glisser le mois : les lieux hors saison s’éteignent et la carte prend les couleurs de la saison.',
-    'Slide the month: off-season places fade out and the map takes on the mood of the season.',
-    'حرّك الشهر: تخفت الأماكن خارج موسمها وتتلوّن الخريطة بألوان الموسم.',
+    'Slide the month\u00A0: off-season places fade out and the map takes on the mood of the season.',
+    'حرّك الشهر\u00A0: تخفت الأماكن خارج موسمها وتتلوّن الخريطة بألوان الموسم.',
   ],
 
   // 2 · Rayon
@@ -11966,8 +14435,8 @@ const Map<String, List<String>> _kFx = <String, List<String>>{
     'Tap the map to set your starting point, then adjust the radius.',
     'المس الخريطة لتحديد نقطة انطلاقك ثم اضبط النطاق.',
   ],
-  'fxNearest': ['Le plus proche : {a} · {b} de route', 'Closest: {a} · {b} by road', 'الأقرب: {a} · {b} بالسيارة'],
-  'fxNoneIn': ['Aucun lieu dans ce rayon : agrandis-le.', 'No place within this radius: widen it.', 'لا مكان ضمن هذا النطاق: وسّعه.'],
+  'fxNearest': ['Le plus proche : {a} · {b} de route', 'Closest\u00A0: {a} · {b} by road', 'الأقرب\u00A0: {a} · {b} بالسيارة'],
+  'fxNoneIn': ['Aucun lieu dans ce rayon : agrandis-le.', 'No place within this radius\u00A0: widen it.', 'لا مكان ضمن هذا النطاق\u00A0: وسّعه.'],
 
   // 3 · Boucle
   'fxLoopInfo': [
@@ -11983,16 +14452,16 @@ const Map<String, List<String>> _kFx = <String, List<String>>{
   'fxLoopIsland': ['Les îles sont exclues de la boucle.', 'Islands are left out of the loop.', 'الجزر مستثناة من الحلقة.'],
   'fxLoopHint': [
     'Touche la carte pour déplacer le départ : la meilleure boucle est recalculée.',
-    'Tap the map to move the start: the best loop is recomputed.',
-    'المس الخريطة لنقل الانطلاق: تُعاد حساب أفضل حلقة.',
+    'Tap the map to move the start\u00A0: the best loop is recomputed.',
+    'المس الخريطة لنقل الانطلاق\u00A0: تُعاد حساب أفضل حلقة.',
   ],
 
   // 4 · Voisins
   'fxNbTitle': ['Autour de {a}', 'Around {a}', 'حول {a}'],
   'fxNbHint': [
     'Choisis un lieu : ses 3 plus proches voisins s’illuminent.',
-    'Pick a place: its 3 nearest neighbors light up.',
-    'اختر مكانًا: يضيء أقرب 3 جيران له.',
+    'Pick a place\u00A0: its 3 nearest neighbors light up.',
+    'اختر مكانًا\u00A0: يضيء أقرب 3 جيران له.',
   ],
 
   // 5 · Règle
@@ -12005,8 +14474,8 @@ const Map<String, List<String>> _kFx = <String, List<String>>{
   'fxAsCrow': ['à vol d’oiseau', 'as the crow flies', 'على خط مستقيم'],
   'fxIsland': [
     'Une île est concernée : prévois un bateau ou un vol.',
-    'An island is involved: plan for a boat or a flight.',
-    'تتضمن الرحلة جزيرة: خطّط لقارب أو رحلة جوية.',
+    'An island is involved\u00A0: plan for a boat or a flight.',
+    'تتضمن الرحلة جزيرة\u00A0: خطّط لقارب أو رحلة جوية.',
   ],
 
   // 6 · Vol
@@ -12023,21 +14492,21 @@ const Map<String, List<String>> _kFx = <String, List<String>>{
   // 8 · Humeur
   'fxMoodHint': [
     'Choisis une ambiance et un effort : les lieux qui collent se mettent à pulser.',
-    'Pick a mood and an effort level: matching places start to pulse.',
-    'اختر مزاجًا ومستوى جهد: تبدأ الأماكن المناسبة بالنبض.',
+    'Pick a mood and an effort level\u00A0: matching places start to pulse.',
+    'اختر مزاجًا ومستوى جهد\u00A0: تبدأ الأماكن المناسبة بالنبض.',
   ],
   'fxMoodCount': ['{n} lieux correspondent', '{n} places match', '{n} أماكن مطابقة'],
   'fxEffortAll': ['Tout effort', 'Any effort', 'أي جهد'],
 
   // 9 · Défi
   'fxGameTap': ['Touche la carte pour placer le lieu.', 'Tap the map to place the spot.', 'المس الخريطة لوضع المكان.'],
-  'fxGameWhere': ['Où se trouve {a} ?', 'Where is {a}?', 'أين يقع {a}؟'],
+  'fxGameWhere': ['Où se trouve {a} ?', 'Where is {a} ?', 'أين يقع {a} ؟'],
   'fxGameRound': ['Manche {a} / {b}', 'Round {a} / {b}', 'الجولة {a} / {b}'],
   'fxGameKm': ['À {a} km de la bonne réponse', '{a} km from the right answer', 'على بُعد {a} كم من الإجابة الصحيحة'],
   'fxGamePts': ['+{a} pts', '+{a} pts', '+{a} نقطة'],
   'fxGameNext': ['Manche suivante', 'Next round', 'الجولة التالية'],
   'fxGameFinish': ['Voir mon score', 'See my score', 'عرض نتيجتي'],
-  'fxGameEnd': ['Score final : {a} / {b}', 'Final score: {a} / {b}', 'النتيجة النهائية: {a} / {b}'],
+  'fxGameEnd': ['Score final : {a} / {b}', 'Final score\u00A0: {a} / {b}', 'النتيجة النهائية\u00A0: {a} / {b}'],
   'fxGameAgain': ['Rejouer', 'Play again', 'العب مجددًا'],
   'fxRank0': ['Cartographe légendaire', 'Legendary cartographer', 'رسّام خرائط أسطوري'],
   'fxRank1': ['Grand explorateur', 'Great explorer', 'مستكشف كبير'],
@@ -12048,8 +14517,8 @@ const Map<String, List<String>> _kFx = <String, List<String>>{
   'fxTripInfo': ['{n} étapes · {a} km à vol d’oiseau', '{n} stops · {a} km as the crow flies', '{n} محطات · {a} كم على خط مستقيم'],
   'fxTripEmpty': [
     'Aucune étape pour l’instant : ajoute des lieux à ton voyage depuis leur menu (appui long).',
-    'No stops yet: add places to your trip from their menu (long press).',
-    'لا محطات بعد: أضف أماكن إلى رحلتك من قائمتها (ضغط مطوّل).',
+    'No stops yet\u00A0: add places to your trip from their menu (long press).',
+    'لا محطات بعد\u00A0: أضف أماكن إلى رحلتك من قائمتها (ضغط مطوّل).',
   ],
   'fxNotesCount': ['{n} notes sur la carte', '{n} notes on the map', '{n} ملاحظات على الخريطة'],
 };
@@ -12250,7 +14719,110 @@ class _MapCam {
   );
 }
 
-const _MapCam _kMapHome = _MapCam(1.0, _kMapWorldW / 2, _kMapWorldH / 2);
+/// Zone dessinée par la carte : cadre, contours et réglages adaptés à sa taille.
+/// Couleurs de la carte : fixes, elles ne suivent pas le thème choisi.
+const Color _kSeaLight = Color(0xFF1E88C8);
+const Color _kSeaDeep = Color(0xFF0B4F80);
+const Color _kSeaFoam = Color(0xFF9FE3FF);
+const Color _kLand = Color(0xFF2F5D50);
+const Color _kNeighbourLand = Color(0xFF59645C);
+
+class _MapRegion {
+  final double minLat;
+  final double maxLat;
+  final double minLng;
+  final double maxLng;
+  final double lngScale; // cos(latitude moyenne)
+  final List<List<double>> outlines; // côtes : latitude, longitude à plat
+  final List<double> origin; // départ par défaut [lat, lng]
+  final List<List<double>> neighbours; // pays voisins, simplement dessinés
+  final double radiusMin;
+  final double radiusMax;
+  final double radiusStart;
+  final double focusZoom; // zoom quand on vise un lieu
+  final double gameFactor; // points perdus par km dans le défi
+
+  const _MapRegion({
+    required this.minLat,
+    required this.maxLat,
+    required this.minLng,
+    required this.maxLng,
+    required this.lngScale,
+    required this.outlines,
+    required this.origin,
+    this.neighbours = const <List<double>>[],
+    this.radiusMin = 5,
+    this.radiusMax = 80,
+    this.radiusStart = 25,
+    this.focusZoom = 2.4,
+    this.gameFactor = 25,
+  });
+
+  double get radiusStep => 5;
+  double get worldW => (maxLng - minLng) * lngScale;
+  double get worldH => maxLat - minLat;
+  _MapCam get home => _MapCam(1.0, worldW / 2, worldH / 2);
+}
+
+const _MapRegion _kFranceRegion = _MapRegion(
+  minLat: 41.2,
+  maxLat: 51.3,
+  minLng: -5.4,
+  maxLng: 9.9,
+  lngScale: 0.6884,
+  outlines: <List<double>>[_kMapFrance, _kMapCorsica, ..._kMapIslands],
+  neighbours: _kMapNeighbours,
+  origin: <double>[48.8566, 2.3522], // Paris
+  radiusMin: 25,
+  radiusMax: 700,
+  radiusStart: 150,
+  focusZoom: 5.0,
+  gameFactor: 3.2,
+);
+
+const Map<String, _MapRegion> _kOverseasRegions = <String, _MapRegion>{
+  'guadeloupe': _MapRegion(
+    minLat: 15.80,
+    maxLat: 16.55,
+    minLng: -61.85,
+    maxLng: -60.96,
+    lngScale: 0.960,
+    outlines: _kMapGuadeloupe,
+    origin: <double>[16.241, -61.533], // Pointe-à-Pitre
+  ),
+  'martinique': _MapRegion(
+    minLat: 14.36,
+    maxLat: 14.91,
+    minLng: -61.27,
+    maxLng: -60.77,
+    lngScale: 0.968,
+    outlines: _kMapMartinique,
+    origin: <double>[14.616, -61.059], // Fort-de-France
+  ),
+  'reunion': _MapRegion(
+    minLat: -21.43,
+    maxLat: -20.83,
+    minLng: 55.18,
+    maxLng: 55.88,
+    lngScale: 0.933,
+    outlines: _kMapReunion,
+    origin: <double>[-20.882, 55.450], // Saint-Denis
+  ),
+  'nouvelle_caledonie': _MapRegion(
+    minLat: -22.80,
+    maxLat: -19.50,
+    minLng: 163.45,
+    maxLng: 168.30,
+    lngScale: 0.932,
+    outlines: _kMapNouvelleCaledonie,
+    origin: <double>[-22.276, 166.458], // Nouméa
+    radiusMin: 25,
+    radiusMax: 500,
+    radiusStart: 100,
+    focusZoom: 3.5,
+    gameFactor: 6,
+  ),
+};
 
 /// Passage latitude/longitude → pixels, selon la taille de la carte et la caméra.
 /// `tilt` (en radians, 0 = à plat) incline la carte pour le relief 3D.
@@ -12258,21 +14830,22 @@ class _MapView {
   final Size size;
   final _MapCam cam;
   final double tilt;
-  const _MapView(this.size, this.cam, [this.tilt = 0.0]);
+  final _MapRegion region;
+  const _MapView(this.size, this.cam, this.region, [this.tilt = 0.0]);
 
   static const double _maxTilt = 0.85;
   static const double _depth = 2.2;
 
   double get base => math.min(
-    (size.width - 2 * _kMapPad) / _kMapWorldW,
-    (size.height - 2 * _kMapPad) / _kMapWorldH,
+    (size.width - 2 * _kMapPad) / region.worldW,
+    (size.height - 2 * _kMapPad) / region.worldH,
   );
 
   double get scale => base * cam.z;
 
   Offset project(double lat, double lng) {
-    final double wx = (lng - _kMapMinLng) * _kMapLngScale;
-    final double wy = _kMapMaxLat - lat;
+    final double wx = (lng - region.minLng) * region.lngScale;
+    final double wy = region.maxLat - lat;
     final double fx = (wx - cam.x) * scale;
     final double fy = (wy - cam.y) * scale;
     if (tilt <= 0.0005) {
@@ -12310,22 +14883,22 @@ class _MapView {
   /// Point touché → [latitude, longitude].
   List<double> toLatLng(Offset p) {
     final Offset w = toWorld(p);
-    return <double>[_kMapMaxLat - w.dy, w.dx / _kMapLngScale + _kMapMinLng];
+    return <double>[region.maxLat - w.dy, w.dx / region.lngScale + region.minLng];
   }
 }
 
-/// Garde la carte dans le cadre (zoom 1 → France entière, centrée).
-_MapCam _mapClamp(_MapCam c, Size size) {
+/// Garde la carte dans le cadre (zoom 1 → zone entière, centrée).
+_MapCam _mapClamp(_MapCam c, Size size, _MapRegion region) {
   final double z = c.z.clamp(1.0, _kMapMaxZoom).toDouble();
-  final double s = _MapView(size, _MapCam(z, 0, 0)).scale;
+  final double s = _MapView(size, _MapCam(z, 0, 0), region).scale;
   final double hw = size.width / 2 / s;
   final double hh = size.height / 2 / s;
-  final double x = hw * 2 >= _kMapWorldW
-      ? _kMapWorldW / 2
-      : c.x.clamp(hw, _kMapWorldW - hw).toDouble();
-  final double y = hh * 2 >= _kMapWorldH
-      ? _kMapWorldH / 2
-      : c.y.clamp(hh, _kMapWorldH - hh).toDouble();
+  final double x = hw * 2 >= region.worldW
+      ? region.worldW / 2
+      : c.x.clamp(hw, region.worldW - hw).toDouble();
+  final double y = hh * 2 >= region.worldH
+      ? region.worldH / 2
+      : c.y.clamp(hh, region.worldH - hh).toDouble();
   return _MapCam(z, x, y);
 }
 
@@ -12345,12 +14918,15 @@ class _MapDot {
 class _LabMapPage extends StatelessWidget {
   final LabEnv env;
   final bool showTrip;
-  const _LabMapPage({required this.env, this.showTrip = false});
+  final bool overseas; // true : carte d'Outre-mer
+  const _LabMapPage({required this.env, this.showTrip = false, this.overseas = false});
 
   @override
   Widget build(BuildContext context) {
     final MediaQueryData mq = MediaQuery.of(context);
-    const Color color = Color(0xFF2DD4BF); // couleur de l'outil « map »
+    // Couleur de l'outil « map » ou « overseas ».
+    final Color color = overseas ? const Color(0xFF38BDF8) : const Color(0xFF2DD4BF);
+    final String tool = overseas ? 'overseas' : 'map';
     return Directionality(
       textDirection: env.rtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
@@ -12374,8 +14950,8 @@ class _LabMapPage extends StatelessWidget {
               ),
             ),
             SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
-              padding: EdgeInsets.fromLTRB(22, mq.padding.top + 14, 22, mq.padding.bottom + 32),
+              physics: const ClampingScrollPhysics(),
+              padding: EdgeInsets.fromLTRB(22, mq.padding.top + 10, 22, mq.padding.bottom + 32),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -12383,60 +14959,31 @@ class _LabMapPage extends StatelessWidget {
                     children: [
                       LuxPress(
                         onTap: () => Navigator.of(context).pop(),
-                        child: Container(
-                          width: 42,
-                          height: 42,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.white.withOpacity(0.10),
-                          ),
-                          child: Icon(
-                            env.rtl
-                                ? Icons.arrow_forward_ios_rounded
-                                : Icons.arrow_back_ios_new_rounded,
-                            color: ModernTheme.textLight,
-                            size: 18,
-                          ),
+                        child: LuxGlass(
+                          radius: 18,
+                          width: 36,
+                          height: 36,
+                          alignment: Alignment.center,
+                          child: Icon(env.rtl ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded,
+                              color: ModernTheme.textMuted, size: 19),
                         ),
                       ),
-                      const SizedBox(width: 14),
-                      Container(
-                        width: 46,
-                        height: 46,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16),
-                          color: color.withOpacity(0.16),
-                          border: Border.all(color: color.withOpacity(0.45), width: 1),
-                        ),
-                        child: Icon(Icons.map_rounded, color: color, size: 24),
-                      ),
-                      const SizedBox(width: 14),
+                      const SizedBox(width: 12),
                       Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            LuxText(
-                              env.tr('tool_map'),
-                              style: luxDisplay(24, rtl: env.rtl, letterSpacing: -0.4),
-                            ),
-                            const SizedBox(height: 3),
-                            LuxText(
-                              env.tr('tool_map_d'),
-                              style: const TextStyle(
-                                color: ModernTheme.textMuted,
-                                fontSize: 12.5,
-                              ),
-                            ),
-                          ],
-                        ),
+                        child: LuxText(env.tr('tool_$tool'), style: luxDisplay(22, rtl: env.rtl, letterSpacing: -0.4)),
                       ),
                     ],
                   ),
+                  const SizedBox(height: 10),
+                  LuxText(env.tr('tool_${tool}_d'),
+                      style: const TextStyle(color: ModernTheme.textMuted, fontSize: 12.5)),
                   const SizedBox(height: 22),
                   // Se met à jour quand on marque un lieu « visité » ailleurs.
                   AnimatedBuilder(
                     animation: env.store,
-                    builder: (context, _) => _LabMap(
+                    builder: (context, _) => overseas
+                        ? _LabOverseasMap(env: env)
+                        : _LabMap(
                       env: env,
                       initialTrip: showTrip || env.store.trip.isNotEmpty,
                     ),
@@ -12454,7 +15001,15 @@ class _LabMapPage extends StatelessWidget {
 class _LabMap extends StatefulWidget {
   final LabEnv env;
   final bool initialTrip;
-  const _LabMap({required this.env, this.initialTrip = false});
+  final _MapRegion region;
+  final String? territory; // null : France métropolitaine
+  const _LabMap({
+    super.key,
+    required this.env,
+    this.initialTrip = false,
+    this.region = _kFranceRegion,
+    this.territory,
+  });
 
   @override
   State<_LabMap> createState() => _LabMapState();
@@ -12466,13 +15021,15 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
   late final AnimationController _trace;
   late final AnimationController _tiltCtl;
   Timer? _tourTimer;
-  final ValueNotifier<_MapCam> _cam = ValueNotifier<_MapCam>(_kMapHome);
+  _MapRegion get _region => widget.region;
+  late final ValueNotifier<_MapCam> _cam = ValueNotifier<_MapCam>(_region.home);
   final GlobalKey _mapKey = GlobalKey();
   late final List<LabPlace> _all;
-  _MapCam _from = _kMapHome;
-  _MapCam _to = _kMapHome;
+  late _MapCam _from = _region.home;
+  late _MapCam _to = _region.home;
   Size _size = const Size(340, 327);
   String _filter = 'all';
+  bool _showAllMapTools = false;
   String? _selected;
   int _pointers = 0;
 
@@ -12487,8 +15044,8 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
   bool _tripDaysMode = false;
   int _tripDays = 2;
   int _month = DateTime.now().month;
-  List<double> _origin = <double>[48.8566, 2.3522];
-  double _radiusKm = 150;
+  late List<double> _origin = _region.origin;
+  late double _radiusKm = _region.radiusStart;
   List<String> _ruler = <String>[];
   List<String> _tourOrder = <String>[];
   int _tourIdx = -1;
@@ -12509,8 +15066,10 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
     super.initState();
     _trip = widget.initialTrip || widget.env.store.trip.isNotEmpty;
     _all = <LabPlace>[
+      // Uniquement les lieux de la zone affichée (territoire null = métropole).
       for (final LabPlace p in widget.env.places)
-        if (LabGeo.coords.containsKey(p.key)) p,
+        if (LabGeo.coords.containsKey(p.key) &&
+            LabGeo.overseasTerritory[p.key] == widget.territory) p,
     ];
     _fly = AnimationController(vsync: this, duration: const Duration(milliseconds: 450))
       ..addListener(() {
@@ -12569,14 +15128,17 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
         p,
   ];
 
+  /// Ce lieu est-il sur la carte affichée ?
+  bool _has(String key) => _all.any((p) => p.key == key);
+
   Offset _worldOf(String key) {
     final List<double> c = LabGeo.coords[key]!;
-    return Offset((c[1] - _kMapMinLng) * _kMapLngScale, _kMapMaxLat - c[0]);
+    return Offset((c[1] - _region.minLng) * _region.lngScale, _region.maxLat - c[0]);
   }
 
   void _flyTo(_MapCam target) {
     _from = _cam.value;
-    _to = _mapClamp(target, _size);
+    _to = _mapClamp(target, _size, _region);
     _fly.forward(from: 0.0);
   }
 
@@ -12584,7 +15146,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
     final _MapCam c = _cam.value;
     final double z = (c.z * factor).clamp(1.0, _kMapMaxZoom).toDouble();
     if (z <= 1.0001) {
-      _flyTo(_kMapHome);
+      _flyTo(_region.home);
       return;
     }
     Offset center = Offset(c.x, c.y);
@@ -12609,7 +15171,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
     HapticFeedback.selectionClick();
     setState(() => _selected = key);
     final Offset w = _worldOf(key);
-    _flyTo(_MapCam(math.max(_cam.value.z, 5.0), w.dx, w.dy));
+    _flyTo(_MapCam(math.max(_cam.value.z, _region.focusZoom), w.dx, w.dy));
     final BuildContext? ctx = _mapKey.currentContext;
     if (ctx != null) {
       Scrollable.ensureVisible(
@@ -12699,11 +15261,12 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
     final _MapCam c = _cam.value;
     if (c.z <= 1.001) return;
     _fly.stop();
-    final double s = _MapView(_size, c).scale;
+    final double s = _MapView(_size, c, _region).scale;
     final double ky = math.max(0.5, math.cos(_tiltAngle));
     _cam.value = _mapClamp(
       _MapCam(c.z, c.x - e.delta.dx / s, c.y - e.delta.dy / (s * ky)),
       _size,
+      _region,
     );
   }
 
@@ -12754,7 +15317,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
   // =========================================================================
   double get _tiltAngle => Curves.easeInOutCubic.transform(_tiltCtl.value) * 0.85;
 
-  _MapView _view() => _MapView(_size, _cam.value, _tiltAngle);
+  _MapView _view() => _MapView(_size, _cam.value, _region, _tiltAngle);
 
   void _setTool(String id) {
     HapticFeedback.selectionClick();
@@ -12770,7 +15333,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
     if (next == 'tour') {
       _tourStart();
     } else if (prev == 'tour') {
-      _flyTo(_kMapHome);
+      _flyTo(_region.home);
     }
   }
 
@@ -12822,7 +15385,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
   void _fitTrip() {
     final List<String> keys = <String>[
       for (final String k in widget.env.store.trip)
-        if (LabGeo.coords.containsKey(k)) k,
+        if (_has(k)) k,
     ];
     if (keys.isEmpty) return;
     double minX = double.infinity, maxX = -double.infinity;
@@ -12832,9 +15395,9 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
       minX = math.min(minX, w.dx); maxX = math.max(maxX, w.dx);
       minY = math.min(minY, w.dy); maxY = math.max(maxY, w.dy);
     }
-    final double dx = math.max(1.0, maxX - minX);
-    final double dy = math.max(1.0, maxY - minY);
-    final double base = _MapView(_size, _cam.value).base;
+    final double dx = math.max(_region.worldW / 10, maxX - minX);
+    final double dy = math.max(_region.worldW / 10, maxY - minY);
+    final double base = _MapView(_size, _cam.value, _region).base;
     final double z = math.min(_size.width / (dx * base), _size.height / (dy * base)) * 0.68;
     _flyTo(_MapCam(z.clamp(1.0, _kMapMaxZoom).toDouble(), (minX + maxX) / 2, (minY + maxY) / 2));
     setState(() => _trip = true);
@@ -12843,7 +15406,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
   Future<void> _optimizeTrip() async {
     final List<String> remaining = <String>[
       for (final String k in widget.env.store.trip)
-        if (LabGeo.coords.containsKey(k)) k,
+        if (_has(k)) k,
     ];
     if (remaining.length < 3) return;
     final List<String> ordered = <String>[remaining.removeAt(0)];
@@ -12852,8 +15415,12 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
       remaining.sort((a, b) => LabGeo.km(last, a).compareTo(LabGeo.km(last, b)));
       ordered.add(remaining.removeAt(0));
     }
+    // Les étapes situées sur une autre carte sont conservées à la suite.
+    final List<String> others = <String>[
+      for (final String k in widget.env.store.trip) if (!_has(k)) k,
+    ];
     await widget.env.store.clearTrip();
-    await widget.env.store.addManyTrip(ordered);
+    await widget.env.store.addManyTrip(<String>[...ordered, ...others]);
     setState(() { _trip = true; _tripEditMode = ''; });
     _fitTrip();
   }
@@ -12889,7 +15456,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
   void _focusNextTripStop() {
     final List<String> keys = <String>[
       for (final String k in widget.env.store.trip)
-        if (LabGeo.coords.containsKey(k)) k,
+        if (_has(k)) k,
     ];
     if (keys.isEmpty) return;
     String target = keys.first;
@@ -12902,7 +15469,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
     }
     setState(() { _selected = target; _trip = true; });
     final Offset w = _worldOf(target);
-    _flyTo(_MapCam(math.max(_cam.value.z, 4.5), w.dx, w.dy));
+    _flyTo(_MapCam(math.max(_cam.value.z, _region.focusZoom), w.dx, w.dy));
   }
 
   // ---- Calculs ------------------------------------------------------------
@@ -12977,7 +15544,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
       _tourIdx = idx;
       _selected = k;
     });
-    _flyTo(_MapCam(5.5, w.dx, w.dy));
+    _flyTo(_MapCam(_region.focusZoom, w.dx, w.dy));
   }
 
   void _tourSchedule() {
@@ -13013,7 +15580,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
     _gKm = 0;
     _gPts = 0;
     _selected = null;
-    _flyTo(_kMapHome);
+    _flyTo(_region.home);
   }
 
   void _gameTap(_MapView v, Offset p) {
@@ -13021,7 +15588,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
     final List<double> ll = v.toLatLng(p);
     final List<double> t = LabGeo.coords[_gTargets[_gRound]]!;
     final double km = _mapKm(ll[0], ll[1], t[0], t[1]);
-    final int pts = (1000 - km * 3.2).round().clamp(0, 1000).toInt();
+    final int pts = (1000 - km * _region.gameFactor).round().clamp(0, 1000).toInt();
     HapticFeedback.mediumImpact();
     setState(() {
       _gGuess = ll;
@@ -13093,7 +15660,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
           b[0],
           b[1],
           const Color(0xFF4ADE80),
-          label: '${LabGeo.km(_ruler[0], _ruler[1]).round()} km',
+          label: '${LabGeo.km(_ruler[0], _ruler[1]).round()} ${env.tr('kmUnit')}',
         ));
       }
     } else if (_tool == 'mood') {
@@ -13115,7 +15682,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
           c[0],
           c[1],
           const Color(0xFFFFC857),
-          label: '${_gKm.round()} km',
+          label: '${_gKm.round()} ${env.tr('kmUnit')}',
           dashed: true,
         ));
         pins.add(_MapPin(g[0], g[1], Colors.white, ''));
@@ -13124,18 +15691,18 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
       }
     }
 
-    if (_neighbors && sel != null && _tool != 'game' && LabGeo.coords.containsKey(sel)) {
+    if (_neighbors && sel != null && _tool != 'game' && _has(sel)) {
       final List<double> a = LabGeo.coords[sel]!;
       for (final String k in _nearestOf(sel, vis, 3)) {
         final List<double> b = LabGeo.coords[k]!;
-        lines.add(_MapLine(a[0], a[1], b[0], b[1], env.color, label: '${LabGeo.km(sel, k).round()} km'));
+        lines.add(_MapLine(a[0], a[1], b[0], b[1], env.color, label: '${LabGeo.km(sel, k).round()} ${env.tr('kmUnit')}'));
       }
     }
 
     if (_trip && _tool != 'game') {
       final List<String> t = <String>[
         for (final String k in env.store.trip)
-          if (LabGeo.coords.containsKey(k)) k,
+          if (_has(k)) k,
       ];
       for (int i = 0; i < t.length; i++) {
         numbers[t[i]] = i + 1;
@@ -13146,7 +15713,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
         }
       }
       for (final MapEntry<String, String> e in env.store.notes.entries) {
-        if (LabGeo.coords.containsKey(e.key) && e.value.trim().isNotEmpty) notes.add(e.key);
+        if (_has(e.key) && e.value.trim().isNotEmpty) notes.add(e.key);
       }
     }
 
@@ -13229,22 +15796,60 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
       {'id': 'tripNext', 'label': 'fxTripNext', 'icon': Icons.near_me_rounded, 'color': const Color(0xFF2DD4BF), 'on': false},
       {'id': 'tripDays', 'label': 'fxTripDays', 'icon': Icons.calendar_view_day_rounded, 'color': const Color(0xFFFF9F1C), 'on': _tripDaysMode},
     ];
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      physics: const BouncingScrollPhysics(),
-      child: Row(
+    // Barre compacte par défaut : les outils secondaires restent accessibles
+    // sans occuper plusieurs lignes au-dessus de la carte.
+    final List<Map<String, Object>> visibleItems = _showAllMapTools
+        ? items
+        : items.take(5).toList();
+    final bool rtl = env.rtl;
+    final String moreLabel = rtl
+        ? (_showAllMapTools ? 'أدوات أقل' : 'كل الأدوات')
+        : (env.lang == 'en'
+        ? (_showAllMapTools ? 'Fewer tools' : 'All tools')
+        : (_showAllMapTools ? 'Moins d’outils' : 'Tous les outils'));
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.035),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.white.withOpacity(0.07)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final Map<String, Object> it in items)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 8),
-              child: _fxChip(
-                it['icon'] as IconData,
-                _fx(env, it['label'] as String),
-                it['on'] as bool,
-                it['color'] as Color,
-                    () => _onToolChip(it['id'] as String),
-              ),
+          Row(children: [
+            Icon(Icons.tune_rounded, size: 16, color: env.color),
+            const SizedBox(width: 7),
+            Text(
+              rtl ? 'أدوات الخريطة' : (env.lang == 'en' ? 'Map tools' : 'Outils de la carte'),
+              style: const TextStyle(color: ModernTheme.textLight, fontSize: 12.5, fontWeight: FontWeight.w800),
             ),
+            const Spacer(),
+            Text('${visibleItems.length}/${items.length}', style: const TextStyle(color: ModernTheme.textMuted, fontSize: 10.5)),
+          ]),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 7,
+            runSpacing: 7,
+            children: [
+              for (final Map<String, Object> it in visibleItems)
+                _fxChip(
+                  it['icon'] as IconData,
+                  _fx(env, it['label'] as String),
+                  it['on'] as bool,
+                  it['color'] as Color,
+                      () => _onToolChip(it['id'] as String),
+                ),
+              _fxChip(
+                _showAllMapTools ? Icons.expand_less_rounded : Icons.more_horiz_rounded,
+                moreLabel,
+                _showAllMapTools,
+                env.color,
+                    () => setState(() => _showAllMapTools = !_showAllMapTools),
+              ),
+            ],
+          ),
         ],
       ),
     );
@@ -13439,11 +16044,11 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
       _fxSlider(
         c,
         _radiusKm,
-        25,
-        700,
-        135,
-        '${_radiusKm.round()} km',
-            (v) => setState(() => _radiusKm = (v / 5).round() * 5.0),
+        _region.radiusMin,
+        _region.radiusMax,
+        ((_region.radiusMax - _region.radiusMin) / _region.radiusStep).round(),
+        '${_radiusKm.round()} ${widget.env.tr('kmUnit')}',
+            (v) => setState(() => _radiusKm = (v / _region.radiusStep).round() * _region.radiusStep),
       ),
     ];
     if (loop) {
@@ -13509,7 +16114,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
       Row(
         children: [
           Text(
-            '${km.round()} km',
+            '${km.round()} ${widget.env.tr('kmUnit')}',
             style: const TextStyle(color: ModernTheme.textLight, fontSize: 22, fontWeight: FontWeight.w900),
           ),
           const SizedBox(width: 8),
@@ -13697,7 +16302,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
     const Color c = Color(0xFFFF9F1C);
     final List<String> t = <String>[
       for (final String k in env.store.trip)
-        if (LabGeo.coords.containsKey(k)) k,
+        if (_has(k)) k,
     ];
     double km = 0;
     for (int i = 0; i < t.length - 1; i++) {
@@ -13705,7 +16310,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
     }
     int notes = 0;
     for (final MapEntry<String, String> e in env.store.notes.entries) {
-      if (LabGeo.coords.containsKey(e.key) && e.value.trim().isNotEmpty) notes++;
+      if (_has(e.key) && e.value.trim().isNotEmpty) notes++;
     }
     final double hours = km * LabGeo.roadFactor / LabGeo.avgSpeed;
     final int dayCount = t.isEmpty ? 1 : _tripDays.clamp(1, t.length).toInt();
@@ -13831,7 +16436,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         LuxText(
-          env.tr('mpIntro'),
+          env.tr(widget.territory == null ? 'mpIntro' : 'mpIntroOm'),
           style: const TextStyle(color: ModernTheme.textMuted, fontSize: 13, height: 1.5),
         ),
         const SizedBox(height: 12),
@@ -13847,28 +16452,37 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
             ),
           ],
         ),
-        const SizedBox(height: 14),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            LabChip(
-              label: env.tr('mpAll'),
-              selected: _filter == 'all',
-              color: env.color,
-              icon: Icons.apps_rounded,
-              onTap: () => _setFilter('all'),
-            ),
-            for (final String cat in _cats)
-              LabChip(
-                label: env.catLabel(cat),
-                selected: _filter == cat,
-                color: LuxCategory.color(cat),
-                icon: LuxCategory.icon(cat),
-                onTap: () => _setFilter(cat),
-              ),
-          ],
+        const SizedBox(height: 18),
+        Row(children: [
+          Icon(Icons.category_rounded, size: 16, color: env.color),
+          const SizedBox(width: 7),
+          Expanded(child: Text(
+            env.rtl ? 'استكشف حسب الفئة' : (env.lang == 'en' ? 'Explore by category' : 'Explorer par catégorie'),
+            style: const TextStyle(color: ModernTheme.textLight, fontSize: 12.5, fontWeight: FontWeight.w800),
+          )),
+          Text(
+            _filter == 'all' ? (env.rtl ? 'الكل' : (env.lang == 'en' ? 'All' : 'Toutes')) : env.catLabel(_filter),
+            style: TextStyle(color: env.color, fontSize: 11, fontWeight: FontWeight.w700),
+          ),
+        ]),
+        const SizedBox(height: 9),
+        _mapChoice(
+          label: env.tr('mpAll'),
+          count: _all.length,
+          selected: _filter == 'all',
+          color: env.color,
+          icon: Icons.apps_rounded,
+          onTap: () => _setFilter('all'),
         ),
+        for (final String cat in _cats)
+          _mapChoice(
+            label: env.catLabel(cat),
+            count: _all.where((p) => p.cat == cat).length,
+            selected: _filter == cat,
+            color: LuxCategory.color(cat),
+            icon: LuxCategory.icon(cat),
+            onTap: () => _setFilter(cat),
+          ),
         const SizedBox(height: 12),
         _toolBar(env),
         const SizedBox(height: 14),
@@ -13884,7 +16498,8 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
                     gradient: RadialGradient(
                       center: const Alignment(0.0, -0.2),
                       radius: 1.0,
-                      colors: [env.color.withOpacity(0.18), const Color(0xFF070A18)],
+                      // Mer et océan : couleur fixe, indépendante des paramètres.
+                      colors: const <Color>[_kSeaLight, _kSeaDeep],
                     ),
                     border: Border.all(color: Colors.white.withOpacity(0.1)),
                     borderRadius: BorderRadius.circular(30),
@@ -13913,6 +16528,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
                               child: CustomPaint(
                                 size: _size,
                                 painter: _LabMapPainter(
+                                  region: _region,
                                   cam: cam,
                                   pulse: _pulse.value,
                                   trace: _trace.value,
@@ -13942,7 +16558,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
           children: [
             _ctl(Icons.remove_rounded, () => _zoomBy(1 / 1.8)),
             const SizedBox(width: 14),
-            _ctl(Icons.zoom_out_map_rounded, () => _flyTo(_kMapHome)),
+            _ctl(Icons.zoom_out_map_rounded, () => _flyTo(_region.home)),
             const SizedBox(width: 14),
             _ctl(Icons.add_rounded, () => _zoomBy(1.8)),
           ],
@@ -14009,6 +16625,7 @@ class _LabMapState extends State<_LabMap> with TickerProviderStateMixin {
 }
 
 class _LabMapPainter extends CustomPainter {
+  final _MapRegion region;
   final _MapCam cam;
   final double pulse;
   final double trace;
@@ -14020,6 +16637,7 @@ class _LabMapPainter extends CustomPainter {
   final _MapFx fx;
 
   const _LabMapPainter({
+    required this.region,
     required this.cam,
     required this.pulse,
     required this.trace,
@@ -14030,6 +16648,226 @@ class _LabMapPainter extends CustomPainter {
     required this.rtl,
     required this.fx,
   });
+
+  static final Map<String, TextPainter> _nameCache = <String, TextPainter>{};
+
+  static const List<(String, double, double)> _regionPoints = [
+    ("nor", 49.15, 0.1),
+    ("hdf", 49.95, 2.8),
+    ("idf", 48.65, 2.55),
+    ("ges", 48.7, 5.7),
+    ("bre", 48.15, -2.9),
+    ("pdl", 47.5, -0.8),
+    ("cvl", 47.45, 1.7),
+    ("bfc", 47.25, 4.8),
+    ("naq", 45.2, 0.2),
+    ("ara", 45.5, 4.5),
+    ("occ", 43.8, 2.2),
+    ("pac", 43.9, 6.0),
+    ("cor", 42.15, 9.05),
+    ("gua", 16.32, -61.45),
+    ("mtq", 14.8, -61.05),
+    ("reu", -20.98, 55.55),
+    ("ncl", -21.3, 165.5),
+  ];
+
+  static const List<(String, double, double)> _cities = [
+    ("Paris", 48.857, 2.352),
+    ("Marseille", 43.296, 5.37),
+    ("Lyon", 45.764, 4.836),
+    ("Toulouse", 43.605, 1.444),
+    ("Nice", 43.71, 7.262),
+    ("Nantes", 47.218, -1.554),
+    ("Strasbourg", 48.573, 7.752),
+    ("Montpellier", 43.611, 3.877),
+    ("Bordeaux", 44.838, -0.579),
+    ("Lille", 50.629, 3.057),
+    ("Rennes", 48.117, -1.678),
+    ("Reims", 49.258, 4.032),
+    ("Dijon", 47.322, 5.041),
+    ("Orléans", 47.903, 1.909),
+    ("Rouen", 49.443, 1.099),
+    ("Caen", 49.183, -0.371),
+    ("Brest", 48.39, -4.486),
+    ("Clermont-Ferrand", 45.777, 3.087),
+    ("Limoges", 45.834, 1.262),
+    ("Grenoble", 45.188, 5.725),
+    ("Besançon", 47.238, 6.024),
+    ("Metz", 49.12, 6.176),
+    ("Amiens", 49.894, 2.296),
+    ("Tours", 47.394, 0.685),
+    ("Poitiers", 46.58, 0.34),
+    ("La Rochelle", 46.16, -1.151),
+    ("Perpignan", 42.699, 2.895),
+    ("Toulon", 43.124, 5.928),
+    ("Avignon", 43.949, 4.806),
+    ("Annecy", 45.899, 6.129),
+    ("Bayonne", 43.493, -1.475),
+    ("Ajaccio", 41.919, 8.739),
+    ("Bastia", 42.697, 9.45),
+    ("Basse-Terre", 15.996, -61.732),
+    ("Pointe-à-Pitre", 16.241, -61.533),
+    ("Fort-de-France", 14.616, -61.059),
+    ("Le Marin", 14.47, -60.87),
+    ("Saint-Pierre", 14.741, -61.176),
+    ("Saint-Denis", -20.882, 55.45),
+    ("Saint-Pierre", -21.339, 55.478),
+    ("Saint-Paul", -21.01, 55.27),
+    ("Nouméa", -22.276, 166.458),
+    ("Koné", -21.06, 164.865),
+    ("Bourail", -21.57, 165.49),
+  ];
+
+  static const List<(String, double, double)> _departments = [
+    ("Ain", 46.1, 5.35),
+    ("Aisne", 49.55, 3.6),
+    ("Allier", 46.4, 3.2),
+    ("Alpes-de-Haute-Provence", 44.1, 6.25),
+    ("Hautes-Alpes", 44.65, 6.35),
+    ("Alpes-Maritimes", 43.95, 7.1),
+    ("Ardèche", 44.75, 4.4),
+    ("Ardennes", 49.6, 4.65),
+    ("Ariège", 42.9, 1.5),
+    ("Aube", 48.3, 4.15),
+    ("Aude", 43.05, 2.4),
+    ("Aveyron", 44.3, 2.7),
+    ("Bouches-du-Rhône", 43.55, 5.05),
+    ("Calvados", 49.1, -0.35),
+    ("Cantal", 45.05, 2.65),
+    ("Charente", 45.7, 0.2),
+    ("Charente-Maritime", 45.8, -0.7),
+    ("Cher", 47.05, 2.5),
+    ("Corrèze", 45.35, 1.85),
+    ("Corse-du-Sud", 41.85, 9.0),
+    ("Haute-Corse", 42.4, 9.2),
+    ("Côte-d’Or", 47.4, 4.75),
+    ("Côtes-d’Armor", 48.4, -2.85),
+    ("Creuse", 46.1, 2.0),
+    ("Dordogne", 45.1, 0.75),
+    ("Doubs", 47.15, 6.35),
+    ("Drôme", 44.7, 5.15),
+    ("Eure", 49.1, 1.0),
+    ("Eure-et-Loir", 48.4, 1.35),
+    ("Finistère", 48.25, -4.05),
+    ("Gard", 44.0, 4.2),
+    ("Haute-Garonne", 43.4, 1.2),
+    ("Gers", 43.7, 0.45),
+    ("Gironde", 44.85, -0.55),
+    ("Hérault", 43.6, 3.35),
+    ("Ille-et-Vilaine", 48.15, -1.65),
+    ("Indre", 46.8, 1.6),
+    ("Indre-et-Loire", 47.25, 0.7),
+    ("Isère", 45.25, 5.6),
+    ("Jura", 46.75, 5.7),
+    ("Landes", 43.95, -0.8),
+    ("Loir-et-Cher", 47.6, 1.4),
+    ("Loire", 45.75, 4.15),
+    ("Haute-Loire", 45.15, 3.8),
+    ("Loire-Atlantique", 47.35, -1.7),
+    ("Loiret", 47.9, 2.3),
+    ("Lot", 44.6, 1.6),
+    ("Lot-et-Garonne", 44.35, 0.45),
+    ("Lozère", 44.5, 3.5),
+    ("Maine-et-Loire", 47.4, -0.55),
+    ("Manche", 49.1, -1.3),
+    ("Marne", 48.95, 4.25),
+    ("Haute-Marne", 48.1, 5.25),
+    ("Mayenne", 48.15, -0.65),
+    ("Meurthe-et-Moselle", 48.8, 6.15),
+    ("Meuse", 49.0, 5.4),
+    ("Morbihan", 47.85, -2.85),
+    ("Moselle", 49.05, 6.65),
+    ("Nièvre", 47.1, 3.5),
+    ("Nord", 50.45, 3.25),
+    ("Oise", 49.4, 2.4),
+    ("Orne", 48.6, 0.1),
+    ("Pas-de-Calais", 50.5, 2.3),
+    ("Puy-de-Dôme", 45.7, 3.15),
+    ("Pyrénées-Atlantiques", 43.25, -0.75),
+    ("Hautes-Pyrénées", 43.05, 0.15),
+    ("Pyrénées-Orientales", 42.6, 2.5),
+    ("Bas-Rhin", 48.7, 7.55),
+    ("Haut-Rhin", 47.85, 7.3),
+    ("Rhône", 45.85, 4.65),
+    ("Haute-Saône", 47.65, 6.1),
+    ("Saône-et-Loire", 46.65, 4.55),
+    ("Sarthe", 48.0, 0.2),
+    ("Savoie", 45.5, 6.45),
+    ("Haute-Savoie", 46.05, 6.45),
+    ("Paris", 48.857, 2.352),
+    ("Seine-Maritime", 49.65, 1.0),
+    ("Seine-et-Marne", 48.6, 2.95),
+    ("Yvelines", 48.8, 1.85),
+    ("Deux-Sèvres", 46.55, -0.3),
+    ("Somme", 49.95, 2.25),
+    ("Tarn", 43.8, 2.15),
+    ("Tarn-et-Garonne", 44.1, 1.3),
+    ("Var", 43.45, 6.25),
+    ("Vaucluse", 44.0, 5.2),
+    ("Vendée", 46.65, -1.3),
+    ("Vienne", 46.55, 0.45),
+    ("Haute-Vienne", 45.9, 1.25),
+    ("Vosges", 48.2, 6.4),
+    ("Yonne", 47.85, 3.6),
+    ("Territoire de Belfort", 47.63, 6.93),
+    ("Essonne", 48.52, 2.25),
+    ("Hauts-de-Seine", 48.84, 2.24),
+    ("Seine-Saint-Denis", 48.92, 2.48),
+    ("Val-de-Marne", 48.77, 2.47),
+    ("Val-d’Oise", 49.08, 2.13),
+    ("Guadeloupe (971)", 16.15, -61.62),
+    ("Martinique (972)", 14.68, -61.02),
+    ("La Réunion (974)", -21.12, 55.55),
+    ("Province Nord", -20.95, 165.0),
+    ("Province Sud", -21.85, 166.2),
+    ("Îles Loyauté", -21.0, 167.4),
+  ];
+
+  /// Noms des régions, villes et départements. Un nom n'est dessiné que s'il
+  /// tient en entier sans en chevaucher un autre : zoomer en révèle davantage.
+  void _geoNames(Canvas canvas, Size size, _MapView v) {
+    final List<Rect> used = <Rect>[
+      for (final _MapDot d in dots) Rect.fromCircle(center: v.project(d.lat, d.lng), radius: 7),
+    ];
+    final Rect view = Offset.zero & size;
+
+    void draw(String text, double lat, double lng, int kind) {
+      final Offset o = v.project(lat, lng);
+      if (!view.contains(o)) return;
+      final TextPainter tp = _nameCache.putIfAbsent('$kind$text', () => TextPainter(
+        text: TextSpan(
+          text: text,
+          style: TextStyle(
+            color: kind == 0 ? ModernTheme.gold : (kind == 1 ? Colors.white : Colors.white70),
+            fontSize: kind == 0 ? 11.5 : (kind == 1 ? 10.5 : 9),
+            fontWeight: kind == 2 ? FontWeight.w500 : FontWeight.w800,
+            shadows: const <Shadow>[Shadow(color: Color(0xFF000000), blurRadius: 3)],
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout());
+      for (final double dy in <double>[0, -14, 14, -26, 26]) {
+        final Rect r = Rect.fromCenter(
+            center: o + Offset(0, dy + (kind == 1 ? 9 : 0)), width: tp.width, height: tp.height);
+        if (r.left < 2 || r.top < 2 || r.right > size.width - 2 || r.bottom > size.height - 2) continue;
+        if (used.any((u) => u.overlaps(r))) continue;
+        used.add(r);
+        if (kind == 1) canvas.drawCircle(o, 2.2, Paint()..color = Colors.white);
+        tp.paint(canvas, r.topLeft);
+        return;
+      }
+    }
+
+    for (final p in _regionPoints) {
+      draw(_AccueilScreenState._regionNames[p.$1]![rtl ? 2 : 0], p.$2, p.$3, 0);
+    }
+    for (final p in _cities) {
+      draw(p.$1, p.$2, p.$3, 1);
+    }
+    for (final p in _departments) {
+      draw(p.$1, p.$2, p.$3, 2);
+    }
+  }
 
   Path _ring(_MapView v, List<double> flat) {
     final Path p = Path();
@@ -14215,8 +17053,6 @@ class _LabMapPainter extends CustomPainter {
         style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800),
       ),
       textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
-      maxLines: 1,
-      ellipsis: '…',
     )..layout(maxWidth: 190);
     final double w = tp.width + 18;
     final double h = tp.height + 10;
@@ -14491,41 +17327,44 @@ class _LabMapPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.clipRect(Offset.zero & size);
-    final _MapView v = _MapView(size, cam, tilt);
-    final Color glow = fx.ambient ?? color;
+    final _MapView v = _MapView(size, cam, region, tilt);
 
-    // Fond de carte : France métropolitaine, Corse et îles.
-    final Path land = Path()
-      ..addPath(_ring(v, _kMapFrance), Offset.zero)
-      ..addPath(_ring(v, _kMapCorsica), Offset.zero);
-    for (final List<double> isle in _kMapIslands) {
-      land.addPath(_ring(v, isle), Offset.zero);
+    // Pays voisins, pour ne pas les confondre avec la mer.
+    for (final List<double> ring in region.neighbours) {
+      canvas.drawPath(_ring(v, ring), Paint()..color = _kNeighbourLand);
+    }
+
+    // Fond de carte : les côtes de la zone affichée.
+    final Path land = Path();
+    for (final List<double> ring in region.outlines) {
+      land.addPath(_ring(v, ring), Offset.zero);
     }
     if (cam.z < 4) {
       canvas.drawPath(
         land,
         Paint()
-          ..color = glow.withOpacity(0.20)
+          ..color = (fx.ambient ?? _kSeaFoam).withOpacity(0.45)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 6
           ..strokeJoin = StrokeJoin.round
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6),
       );
     }
-    canvas.drawPath(land, Paint()..color = Colors.white.withOpacity(0.055));
+    canvas.drawPath(land, Paint()..color = _kLand);
     final Color? amb = fx.ambient;
     if (amb != null) {
-      canvas.drawPath(land, Paint()..color = amb.withOpacity(0.10));
+      canvas.drawPath(land, Paint()..color = amb.withOpacity(0.18));
     }
     canvas.drawPath(
       land,
       Paint()
-        ..color = Colors.white.withOpacity(0.2)
+        ..color = Colors.white.withOpacity(0.45)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.2
         ..strokeJoin = StrokeJoin.round,
     );
 
+    _geoNames(canvas, size, v);
     _particles(canvas, size);
     _ringFx(canvas, v);
     for (final _MapLine l in fx.lines) {
@@ -14592,6 +17431,65 @@ class _LabMapPainter extends CustomPainter {
 
 // Contour de la France métropolitaine : latitude, longitude, à plat (une paire = un point).
 // Données ouvertes simplifiées à ≈ 1 km. Pour changer de fond de carte, remplace ces listes.
+/// Pays voisins très simplifiés : latitude, longitude à plat.
+const List<List<double>> _kMapNeighbours = <List<double>>[
+  // Continent (Belgique, Allemagne, Suisse, Italie…)
+  <double>[
+    51.09, 2.55, 51.23, 2.92, 51.35, 3.20, 51.45, 3.55,
+    51.70, 3.85, 51.98, 4.10, 52.45, 4.55, 52.95, 4.75,
+    53.20, 5.40, 53.45, 6.20, 53.70, 7.20, 53.90, 8.60,
+    54.90, 8.60, 57.00, 8.20, 57.50, 10.50, 55.50, 10.00,
+    54.40, 10.20, 54.30, 13.00, 54.50, 18.00, 54.50, 22.00,
+    42.00, 22.00, 42.00, 19.50, 42.60, 18.20, 43.50, 16.40,
+    45.30, 14.40, 44.80, 13.90, 45.65, 13.70, 45.40, 12.30,
+    44.40, 12.30, 43.60, 13.50, 42.00, 15.00, 41.90, 16.20,
+    41.10, 16.90, 39.80, 18.40, 40.40, 16.90, 39.00, 17.10,
+    38.00, 15.70, 40.00, 15.60, 40.60, 14.30, 41.20, 13.00,
+    41.45, 12.63, 41.73, 12.28, 42.09, 11.79, 42.42, 11.15,
+    42.93, 10.53, 43.55, 10.30, 44.04, 10.03, 44.07, 9.85,
+    44.34, 9.23, 44.41, 8.93, 44.30, 8.48, 43.89, 8.03,
+    43.78, 7.53, 44.50, 6.80, 46.00, 5.80, 48.00, 6.50,
+    49.50, 4.50, 50.60, 2.80, 51.00, 2.40,
+  ],
+  // Péninsule ibérique
+  <double>[
+    43.38, -1.79, 43.32, -2.00, 43.43, -2.90, 43.42, -3.80,
+    43.42, -4.80, 43.56, -5.70, 43.56, -6.50, 43.55, -7.05,
+    43.77, -7.85, 43.30, -8.60, 42.90, -9.30, 40.00, -8.90,
+    38.70, -9.50, 37.00, -9.00, 37.00, -7.40, 36.00, -5.60,
+    36.70, -4.40, 36.70, -2.20, 37.60, -0.70, 38.70, 0.20,
+    39.45, -0.35, 40.50, 0.50, 40.75, 0.85, 41.10, 1.25,
+    41.35, 2.15, 41.70, 2.90, 41.95, 3.21, 42.25, 3.20,
+    42.44, 3.17, 42.70, 2.50, 43.00, 0.50, 43.25, -1.40,
+  ],
+  // Grande-Bretagne
+  <double>[
+    50.07, -5.71, 49.96, -5.20, 50.33, -4.75, 50.33, -4.15,
+    50.22, -3.64, 50.62, -3.40, 50.72, -2.95, 50.52, -2.45,
+    50.60, -1.95, 50.72, -1.80, 50.75, -1.30, 50.83, -0.80,
+    50.81, -0.25, 50.74, 0.25, 50.91, 0.97, 51.13, 1.35,
+    51.38, 1.44, 51.45, 0.70, 51.80, 1.00, 52.50, 1.75,
+    53.00, 1.70, 54.50, -0.50, 55.80, -2.00, 57.50, -1.90,
+    58.60, -3.10, 58.60, -5.00, 56.00, -6.00, 55.00, -5.00,
+    54.90, -3.40, 54.00, -3.00, 53.30, -3.20, 53.30, -4.60,
+    52.80, -4.70, 52.10, -4.70, 51.70, -5.10, 51.55, -4.00,
+    51.45, -3.20, 51.60, -2.65, 51.45, -2.70, 51.20, -3.10,
+    51.20, -4.20, 50.80, -4.55,
+  ],
+  // Irlande
+  <double>[
+    52.20, -6.40, 53.30, -6.10, 54.20, -5.50, 55.30, -6.30,
+    55.30, -8.00, 54.30, -10.00, 51.60, -10.20, 51.60, -8.50,
+    52.20, -7.00,
+  ],
+  // Sardaigne
+  <double>[
+    41.25, 9.20, 40.90, 9.70, 39.90, 9.70, 39.10, 9.55,
+    38.90, 8.65, 39.90, 8.40, 40.60, 8.20, 40.95, 8.20,
+    40.90, 8.70,
+  ],
+];
+
 const List<double> _kMapFrance = <double>[
   47.503, 7.130, 47.493, 6.983, 47.454, 7.002, 47.433, 6.941, 47.352, 6.879, 47.373, 7.016, 47.335, 7.057, 47.324, 7.010,
   47.296, 6.997, 47.287, 6.941, 47.243, 6.955, 47.171, 6.841, 47.157, 6.850, 47.082, 6.703, 47.067, 6.692, 47.051, 6.719,
@@ -14789,3 +17687,548 @@ const List<List<double>> _kMapIslands = <List<double>>[
     43.020, 6.244, 43.000, 6.251, 42.982, 6.206, 42.999, 6.161, 43.009, 6.180, 43.003, 6.212, 43.023, 6.242,
   ],
 ];
+// Contours d'Outre-mer (IGN via france-geojson ; Natural Earth pour la
+// Nouvelle-Calédonie) : latitude, longitude, à plat.
+const List<List<double>> _kMapGuadeloupe = <List<double>>[
+  <double>[
+    16.268, -61.806, 16.273, -61.810, 16.279, -61.802, 16.301, -61.802, 16.307, -61.795, 16.314, -61.802,
+    16.322, -61.789, 16.333, -61.789, 16.343, -61.778, 16.350, -61.776, 16.356, -61.759, 16.354, -61.750,
+    16.362, -61.743, 16.357, -61.735, 16.358, -61.729, 16.344, -61.716, 16.337, -61.714, 16.335, -61.694,
+    16.330, -61.687, 16.325, -61.685, 16.328, -61.679, 16.325, -61.673, 16.318, -61.671, 16.321, -61.650,
+    16.316, -61.641, 16.313, -61.645, 16.309, -61.643, 16.309, -61.637, 16.302, -61.626, 16.303, -61.602,
+    16.283, -61.614, 16.283, -61.621, 16.288, -61.617, 16.292, -61.621, 16.287, -61.619, 16.281, -61.627,
+    16.275, -61.624, 16.279, -61.612, 16.268, -61.614, 16.270, -61.606, 16.282, -61.599, 16.275, -61.597,
+    16.269, -61.601, 16.266, -61.595, 16.270, -61.584, 16.284, -61.580, 16.282, -61.570, 16.287, -61.565,
+    16.283, -61.562, 16.286, -61.559, 16.282, -61.553, 16.277, -61.556, 16.280, -61.560, 16.276, -61.561,
+    16.273, -61.555, 16.277, -61.555, 16.278, -61.550, 16.256, -61.547, 16.250, -61.553, 16.242, -61.548,
+    16.236, -61.551, 16.232, -61.549, 16.231, -61.542, 16.228, -61.547, 16.225, -61.545, 16.223, -61.548,
+    16.225, -61.553, 16.235, -61.559, 16.232, -61.564, 16.236, -61.567, 16.237, -61.580, 16.233, -61.584,
+    16.218, -61.588, 16.205, -61.583, 16.193, -61.590, 16.181, -61.586, 16.179, -61.580, 16.173, -61.580,
+    16.168, -61.585, 16.156, -61.582, 16.150, -61.574, 16.143, -61.578, 16.137, -61.573, 16.134, -61.563,
+    16.130, -61.561, 16.117, -61.570, 16.111, -61.569, 16.108, -61.563, 16.102, -61.561, 16.063, -61.561,
+    16.055, -61.555, 16.043, -61.564, 16.034, -61.565, 16.022, -61.573, 15.991, -61.612, 15.982, -61.614,
+    15.977, -61.620, 15.972, -61.619, 15.972, -61.627, 15.966, -61.635, 15.970, -61.649, 15.960, -61.659,
+    15.964, -61.663, 15.962, -61.669, 15.951, -61.680, 15.947, -61.700, 15.948, -61.707, 15.971, -61.710,
+    15.983, -61.715, 15.988, -61.726, 16.009, -61.746, 16.034, -61.751, 16.059, -61.770, 16.086, -61.769,
+    16.089, -61.767, 16.091, -61.773, 16.095, -61.770, 16.104, -61.775, 16.125, -61.774, 16.131, -61.770,
+    16.136, -61.772, 16.140, -61.780, 16.149, -61.775, 16.171, -61.776, 16.176, -61.784, 16.188, -61.782,
+    16.195, -61.788, 16.214, -61.782, 16.227, -61.786, 16.243, -61.802, 16.268, -61.806,
+  ],
+  <double>[
+    16.218, -61.530, 16.222, -61.532, 16.217, -61.526, 16.221, -61.523, 16.220, -61.529, 16.223, -61.527,
+    16.225, -61.533, 16.227, -61.530, 16.229, -61.534, 16.234, -61.533, 16.237, -61.540, 16.244, -61.541,
+    16.252, -61.550, 16.254, -61.547, 16.280, -61.547, 16.288, -61.554, 16.287, -61.551, 16.292, -61.546,
+    16.290, -61.541, 16.301, -61.547, 16.306, -61.537, 16.316, -61.534, 16.331, -61.536, 16.337, -61.528,
+    16.339, -61.530, 16.345, -61.523, 16.342, -61.508, 16.345, -61.504, 16.350, -61.506, 16.354, -61.494,
+    16.355, -61.500, 16.361, -61.496, 16.364, -61.501, 16.370, -61.496, 16.377, -61.495, 16.382, -61.498,
+    16.389, -61.506, 16.386, -61.509, 16.393, -61.524, 16.400, -61.529, 16.424, -61.533, 16.437, -61.538,
+    16.438, -61.541, 16.455, -61.535, 16.471, -61.518, 16.474, -61.508, 16.484, -61.504, 16.491, -61.486,
+    16.511, -61.473, 16.510, -61.467, 16.514, -61.465, 16.507, -61.467, 16.505, -61.461, 16.499, -61.461,
+    16.498, -61.452, 16.500, -61.444, 16.489, -61.441, 16.491, -61.439, 16.488, -61.434, 16.476, -61.425,
+    16.476, -61.420, 16.467, -61.410, 16.448, -61.407, 16.445, -61.403, 16.430, -61.398, 16.411, -61.400,
+    16.407, -61.405, 16.385, -61.405, 16.360, -61.393, 16.341, -61.376, 16.339, -61.368, 16.335, -61.369,
+    16.338, -61.365, 16.334, -61.352, 16.336, -61.347, 16.330, -61.342, 16.333, -61.340, 16.334, -61.334,
+    16.332, -61.313, 16.325, -61.305, 16.328, -61.297, 16.323, -61.297, 16.322, -61.286, 16.309, -61.266,
+    16.305, -61.266, 16.304, -61.260, 16.273, -61.243, 16.255, -61.207, 16.255, -61.199, 16.258, -61.199,
+    16.254, -61.186, 16.248, -61.179, 16.249, -61.176, 16.243, -61.175, 16.250, -61.191, 16.256, -61.256,
+    16.251, -61.264, 16.253, -61.268, 16.250, -61.266, 16.251, -61.279, 16.243, -61.294, 16.240, -61.317,
+    16.244, -61.323, 16.241, -61.324, 16.242, -61.339, 16.237, -61.348, 16.232, -61.370, 16.222, -61.379,
+    16.224, -61.390, 16.217, -61.394, 16.218, -61.403, 16.213, -61.407, 16.208, -61.425, 16.210, -61.427,
+    16.209, -61.438, 16.203, -61.444, 16.201, -61.458, 16.197, -61.464, 16.205, -61.486, 16.206, -61.507,
+    16.216, -61.510, 16.213, -61.522, 16.218, -61.530,
+  ],
+  <double>[
+    15.950, -61.323, 15.954, -61.319, 15.976, -61.319, 15.979, -61.307, 15.986, -61.306, 15.988, -61.302,
+    16.003, -61.291, 16.003, -61.282, 16.007, -61.276, 15.992, -61.253, 15.992, -61.242, 15.987, -61.243,
+    15.986, -61.233, 15.971, -61.230, 15.968, -61.223, 15.964, -61.224, 15.962, -61.219, 15.957, -61.217,
+    15.949, -61.205, 15.930, -61.195, 15.916, -61.197, 15.901, -61.205, 15.895, -61.218, 15.888, -61.222,
+    15.874, -61.243, 15.867, -61.279, 15.881, -61.315, 15.898, -61.331, 15.904, -61.329, 15.941, -61.337,
+    15.950, -61.323,
+  ],
+  <double>[
+    16.350, -61.010, 16.336, -61.002, 16.332, -61.005, 16.328, -61.019, 16.307, -61.051, 16.303, -61.074,
+    16.296, -61.091, 16.290, -61.096, 16.295, -61.098, 16.303, -61.098, 16.312, -61.091, 16.312, -61.079,
+    16.319, -61.075, 16.320, -61.065, 16.332, -61.049, 16.331, -61.046, 16.341, -61.031, 16.344, -61.020,
+    16.349, -61.017, 16.350, -61.010,
+  ],
+  <double>[
+    15.853, -61.593, 15.857, -61.607, 15.859, -61.605, 15.860, -61.600, 15.865, -61.600, 15.864, -61.584,
+    15.869, -61.582, 15.876, -61.585, 15.881, -61.582, 15.873, -61.578, 15.884, -61.574, 15.879, -61.568,
+    15.872, -61.571, 15.872, -61.566, 15.867, -61.577, 15.856, -61.577, 15.859, -61.589, 15.853, -61.593,
+  ],
+  <double>[
+    15.840, -61.634, 15.849, -61.651, 15.861, -61.647, 15.863, -61.640, 15.870, -61.636, 15.867, -61.629,
+    15.866, -61.623, 15.859, -61.624, 15.855, -61.614, 15.852, -61.618, 15.855, -61.620, 15.840, -61.634,
+  ],
+  <double>[
+    16.345, -61.587, 16.346, -61.592, 16.342, -61.597, 16.353, -61.590, 16.349, -61.579, 16.345, -61.581,
+    16.345, -61.587,
+  ],
+  <double>[
+    16.167, -61.120, 16.172, -61.131, 16.174, -61.110, 16.171, -61.107, 16.169, -61.109, 16.167, -61.120,
+  ],
+  <double>[
+    15.832, -61.586, 15.835, -61.597, 15.840, -61.594, 15.843, -61.592, 15.839, -61.587, 15.832, -61.586,
+  ],
+  <double>[
+    15.872, -61.594, 15.877, -61.602, 15.877, -61.597, 15.877, -61.591, 15.872, -61.594,
+  ],
+  <double>[
+    16.176, -61.106, 16.176, -61.114, 16.180, -61.106, 16.180, -61.103, 16.176, -61.106,
+  ],
+];
+
+const List<List<double>> _kMapMartinique = <List<double>>[
+  <double>[
+    14.628, -61.118, 14.633, -61.130, 14.633, -61.136, 14.643, -61.140, 14.650, -61.152, 14.655, -61.153,
+    14.657, -61.157, 14.664, -61.159, 14.689, -61.177, 14.709, -61.185, 14.738, -61.177, 14.746, -61.177,
+    14.757, -61.185, 14.767, -61.198, 14.780, -61.205, 14.783, -61.215, 14.798, -61.223, 14.803, -61.227,
+    14.807, -61.226, 14.812, -61.229, 14.822, -61.229, 14.831, -61.226, 14.846, -61.219, 14.848, -61.215,
+    14.854, -61.213, 14.862, -61.207, 14.868, -61.188, 14.875, -61.181, 14.878, -61.160, 14.878, -61.139,
+    14.863, -61.098, 14.854, -61.090, 14.852, -61.081, 14.847, -61.078, 14.844, -61.071, 14.843, -61.064,
+    14.834, -61.057, 14.833, -61.050, 14.837, -61.043, 14.831, -61.038, 14.830, -61.029, 14.823, -61.032,
+    14.822, -61.023, 14.813, -61.021, 14.808, -61.017, 14.807, -61.011, 14.811, -61.007, 14.809, -61.007,
+    14.809, -61.002, 14.798, -61.004, 14.794, -60.998, 14.788, -60.997, 14.786, -60.991, 14.778, -60.987,
+    14.779, -60.981, 14.778, -60.980, 14.774, -60.983, 14.769, -60.979, 14.768, -60.974, 14.763, -60.973,
+    14.761, -60.968, 14.753, -60.967, 14.748, -60.965, 14.748, -60.962, 14.745, -60.963, 14.738, -60.961,
+    14.737, -60.955, 14.748, -60.952, 14.757, -60.944, 14.760, -60.935, 14.762, -60.935, 14.763, -60.925,
+    14.758, -60.920, 14.762, -60.912, 14.769, -60.909, 14.766, -60.908, 14.770, -60.897, 14.780, -60.888,
+    14.780, -60.886, 14.777, -60.885, 14.775, -60.875, 14.774, -60.877, 14.772, -60.873, 14.770, -60.875,
+    14.768, -60.873, 14.766, -60.876, 14.758, -60.873, 14.758, -60.879, 14.768, -60.884, 14.765, -60.886,
+    14.767, -60.892, 14.762, -60.893, 14.761, -60.897, 14.758, -60.897, 14.753, -60.888, 14.748, -60.891,
+    14.749, -60.895, 14.744, -60.899, 14.740, -60.891, 14.736, -60.892, 14.737, -60.896, 14.733, -60.896,
+    14.737, -60.903, 14.736, -60.910, 14.744, -60.912, 14.751, -60.926, 14.751, -60.936, 14.743, -60.941,
+    14.743, -60.943, 14.738, -60.944, 14.734, -60.938, 14.733, -60.944, 14.728, -60.946, 14.723, -60.945,
+    14.721, -60.940, 14.718, -60.939, 14.716, -60.934, 14.721, -60.931, 14.721, -60.925, 14.719, -60.929,
+    14.715, -60.929, 14.712, -60.934, 14.708, -60.933, 14.708, -60.925, 14.712, -60.919, 14.716, -60.918,
+    14.716, -60.914, 14.703, -60.914, 14.700, -60.909, 14.702, -60.903, 14.700, -60.903, 14.699, -60.901,
+    14.695, -60.902, 14.696, -60.907, 14.688, -60.911, 14.692, -60.913, 14.687, -60.929, 14.683, -60.929,
+    14.679, -60.925, 14.679, -60.930, 14.684, -60.937, 14.675, -60.938, 14.672, -60.943, 14.669, -60.943,
+    14.665, -60.939, 14.665, -60.935, 14.653, -60.929, 14.655, -60.920, 14.663, -60.917, 14.666, -60.912,
+    14.662, -60.909, 14.662, -60.906, 14.667, -60.906, 14.666, -60.903, 14.662, -60.902, 14.665, -60.897,
+    14.661, -60.899, 14.661, -60.895, 14.659, -60.894, 14.660, -60.891, 14.666, -60.890, 14.665, -60.883,
+    14.653, -60.886, 14.657, -60.889, 14.651, -60.890, 14.649, -60.896, 14.653, -60.903, 14.650, -60.902,
+    14.648, -60.906, 14.641, -60.896, 14.641, -60.889, 14.639, -60.895, 14.636, -60.895, 14.636, -60.891,
+    14.631, -60.891, 14.632, -60.895, 14.628, -60.895, 14.629, -60.898, 14.621, -60.899, 14.619, -60.889,
+    14.621, -60.887, 14.615, -60.887, 14.619, -60.884, 14.618, -60.881, 14.621, -60.877, 14.620, -60.870,
+    14.617, -60.869, 14.616, -60.876, 14.612, -60.878, 14.601, -60.868, 14.600, -60.872, 14.596, -60.872,
+    14.594, -60.868, 14.590, -60.868, 14.589, -60.859, 14.595, -60.852, 14.590, -60.852, 14.588, -60.848,
+    14.585, -60.850, 14.583, -60.846, 14.583, -60.852, 14.580, -60.852, 14.579, -60.844, 14.575, -60.854,
+    14.568, -60.852, 14.571, -60.843, 14.567, -60.849, 14.565, -60.848, 14.567, -60.841, 14.559, -60.845,
+    14.560, -60.841, 14.570, -60.830, 14.568, -60.825, 14.550, -60.839, 14.543, -60.829, 14.537, -60.827,
+    14.535, -60.829, 14.536, -60.834, 14.533, -60.837, 14.531, -60.833, 14.534, -60.827, 14.530, -60.824,
+    14.521, -60.826, 14.524, -60.830, 14.523, -60.835, 14.518, -60.833, 14.516, -60.836, 14.512, -60.837,
+    14.510, -60.835, 14.515, -60.828, 14.513, -60.824, 14.496, -60.823, 14.493, -60.821, 14.495, -60.818,
+    14.480, -60.811, 14.473, -60.814, 14.472, -60.819, 14.476, -60.820, 14.472, -60.824, 14.469, -60.819,
+    14.460, -60.814, 14.460, -60.809, 14.460, -60.816, 14.452, -60.824, 14.446, -60.823, 14.437, -60.825,
+    14.433, -60.834, 14.423, -60.835, 14.422, -60.841, 14.427, -60.843, 14.427, -60.849, 14.422, -60.850,
+    14.423, -60.847, 14.419, -60.847, 14.421, -60.843, 14.416, -60.845, 14.415, -60.838, 14.411, -60.839,
+    14.413, -60.846, 14.404, -60.855, 14.397, -60.856, 14.395, -60.869, 14.397, -60.878, 14.401, -60.877,
+    14.405, -60.884, 14.410, -60.887, 14.414, -60.885, 14.421, -60.893, 14.427, -60.886, 14.438, -60.880,
+    14.448, -60.885, 14.452, -60.884, 14.446, -60.878, 14.449, -60.876, 14.448, -60.872, 14.457, -60.873,
+    14.455, -60.864, 14.458, -60.867, 14.463, -60.862, 14.470, -60.866, 14.469, -60.872, 14.472, -60.877,
+    14.468, -60.878, 14.466, -60.883, 14.448, -60.899, 14.452, -60.900, 14.461, -60.911, 14.469, -60.910,
+    14.468, -60.916, 14.472, -60.917, 14.467, -60.919, 14.462, -60.934, 14.466, -60.943, 14.465, -60.956,
+    14.473, -60.965, 14.468, -60.974, 14.471, -60.978, 14.476, -60.976, 14.482, -60.980, 14.479, -60.985,
+    14.473, -60.985, 14.479, -60.992, 14.468, -60.990, 14.466, -60.992, 14.469, -60.999, 14.479, -61.004,
+    14.474, -61.008, 14.471, -61.006, 14.481, -61.019, 14.477, -61.033, 14.471, -61.044, 14.458, -61.049,
+    14.454, -61.056, 14.458, -61.065, 14.468, -61.070, 14.468, -61.077, 14.470, -61.082, 14.476, -61.083,
+    14.480, -61.079, 14.489, -61.080, 14.492, -61.083, 14.493, -61.091, 14.498, -61.090, 14.499, -61.084,
+    14.505, -61.085, 14.508, -61.101, 14.514, -61.097, 14.525, -61.094, 14.525, -61.090, 14.528, -61.090,
+    14.527, -61.088, 14.534, -61.088, 14.537, -61.081, 14.542, -61.077, 14.540, -61.068, 14.542, -61.065,
+    14.551, -61.061, 14.552, -61.054, 14.562, -61.052, 14.557, -61.051, 14.560, -61.049, 14.551, -61.052,
+    14.552, -61.045, 14.557, -61.038, 14.550, -61.037, 14.547, -61.044, 14.541, -61.041, 14.541, -61.030,
+    14.537, -61.032, 14.537, -61.028, 14.535, -61.027, 14.540, -61.023, 14.539, -61.018, 14.534, -61.017,
+    14.535, -61.014, 14.542, -61.008, 14.541, -61.006, 14.536, -61.007, 14.544, -61.001, 14.547, -60.994,
+    14.551, -60.997, 14.552, -60.993, 14.547, -60.991, 14.550, -60.990, 14.554, -60.992, 14.555, -60.996,
+    14.559, -60.995, 14.561, -60.998, 14.560, -61.001, 14.562, -61.004, 14.561, -61.011, 14.568, -61.011,
+    14.571, -61.014, 14.578, -61.010, 14.579, -61.014, 14.583, -61.016, 14.585, -61.024, 14.592, -61.024,
+    14.596, -61.016, 14.601, -61.020, 14.602, -61.014, 14.603, -61.022, 14.612, -61.019, 14.613, -61.024,
+    14.606, -61.032, 14.606, -61.040, 14.593, -61.037, 14.596, -61.041, 14.594, -61.047, 14.598, -61.049,
+    14.595, -61.060, 14.604, -61.057, 14.604, -61.059, 14.600, -61.061, 14.603, -61.066, 14.597, -61.066,
+    14.601, -61.068, 14.603, -61.071, 14.599, -61.090, 14.619, -61.105, 14.626, -61.111, 14.628, -61.118,
+  ],
+  <double>[
+    14.608, -60.862, 14.613, -60.857, 14.614, -60.853, 14.612, -60.852, 14.610, -60.850, 14.611, -60.857,
+    14.608, -60.862,
+  ],
+  <double>[
+    14.690, -60.889, 14.696, -60.899, 14.697, -60.889, 14.693, -60.879, 14.692, -60.888, 14.690, -60.889,
+  ],
+];
+
+const List<List<double>> _kMapReunion = <List<double>>[
+  <double>[
+    -21.110, 55.254, -21.091, 55.231, -21.077, 55.221, -21.058, 55.222, -21.053, 55.226, -21.055, 55.224,
+    -21.050, 55.221, -21.038, 55.217, -21.018, 55.235, -21.020, 55.246, -21.016, 55.257, -21.001, 55.277,
+    -20.978, 55.283, -20.955, 55.277, -20.949, 55.281, -20.937, 55.281, -20.938, 55.284, -20.945, 55.282,
+    -20.939, 55.284, -20.941, 55.286, -20.935, 55.287, -20.933, 55.290, -20.931, 55.286, -20.936, 55.286,
+    -20.935, 55.283, -20.926, 55.284, -20.923, 55.290, -20.929, 55.304, -20.928, 55.318, -20.931, 55.319,
+    -20.933, 55.315, -20.935, 55.325, -20.930, 55.325, -20.926, 55.322, -20.929, 55.324, -20.928, 55.330,
+    -20.922, 55.345, -20.911, 55.352, -20.908, 55.360, -20.899, 55.370, -20.882, 55.395, -20.874, 55.421,
+    -20.877, 55.439, -20.872, 55.451, -20.885, 55.471, -20.886, 55.490, -20.882, 55.503, -20.891, 55.537,
+    -20.893, 55.535, -20.895, 55.542, -20.895, 55.551, -20.892, 55.559, -20.894, 55.574, -20.898, 55.582,
+    -20.896, 55.592, -20.911, 55.621, -20.911, 55.629, -20.917, 55.651, -20.925, 55.665, -20.944, 55.683,
+    -20.972, 55.699, -21.011, 55.701, -21.027, 55.707, -21.032, 55.718, -21.045, 55.726, -21.048, 55.731,
+    -21.060, 55.731, -21.069, 55.737, -21.089, 55.756, -21.101, 55.763, -21.107, 55.771, -21.122, 55.780,
+    -21.126, 55.786, -21.124, 55.792, -21.127, 55.800, -21.137, 55.810, -21.144, 55.826, -21.153, 55.828,
+    -21.160, 55.835, -21.171, 55.833, -21.183, 55.837, -21.186, 55.832, -21.186, 55.826, -21.203, 55.825,
+    -21.209, 55.819, -21.228, 55.809, -21.239, 55.808, -21.260, 55.802, -21.279, 55.804, -21.287, 55.808,
+    -21.310, 55.804, -21.326, 55.806, -21.331, 55.809, -21.351, 55.797, -21.366, 55.775, -21.363, 55.756,
+    -21.368, 55.751, -21.370, 55.727, -21.377, 55.709, -21.375, 55.682, -21.384, 55.671, -21.383, 55.659,
+    -21.389, 55.647, -21.384, 55.642, -21.383, 55.633, -21.387, 55.609, -21.379, 55.598, -21.376, 55.590,
+    -21.372, 55.587, -21.376, 55.572, -21.371, 55.555, -21.374, 55.551, -21.371, 55.550, -21.364, 55.539,
+    -21.361, 55.524, -21.351, 55.501, -21.350, 55.488, -21.352, 55.484, -21.344, 55.479, -21.345, 55.470,
+    -21.341, 55.460, -21.335, 55.454, -21.332, 55.455, -21.328, 55.449, -21.326, 55.430, -21.322, 55.420,
+    -21.314, 55.412, -21.305, 55.406, -21.292, 55.391, -21.285, 55.367, -21.281, 55.339, -21.273, 55.332,
+    -21.270, 55.335, -21.259, 55.331, -21.253, 55.320, -21.249, 55.321, -21.240, 55.311, -21.230, 55.293,
+    -21.207, 55.285, -21.202, 55.281, -21.183, 55.287, -21.161, 55.287, -21.153, 55.281, -21.150, 55.273,
+    -21.144, 55.270, -21.132, 55.271, -21.114, 55.253, -21.110, 55.254,
+  ],
+];
+
+const List<List<double>> _kMapNouvelleCaledonie = <List<double>>[
+  <double>[
+    -22.238, 167.033, -22.255, 167.015, -22.285, 167.025, -22.329, 167.007, -22.344, 166.993, -22.334, 166.989,
+    -22.348, 166.964, -22.365, 166.968, -22.395, 166.917, -22.392, 166.892, -22.371, 166.925, -22.373, 166.903,
+    -22.322, 166.874, -22.351, 166.860, -22.338, 166.845, -22.316, 166.835, -22.311, 166.849, -22.297, 166.842,
+    -22.314, 166.824, -22.343, 166.820, -22.366, 166.824, -22.378, 166.842, -22.375, 166.802, -22.392, 166.777,
+    -22.375, 166.741, -22.344, 166.759, -22.344, 166.719, -22.334, 166.705, -22.316, 166.712, -22.307, 166.669,
+    -22.277, 166.633, -22.289, 166.601, -22.272, 166.557, -22.250, 166.565, -22.238, 166.547, -22.235, 166.507,
+    -22.287, 166.478, -22.289, 166.453, -22.307, 166.460, -22.307, 166.435, -22.248, 166.446, -22.246, 166.417,
+    -22.226, 166.399, -22.228, 166.431, -22.214, 166.453, -22.204, 166.428, -22.172, 166.431, -22.172, 166.392,
+    -22.201, 166.381, -22.228, 166.345, -22.221, 166.338, -22.201, 166.349, -22.172, 166.316, -22.145, 166.327,
+    -22.155, 166.313, -22.149, 166.287, -22.165, 166.269, -22.152, 166.219, -22.118, 166.208, -22.086, 166.158,
+    -22.105, 166.129, -22.091, 166.107, -22.062, 166.118, -22.073, 166.151, -22.056, 166.151, -22.029, 166.118,
+    -22.035, 166.165, -22.025, 166.165, -22.008, 166.136, -21.958, 166.136, -21.943, 166.071, -21.926, 166.082,
+    -21.914, 166.064, -21.892, 166.061, -21.910, 166.039, -21.941, 166.035, -21.939, 166.007, -21.964, 166.003,
+    -21.861, 165.873, -21.858, 165.812, -21.843, 165.809, -21.851, 165.830, -21.816, 165.794, -21.792, 165.801,
+    -21.791, 165.780, -21.816, 165.780, -21.811, 165.765, -21.720, 165.733, -21.762, 165.679, -21.730, 165.679,
+    -21.726, 165.650, -21.742, 165.643, -21.677, 165.506, -21.652, 165.474, -21.623, 165.485, -21.627, 165.463,
+    -21.617, 165.477, -21.606, 165.463, -21.623, 165.413, -21.576, 165.290, -21.515, 165.258, -21.483, 165.175,
+    -21.460, 165.153, -21.372, 165.110, -21.395, 165.074, -21.377, 165.063, -21.389, 165.045, -21.384, 165.027,
+    -21.365, 165.045, -21.348, 165.042, -21.343, 165.006, -21.318, 165.009, -21.303, 164.984, -21.350, 164.973,
+    -21.346, 164.945, -21.336, 164.937, -21.303, 164.952, -21.286, 164.919, -21.183, 164.833, -21.115, 164.826,
+    -21.103, 164.819, -21.110, 164.801, -21.083, 164.808, -21.076, 164.786, -21.064, 164.790, -21.083, 164.757,
+    -21.059, 164.747, -21.061, 164.729, -21.090, 164.711, -21.024, 164.682, -21.014, 164.664, -21.002, 164.682,
+    -20.973, 164.635, -20.965, 164.660, -20.946, 164.657, -20.933, 164.624, -20.918, 164.621, -20.928, 164.599,
+    -20.897, 164.559, -20.891, 164.520, -20.864, 164.502, -20.848, 164.462, -20.788, 164.390, -20.759, 164.365,
+    -20.754, 164.401, -20.739, 164.412, -20.725, 164.405, -20.703, 164.358, -20.576, 164.286, -20.583, 164.268,
+    -20.565, 164.257, -20.526, 164.192, -20.433, 164.160, -20.411, 164.124, -20.391, 164.120, -20.397, 164.156,
+    -20.370, 164.171, -20.338, 164.171, -20.306, 164.145, -20.294, 164.073, -20.261, 164.073, -20.301, 164.041,
+    -20.264, 163.994, -20.230, 164.016, -20.239, 164.048, -20.227, 164.055, -20.193, 164.034, -20.178, 164.052,
+    -20.151, 164.048, -20.141, 164.034, -20.151, 163.991, -20.124, 164.005, -20.110, 163.987, -20.083, 163.991,
+    -20.083, 164.012, -20.109, 164.052, -20.149, 164.077, -20.164, 164.109, -20.247, 164.181, -20.286, 164.243,
+    -20.281, 164.293, -20.320, 164.318, -20.321, 164.336, -20.276, 164.311, -20.242, 164.304, -20.235, 164.315,
+    -20.300, 164.495, -20.404, 164.595, -20.485, 164.739, -20.583, 164.829, -20.646, 164.919, -20.685, 164.948,
+    -20.685, 164.988, -20.733, 165.060, -20.754, 165.168, -20.769, 165.186, -20.764, 165.218, -20.813, 165.265,
+    -20.884, 165.279, -20.928, 165.330, -20.950, 165.413, -21.019, 165.395, -21.056, 165.405, -21.181, 165.600,
+    -21.206, 165.614, -21.186, 165.557, -21.206, 165.567, -21.227, 165.603, -21.269, 165.621, -21.292, 165.708,
+    -21.309, 165.726, -21.303, 165.755, -21.316, 165.780, -21.363, 165.809, -21.360, 165.827, -21.402, 165.837,
+    -21.419, 165.855, -21.384, 165.848, -21.379, 165.870, -21.397, 165.884, -21.379, 165.891, -21.357, 165.877,
+    -21.362, 165.895, -21.456, 165.949, -21.460, 165.924, -21.493, 165.971, -21.503, 165.967, -21.497, 165.992,
+    -21.436, 165.963, -21.411, 165.971, -21.453, 166.021, -21.463, 166.064, -21.480, 166.050, -21.487, 166.068,
+    -21.529, 166.075, -21.517, 166.118, -21.618, 166.255, -21.659, 166.370, -21.666, 166.341, -21.693, 166.356,
+    -21.713, 166.424, -21.875, 166.572, -21.939, 166.662, -21.926, 166.673, -21.953, 166.719, -21.981, 166.683,
+    -21.986, 166.759, -22.015, 166.777, -22.035, 166.874, -22.079, 166.939, -22.111, 166.961, -22.145, 166.961,
+    -22.164, 166.946, -22.170, 166.971, -22.238, 167.033,
+  ],
+  <double>[
+    -21.027, 167.432, -21.064, 167.465, -21.075, 167.432, -21.147, 167.425, -21.179, 167.389, -21.164, 167.331,
+    -21.134, 167.321, -21.124, 167.281, -21.091, 167.267, -21.083, 167.177, -21.053, 167.119, -20.987, 167.061,
+    -20.960, 167.069, -20.912, 167.022, -20.916, 167.083, -20.902, 167.123, -20.809, 167.191, -20.788, 167.184,
+    -20.761, 167.119, -20.769, 167.043, -20.737, 167.047, -20.706, 167.079, -20.710, 167.166, -20.683, 167.180,
+    -20.673, 167.213, -20.713, 167.303, -20.730, 167.310, -20.784, 167.281, -20.850, 167.303, -20.894, 167.281,
+    -20.929, 167.331, -20.941, 167.385, -20.973, 167.403, -21.009, 167.389, -21.027, 167.432,
+  ],
+  <double>[
+    -21.433, 168.138, -21.488, 168.145, -21.556, 168.123, -21.622, 168.127, -21.632, 168.113, -21.659, 168.037,
+    -21.655, 167.994, -21.639, 167.958, -21.610, 167.961, -21.596, 167.911, -21.603, 167.864, -21.590, 167.857,
+    -21.559, 167.889, -21.534, 167.886, -21.500, 167.857, -21.422, 167.835, -21.384, 167.807, -21.373, 167.835,
+    -21.392, 167.904, -21.336, 167.987, -21.394, 167.965, -21.453, 168.008, -21.456, 168.073, -21.433, 168.138,
+  ],
+  <double>[
+    -20.424, 166.637, -20.453, 166.680, -20.470, 166.622, -20.487, 166.604, -20.549, 166.579, -20.593, 166.583,
+    -20.597, 166.629, -20.666, 166.590, -20.695, 166.561, -20.712, 166.514, -20.713, 166.493, -20.700, 166.478,
+    -20.683, 166.511, -20.637, 166.550, -20.531, 166.565, -20.477, 166.601, -20.440, 166.601, -20.406, 166.572,
+    -20.411, 166.561, -20.403, 166.565, -20.384, 166.604, -20.424, 166.637,
+  ],
+  <double>[
+    -22.569, 167.522, -22.613, 167.555, -22.638, 167.555, -22.606, 167.529, -22.611, 167.515, -22.648, 167.522,
+    -22.670, 167.508, -22.645, 167.418, -22.542, 167.432, -22.544, 167.475, -22.569, 167.522,
+  ],
+  <double>[
+    -22.398, 166.802, -22.395, 166.824, -22.412, 166.842, -22.431, 166.842, -22.425, 166.827, -22.446, 166.802,
+    -22.449, 166.820, -22.463, 166.809, -22.451, 166.770, -22.398, 166.802,
+  ],
+  <double>[
+    -19.741, 163.681, -19.764, 163.695, -19.788, 163.670, -19.724, 163.641, -19.646, 163.631, -19.636, 163.616,
+    -19.624, 163.623, -19.646, 163.649, -19.741, 163.681,
+  ],
+  <double>[
+    -20.720, 166.424, -20.720, 166.460, -20.728, 166.453, -20.740, 166.417, -20.732, 166.406, -20.727, 166.392,
+    -20.722, 166.399, -20.720, 166.424,
+  ],
+  <double>[
+    -20.048, 163.983, -20.083, 163.980, -20.068, 163.973, -20.066, 163.947, -20.041, 163.937, -20.001, 163.958,
+    -20.048, 163.983,
+  ],
+  <double>[
+    -20.137, 164.225, -20.158, 164.239, -20.154, 164.221, -20.124, 164.171, -20.105, 164.163, -20.061, 164.171,
+    -20.137, 164.225,
+  ],
+];
+
+// ===========================================================================
+//  CARTE D'OUTRE-MER
+//  Même moteur que la carte de France (zoom, outils, liste, voyage…), avec un
+//  contour et un cadre propres à chaque territoire.
+// ===========================================================================
+/// Un choix sur toute la largeur (catégorie ou territoire).
+Widget _mapChoice({
+  required String label,
+  required int count,
+  required bool selected,
+  required Color color,
+  required VoidCallback onTap,
+  IconData? icon,
+}) {
+  return Padding(
+    padding: const EdgeInsets.only(bottom: 8),
+    child: LuxPress(
+      onTap: () {
+        HapticFeedback.selectionClick();
+        onTap();
+      },
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 220),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(18),
+          color: selected ? color.withOpacity(0.2) : Colors.white.withOpacity(0.05),
+          border: Border.all(
+            color: selected ? color : Colors.white.withOpacity(0.1),
+            width: selected ? 1.5 : 1,
+          ),
+        ),
+        child: Row(
+          children: [
+            if (icon != null) ...[
+              Icon(icon, size: 18, color: selected ? color : ModernTheme.textMuted),
+              const SizedBox(width: 10),
+            ],
+            Expanded(
+              child: LuxText(
+                label,
+                style: TextStyle(
+                  color: selected ? Colors.white : ModernTheme.textMuted,
+                  fontSize: 13.5,
+                  fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              '$count',
+              style: TextStyle(
+                color: selected ? color : ModernTheme.textMuted,
+                fontSize: 12,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class _LabOverseasMap extends StatefulWidget {
+  final LabEnv env;
+  const _LabOverseasMap({required this.env});
+
+  @override
+  State<_LabOverseasMap> createState() => _LabOverseasMapState();
+}
+
+class _LabOverseasMapState extends State<_LabOverseasMap> {
+  String? _territory; // null : « Tout », les quatre territoires ensemble
+  String _cat = 'all'; // catégorie affichée dans la vue « Tout »
+
+  String _label(String terr) =>
+      LabGeo.territoryLabel[terr]![widget.env.lang] ?? LabGeo.territoryLabel[terr]!['fr']!;
+
+  List<LabPlace> _placesOf(String terr) => <LabPlace>[
+    for (final LabPlace p in widget.env.places)
+      if (LabGeo.coords.containsKey(p.key) && LabGeo.overseasTerritory[p.key] == terr) p,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final LabEnv env = widget.env;
+    final String? terr = _territory;
+    final int total =
+    LabGeo.territoryOrder.fold<int>(0, (n, t) => n + _placesOf(t).length);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          env.rtl ? 'اختر الإقليم' : (env.lang == 'en' ? 'Choose a territory' : 'Choisir un territoire'),
+          style: const TextStyle(color: ModernTheme.textLight, fontSize: 12.5, fontWeight: FontWeight.w800),
+        ),
+        const SizedBox(height: 9),
+        _mapChoice(
+          label: env.rtl ? 'الكل' : (env.lang == 'en' ? 'All' : 'Tout'),
+          count: total,
+          selected: terr == null,
+          color: env.color,
+          icon: Icons.public_rounded,
+          onTap: () => setState(() => _territory = null),
+        ),
+        for (final String t in LabGeo.territoryOrder)
+          _mapChoice(
+            label: _label(t),
+            count: _placesOf(t).length,
+            selected: terr == t,
+            color: env.color,
+            onTap: () => setState(() => _territory = t),
+          ),
+        const SizedBox(height: 8),
+        if (terr == null)
+          ..._overview()
+        else
+          _LabMap(
+            key: ValueKey<String>(terr),
+            env: env,
+            region: _kOverseasRegions[terr]!,
+            territory: terr,
+            initialTrip: env.store.trip.isNotEmpty,
+          ),
+      ],
+    );
+  }
+
+  /// Vue « Tout » : les quatre cartes l'une sous l'autre, avec leurs lieux.
+  List<Widget> _overview() {
+    final LabEnv env = widget.env;
+    final List<LabPlace> all = <LabPlace>[
+      for (final String t in LabGeo.territoryOrder) ..._placesOf(t),
+    ];
+    final List<String> cats = <String>[];
+    for (final LabPlace p in all) {
+      if (!cats.contains(p.cat)) cats.add(p.cat);
+    }
+    return <Widget>[
+      Text(
+        env.rtl ? 'استكشف حسب الفئة' : (env.lang == 'en' ? 'Explore by category' : 'Explorer par catégorie'),
+        style: const TextStyle(color: ModernTheme.textLight, fontSize: 12.5, fontWeight: FontWeight.w800),
+      ),
+      const SizedBox(height: 9),
+      _mapChoice(
+        label: env.tr('mpAll'),
+        count: all.length,
+        selected: _cat == 'all',
+        color: env.color,
+        icon: Icons.apps_rounded,
+        onTap: () => setState(() => _cat = 'all'),
+      ),
+      for (final String cat in cats)
+        _mapChoice(
+          label: env.catLabel(cat),
+          count: all.where((p) => p.cat == cat).length,
+          selected: _cat == cat,
+          color: LuxCategory.color(cat),
+          icon: LuxCategory.icon(cat),
+          onTap: () => setState(() => _cat = cat),
+        ),
+      for (final String t in LabGeo.territoryOrder) ..._territoryBlock(t),
+    ];
+  }
+
+  List<Widget> _territoryBlock(String terr) {
+    final LabEnv env = widget.env;
+    final List<LabPlace> places = <LabPlace>[
+      for (final LabPlace p in _placesOf(terr))
+        if (_cat == 'all' || p.cat == _cat) p,
+    ];
+    if (places.isEmpty) return const <Widget>[];
+    final _MapRegion region = _kOverseasRegions[terr]!;
+    return <Widget>[
+      const SizedBox(height: 18),
+      labLabel(Icons.place_rounded, '${_label(terr)} · ${luxPlaces(places.length, env.lang)}', env.color),
+      // Toucher la carte ouvre le territoire avec zoom et outils.
+      LuxPress(
+        onTap: () => setState(() => _territory = terr),
+        child: AspectRatio(
+          aspectRatio: 1.3,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(30),
+            child: DecoratedBox(
+              decoration: const BoxDecoration(
+                gradient: RadialGradient(colors: <Color>[_kSeaLight, _kSeaDeep]),
+              ),
+              child: CustomPaint(
+                size: Size.infinite,
+                painter: _LabMapPainter(
+                  region: region,
+                  cam: region.home,
+                  pulse: 0,
+                  trace: 0,
+                  tilt: 0,
+                  dots: <_MapDot>[
+                    for (final LabPlace p in places)
+                      _MapDot(
+                        p.key,
+                        p.name,
+                        LabGeo.coords[p.key]![0],
+                        LabGeo.coords[p.key]![1],
+                        LuxCategory.color(p.cat),
+                        env.store.visited.contains(p.key),
+                        env.favorites.contains(p.key),
+                      ),
+                  ],
+                  selected: null,
+                  color: env.color,
+                  rtl: env.rtl,
+                  fx: const _MapFx(),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+      const SizedBox(height: 10),
+      for (final LabPlace p in places)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: LabPlaceRow(
+            env: env,
+            place: p,
+            subtitle: env.catLabel(p.cat),
+            trailing: labArrow(env),
+            onTap: () => env.open(context, p.key),
+          ),
+        ),
+    ];
+  }
+}
+
+// ---------------------------------------------------------------------------
+//  ACCÈS AUX CARTES DEPUIS LA PAGE FAVORIS
+//  Réutilise les cartes natives de l'accueil : mêmes repères, zoom et filtres.
+// ---------------------------------------------------------------------------
+Future<void> openFavorisFranceMap(BuildContext context, LabEnv env) async {
+  await Navigator.of(context).push<void>(
+    MaterialPageRoute<void>(
+      builder: (_) => _LabMapPage(env: env),
+    ),
+  );
+}
+
+Future<void> openFavorisOverseasMap(BuildContext context, LabEnv env) async {
+  await Navigator.of(context).push<void>(
+    MaterialPageRoute<void>(
+      builder: (_) => _LabMapPage(env: env, overseas: true),
+    ),
+  );
+}

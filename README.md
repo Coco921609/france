@@ -58,48 +58,161 @@ L’expérience s’articule autour d’une interface sombre et immersive, de gr
 | **07** | **Favoris** — gardez vos découvertes préférées à portée de main |
 | **08** | **Paramètres** — adaptez la langue, le profil et l’apparence de l’application |
 
+## ✦ Aperçu réel de l’application
+
+<p align="center">
+  <strong>16 CAPTURES · ÉCRANS RÉELS DE L’APPLICATION</strong><br>
+  <em>De la première ouverture aux fiches de lieux, découvrez l’interface telle qu’elle apparaît dans France Secrète.</em>
+</p>
+
+<table>
+<tr>
+<td align="center"><strong>Choix de la langue</strong><br><img src="docs/screenshots/01-choix-langue.png" alt="Choix de la langue" width="280"></td>
+<td align="center"><strong>Présentation — Découverte</strong><br><img src="docs/screenshots/02-presentation-decouverte.png" alt="Présentation — Découverte" width="280"></td>
+</tr>
+<tr>
+<td align="center"><strong>Présentation — Évasion</strong><br><img src="docs/screenshots/03-presentation-evasion.png" alt="Présentation — Évasion" width="280"></td>
+<td align="center"><strong>Présentation — Insolite</strong><br><img src="docs/screenshots/04-presentation-insolite.png" alt="Présentation — Insolite" width="280"></td>
+</tr>
+<tr>
+<td align="center"><strong>Présentation — Exploration</strong><br><img src="docs/screenshots/05-presentation-exploration.png" alt="Présentation — Exploration" width="280"></td>
+<td align="center"><strong>Création du profil</strong><br><img src="docs/screenshots/06-profil.png" alt="Création du profil" width="280"></td>
+</tr>
+<tr>
+<td align="center"><strong>Accueil</strong><br><img src="docs/screenshots/07-accueil.png" alt="Accueil" width="280"></td>
+<td align="center"><strong>Paramètres</strong><br><img src="docs/screenshots/08-parametres.png" alt="Paramètres" width="280"></td>
+</tr>
+<tr>
+<td align="center"><strong>Favoris</strong><br><img src="docs/screenshots/09-favoris.png" alt="Favoris" width="280"></td>
+<td align="center"><strong>Château de Versailles</strong><br><img src="docs/screenshots/10-versailles.png" alt="Château de Versailles" width="280"></td>
+</tr>
+<tr>
+<td align="center"><strong>Château de Chambord</strong><br><img src="docs/screenshots/11-chambord.png" alt="Château de Chambord" width="280"></td>
+<td align="center"><strong>Calanque de Sugiton</strong><br><img src="docs/screenshots/12-calanque-de-sugiton.png" alt="Calanque de Sugiton" width="280"></td>
+</tr>
+<tr>
+<td align="center"><strong>Dune du Pilat</strong><br><img src="docs/screenshots/13-dune-du-pilat.png" alt="Dune du Pilat" width="280"></td>
+<td align="center"><strong>Gorges du Verdon</strong><br><img src="docs/screenshots/14-gorges-du-verdon.png" alt="Gorges du Verdon" width="280"></td>
+</tr>
+<tr>
+<td align="center"><strong>Étretat</strong><br><img src="docs/screenshots/15-etretat.png" alt="Étretat" width="280"></td>
+<td align="center"><strong>Mont-Saint-Michel</strong><br><img src="docs/screenshots/16-mont-saint-michel.png" alt="Mont-Saint-Michel" width="280"></td>
+</tr>
+</table>
+
+<sub>Captures réalisées à partir des véritables écrans Flutter du projet. Les fiches présentées sont un échantillon des destinations disponibles dans l’application.</sub>
+
 ## ✦ Le parcours de l’application
 
 <p align="center">
-  <strong>16 CAPTURES AUTHENTIQUES · 1 PAR ÉCRAN · 3 TEMPS DE DÉCOUVERTE</strong><br>
-  <em>Du premier lancement à l’exploration des plus beaux lieux de France.</em>
+  <strong>DE LA PREMIÈRE OUVERTURE À L’EXPLORATION INTERACTIVE</strong><br>
+  <em>Une navigation organisée autour des lieux, des cartes et de votre espace de voyage.</em>
 </p>
 
-### 01 / Entrer dans l’expérience
+### 01 / Première ouverture
 
-<sub>CHOIX DE LA LANGUE · PRÉSENTATION · CRÉATION DU PROFIL</sub>
+Le démarrage s’adapte à l’état enregistré sur l’appareil :
 
-| **01 — Choix de la langue** | **02 — Découvrir France Secrète** |
-|:---:|:---:|
-| <a href="docs/screenshots/01-choix-langue.png"><img src="docs/screenshots/01-choix-langue.png" alt="01 — Choix de la langue" width="220"></a> | <a href="docs/screenshots/02-presentation-decouverte.png"><img src="docs/screenshots/02-presentation-decouverte.png" alt="02 — Découverte" width="220"></a> |
-| **03 — Évasion** | **04 — Trésors insolites** |
-| <a href="docs/screenshots/03-presentation-evasion.png"><img src="docs/screenshots/03-presentation-evasion.png" alt="03 — Évasion" width="220"></a> | <a href="docs/screenshots/04-presentation-insolite.png"><img src="docs/screenshots/04-presentation-insolite.png" alt="04 — Trésors insolites" width="220"></a> |
-| **05 — Prêt à explorer** | **06 — Profil** |
-| <a href="docs/screenshots/05-presentation-exploration.png"><img src="docs/screenshots/05-presentation-exploration.png" alt="05 — Exploration" width="220"></a> | <a href="docs/screenshots/06-profil.png"><img src="docs/screenshots/06-profil.png" alt="06 — Création du profil" width="220"></a> |
+1. **Choix de la langue** — sélection du français, de l’anglais ou de l’arabe.
+2. **Présentation de l’application** — découverte de France Secrète à travers les écrans d’introduction. La langue peut être changée pendant cette présentation.
+3. **Création du profil** — personnalisation du profil avant d’accéder à l’application.
+4. **Accueil** — une fois le profil créé, l’application ouvre directement l’espace principal lors des prochains lancements.
 
-### 02 / Votre espace de découverte
+La langue, le nom, l’avatar, la couleur du thème et l’état du parcours sont conservés localement pour retrouver ses préférences.
 
-<sub>ACCUEIL · PERSONNALISATION · FAVORIS</sub>
+### 02 / L’accueil : quatre familles de lieux
 
-| **07 — Accueil** | **08 — Paramètres** | **09 — Favoris** |
-|:---:|:---:|:---:|
-| <a href="docs/screenshots/07-accueil.png"><img src="docs/screenshots/07-accueil.png" alt="07 — Accueil" width="170"></a> | <a href="docs/screenshots/08-parametres.png"><img src="docs/screenshots/08-parametres.png" alt="08 — Paramètres" width="170"></a> | <a href="docs/screenshots/09-favoris.png"><img src="docs/screenshots/09-favoris.png" alt="09 — Favoris" width="170"></a> |
+L’accueil commence par **« Recommandés ce mois-ci »**, avec une sélection de destinations mise en avant. La section **« Les lieux »** organise ensuite l’exploration en quatre familles :
 
-### 03 / Explorer les lieux
+| FAMILLE | CONTENU |
+|:--|:--|
+| **Châteaux** | Châteaux et patrimoine historique. |
+| **Monuments** | Monuments et lieux historiques. |
+| **Paysages** | Canyons et déserts, montagnes, panoramas et reliefs, calanques et côtes. |
+| **Sites naturels** | Gorges, lacs et cascades, parcs et forêts, curiosités naturelles. |
 
-<sub>PATRIMOINE · CALANQUES · PAYSAGES · NATURE</sub>
+Chaque famille donne accès à ses lieux et à ses sous-catégories. Les fiches sont ouvertes depuis les cartes et les résultats de navigation.
 
-| **10 — Château de Versailles** | **11 — Château de Chambord** |
-|:---:|:---:|
-| <a href="docs/screenshots/10-versailles.png"><img src="docs/screenshots/10-versailles.png" alt="10 — Château de Versailles" width="220"></a> | <a href="docs/screenshots/11-chambord.png"><img src="docs/screenshots/11-chambord.png" alt="11 — Château de Chambord" width="220"></a> |
-| **12 — Calanque de Sugiton** | **13 — Dune du Pilat** |
-| <a href="docs/screenshots/12-calanque-de-sugiton.png"><img src="docs/screenshots/12-calanque-de-sugiton.png" alt="12 — Calanque de Sugiton" width="220"></a> | <a href="docs/screenshots/13-dune-du-pilat.png"><img src="docs/screenshots/13-dune-du-pilat.png" alt="13 — Dune du Pilat" width="220"></a> |
-| **14 — Gorges du Verdon** | **15 — Étretat** |
-| <a href="docs/screenshots/14-gorges-du-verdon.png"><img src="docs/screenshots/14-gorges-du-verdon.png" alt="14 — Gorges du Verdon" width="220"></a> | <a href="docs/screenshots/15-etretat.png"><img src="docs/screenshots/15-etretat.png" alt="15 — Étretat" width="220"></a> |
-| **16 — Mont-Saint-Michel** | |
-| <a href="docs/screenshots/16-mont-saint-michel.png"><img src="docs/screenshots/16-mont-saint-michel.png" alt="16 — Mont-Saint-Michel" width="220"></a> | |
+### 03 / Rechercher et parcourir les lieux
 
-<sub>Cliquez sur une image pour consulter la capture originale en grand format. Les captures sont générées depuis les véritables écrans Flutter, et non à partir de photographies promotionnelles.</sub>
+Le champ de recherche permet de retrouver une destination dans les lieux enregistrés dans l’application. Les résultats peuvent être parcourus par famille et par catégorie. L’interface prévoit également les états sans résultat et les suggestions pour affiner la recherche.
+
+La navigation conserve une organisation cohérente entre les différentes familles : on peut revenir à l’accueil, ouvrir une catégorie, consulter un lieu puis poursuivre l’exploration.
+
+### 04 / Les cartes : France et Outre-mer
+
+Deux cartes dédiées sont accessibles depuis l’accueil et la barre latérale :
+
+- **Carte de France** — les lieux de l’application sont positionnés sur la carte. Les repères ouvrent les destinations correspondantes ; le zoom aide à distinguer les lieux proches.
+- **Carte d’Outre-mer** — une carte séparée permet d’explorer les lieux ultramarins, notamment en Guadeloupe, en Martinique, à La Réunion et en Nouvelle-Calédonie.
+
+Les cartes disposent de filtres par catégorie et d’informations sur les lieux. Elles permettent aussi de distinguer les lieux visités, ceux à découvrir et les favoris.
+
+### 05 / L’Atelier Voyage : 44 fonctionnalités
+
+L’Atelier Voyage est un espace dédié à la préparation, au suivi et à la personnalisation des découvertes. Il regroupe **44 fonctionnalités** :
+
+| N° | FONCTIONNALITÉ | N° | FONCTIONNALITÉ |
+|:--:|:--|:--:|:--|
+| 01 | Recherche tolérante aux fautes | 11 | Humeur du jour |
+| 02 | Historique de recherche | 12 | Quiz « Devine le lieu » |
+| 03 | Tri intelligent (5 modes) | 13 | Passeport & tampons |
+| 04 | Filtre « saison idéale » | 14 | Carnet de voyage (notes) |
+| 05 | Filtre niveau d’effort | 15 | Itinéraire réordonnable |
+| 06 | Filtre durée de visite | 16 | Comparateur de 2 lieux |
+| 07 | Mode Zen | 17 | Compte à rebours du voyage |
+| 08 | Mosaïque / liste / grille | 18 | Valise intelligente |
+| 09 | Lieux « visités » | 19 | Série quotidienne + lieu du jour |
+| 10 | Roulette « Surprends-moi » | 20 | Partage du voyage en texte |
+| 21 | ADN du voyageur | 31 | Cagnotte voyage |
+| 22 | Lieux jumeaux | 32 | Bingo des lieux |
+| 23 | Escapade express | 33 | Journée type |
+| 24 | Quand partir ? | 34 | Duel de lieux |
+| 25 | Capsule temporelle | 35 | Carte postale |
+| 26 | Défi photo du jour | 36 | Paires de lieux |
+| 27 | Palette du lieu | 37 | Pause contemplation |
+| 28 | Trophées | 38 | Bilan du voyage |
+| 29 | Carte du jour | 39 | Journal d’humeur |
+| 30 | Duo | 40 | Notes & podium |
+| 41 | Road-trip malin | 43 | Constellation de France |
+| 42 | Heure dorée | 44 | Carte de France |
+
+Ces outils couvrent notamment la recherche, les filtres, les saisons, les notes, les défis, les jeux, les itinéraires, la préparation du départ et le suivi des lieux visités. Les données de l’Atelier sont conservées localement sur l’appareil.
+
+### 06 / La Carte de France enrichie : 10 outils cartographiques
+
+La carte intégrée à l’Atelier ajoute des outils directement liés à l’exploration géographique :
+
+1. **Saisons vivantes**
+2. **Rayon d’escapade**
+3. **Boucle éclair**
+4. **Voisins**
+5. **Règle magique**
+6. **Vol cinématique**
+7. **Relief 3D**
+8. **Humeur & effort**
+9. **Défi « Place-le ! »**
+10. **Mon voyage**, avec les notes sur la carte
+
+La carte propose également des commandes pour afficher les favoris, filtrer les lieux visités ou à voir, ajouter et retirer des étapes, optimiser ou inverser l’ordre du trajet, afficher le parcours et passer à l’étape suivante.
+
+### 07 / Votre espace personnel
+
+La barre latérale regroupe les accès de l’application :
+
+- **Les lieux** — accueil et quatre familles de découverte, avec leurs sous-catégories dépliables.
+- **Les cartes** — Carte de France et Carte d’Outre-mer.
+- **Mon espace** — Favoris, Atelier Voyage et Paramètres.
+
+Sur grand écran, la barre latérale reste affichée à côté du contenu. Sur téléphone, elle s’ouvre sous forme de panneau coulissant. Les favoris permettent de retrouver les lieux enregistrés ; les paramètres servent à modifier les préférences et la personnalisation du profil.
+
+### 08 / Un parcours disponible en trois langues
+
+Les principaux espaces de navigation et les fonctionnalités de l’Atelier proposent des libellés en **français, anglais et arabe**. L’interface prend en charge le sens de lecture de droite à gauche pour l’arabe.
+
+<p align="center">
+  <em>France Secrète relie la découverte des lieux, les cartes interactives et les outils personnels de préparation du voyage dans une seule expérience.</em>
+</p>
 
 ## ✦ Carte de France — 55 lieux qui ressemblent à l’étranger
 
