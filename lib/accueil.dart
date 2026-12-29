@@ -736,6 +736,10 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
   Map<String, String>? _selectedVoice;
   List<Map<String, String>> _availableVoices = [];
   String _selectedVoiceGender = 'female';
+  double _voiceRate = 1.0;
+  double _voiceVolume = 1.0;
+  bool _voicePaused = false;
+  String _lastVoiceText = '';
 
 
   final Map<String, Map<String, String>> _translations = {
@@ -1598,6 +1602,8 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       await _voice.setLanguage(_voiceLocale);
       final prefs = await SharedPreferences.getInstance();
       _selectedVoiceGender = prefs.getString('france_voice_gender') ?? 'female';
+      _voiceRate = prefs.getDouble('france_voice_rate') ?? 1.0;
+      _voiceVolume = prefs.getDouble('france_voice_volume') ?? 1.0;
       final savedName = prefs.getString('france_voice_name');
       if (savedName != null && savedName.isNotEmpty) {
         final voices = await _voice.getVoices;
@@ -1743,6 +1749,63 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
                       ),
                     ],
                   ),
+                  const SizedBox(height: 16),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(_tr('Vitesse de lecture', 'Speaking speed', 'سرعة القراءة'),
+                        style: const TextStyle(color: ModernTheme.textMuted, fontWeight: FontWeight.w600)),
+                  ),
+                  Row(
+                    children: [
+                      Text(_tr('Lente', 'Slow', 'بطيء'), style: const TextStyle(color: ModernTheme.textMuted, fontSize: 11)),
+                      Expanded(
+                        child: Slider(
+                          min: 0.7,
+                          max: 1.3,
+                          divisions: 12,
+                          value: _voiceRate.clamp(0.7, 1.3),
+                          onChanged: (value) => refreshDialog(() => _voiceRate = value),
+                          onChangeEnd: (value) async {
+                            final prefs = await SharedPreferences.getInstance();
+                            await prefs.setDouble('france_voice_rate', value);
+                          },
+                        ),
+                      ),
+                      Text(_tr('Rapide', 'Fast', 'سريع'), style: const TextStyle(color: ModernTheme.textMuted, fontSize: 11)),
+                    ],
+                  ),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(_tr('Volume', 'Volume', 'مستوى الصوت'),
+                        style: const TextStyle(color: ModernTheme.textMuted, fontWeight: FontWeight.w600)),
+                  ),
+                  Slider(
+                    min: 0.2,
+                    max: 1.0,
+                    divisions: 8,
+                    value: _voiceVolume.clamp(0.2, 1.0),
+                    onChanged: (value) => refreshDialog(() => _voiceVolume = value),
+                    onChangeEnd: (value) async {
+                      final prefs = await SharedPreferences.getInstance();
+                      await prefs.setDouble('france_voice_volume', value);
+                    },
+                  ),
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 8,
+                    children: [
+                      OutlinedButton.icon(
+                        onPressed: _previewVoice,
+                        icon: const Icon(Icons.play_arrow_rounded),
+                        label: Text(_tr('Tester la voix', 'Test voice', 'اختبار الصوت')),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: _stopVoice,
+                        icon: const Icon(Icons.stop_rounded),
+                        label: Text(_tr('Arrêter', 'Stop', 'إيقاف')),
+                      ),
+                    ],
+                  ),
                   const SizedBox(height: 12),
                   Align(
                     alignment: AlignmentDirectional.centerStart,
@@ -1845,6 +1908,8 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
   Future<void> _speakVoice(String text) async {
     if (text.trim().isEmpty) return;
     try {
+      _lastVoiceText = text;
+      _voicePaused = false;
       await _voice.stop();
       await _voice.setLanguage(_voiceLocale);
       if (_selectedVoice != null) {
@@ -1854,9 +1919,39 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
         }
       }
       await _voice.setPitch(_selectedVoiceGender == 'female' ? 1.18 : 0.82);
-      await _voice.setSpeechRate(kIsWeb ? 1.15 : 0.75);
+      await _voice.setSpeechRate(kIsWeb ? (_voiceRate * 1.15) : (_voiceRate * 0.75));
+      await _voice.setVolume(_voiceVolume);
       await _voice.speak(text);
     } catch (_) {}
+  }
+
+  Future<void> _pauseVoice() async {
+    try {
+      await _voice.pause();
+      if (mounted) setState(() => _voicePaused = true);
+    } catch (_) {}
+  }
+
+  Future<void> _resumeVoice() async {
+    try {
+      await _voice.speak(_lastVoiceText);
+      if (mounted) setState(() => _voicePaused = false);
+    } catch (_) {}
+  }
+
+  Future<void> _stopVoice() async {
+    try {
+      await _voice.stop();
+      if (mounted) setState(() => _voicePaused = false);
+    } catch (_) {}
+  }
+
+  Future<void> _previewVoice() async {
+    await _speakVoice(_tr(
+      'Bonjour ! Voici un aperçu de la voix sélectionnée.',
+      'Hello! This is a preview of the selected voice.',
+      'مرحبًا! هذه معاينة للصوت المحدد.',
+    ));
   }
 
   void _unlockWebVoice() {
