@@ -214,21 +214,6 @@ Les principaux espaces de navigation et les fonctionnalités de l’Atelier prop
   <em>France Secrète relie la découverte des lieux, les cartes interactives et les outils personnels de préparation du voyage dans une seule expérience.</em>
 </p>
 
-## ✦ Carte de France — 55 lieux qui ressemblent à l’étranger
-
-<p align="center">
-  <strong>55 LIEUX · 7 PAGES · LEUR ÉQUIVALENT À L’ÉTRANGER</strong><br>
-  <em>Une carte illustrée pour découvrir des paysages et des sites français qui rappellent des destinations du monde entier.</em>
-</p>
-
-<p align="center">
-  <a href="docs/55-merveilles-a-decouvrir-en-france.pdf"><strong>📄 Ouvrir la carte complète en PDF (7 pages)</strong></a>
-</p>
-
-Le document présente **55 lieux répartis en France**, chacun associé au pays ou au paysage étranger qu’il évoque. Il comprend une carte générale, un zoom sur Paris et les listes détaillées des 55 destinations.
-
-<sub>Le PDF s’ouvre dans le navigateur et peut être consulté ou téléchargé.</sub>
-
 ## ✦ Fonctionnalités
 
 - Découverte de destinations réparties dans six univers : châteaux et patrimoine, canyons, gorges et eaux, parcs et monuments insolites, panoramas et calanques.
@@ -290,7 +275,6 @@ flutter build web --base-href "/france/"
   <strong>FRANCE SECRÈTE</strong><br>
   <em>La beauté de la France se cache aussi hors des sentiers battus.</em>
 </p>
-
 
 ## ✦ Ouvrir ce projet Flutter dans Android Studio
 
