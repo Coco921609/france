@@ -2444,17 +2444,16 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           child: Scaffold(
           key: _scaffoldKey,
           backgroundColor: ModernTheme.background,
-          floatingActionButton: FloatingActionButton.extended(
-            heroTag: 'home_voice_guide',
-            backgroundColor: _themeColor,
-            foregroundColor: Colors.white,
-            onPressed: () {
-              _unlockWebVoice();
-              unawaited(_speakVoice(_homeVoiceText()));
-            },
-            icon: const Icon(Icons.volume_up_rounded),
-            label: Text(_tr('Écouter la présentation', 'Listen to the presentation', 'استمع إلى العرض')),
-          ),
+          floatingActionButton: _currentIndex == 1
+              ? FloatingActionButton.extended(
+                  heroTag: 'home_voice_guide',
+                  backgroundColor: _themeColor,
+                  foregroundColor: Colors.white,
+                  onPressed: () => unawaited(_speakVoice(_homeVoiceText())),
+                  icon: const Icon(Icons.volume_up_rounded),
+                  label: Text(_tr('Écouter la présentation', 'Listen to the presentation', 'استمع إلى العرض')),
+                )
+              : null,
           drawer: wide
               ? null
               : Drawer(
