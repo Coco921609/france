@@ -1,5 +1,7 @@
 name: Deploy Flutter Web
 
+# Déploiement GitHub Pages de l'application Flutter uniquement.
+
 on:
   push:
     branches: [ main ]
