@@ -733,6 +733,9 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
   final LabStore _lab = LabStore(); // Atelier Voyage (20 fonctionnalités)
   final FlutterTts _voice = FlutterTts();
   bool _webVoicePending = true;
+  Map<String, String>? _selectedVoice;
+  List<Map<String, String>> _availableVoices = [];
+
 
   final Map<String, Map<String, String>> _translations = {
     'fr': {
@@ -1592,7 +1595,131 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       await _voice.setPitch(1.0);
       await _voice.setVolume(1.0);
       await _voice.setLanguage(_voiceLocale);
+      final prefs = await SharedPreferences.getInstance();
+      final savedName = prefs.getString('france_voice_name');
+      if (savedName != null && savedName.isNotEmpty) {
+        final voices = await _voice.getVoices;
+        for (final item in (voices as List? ?? const [])) {
+          if (item is Map) {
+            final voice = item.map((key, value) =>
+                MapEntry(key.toString(), value?.toString() ?? ''));
+            final locale = (voice['locale'] ?? voice['language'] ?? '').toLowerCase();
+            if ((voice['name'] ?? '') == savedName &&
+                (locale.startsWith(_currentLang) ||
+                 locale.startsWith(_voiceLocale.toLowerCase()))) {
+              _selectedVoice = voice;
+              await _voice.setVoice(voice);
+              break;
+            }
+          }
+        }
+      }
     } catch (_) {}
+  }
+
+  String _voiceName(Map<String, String> voice) =>
+      voice['name'] ?? voice['identifier'] ?? 'Voix disponible';
+
+  String _voiceGender(Map<String, String> voice) {
+    final raw = (voice['gender'] ?? voice['Gender'] ?? '').toLowerCase();
+    if (raw.contains('female') || raw == 'f') return _tr('Femme', 'Female', 'أنثى');
+    if (raw.contains('male') || raw == 'm') return _tr('Homme', 'Male', 'ذكر');
+    return _tr('Genre non indiqué', 'Gender not specified', 'الجنس غير محدد');
+  }
+
+  Future<void> _showVoicePicker() async {
+    try {
+      final rawVoices = await _voice.getVoices;
+      final all = <Map<String, String>>[];
+      for (final item in (rawVoices as List? ?? const [])) {
+        if (item is Map) {
+          all.add(item.map((key, value) =>
+              MapEntry(key.toString(), value?.toString() ?? '')));
+        }
+      }
+      final lang = _currentLang.toLowerCase();
+      final matching = all.where((voice) {
+        final locale = (voice['locale'] ?? voice['language'] ?? '').toLowerCase();
+        return locale.startsWith(lang) ||
+            locale.startsWith(_voiceLocale.toLowerCase());
+      }).toList()
+        ..sort((a, b) => _voiceName(a).compareTo(_voiceName(b)));
+      if (!mounted) return;
+      setState(() => _availableVoices = matching);
+      if (matching.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(_tr(
+            'Aucune voix disponible pour cette langue sur cet appareil.',
+            'No voice is available for this language on this device.',
+            'لا يوجد صوت متاح لهذه اللغة على هذا الجهاز.',
+          )),
+        ));
+        return;
+      }
+      await showDialog<void>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          backgroundColor: ModernTheme.surface,
+          title: Text(_tr('Choisir une voix', 'Choose a voice', 'اختر صوتًا'),
+              style: const TextStyle(color: Colors.white)),
+          content: SizedBox(
+            width: 420,
+            child: ListView.separated(
+              shrinkWrap: true,
+              itemCount: matching.length,
+              separatorBuilder: (_, __) =>
+                  const Divider(color: ModernTheme.borderLight),
+              itemBuilder: (context, index) {
+                final voice = matching[index];
+                final selected = _selectedVoice?['name'] == voice['name'];
+                return ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(
+                    (voice['gender'] ?? '').toLowerCase().contains('female')
+                        ? Icons.female_rounded
+                        : Icons.record_voice_over_rounded,
+                    color: _themeColor,
+                  ),
+                  title: Text(_voiceName(voice),
+                      style: const TextStyle(color: Colors.white)),
+                  subtitle: Text(
+                    '${_voiceGender(voice)} · ${voice['locale'] ?? _voiceLocale}',
+                    style: const TextStyle(color: ModernTheme.textMuted),
+                  ),
+                  trailing: selected
+                      ? Icon(Icons.check_circle, color: _themeColor)
+                      : null,
+                  onTap: () async {
+                    setState(() => _selectedVoice = voice);
+                    await _voice.stop();
+                    await _voice.setLanguage(_voiceLocale);
+                    await _voice.setVoice(voice);
+                    final prefs = await SharedPreferences.getInstance();
+                    await prefs.setString('france_voice_name', _voiceName(voice));
+                    if (dialogContext.mounted) Navigator.pop(dialogContext);
+                  },
+                );
+              },
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: Text(_tr('Fermer', 'Close', 'إغلاق')),
+            ),
+          ],
+        ),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(_tr(
+          'Impossible de charger les voix disponibles.',
+          'Could not load available voices.',
+          'تعذر تحميل الأصوات المتاحة.',
+        )),
+      ));
+    }
   }
 
   String _homeVoiceText() => _tr(
@@ -1606,6 +1733,12 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     try {
       await _voice.stop();
       await _voice.setLanguage(_voiceLocale);
+      if (_selectedVoice != null) {
+        final selectedLocale = (_selectedVoice!['locale'] ?? '').toLowerCase();
+        if (selectedLocale.startsWith(_currentLang.toLowerCase())) {
+          await _voice.setVoice(_selectedVoice!);
+        }
+      }
       await _voice.setSpeechRate(kIsWeb ? 1.15 : 0.75);
       await _voice.speak(text);
     } catch (_) {}
@@ -2452,13 +2585,27 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           key: _scaffoldKey,
           backgroundColor: ModernTheme.background,
           floatingActionButton: _currentIndex == 1
-              ? FloatingActionButton.extended(
-                  heroTag: 'home_voice_guide',
-                  backgroundColor: _themeColor,
-                  foregroundColor: Colors.white,
-                  onPressed: () => unawaited(_speakVoice(_homeVoiceText())),
-                  icon: const Icon(Icons.volume_up_rounded),
-                  label: Text(_tr('Écouter la présentation', 'Listen to the presentation', 'استمع إلى العرض')),
+              ? Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    FloatingActionButton.small(
+                      heroTag: 'home_voice_picker',
+                      backgroundColor: ModernTheme.surfaceCard,
+                      foregroundColor: Colors.white,
+                      tooltip: _tr('Choisir la voix', 'Choose voice', 'اختيار الصوت'),
+                      onPressed: _showVoicePicker,
+                      child: const Icon(Icons.record_voice_over_rounded),
+                    ),
+                    const SizedBox(width: 10),
+                    FloatingActionButton.extended(
+                      heroTag: 'home_voice_guide',
+                      backgroundColor: _themeColor,
+                      foregroundColor: Colors.white,
+                      onPressed: () => unawaited(_speakVoice(_homeVoiceText())),
+                      icon: const Icon(Icons.volume_up_rounded),
+                      label: Text(_tr('Écouter la présentation', 'Listen to the presentation', 'استمع إلى العرض')),
+                    ),
+                  ],
                 )
               : null,
           drawer: wide
