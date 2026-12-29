@@ -2,6 +2,8 @@
 
 **Bonjour,**
 
+<!-- Actualisation des captures de l’application -->
+
 <p align="center">
   <strong>REDÉCOUVREZ LA FRANCE, UN SECRET À LA FOIS.</strong><br>
   Des paysages inattendus, des lieux de caractère et un patrimoine à explorer autrement.
