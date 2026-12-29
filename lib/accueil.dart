@@ -735,6 +735,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
   bool _webVoicePending = true;
   Map<String, String>? _selectedVoice;
   List<Map<String, String>> _availableVoices = [];
+  String _selectedVoiceGender = 'female';
 
 
   final Map<String, Map<String, String>> _translations = {
@@ -1596,6 +1597,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       await _voice.setVolume(1.0);
       await _voice.setLanguage(_voiceLocale);
       final prefs = await SharedPreferences.getInstance();
+      _selectedVoiceGender = prefs.getString('france_voice_gender') ?? 'female';
       final savedName = prefs.getString('france_voice_name');
       if (savedName != null && savedName.isNotEmpty) {
         final voices = await _voice.getVoices;
@@ -1698,56 +1700,128 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       }
       await showDialog<void>(
         context: context,
-        builder: (dialogContext) => AlertDialog(
-          backgroundColor: ModernTheme.surface,
-          title: Text(_tr('Choisir une voix', 'Choose a voice', 'اختر صوتًا'),
-              style: const TextStyle(color: Colors.white)),
-          content: SizedBox(
-            width: 420,
-            child: ListView.separated(
-              shrinkWrap: true,
-              itemCount: matching.length,
-              separatorBuilder: (_, __) =>
-                  const Divider(color: ModernTheme.borderLight),
-              itemBuilder: (context, index) {
-                final voice = matching[index];
-                final selected = _selectedVoice?['name'] == voice['name'];
-                return ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: Icon(
-                    (voice['gender'] ?? '').toLowerCase().contains('female')
-                        ? Icons.female_rounded
-                        : Icons.record_voice_over_rounded,
-                    color: _themeColor,
+        builder: (dialogContext) => StatefulBuilder(
+          builder: (context, refreshDialog) => AlertDialog(
+            backgroundColor: ModernTheme.surface,
+            title: Text(_tr('Choisir une voix', 'Choose a voice', 'اختر صوتًا'),
+                style: const TextStyle(color: Colors.white)),
+            content: SizedBox(
+              width: 440,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    _tr('Type de voix', 'Voice type', 'نوع الصوت'),
+                    style: const TextStyle(
+                      color: ModernTheme.textMuted,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                  title: Text(_voiceName(voice),
-                      style: const TextStyle(color: Colors.white)),
-                  subtitle: Text(
-                    '${_voiceGender(voice)} · ${voice['locale'] ?? _voiceLocale}',
-                    style: const TextStyle(color: ModernTheme.textMuted),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 10,
+                    children: [
+                      ChoiceChip(
+                        label: Text(_tr('Femme', 'Female', 'أنثى')),
+                        selected: _selectedVoiceGender == 'female',
+                        onSelected: (_) async {
+                          refreshDialog(() => _selectedVoiceGender = 'female');
+                          await _voice.setPitch(1.18);
+                          final prefs = await SharedPreferences.getInstance();
+                          await prefs.setString('france_voice_gender', 'female');
+                        },
+                      ),
+                      ChoiceChip(
+                        label: Text(_tr('Homme', 'Male', 'ذكر')),
+                        selected: _selectedVoiceGender == 'male',
+                        onSelected: (_) async {
+                          refreshDialog(() => _selectedVoiceGender = 'male');
+                          await _voice.setPitch(0.82);
+                          final prefs = await SharedPreferences.getInstance();
+                          await prefs.setString('france_voice_gender', 'male');
+                        },
+                      ),
+                    ],
                   ),
-                  trailing: selected
-                      ? Icon(Icons.check_circle, color: _themeColor)
-                      : null,
-                  onTap: () async {
-                    setState(() => _selectedVoice = voice);
-                    await _voice.stop();
-                    await _voice.setLanguage(_voiceLocale);
-                    await _voice.setVoice(voice);
-                    final prefs = await SharedPreferences.getInstance();
-                    await prefs.setString('france_voice_name', _voiceName(voice));
-                    if (dialogContext.mounted) Navigator.pop(dialogContext);
-                  },
-                );
-              },
+                  const SizedBox(height: 12),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      _tr('Choisissez le nom de la voix', 'Choose a voice name', 'اختر اسم الصوت'),
+                      style: const TextStyle(
+                        color: ModernTheme.textMuted,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Flexible(
+                    child: ListView.separated(
+                      shrinkWrap: true,
+                      itemCount: matching.length,
+                      separatorBuilder: (_, __) =>
+                          const Divider(color: ModernTheme.borderLight),
+                      itemBuilder: (context, index) {
+                        final voice = matching[index];
+                        final selected = _selectedVoice?['name'] == voice['name'];
+                        return ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          leading: Icon(
+                            _selectedVoiceGender == 'female'
+                                ? Icons.female_rounded
+                                : Icons.male_rounded,
+                            color: _themeColor,
+                          ),
+                          title: Text(_voiceName(voice),
+                              style: const TextStyle(color: Colors.white)),
+                          subtitle: Text(
+                            '${_voiceGender(voice)} · ${voice['locale'] ?? _voiceLocale}',
+                            style: const TextStyle(color: ModernTheme.textMuted),
+                          ),
+                          trailing: selected
+                              ? Icon(Icons.check_circle, color: _themeColor)
+                              : null,
+                          onTap: () async {
+                            setState(() => _selectedVoice = voice);
+                            await _voice.stop();
+                            await _voice.setLanguage(_voiceLocale);
+                            await _voice.setVoice(voice);
+                            await _voice.setPitch(
+                                _selectedVoiceGender == 'female' ? 1.18 : 0.82);
+                            final prefs = await SharedPreferences.getInstance();
+                            await prefs.setString('france_voice_name', _voiceName(voice));
+                            await prefs.setString('france_voice_gender', _selectedVoiceGender);
+                            if (dialogContext.mounted) Navigator.pop(dialogContext);
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10),
+                    child: Text(
+                      _tr(
+                        'Le réglage Femme/Homme ajuste aussi la tonalité si le moteur ne fournit pas de voix genrée.',
+                        'The Female/Male setting also adjusts pitch when the speech engine does not provide gendered voices.',
+                        'يضبط خيار الأنثى/الذكر طبقة الصوت أيضًا إذا لم يوفر محرك النطق أصواتًا محددة الجنس.',
+                      ),
+                      style: const TextStyle(
+                        color: ModernTheme.textMuted,
+                        fontSize: 11,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ],
+              ),
             ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext),
+                child: Text(_tr('Fermer', 'Close', 'إغلاق')),
+              ),
+            ],
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
-              child: Text(_tr('Fermer', 'Close', 'إغلاق')),
-            ),
-          ],
         ),
       );
     } catch (_) {
@@ -1779,6 +1853,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           await _voice.setVoice(_selectedVoice!);
         }
       }
+      await _voice.setPitch(_selectedVoiceGender == 'female' ? 1.18 : 0.82);
       await _voice.setSpeechRate(kIsWeb ? 1.15 : 0.75);
       await _voice.speak(text);
     } catch (_) {}
