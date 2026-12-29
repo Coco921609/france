@@ -1588,7 +1588,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
   Future<void> _configureVoice() async {
     try {
       await _voice.awaitSpeakCompletion(false);
-      await _voice.setSpeechRate(0.55);
+      await _voice.setSpeechRate(kIsWeb ? 1.0 : 0.5);
       await _voice.setPitch(1.0);
       await _voice.setVolume(1.0);
       await _voice.setLanguage(_voiceLocale);
@@ -1606,7 +1606,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     try {
       await _voice.stop();
       await _voice.setLanguage(_voiceLocale);
-      await _voice.setSpeechRate(0.55);
+      await _voice.setSpeechRate(kIsWeb ? 1.0 : 0.5);
       await _voice.speak(text);
     } catch (_) {}
   }
