@@ -2232,7 +2232,11 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     return b.toString();
   }
 
-  String _displayName() => _userName.isNotEmpty ? _userName : (_currentLang == 'ar' ? 'كوكو' : 'Coco');
+  String _displayName() {
+    final String name = _userName.trim();
+    if (name.isEmpty) return _currentLang == 'ar' ? 'كوكو' : 'Coco';
+    return name.split(RegExp(r'\s+')).first;
+  }
 
   /// Recommandations du mois : elles utilisent exactement les saisons de
   /// « Quand partir ? ». Un lieu n'est proposé que si sa fiche indique que
