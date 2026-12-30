@@ -1281,7 +1281,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
           'key': 'camargue',
           'name': {'fr': '🦩 Camargue', 'en': '🦩 Camargue', 'ar': '🦩 كامارغ'}[_currentLang]!,
           'desc': _getLocalizedDesc('camargue', {'fr': 'Delta sauvage aux flamants roses et chevaux blancs.', 'en': 'Wild delta with pink flamingos and white horses.', 'ar': 'دلتا برية بطيور الفلامنغو الوردية والخيول البيضاء.'}),
-          'imagepath': 'assets/images/camargue/5.jpg'
+          'imagepath': 'assets/images/Camargue/5.jpg'
         },
         {
           'key': 'reserve_de_scandola',
