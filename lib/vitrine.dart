@@ -172,7 +172,7 @@ class VitrineScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 17),
-                    const ConstrainedBox(
+                    ConstrainedBox(
                       constraints: BoxConstraints(maxWidth: 590),
                       child: Text(
                         'Des paysages grandioses, des villages de caractère et des trésors méconnus. Explorez les lieux qui rendent la France unique.',
