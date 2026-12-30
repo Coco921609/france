@@ -277,49 +277,68 @@ class VitrineScreen extends StatelessWidget {
 
   Widget _howItWorks(bool wide) {
     final steps = [
-      ('01', Icons.search_rounded, 'Trouvez votre prochaine escapade', 'Explorez les catégories ou utilisez la recherche pour trouver un lieu selon vos envies.'),
-      ('02', Icons.photo_library_outlined, 'Découvrez chaque endroit', 'Ouvrez une fiche pour découvrir les photos, l’histoire du lieu, ses particularités et les conseils de visite.'),
-      ('03', Icons.map_outlined, 'Préparez votre découverte', 'Retrouvez vos favoris, consultez les cartes et rassemblez vos idées dans Atelier Voyage.'),
+      ('01', Icons.waving_hand_rounded, 'Commencez par votre espace', 'À la première ouverture, choisissez la langue de l’application, parcourez sa présentation, puis créez votre profil. Vous pouvez renseigner votre prénom et personnaliser votre avatar. Lorsque vous revenez, retrouvez votre accueil et votre espace.'),
+      ('02', Icons.search_rounded, 'Recherchez un lieu', 'Depuis l’accueil, utilisez la barre de recherche. Saisissez le nom d’un lieu ou un mot-clé pour retrouver rapidement une destination et accéder directement à sa fiche.'),
+      ('03', Icons.category_rounded, 'Explorez les catégories', 'Parcourez les grandes familles : châteaux, monuments, paysages et sites naturels. Ouvrez les sous-catégories pour affiner votre découverte : montagnes, canyons, panoramas, calanques, eaux, parcs et forêts ou curiosités naturelles.'),
+      ('04', Icons.photo_library_outlined, 'Découvrez la fiche de chaque endroit', 'Chaque lieu possède sa propre page. Consultez ses photographies, sa présentation, son histoire et les informations utiles pour préparer votre visite. Selon le lieu, retrouvez aussi des conseils pratiques, la période recommandée et les moments moins favorables.'),
+      ('05', Icons.map_outlined, 'Repérez les lieux sur les cartes', 'La Carte de France vous aide à visualiser les destinations et à choisir un endroit à explorer. Une carte dédiée permet aussi de découvrir les territoires d’Outre-mer, notamment la Guadeloupe, la Martinique, La Réunion et la Nouvelle-Calédonie.'),
+      ('06', Icons.favorite_rounded, 'Gardez vos coups de cœur', 'Sur la fiche d’un lieu, appuyez sur le cœur pour l’ajouter à Mes Favoris. Retrouvez ensuite vos endroits enregistrés dans un espace dédié, organisés par catégorie, et retrouvez facilement vos idées de visite.'),
+      ('07', Icons.auto_awesome_rounded, 'Préparez vos découvertes dans Atelier Voyage', 'Atelier Voyage rassemble des outils pour organiser et personnaliser vos escapades : filtres par saison, durée ou niveau d’effort, tri intelligent, humeur du jour, historique de recherche, roulette « Surprends-moi », quiz, passeport de voyage, carnet de notes, itinéraire réorganisable, comparaison de lieux, compte à rebours et valise intelligente. Vous pouvez aussi suivre les lieux visités et partager votre itinéraire.'),
+      ('08', Icons.tune_rounded, 'Personnalisez votre application', 'Depuis les Paramètres, retrouvez les réglages de votre espace, notamment la langue et les préférences de personnalisation disponibles. France Secrète vous accompagne pour construire une découverte qui correspond à vos envies.'),
     ];
+
     return Padding(
       padding: EdgeInsets.fromLTRB(wide ? 48 : 20, 70, wide ? 48 : 20, 25),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('UNE APPLICATION SIMPLE À EXPLORER', style: TextStyle(color: _gold, fontSize: 10, letterSpacing: 2, fontWeight: FontWeight.w900)),
+          const Text('VOTRE GUIDE, ÉTAPE PAR ÉTAPE', style: TextStyle(color: _gold, fontSize: 10, letterSpacing: 2, fontWeight: FontWeight.w900)),
           const SizedBox(height: 10),
-          Text('Comment fonctionne France Secrète ?', style: TextStyle(color: Colors.white, fontSize: wide ? 31 : 25, fontWeight: FontWeight.w900, letterSpacing: -.6)),
-          const SizedBox(height: 24),
+          Text('Comment fonctionne France Secrète ?', style: TextStyle(color: Colors.white, fontSize: wide ? 34 : 26, fontWeight: FontWeight.w900, letterSpacing: -.6)),
+          const SizedBox(height: 12),
+          const ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: 820),
+            child: Text(
+              'De votre première ouverture à la préparation de vos escapades, découvrez pas à pas les fonctionnalités qui vous aident à explorer la France, enregistrer vos découvertes et organiser vos prochaines sorties.',
+              style: TextStyle(color: _muted, fontSize: 14, height: 1.75),
+            ),
+          ),
+          const SizedBox(height: 28),
           LayoutBuilder(
             builder: (context, constraints) {
-              final columns = constraints.maxWidth >= 900 ? 3 : 1;
-              final cardWidth = columns == 3 ? (constraints.maxWidth - 32) / 3 : constraints.maxWidth;
+              final columns = constraints.maxWidth >= 1180 ? 2 : 1;
+              final cardWidth = columns == 2 ? (constraints.maxWidth - 18) / 2 : constraints.maxWidth;
               return Wrap(
-                spacing: 16,
-                runSpacing: 16,
+                spacing: 18,
+                runSpacing: 18,
                 children: steps.map((step) => SizedBox(
                   width: cardWidth,
                   child: Container(
-                    padding: const EdgeInsets.all(23),
+                    padding: const EdgeInsets.all(24),
                     decoration: BoxDecoration(
                       color: _surface,
-                      borderRadius: BorderRadius.circular(19),
-                      border: Border.all(color: Colors.white.withOpacity(.07)),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: Colors.white.withOpacity(.08)),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
                           children: [
-                            Text(step.$1, style: const TextStyle(color: _gold, fontSize: 12, letterSpacing: 1.5, fontWeight: FontWeight.w900)),
+                            Text('ÉTAPE \${step.$1}', style: const TextStyle(color: _gold, fontSize: 10, letterSpacing: 1.7, fontWeight: FontWeight.w900)),
                             const Spacer(),
-                            Icon(step.$2, color: _gold, size: 22),
+                            Container(
+                              width: 42,
+                              height: 42,
+                              decoration: BoxDecoration(color: _gold.withOpacity(.10), borderRadius: BorderRadius.circular(13)),
+                              child: Icon(step.$2, color: _gold, size: 21),
+                            ),
                           ],
                         ),
-                        const SizedBox(height: 20),
-                        Text(step.$3, style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800, height: 1.3)),
+                        const SizedBox(height: 18),
+                        Text(step.$3, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800, height: 1.3)),
                         const SizedBox(height: 10),
-                        Text(step.$4, style: const TextStyle(color: _muted, fontSize: 13, height: 1.65)),
+                        Text(step.$4, style: const TextStyle(color: _muted, fontSize: 13, height: 1.75)),
                       ],
                     ),
                   ),
