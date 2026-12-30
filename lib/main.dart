@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'langues.dart';
 import 'presentation.dart';
 import 'accueil.dart';
+import 'vitrine.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -81,7 +83,7 @@ class MyApp extends StatelessWidget {
       ),
 
       // Page de démarrage dynamique
-      home: initialScreen,
+      home: kIsWeb ? VitrineScreen(appScreen: initialScreen) : initialScreen,
     );
   }
 }
