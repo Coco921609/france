@@ -2397,22 +2397,43 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
   Widget _buildStage(Map<String, String> t, bool isRtl, MediaQueryData mq) {
     final bool home = _currentIndex == 1;
     final bool browsing = !home || _query.trim().isNotEmpty || _searchFocus.hasFocus;
+    final bool desktop = mq.size.width >= 1100;
     return Scrollbar(
       controller: _scrollController,
-      thumbVisibility: false,
+      thumbVisibility: desktop,
+      interactive: desktop,
       child: SingleChildScrollView(
         controller: _scrollController,
         physics: const ClampingScrollPhysics(),
-        padding: EdgeInsets.fromLTRB(16, mq.padding.top + 10, 16, mq.padding.bottom + 28),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _buildHeader(t, mq.size.width >= 900),
-            const SizedBox(height: 12),
-            _buildSearchField(t),
-            const SizedBox(height: 12),
-            browsing ? _buildBrowser(t) : _buildHub(t),
-          ],
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final double contentWidth = math.min(constraints.maxWidth, 1360.0);
+            final double horizontalPadding = desktop ? 34.0 : 16.0;
+            return Align(
+              alignment: Alignment.topCenter,
+              child: SizedBox(
+                width: contentWidth,
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    horizontalPadding,
+                    mq.padding.top + (desktop ? 24 : 10),
+                    horizontalPadding,
+                    mq.padding.bottom + (desktop ? 44 : 28),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _buildHeader(t, mq.size.width >= 900),
+                      SizedBox(height: desktop ? 20 : 12),
+                      _buildSearchField(t),
+                      SizedBox(height: desktop ? 22 : 12),
+                      browsing ? _buildBrowser(t) : _buildHub(t),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
         ),
       ),
     );
@@ -2448,7 +2469,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
         Expanded(
           child: LuxText(
             home ? '${t['welcome']!} ${_displayName()}' : t[_familyTitles[_currentIndex]]!,
-            style: luxDisplay(22, rtl: _currentLang == 'ar'),
+            style: luxDisplay(wide ? 28 : 22, rtl: _currentLang == 'ar'),
           ),
         ),
         _roundButton(Icons.favorite_rounded, _openFavoris, ModernTheme.secondaryAccent),
@@ -2461,47 +2482,141 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
   /// Accueil : à la une, puis « Les lieux », puis les cartes et l'Atelier.
   Widget _buildHub(Map<String, String> t) {
     final List<Map<String, String>> hero = _heroItems;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _hubTitle(_tr('Recommandés ce mois-ci', 'Recommended this month', 'توصيات هذا الشهر')),
-        // Hauteur libre : la rangée suit la carte la plus haute.
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.symmetric(vertical: 14),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final Map<String, String> item in hero.take(4))
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 16),
-                  child: SizedBox(
-                    width: 298,
-                    child: _buildTileCore(item, item['categoryKey']!, height: double.infinity, big: true),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final bool desktop = constraints.maxWidth >= 760;
+
+        Widget recommended;
+        if (desktop) {
+          final int columns = (constraints.maxWidth / 285).floor().clamp(2, 4);
+          final double spacing = 18;
+          final double cardWidth =
+              (constraints.maxWidth - spacing * (columns - 1)) / columns;
+          recommended = Padding(
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            child: Wrap(
+              spacing: spacing,
+              runSpacing: spacing,
+              children: [
+                for (final Map<String, String> item in hero.take(4))
+                  SizedBox(
+                    width: cardWidth,
+                    child: _buildTileCore(
+                      item,
+                      item['categoryKey']!,
+                      height: double.infinity,
+                      big: true,
+                    ),
                   ),
+              ],
+            ),
+          );
+        } else {
+          recommended = SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final Map<String, String> item in hero.take(4))
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 16),
+                    child: SizedBox(
+                      width: 298,
+                      child: _buildTileCore(
+                        item,
+                        item['categoryKey']!,
+                        height: double.infinity,
+                        big: true,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          );
+        }
+
+        Widget families;
+        if (desktop) {
+          final int columns = (constraints.maxWidth / 250).floor().clamp(2, 4);
+          const double spacing = 12;
+          final double tileWidth =
+              (constraints.maxWidth - spacing * (columns - 1)) / columns;
+          families = Wrap(
+            spacing: spacing,
+            runSpacing: spacing,
+            children: [
+              for (final int family in _families)
+                SizedBox(
+                  width: tileWidth,
+                  child: _familyTile(t, family),
                 ),
             ],
-          ),
-        ),
-        _hubTitle(_tr('Les lieux', 'Places', 'الأماكن')),
-        for (int i = 0; i < _families.length; i += 2) ...[
-          if (i > 0) const SizedBox(height: 8),
-          Row(children: [
-            Expanded(child: _familyTile(t, _families[i])),
-            const SizedBox(width: 8),
-            Expanded(child: _familyTile(t, _families[i + 1])),
-          ]),
-        ],
-        _hubTitle(_tr('Cartes et outils', 'Maps and tools', 'الخرائط والأدوات')),
-        Row(children: [
-          Expanded(child: _hubTile(Icons.map_rounded, const Color(0xFF2DD4BF), _lt('tool_map'), _openMapPage)),
-          const SizedBox(width: 8),
-          Expanded(child: _hubTile(Icons.public_rounded, const Color(0xFF38BDF8), _lt('tool_overseas'), _openOverseasMapPage)),
-          const SizedBox(width: 8),
-          Expanded(child: _hubTile(Icons.auto_awesome_rounded, ModernTheme.gold, _lt('labTitle'), () => _openLab('hub'))),
-        ]),
-      ],
+          );
+        } else {
+          families = Column(
+            children: [
+              for (int i = 0; i < _families.length; i += 2) ...[
+                if (i > 0) const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(child: _familyTile(t, _families[i])),
+                    const SizedBox(width: 8),
+                    Expanded(child: _familyTile(t, _families[i + 1])),
+                  ],
+                ),
+              ],
+            ],
+          );
+        }
+
+        Widget tools;
+        if (desktop) {
+          const double spacing = 14;
+          final double tileWidth = (constraints.maxWidth - spacing * 2) / 3;
+          tools = Wrap(
+            spacing: spacing,
+            runSpacing: spacing,
+            children: [
+              SizedBox(
+                width: tileWidth,
+                child: _hubTile(Icons.map_rounded, const Color(0xFF2DD4BF), _lt('tool_map'), _openMapPage),
+              ),
+              SizedBox(
+                width: tileWidth,
+                child: _hubTile(Icons.public_rounded, const Color(0xFF38BDF8), _lt('tool_overseas'), _openOverseasMapPage),
+              ),
+              SizedBox(
+                width: tileWidth,
+                child: _hubTile(Icons.auto_awesome_rounded, ModernTheme.gold, _lt('labTitle'), () => _openLab('hub')),
+              ),
+            ],
+          );
+        } else {
+          tools = Row(
+            children: [
+              Expanded(child: _hubTile(Icons.map_rounded, const Color(0xFF2DD4BF), _lt('tool_map'), _openMapPage)),
+              const SizedBox(width: 8),
+              Expanded(child: _hubTile(Icons.public_rounded, const Color(0xFF38BDF8), _lt('tool_overseas'), _openOverseasMapPage)),
+              const SizedBox(width: 8),
+              Expanded(child: _hubTile(Icons.auto_awesome_rounded, ModernTheme.gold, _lt('labTitle'), () => _openLab('hub'))),
+            ],
+          );
+        }
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _hubTitle(_tr('Recommandés ce mois-ci', 'Recommended this month', 'توصيات هذا الشهر')),
+            recommended,
+            _hubTitle(_tr('Les lieux', 'Places', 'الأماكن')),
+            families,
+            _hubTitle(_tr('Cartes et outils', 'Maps and tools', 'الخرائط والأدوات')),
+            tools,
+          ],
+        );
+      },
     );
   }
 
@@ -2675,11 +2790,13 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
         ]);
       }
       return LayoutBuilder(builder: (context, constraints) {
-        final int columns = constraints.maxWidth >= 900 ? 2 : 1;
-        return Wrap(spacing: 18, runSpacing: 18, children: [
+        final int columns = (constraints.maxWidth / 330).floor().clamp(1, 4);
+        const double spacing = 18;
+        final double cardWidth = (constraints.maxWidth - spacing * (columns - 1)) / columns;
+        return Wrap(spacing: spacing, runSpacing: spacing, children: [
           for (final item in part)
             SizedBox(
-              width: (constraints.maxWidth - 18 * (columns - 1)) / columns,
+              width: cardWidth,
               child: _buildTile(item, item['cat']!, height: double.infinity, big: false),
             ),
         ]);
@@ -2969,7 +3086,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
       onTap: () => _navigateToPage(key),
       child: LayoutBuilder(
         builder: (BuildContext context, BoxConstraints bc) {
-          final double u = bc.maxWidth / 340;
+          final double u = (bc.maxWidth / 340).clamp(0.78, 1.12).toDouble();
           final double padSide = 13 * u;
           final double padBottom = 10 * u;
           final double gap = 7 * u;
@@ -3020,9 +3137,17 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
                                 Image.asset(
                                   item['imagepath']!,
                                   fit: BoxFit.cover,
-                                  cacheWidth: big ? 1000 : 720,
-                                  errorBuilder: (c, e, s) =>
-                                  const Icon(Icons.image_not_supported_rounded, color: ModernTheme.textMuted),
+                                  cacheWidth: big ? 1200 : 900,
+                                  filterQuality: FilterQuality.medium,
+                                  errorBuilder: (c, e, s) => Container(
+                                    color: ModernTheme.surface,
+                                    alignment: Alignment.center,
+                                    child: const Icon(
+                                      Icons.image_not_supported_rounded,
+                                      color: ModernTheme.textMuted,
+                                      size: 36,
+                                    ),
+                                  ),
                                 ),
                                 Positioned.fill(
                                   child: DecoratedBox(
@@ -4000,18 +4125,27 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
                     children: [
                       ClipRRect(
                         borderRadius: BorderRadius.circular(16),
-                        child: Image.asset(
-                          it['imagepath']!,
-                          width: 68,
-                          height: 68,
-                          fit: BoxFit.cover,
-                          cacheWidth: 260,
-                          errorBuilder: (context, error, stackTrace) => Container(
-                            width: 68,
-                            height: 68,
-                            color: ModernTheme.surface,
-                            child: const Icon(Icons.image_not_supported_rounded, color: ModernTheme.textMuted),
-                          ),
+                        child: Builder(
+                          builder: (context) {
+                            final bool desktopList = MediaQuery.sizeOf(context).width >= 1100;
+                            final double imageWidth = desktopList ? 112 : 68;
+                            final double imageHeight = desktopList ? 96 : 68;
+                            return Image.asset(
+                              it['imagepath']!,
+                              width: imageWidth,
+                              height: imageHeight,
+                              fit: BoxFit.cover,
+                              cacheWidth: desktopList ? 420 : 260,
+                              filterQuality: FilterQuality.medium,
+                              errorBuilder: (context, error, stackTrace) => Container(
+                                width: imageWidth,
+                                height: imageHeight,
+                                color: ModernTheme.surface,
+                                alignment: Alignment.center,
+                                child: const Icon(Icons.image_not_supported_rounded, color: ModernTheme.textMuted),
+                              ),
+                            );
+                          },
                         ),
                       ),
                       const SizedBox(width: 14),
@@ -4023,7 +4157,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
                               luxClean(it['name']!),
                               style: TextStyle(
                                 color: ModernTheme.textLight,
-                                fontSize: 15,
+                                fontSize: MediaQuery.sizeOf(context).width >= 1100 ? 17 : 15,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: isRtl ? 0 : -0.2,
                               ),
