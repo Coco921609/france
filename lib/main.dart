@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -9,11 +10,14 @@ import 'accueil.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Verrouillage strict en mode PORTRAIT (bloque le mode paysage)
-  await SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-    DeviceOrientation.portraitDown,
-  ]);
+  // L'application mobile reste en portrait. Le site Web s'adapte librement
+  // à la largeur et à l'orientation de l'écran (ordinateur, tablette, mobile).
+  if (!kIsWeb) {
+    await SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
+  }
 
   // Style de la barre d'état
   SystemChrome.setSystemUIOverlayStyle(
