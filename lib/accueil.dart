@@ -2407,7 +2407,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
         physics: const ClampingScrollPhysics(),
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final double contentWidth = math.min(constraints.maxWidth, 1360.0);
+            final double contentWidth = math.min(constraints.maxWidth, 1360.0).toDouble();
             final double horizontalPadding = desktop ? 34.0 : 16.0;
             return Align(
               alignment: Alignment.topCenter,
