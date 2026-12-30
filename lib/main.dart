@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -74,7 +72,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'France Secrète',
+      title: 'France',
       debugShowCheckedModeBanner: false,
 
       theme: ThemeData.dark().copyWith(
@@ -85,28 +83,6 @@ class MyApp extends StatelessWidget {
           surface: Color(0xFF131722),
         ),
       ),
-
-      // Sur le Web, on centre l'application dans un cadre lisible sur les
-      // grands écrans. Les téléphones et l'application native gardent toute
-      // leur largeur disponible.
-      builder: (context, child) {
-        if (!kIsWeb || child == null) return child ?? const SizedBox.shrink();
-        return LayoutBuilder(
-          builder: (context, constraints) {
-            final double pageWidth = math.min(constraints.maxWidth, 1600.0).toDouble();
-            return ColoredBox(
-              color: const Color(0xFF07080F),
-              child: Center(
-                child: SizedBox(
-                  width: pageWidth,
-                  height: constraints.maxHeight,
-                  child: child,
-                ),
-              ),
-            );
-          },
-        );
-      },
 
       // Page de démarrage dynamique
       home: initialScreen,
