@@ -2329,7 +2329,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     final bool isRtl = _currentLang == 'ar';
     final MediaQueryData mq = MediaQuery.of(context);
     final bool keyboardOpen = mq.viewInsets.bottom > 0;
-    final bool wide = mq.size.width >= 900; // tablette, ordinateur
+    final bool wide = mq.size.width >= 1100; // ordinateur : barre latérale fixe
     final TargetPlatform pf = Theme.of(context).platform;
     final bool desktopLike = pf == TargetPlatform.windows ||
         pf == TargetPlatform.linux ||
@@ -2423,7 +2423,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _buildHeader(t, mq.size.width >= 900),
+                      _buildHeader(t, mq.size.width >= 1100),
                       SizedBox(height: desktop ? 20 : 12),
                       _buildSearchField(t),
                       SizedBox(height: desktop ? 22 : 12),
@@ -2484,7 +2484,7 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     final List<Map<String, String>> hero = _heroItems;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final bool desktop = constraints.maxWidth >= 760;
+        final bool desktop = constraints.maxWidth >= 680;
 
         Widget recommended;
         if (desktop) {
