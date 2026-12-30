@@ -158,17 +158,17 @@ class _CamarguePageState extends State<CamarguePage> {
         'altInfo': {
           'titre': 'كامارغ',
           'titreAffichage': 'كامارغ - الدلتا البرية لنهر الرون',
-          'image': 'assets/images/camargue/1.webp',
+          'image': 'assets/images/Camargue/1.webp',
           'typeAcces': 'متنزه طبيعي إقليمي / محمية محيط حيوي لليونسكو',
           'histoire': 'تشكّلت كامارغ من طمي نهر الرون الذي ينقسم إلى عدة فروع قبل بلوغ البحر الأبيض المتوسط، وتمتد عبر بلديات آرل والسانت ماري دو لا مير وبور سان لوي دو الرون. صُنّفت محمية محيط حيوي من قبل اليونسكو منذ 1977 ومتنزهًا طبيعيًا إقليميًا منذ 1970، ولا يتجاوز ارتفاعها 4.5 أمتار في أي مكان. تؤوي هذه الأرض المنبسطة والمفتوحة أكثر من 300 نوع من الطيور، إضافة إلى الخيول البيضاء والثيران السوداء الشهيرة التي يربيها بحرية الحرّاس المحليون.',
           'saviezVous': 'هل تعلم أن طيور النحام الوردي تدين بلونها لغذائها الغني بالروبيان والكائنات الدقيقة الموجودة في البحيرات المالحة.',
           'photoAstuce': 'استهدف وقت الغروب على أطراف البحيرات : ينعكس الضوء الوردي حينها بشكل رائع في المياه الضحلة.',
           'photosVerticales': [
-            'assets/images/camargue/1.webp',
-            'assets/images/camargue/2.jpg',
-            'assets/images/camargue/3.png',
-            'assets/images/camargue/4.jpg',
-            'assets/images/camargue/5.jpg',
+            'assets/images/Camargue/1.webp',
+            'assets/images/Camargue/2.jpg',
+            'assets/images/Camargue/3.png',
+            'assets/images/Camargue/4.jpg',
+            'assets/images/Camargue/5.jpg',
           ]
         }
       };
@@ -232,17 +232,17 @@ class _CamarguePageState extends State<CamarguePage> {
         'altInfo': {
           'titre': 'Camargue',
           'titreAffichage': 'Camargue - The wild delta of the Rhône',
-          'image': 'assets/images/camargue/1.webp',
+          'image': 'assets/images/Camargue/1.webp',
           'typeAcces': 'Regional Nature Park / UNESCO Biosphere Reserve',
           'histoire': 'Shaped by the silt of the Rhône, which splits into several branches before reaching the Mediterranean, the Camargue spans the municipalities of Arles, Saintes-Maries-de-la-Mer and Port-Saint-Louis-du-Rhône. Listed as a UNESCO Biosphere Reserve since 1977 and a Regional Nature Park since 1970, it never rises above 4.5 metres in altitude. This flat, open landscape shelters more than 300 bird species along with the famous white horses and black bulls raised freely by local herders known as gardians.',
           'saviezVous': 'Did you know pink flamingos owe their colour to a diet rich in shrimp and micro-organisms found in the salt lagoons.',
           'photoAstuce': 'Aim for sunset along the edges of the lagoons : the pink light reflects beautifully in the shallow water.',
           'photosVerticales': [
-            'assets/images/camargue/1.webp',
-            'assets/images/camargue/2.jpg',
-            'assets/images/camargue/3.png',
-            'assets/images/camargue/4.jpg',
-            'assets/images/camargue/5.jpg',
+            'assets/images/Camargue/1.webp',
+            'assets/images/Camargue/2.jpg',
+            'assets/images/Camargue/3.png',
+            'assets/images/Camargue/4.jpg',
+            'assets/images/Camargue/5.jpg',
           ]
         }
       };
@@ -306,17 +306,17 @@ class _CamarguePageState extends State<CamarguePage> {
         'altInfo': {
           'titre': 'Camargue',
           'titreAffichage': 'Camargue - Le delta sauvage du Rhône',
-          'image': 'assets/images/camargue/1.webp',
+          'image': 'assets/images/Camargue/1.webp',
           'typeAcces': 'Parc naturel régional / Réserve de biosphère UNESCO',
           'histoire': 'Façonnée par les alluvions du Rhône qui se divise en plusieurs bras avant de rejoindre la Méditerranée, la Camargue s\'étend sur les communes d\'Arles, des Saintes-Maries-de-la-Mer et de Port-Saint-Louis-du-Rhône. Classée réserve de biosphère par l\'UNESCO depuis 1977 et parc naturel régional depuis 1970, elle ne dépasse nulle part 4,5 mètres d\'altitude. Ce paysage plat et ouvert abrite plus de 300 espèces d\'oiseaux ainsi que les célèbres chevaux blancs et taureaux noirs élevés en liberté par les gardians.',
           'saviezVous': 'Saviez-vous que les flamants roses doivent leur couleur à leur alimentation riche en crevettes et micro-organismes des étangs salés.',
           'photoAstuce': 'Visez le coucher de soleil depuis les abords des étangs : la lumière rosée se reflète alors magnifiquement dans l\'eau peu profonde.',
           'photosVerticales': [
-            'assets/images/camargue/1.webp',
-            'assets/images/camargue/2.jpg',
-            'assets/images/camargue/3.png',
-            'assets/images/camargue/4.jpg',
-            'assets/images/camargue/5.jpg',
+            'assets/images/Camargue/1.webp',
+            'assets/images/Camargue/2.jpg',
+            'assets/images/Camargue/3.png',
+            'assets/images/Camargue/4.jpg',
+            'assets/images/Camargue/5.jpg',
           ]
         }
       };
