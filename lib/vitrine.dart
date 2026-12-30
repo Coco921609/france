@@ -296,8 +296,8 @@ class VitrineScreen extends StatelessWidget {
           const SizedBox(height: 10),
           Text('Comment fonctionne France Secrète ?', style: TextStyle(color: Colors.white, fontSize: wide ? 34 : 26, fontWeight: FontWeight.w900, letterSpacing: -.6)),
           const SizedBox(height: 12),
-          const ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: 820),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 820),
             child: Text(
               'De votre première ouverture à la préparation de vos escapades, découvrez pas à pas les fonctionnalités qui vous aident à explorer la France, enregistrer vos découvertes et organiser vos prochaines sorties.',
               style: TextStyle(color: _muted, fontSize: 14, height: 1.75),
@@ -325,7 +325,7 @@ class VitrineScreen extends StatelessWidget {
                       children: [
                         Row(
                           children: [
-                            Text('ÉTAPE \${step.$1}', style: const TextStyle(color: _gold, fontSize: 10, letterSpacing: 1.7, fontWeight: FontWeight.w900)),
+                            Text('ÉTAPE ${step.$1}', style: const TextStyle(color: _gold, fontSize: 10, letterSpacing: 1.7, fontWeight: FontWeight.w900)),
                             const Spacer(),
                             Container(
                               width: 42,
