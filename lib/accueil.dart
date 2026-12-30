@@ -93,7 +93,6 @@ import 'Curiosites/gouffre_de_padirac.dart' as gouffre_de_padirac;
 import 'Curiosites/pont_d_arc.dart' as pont_d_arc;
 
 import 'parametres.dart';
-import 'podcast.dart';
 import 'favoris.dart';
 
 
@@ -1950,21 +1949,6 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
     await _refreshData();
   }
 
-  Future<void> _openPodcast() async {
-    HapticFeedback.selectionClick();
-    await Navigator.push(
-      context,
-      PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) =>
-            PodcastPage(languageCode: _currentLang, themeColor: _themeColor),
-        transitionsBuilder: (context, animation, secondaryAnimation, child) =>
-            FadeTransition(opacity: animation, child: child),
-        transitionDuration: const Duration(milliseconds: 350),
-      ),
-    );
-    await _refreshData();
-  }
-
   // ==========================================================================
   //  LOGIQUE D'AFFICHAGE
   // ==========================================================================
@@ -3402,12 +3386,6 @@ class _AccueilScreenState extends State<AccueilScreen> with TickerProviderStateM
                   color: ModernTheme.gold,
                   label: _lt('labTitle'),
                   onTap: () => go(() => _openLab('hub')),
-                ),
-                _sidebarItem(
-                  icon: Icons.podcasts_rounded,
-                  color: const Color(0xFF38BDF8),
-                  label: _tr('Podcast', 'Podcast', 'بودكاست'),
-                  onTap: () => go(_openPodcast),
                 ),
                 _sidebarItem(
                   icon: Icons.tune_rounded,
