@@ -1,12 +1,11 @@
 {
-    "name": "france_secrete",
-    "short_name": "france_secrete",
+    "name": "France Secrète",
+    "short_name": "France Secrète",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#161616",
     "theme_color": "#D4AF37",
     "description": "Redécouvrez la France, un secret à la fois.",
-    "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
         {
