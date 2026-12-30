@@ -45,6 +45,7 @@ class VitrineScreen extends StatelessWidget {
                 slivers: [
                   SliverToBoxAdapter(child: _header(context, wide)),
                   SliverToBoxAdapter(child: _hero(context, wide)),
+                  SliverToBoxAdapter(child: _howItWorks(wide)),
                   SliverToBoxAdapter(child: _placesHeading(wide)),
                   SliverPadding(
                     padding: EdgeInsets.fromLTRB(wide ? 48 : 20, 20, wide ? 48 : 20, 8),
@@ -67,7 +68,6 @@ class VitrineScreen extends StatelessWidget {
                       },
                     ),
                   ),
-                  SliverToBoxAdapter(child: _howItWorks(wide)),
                   SliverToBoxAdapter(child: _closing(context, wide)),
                   const SliverToBoxAdapter(child: SizedBox(height: 52)),
                 ],
@@ -160,7 +160,7 @@ class VitrineScreen extends StatelessWidget {
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 760),
                       child: Text(
-                        'La France,\\ncomme vous ne l’avez\\nencore jamais vue.',
+                        'La France,\ncomme vous ne l’avez\nencore jamais vue.',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: wide ? 58 : 39,
@@ -277,14 +277,14 @@ class VitrineScreen extends StatelessWidget {
 
   Widget _howItWorks(bool wide) {
     final steps = [
-      ('01', Icons.waving_hand_rounded, 'Commencez par votre espace', 'À la première ouverture, choisissez la langue de l’application, parcourez sa présentation, puis créez votre profil. Vous pouvez renseigner votre prénom et personnaliser votre avatar. Lorsque vous revenez, retrouvez votre accueil et votre espace.'),
-      ('02', Icons.search_rounded, 'Recherchez un lieu', 'Depuis l’accueil, utilisez la barre de recherche. Saisissez le nom d’un lieu ou un mot-clé pour retrouver rapidement une destination et accéder directement à sa fiche.'),
-      ('03', Icons.category_rounded, 'Explorez les catégories', 'Parcourez les grandes familles : châteaux, monuments, paysages et sites naturels. Ouvrez les sous-catégories pour affiner votre découverte : montagnes, canyons, panoramas, calanques, eaux, parcs et forêts ou curiosités naturelles.'),
-      ('04', Icons.photo_library_outlined, 'Découvrez la fiche de chaque endroit', 'Chaque lieu possède sa propre page. Consultez ses photographies, sa présentation, son histoire et les informations utiles pour préparer votre visite. Selon le lieu, retrouvez aussi des conseils pratiques, la période recommandée et les moments moins favorables.'),
-      ('05', Icons.map_outlined, 'Repérez les lieux sur les cartes', 'La Carte de France vous aide à visualiser les destinations et à choisir un endroit à explorer. Une carte dédiée permet aussi de découvrir les territoires d’Outre-mer, notamment la Guadeloupe, la Martinique, La Réunion et la Nouvelle-Calédonie.'),
-      ('06', Icons.favorite_rounded, 'Gardez vos coups de cœur', 'Sur la fiche d’un lieu, appuyez sur le cœur pour l’ajouter à Mes Favoris. Retrouvez ensuite vos endroits enregistrés dans un espace dédié, organisés par catégorie, et retrouvez facilement vos idées de visite.'),
-      ('07', Icons.auto_awesome_rounded, 'Préparez vos découvertes dans Atelier Voyage', 'Atelier Voyage rassemble des outils pour organiser et personnaliser vos escapades : filtres par saison, durée ou niveau d’effort, tri intelligent, humeur du jour, historique de recherche, roulette « Surprends-moi », quiz, passeport de voyage, carnet de notes, itinéraire réorganisable, comparaison de lieux, compte à rebours et valise intelligente. Vous pouvez aussi suivre les lieux visités et partager votre itinéraire.'),
-      ('08', Icons.tune_rounded, 'Personnalisez votre application', 'Depuis les Paramètres, retrouvez les réglages de votre espace, notamment la langue et les préférences de personnalisation disponibles. France Secrète vous accompagne pour construire une découverte qui correspond à vos envies.'),
+      ('01', Icons.waving_hand_rounded, 'Commencez par votre espace', 'À la première ouverture, choisissez la langue de l’application, parcourez sa présentation, puis créez votre profil. Vous pouvez renseigner votre prénom et personnaliser votre avatar. Lorsque vous revenez, retrouvez votre accueil et votre espace.', 'assets/images/cote_de_granit_rose/1.jpg'),
+      ('02', Icons.search_rounded, 'Recherchez un lieu', 'Depuis l’accueil, utilisez la barre de recherche. Saisissez le nom d’un lieu ou un mot-clé pour retrouver rapidement une destination et accéder directement à sa fiche.', 'assets/images/pic_du_canigou/1.jpg'),
+      ('03', Icons.category_rounded, 'Explorez les catégories', 'Parcourez les grandes familles : châteaux, monuments, paysages et sites naturels. Ouvrez les sous-catégories pour affiner votre découverte : montagnes, canyons, panoramas, calanques, eaux, parcs et forêts ou curiosités naturelles.', 'assets/chateaux/chantilly/1.webp'),
+      ('04', Icons.photo_library_outlined, 'Découvrez la fiche de chaque endroit', 'Chaque lieu possède sa propre page. Consultez ses photographies, sa présentation, son histoire et les informations utiles pour préparer votre visite. Selon le lieu, retrouvez aussi des conseils pratiques, la période recommandée et les moments moins favorables.', 'assets/images/cirque_de_navacelles/1.jpg'),
+      ('05', Icons.map_outlined, 'Repérez les lieux sur les cartes', 'La Carte de France vous aide à visualiser les destinations et à choisir un endroit à explorer. Une carte dédiée permet aussi de découvrir les territoires d’Outre-mer, notamment la Guadeloupe, la Martinique, La Réunion et la Nouvelle-Calédonie.', 'assets/images/mont_blanc/1.jpeg'),
+      ('06', Icons.favorite_rounded, 'Gardez vos coups de cœur', 'Sur la fiche d’un lieu, appuyez sur le cœur pour l’ajouter à Mes Favoris. Retrouvez ensuite vos endroits enregistrés dans un espace dédié, organisés par catégorie, et retrouvez facilement vos idées de visite.', 'assets/images/aiguilles_de_bavella/1.webp'),
+      ('07', Icons.auto_awesome_rounded, 'Préparez vos découvertes dans Atelier Voyage', 'Atelier Voyage rassemble des outils pour organiser et personnaliser vos escapades : filtres par saison, durée ou niveau d’effort, tri intelligent, humeur du jour, historique de recherche, roulette « Surprends-moi », quiz, passeport de voyage, carnet de notes, itinéraire réorganisable, comparaison de lieux, compte à rebours et valise intelligente. Vous pouvez aussi suivre les lieux visités et partager votre itinéraire.', 'assets/images/massif_de_l_esterel/1.webp'),
+      ('08', Icons.tune_rounded, 'Personnalisez votre application', 'Depuis les Paramètres, retrouvez les réglages de votre espace, notamment la langue et les préférences de personnalisation disponibles. France Secrète vous accompagne pour construire une découverte qui correspond à vos envies.', 'assets/images/region_des_4_lacs/1.jpg'),
     ];
 
     return Padding(
@@ -323,6 +323,22 @@ class VitrineScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(14),
+                          child: SizedBox(
+                            height: 170,
+                            width: double.infinity,
+                            child: Image.asset(
+                              step.$5,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, __, ___) => const ColoredBox(
+                                color: Color(0xFF252B3A),
+                                child: Center(child: Icon(Icons.image_not_supported_outlined, color: Colors.white54, size: 30)),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 20),
                         Row(
                           children: [
                             Text('ÉTAPE ${step.$1}', style: const TextStyle(color: _gold, fontSize: 10, letterSpacing: 1.7, fontWeight: FontWeight.w900)),
