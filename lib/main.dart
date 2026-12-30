@@ -91,7 +91,7 @@ class MyApp extends StatelessWidget {
         if (!kIsWeb || child == null) return child ?? const SizedBox.shrink();
         return LayoutBuilder(
           builder: (context, constraints) {
-            final double pageWidth = math.min(constraints.maxWidth, 1600.0);
+            final double pageWidth = math.min(constraints.maxWidth, 1600.0).toDouble();
             return ColoredBox(
               color: const Color(0xFF07080F),
               child: Center(
