@@ -220,7 +220,7 @@ class VitrineScreen extends StatelessWidget {
           Wrap(
             spacing: 14, runSpacing: 14,
             children: steps.map((step) => SizedBox(
-              width: wide ? 370 : double.infinity,
+              width: wide ? 370 : MediaQuery.of(context).size.width - 40,
               child: Container(
                 padding: const EdgeInsets.all(21),
                 decoration: BoxDecoration(color: _panel, borderRadius: BorderRadius.circular(18), border: Border.all(color: Colors.white.withOpacity(.07))),
