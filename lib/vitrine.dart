@@ -271,10 +271,9 @@ class VitrineScreen extends StatelessWidget {
         width: double.infinity,
         padding: EdgeInsets.all(wide ? 34 : 21),
         decoration: BoxDecoration(
-          color: _surface,
+          color: const Color(0xFF171923),
           borderRadius: BorderRadius.circular(26),
           border: Border.all(color: _gold.withOpacity(.24)),
-          color: const Color(0xFF171923),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
