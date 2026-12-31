@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1220" viewBox="0 0 1200 1220" role="img" aria-labelledby="title desc">
+  <title id="title">L’histoire de France Secrète</title>
+  <desc id="desc">Frise chronologique des étapes du projet, de mi-mars à décembre 2026.</desc>
+  <rect width="1200" height="1220" rx="28" fill="#171923"/>
+  <text x="600" y="76" text-anchor="middle" fill="#F4F0E8" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="1">L’HISTOIRE DE FRANCE SECRÈTE</text>
+  <text x="600" y="112" text-anchor="middle" fill="#B8BAC4" font-family="Arial, Helvetica, sans-serif" font-size="18">De la première idée à plus de 72 lieux — 2026</text>
+  <line x1="120" y1="170" x2="120" y2="1110" stroke="#626675" stroke-width="4" stroke-linecap="round"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <circle cx="120" cy="205" r="15" fill="#55C6B0"/>
+    <rect x="165" y="158" width="920" height="100" rx="16" fill="#20232D" stroke="#55C6B0" stroke-width="2"/>
+    <text x="195" y="193" fill="#55C6B0" font-size="17" font-weight="700" letter-spacing="1.4">MI-MARS 2026</text>
+    <text x="195" y="229" fill="#F4F0E8" font-size="25" font-weight="700">La recherche d’une première idée d’application</text>
+
+    <circle cx="120" cy="355" r="15" fill="#62A9F5"/>
+    <rect x="165" y="308" width="920" height="100" rx="16" fill="#20232D" stroke="#62A9F5" stroke-width="2"/>
+    <text x="195" y="343" fill="#62A9F5" font-size="17" font-weight="700" letter-spacing="1.4">FIN MARS 2026</text>
+    <text x="195" y="379" fill="#F4F0E8" font-size="25" font-weight="700">L’idée de France Secrète prend forme</text>
+    <text x="195" y="399" fill="#B8BAC4" font-size="16">Recherche de lieux méconnus, cachés et remarquables en France.</text>
+
+    <circle cx="120" cy="505" r="15" fill="#AA8BEE"/>
+    <rect x="165" y="458" width="920" height="100" rx="16" fill="#20232D" stroke="#AA8BEE" stroke-width="2"/>
+    <text x="195" y="493" fill="#AA8BEE" font-size="17" font-weight="700" letter-spacing="1.4">DÉBUT AVRIL 2026</text>
+    <text x="195" y="529" fill="#F4F0E8" font-size="25" font-weight="700">Les premiers développements avec Flutter</text>
+    <text x="195" y="549" fill="#B8BAC4" font-size="16">Début de la création de l’application avec Android Studio et Flutter.</text>
+
+    <circle cx="120" cy="655" r="15" fill="#E58B69"/>
+    <rect x="165" y="608" width="920" height="100" rx="16" fill="#20232D" stroke="#E58B69" stroke-width="2"/>
+    <text x="195" y="643" fill="#E58B69" font-size="17" font-weight="700" letter-spacing="1.4">13 AVRIL 2026</text>
+    <text x="195" y="679" fill="#F4F0E8" font-size="25" font-weight="700">Lancement officiel avec 15 lieux</text>
+    <text x="195" y="699" fill="#B8BAC4" font-size="16">Publication sur Google Play ; accès iPhone et iPad via la version Web.</text>
+
+    <circle cx="120" cy="805" r="15" fill="#E6B85C"/>
+    <rect x="165" y="758" width="920" height="100" rx="16" fill="#20232D" stroke="#E6B85C" stroke-width="2"/>
+    <text x="195" y="793" fill="#E6B85C" font-size="17" font-weight="700" letter-spacing="1.4">AOÛT 2026</text>
+    <text x="195" y="829" fill="#F4F0E8" font-size="25" font-weight="700">Lancement de la page Instagram</text>
+    <text x="195" y="849" fill="#B8BAC4" font-size="16">France Secrète commence aussi à partager ses découvertes sur Instagram.</text>
+
+    <circle cx="120" cy="955" r="15" fill="#79B978"/>
+    <rect x="165" y="908" width="920" height="100" rx="16" fill="#20232D" stroke="#79B978" stroke-width="2"/>
+    <text x="195" y="943" fill="#79B978" font-size="17" font-weight="700" letter-spacing="1.4">SEPTEMBRE 2026</text>
+    <text x="195" y="979" fill="#F4F0E8" font-size="25" font-weight="700">Le catalogue atteint 55 lieux</text>
+
+    <circle cx="120" cy="1105" r="15" fill="#E17FA5"/>
+    <rect x="165" y="1058" width="920" height="125" rx="16" fill="#20232D" stroke="#E17FA5" stroke-width="2"/>
+    <text x="195" y="1093" fill="#E17FA5" font-size="17" font-weight="700" letter-spacing="1.4">OCTOBRE → DÉCEMBRE 2026</text>
+    <text x="195" y="1129" fill="#F4F0E8" font-size="25" font-weight="700">Une refonte visuelle et une nouvelle expérience</text>
+    <text x="195" y="1158" fill="#B8BAC4" font-size="17">Évolution du design, des cartes et de la navigation ; plus de 72 lieux référencés.</text>
+  </g>
+</svg>
