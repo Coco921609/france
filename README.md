@@ -62,9 +62,6 @@ timeline
                : Plus de 72 lieux référencés
 ```
 
-<p align="center">
-  <img src="docs/frise-chronologique.svg" alt="Frise chronologique illustrée de l’histoire de France Secrète, de mars à décembre 2026" width="100%">
-</p>
 
 ## ✦ Explorer les lieux
 
