@@ -32,7 +32,7 @@ android {
         applicationId = "com.france_secrete.france_secrete"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
-        versionCode = 60
+        versionCode = 61
         versionName = "16.5.0"
     }
 
