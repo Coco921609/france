@@ -33,6 +33,35 @@ L’application ne se limite pas à une liste de destinations. Elle associe des 
 
 L’interface est conçue autour d’un univers sombre, de visuels immersifs, de cartes illustrées et d’une navigation adaptée aux écrans mobiles et au Web.
 
+## ✦ L’histoire du projet — frise chronologique
+
+Cette frise retrace les grandes étapes de création et d’évolution de France Secrète, de la première idée jusqu’à la version de décembre 2026.
+
+```mermaid
+timeline
+    title L’histoire de France Secrète
+    section Mars 2026
+      Mi-mars : Recherche d’une idée pour créer une première application
+      Fin mars : Naissance de France Secrète
+               : Début des recherches de lieux méconnus et remarquables
+    section Avril 2026
+      Début avril : Début du développement avec Android Studio et Flutter
+      13 avril : Publication sur Google Play
+               : Première version avec 15 lieux
+               : Version iPhone et iPad accessible au format Web, depuis un navigateur
+    section Avril à septembre 2026
+      Après le lancement : Ajout de nouvelles destinations
+                         : Enrichissement des contenus et évolution des fonctionnalités
+                         : Améliorations progressives du design
+      Août : Lancement de la page Instagram France Secrète
+      Septembre : Le catalogue atteint 55 lieux
+    section Octobre à décembre 2026
+      Octobre : Début d’une nouvelle étape de refonte visuelle
+      Octobre à décembre : Travail sur le design, les cartes, la navigation et l’expérience mobile et Web
+      Décembre : Mise en place du design souhaité
+               : Plus de 72 lieux référencés
+```
+
 ## ✦ Explorer les lieux
 
 L’accueil organise les destinations en quatre grandes familles :
