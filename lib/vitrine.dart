@@ -297,47 +297,102 @@ class VitrineScreen extends StatelessWidget {
             const SizedBox(height: 28),
             for (var i = 0; i < milestones.length; i++) ...[
               Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   SizedBox(
-                    width: 42,
+                    width: 48,
                     child: Column(
                       children: [
                         Container(
-                          width: 38,
-                          height: 38,
+                          width: 42,
+                          height: 42,
                           decoration: BoxDecoration(
-                            color: _gold.withOpacity(.13),
-                            borderRadius: BorderRadius.circular(13),
-                            border: Border.all(color: _gold.withOpacity(.34)),
+                            shape: BoxShape.circle,
+                            gradient: LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [_gold, _gold.withOpacity(.55)],
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: _gold.withOpacity(.20),
+                                blurRadius: 16,
+                                spreadRadius: 1,
+                              ),
+                            ],
                           ),
-                          child: Icon(milestones[i].$4, color: _gold, size: 19),
+                          child: Icon(milestones[i].$4, color: const Color(0xFF171923), size: 20),
                         ),
                         if (i != milestones.length - 1)
-                          Container(width: 1, height: 104, color: _gold.withOpacity(.24)),
+                          Expanded(
+                            child: Container(
+                              width: 2,
+                              margin: const EdgeInsets.symmetric(vertical: 7),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(4),
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [_gold.withOpacity(.65), _gold.withOpacity(.08)],
+                                ),
+                              ),
+                            ),
+                          ),
                       ],
                     ),
                   ),
-                  const SizedBox(width: 14),
+                  const SizedBox(width: 12),
                   Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 22),
+                    child: Container(
+                      margin: const EdgeInsets.only(bottom: 17),
+                      padding: EdgeInsets.all(wide ? 22 : 17),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(.045),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: _gold.withOpacity(.17)),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(.12),
+                            blurRadius: 18,
+                            offset: const Offset(0, 7),
+                          ),
+                        ],
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            milestones[i].$1,
-                            style: const TextStyle(color: _gold, fontSize: 9, letterSpacing: 1.5, fontWeight: FontWeight.w900),
+                          Wrap(
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: 9,
+                            runSpacing: 7,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                decoration: BoxDecoration(
+                                  color: _gold.withOpacity(.13),
+                                  borderRadius: BorderRadius.circular(30),
+                                  border: Border.all(color: _gold.withOpacity(.25)),
+                                ),
+                                child: Text(
+                                  milestones[i].$1,
+                                  style: const TextStyle(color: _gold, fontSize: 9, letterSpacing: 1.15, fontWeight: FontWeight.w900),
+                                ),
+                              ),
+                              Text(
+                                '#${(i + 1).toString().padLeft(2, '0')}',
+                                style: TextStyle(color: Colors.white.withOpacity(.32), fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1),
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: 6),
+                          const SizedBox(height: 11),
                           Text(
                             milestones[i].$2,
-                            style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800, height: 1.25),
+                            style: TextStyle(color: Colors.white, fontSize: wide ? 19 : 17, fontWeight: FontWeight.w900, height: 1.25),
                           ),
-                          const SizedBox(height: 7),
+                          const SizedBox(height: 9),
                           Text(
                             milestones[i].$3,
-                            style: const TextStyle(color: _muted, fontSize: 13, height: 1.7),
+                            style: const TextStyle(color: _muted, fontSize: 13, height: 1.75),
                           ),
                         ],
                       ),
