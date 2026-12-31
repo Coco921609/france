@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -5,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'langues.dart';
 import 'presentation.dart';
 import 'accueil.dart';
+import 'vitrine.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -80,8 +82,9 @@ class MyApp extends StatelessWidget {
         ),
       ),
 
-      // Page de démarrage dynamique
-      home: initialScreen,
+      // Sur le Web, la vitrine est la première page. L’application native
+      // conserve son parcours de démarrage habituel.
+      home: kIsWeb ? VitrineScreen(appScreen: initialScreen) : initialScreen,
     );
   }
 }
