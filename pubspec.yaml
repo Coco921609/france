@@ -40,15 +40,15 @@ dev_dependencies:
 flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
-  image_path: "assets/images/939303-nature-landscape-clouds-sky-boat-sunset-trees.jpg"
+  image_path: "assets/images/Emblème circulaire de la France secrète.png"
   web:
     generate: true
-    image_path: "assets/images/939303-nature-landscape-clouds-sky-boat-sunset-trees.jpg"
+    image_path: "assets/images/Emblème circulaire de la France secrète.png"
     background_color: "#161616"
     theme_color: "#D4AF37"
   windows:
     generate: true
-    image_path: "assets/images/939303-nature-landscape-clouds-sky-boat-sunset-trees.jpg"
+    image_path: "assets/images/Emblème circulaire de la France secrète.png"
     icon_size: 256
 
 flutter:
@@ -61,3 +61,48 @@ flutter:
     - assets/ima/
     - assets/chateaux/versailles/
     - assets/chateaux/cham/
+    - assets/havre/
+    - assets/dragon/
+    - assets/chateaux/haut_koenigsbourg/
+    - assets/chateaux/chantilly/
+    - assets/chateaux/pierrefonds/
+    - assets/chateaux/marcilly/
+    - assets/chateaux/menthon/
+    - assets/chateaux/duingt/
+    - assets/chateaux/foix/
+    - assets/chateaux/vincennes/
+    - assets/images/cote_de_granit_rose/
+    - assets/images/massif_de_l_esterel/
+    - assets/images/montagne_sainte_victoire/
+    - assets/images/aiguilles_de_bavella/
+    - assets/images/terrils_jumeaux_haillicourt/
+    - assets/image/roche_verre_bouteille_dos_dane/
+    - assets/images/dentelles_de_montmirail/
+    - assets/images/mont_blanc/
+    - assets/images/cirque_de_navacelles/
+    - assets/images/pic_du_canigou/
+    - assets/images/anse_a_la_fontaine_capesterre/
+    - assets/images/anse_castalia_anse_bertrand/
+    - assets/images/gorges_du_tarn/
+    - assets/images/canyon_riviere_moustique_petit_bourg/
+    - assets/images/sillans_la_cascade/
+    - assets/images/cascades_du_herisson/
+    - assets/images/camargue/
+    - assets/images/lac_de_capitello/
+    - assets/images/lac_bleu/
+    - assets/images/lac_d_oo/
+    - assets/images/marais_poitevin/
+    - assets/images/canyon_riviere_moustique_petit_bourg/
+    - assets/images/lac_d_annecy/
+    - assets/images/region_des_4_lacs/
+    - assets/images/gorges_de_nouailles/
+    - assets/images/lac_bleu/
+    - assets/images/marais_poitevin/
+    - assets/images/foret_des_volcans_montagne_pelee/
+    - assets/images/foret_des_makes/
+    - assets/images/parc_grandes_fougeres_farino/
+    - assets/images/reserve_de_scandola/
+    - assets/images/pont_d_arc/
+    - assets/images/puits_tournants_frechencourt/
+    - assets/images/hottee_du_diable_coincy/
+    - assets/images/trou_de_bone_mare/
