@@ -287,8 +287,8 @@ class VitrineScreen extends StatelessWidget {
               style: TextStyle(color: Colors.white, fontSize: wide ? 31 : 25, height: 1.16, fontWeight: FontWeight.w900, letterSpacing: -.6),
             ),
             const SizedBox(height: 15),
-            const ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: 900),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 900),
               child: Text(
                 'Imaginé et développé comme un projet indépendant, France Secrète est né d’une envie : révéler les endroits que l’on ne trouve pas toujours dans les guides classiques. Chaque destination est le fruit d’un travail de recherche et de sélection, avec des informations pour mieux comprendre le lieu et préparer sa visite. Au fil des mois, le projet s’est transformé en une véritable expérience de découverte : fiches de destinations, recherche et filtres, favoris, profil personnel, cartes interactives de France et d’Outre-mer, ainsi qu’un Atelier Voyage réunissant des outils pour organiser, personnaliser et suivre ses explorations. L’application propose son interface en français, en anglais et en arabe. Son contenu et son design continuent d’évoluer au rythme des découvertes et des retours.',
                 style: TextStyle(color: _muted, fontSize: 14, height: 1.8),
