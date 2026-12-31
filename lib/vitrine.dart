@@ -45,6 +45,7 @@ class VitrineScreen extends StatelessWidget {
                 slivers: [
                   SliverToBoxAdapter(child: _header(context, wide)),
                   SliverToBoxAdapter(child: _hero(context, wide)),
+                  SliverToBoxAdapter(child: _storyTimeline(wide)),
                   SliverToBoxAdapter(child: _howItWorks(wide)),
                   SliverToBoxAdapter(child: _placesHeading(wide)),
                   SliverPadding(
@@ -208,6 +209,163 @@ class VitrineScreen extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _storyTimeline(bool wide) {
+    final milestones = [
+      (
+        'MI-MARS 2026',
+        'La naissance de l’idée',
+        'France Secrète commence à prendre forme avec une envie simple : créer un guide qui donne de la visibilité aux endroits méconnus, parfois cachés, mais absolument magnifiques. Le projet débute par une phase de recherche, de repérage et de sélection de lieux à travers la France.',
+        Icons.lightbulb_outline_rounded,
+      ),
+      (
+        'MI-MARS → AVRIL 2026',
+        'Les premières explorations',
+        'Les recherches se poursuivent pour découvrir des paysages, des sites naturels, des monuments et des lieux de caractère qui méritent d’être connus. Chaque découverte nourrit le contenu et l’ambition du projet : proposer autre chose que les destinations les plus évidentes.',
+        Icons.travel_explore_rounded,
+      ),
+      (
+        '13 AVRIL 2026',
+        'La première sortie publique',
+        'Une première étape majeure est franchie : France Secrète est publiée sur Google Play. Le projet entre alors dans une nouvelle phase, avec une expérience conçue autour de Flutter pour évoluer sur mobile et sur le Web, et une base multiplateforme pensée également pour iOS.',
+        Icons.rocket_launch_rounded,
+      ),
+      (
+        'APRÈS LE 13 AVRIL → SEPTEMBRE 2026',
+        'Enrichir et faire évoluer l’application',
+        'Après le lancement, le travail continue : de nouveaux endroits sont ajoutés, les contenus s’étoffent et le design évolue au fil des améliorations. En septembre, le guide atteint le cap de 55 endroits à découvrir.',
+        Icons.add_location_alt_rounded,
+      ),
+      (
+        'OCTOBRE → FIN DÉCEMBRE 2026',
+        'Une nouvelle identité, plus de 72 lieux',
+        'Cette période est consacrée à une refonte visuelle progressive et à de nombreux ajustements pour atteindre, en décembre, l’univers premium recherché : une interface plus soignée, des cartes retravaillées, une navigation mieux structurée et une présentation plus immersive. Le catalogue dépasse alors les 72 lieux référencés.',
+        Icons.auto_awesome_rounded,
+      ),
+    ];
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(wide ? 48 : 20, 12, wide ? 48 : 20, 34),
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.all(wide ? 34 : 21),
+        decoration: BoxDecoration(
+          color: _surface,
+          borderRadius: BorderRadius.circular(26),
+          border: Border.all(color: _gold.withOpacity(.24)),
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF211F1A), Color(0xFF151923), Color(0xFF111722)],
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'L’HISTOIRE DU PROJET',
+              style: TextStyle(color: _gold, fontSize: 10, letterSpacing: 2.2, fontWeight: FontWeight.w900),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              'Une idée née de l’envie de révéler la France autrement.',
+              style: TextStyle(color: Colors.white, fontSize: wide ? 31 : 25, height: 1.16, fontWeight: FontWeight.w900, letterSpacing: -.6),
+            ),
+            const SizedBox(height: 15),
+            const ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: 900),
+              child: Text(
+                'France Secrète est un projet indépendant imaginé pour mettre en lumière les trésors que l’on ne remarque pas toujours sur les itinéraires habituels. Derrière chaque fiche, il y a une recherche, une envie de transmettre et la volonté de donner à chacun les clés pour préparer sa propre découverte. Le projet grandit étape après étape, avec ses lieux, ses outils et une identité visuelle qui s’est construite au fil des mois.',
+                style: TextStyle(color: _muted, fontSize: 14, height: 1.8),
+              ),
+            ),
+            const SizedBox(height: 28),
+            for (var i = 0; i < milestones.length; i++) ...[
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: 42,
+                    child: Column(
+                      children: [
+                        Container(
+                          width: 38,
+                          height: 38,
+                          decoration: BoxDecoration(
+                            color: _gold.withOpacity(.13),
+                            borderRadius: BorderRadius.circular(13),
+                            border: Border.all(color: _gold.withOpacity(.34)),
+                          ),
+                          child: Icon(milestones[i].$4, color: _gold, size: 19),
+                        ),
+                        if (i != milestones.length - 1)
+                          Container(width: 1, height: 104, color: _gold.withOpacity(.24)),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 22),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            milestones[i].$1,
+                            style: const TextStyle(color: _gold, fontSize: 9, letterSpacing: 1.5, fontWeight: FontWeight.w900),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            milestones[i].$2,
+                            style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800, height: 1.25),
+                          ),
+                          const SizedBox(height: 7),
+                          Text(
+                            milestones[i].$3,
+                            style: const TextStyle(color: _muted, fontSize: 13, height: 1.7),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+            const SizedBox(height: 2),
+            Wrap(
+              spacing: 9,
+              runSpacing: 9,
+              children: [
+                _storyTag(Icons.place_rounded, '72+ lieux référencés'),
+                _storyTag(Icons.translate_rounded, '3 langues'),
+                _storyTag(Icons.explore_rounded, '44 outils dans Atelier Voyage'),
+                _storyTag(Icons.public_rounded, 'France & Outre-mer'),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _storyTag(IconData icon, String label) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(.045),
+        borderRadius: BorderRadius.circular(30),
+        border: Border.all(color: Colors.white.withOpacity(.10)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, color: _gold, size: 14),
+          const SizedBox(width: 7),
+          Text(label, style: const TextStyle(color: Colors.white70, fontSize: 11, fontWeight: FontWeight.w700)),
+        ],
       ),
     );
   }
