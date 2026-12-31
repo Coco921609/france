@@ -217,20 +217,26 @@ class VitrineScreen extends StatelessWidget {
     final milestones = [
       (
         'MI-MARS 2026',
-        'La naissance de France Secrète',
-        'À la mi-mars, une idée devient un projet concret : créer un guide indépendant pour faire découvrir une autre facette de la France. L’objectif est de sortir des itinéraires habituels et de mettre en lumière des endroits méconnus, parfois discrets ou cachés, mais remarquables par leur beauté, leur histoire ou leur atmosphère.',
+        'La recherche d’une première idée d’application',
+        'À la mi-mars, l’aventure commence par une réflexion : trouver une idée pour créer une première application mobile. C’est le point de départ d’un projet qui va rapidement prendre une direction bien précise.',
         Icons.lightbulb_outline_rounded,
       ),
       (
-        'MI-MARS → AVRIL 2026',
-        'La recherche des trésors cachés',
-        'Pendant les premières semaines, place à la recherche et au repérage : explorer les régions, identifier des paysages, des sites naturels, des monuments et des lieux de caractère, vérifier les informations utiles et sélectionner les découvertes qui méritent leur place dans le guide. Cette phase pose les fondations éditoriales de France Secrète.',
+        'FIN MARS 2026',
+        'L’idée de France Secrète prend forme',
+        'À la fin du mois de mars, l’idée de France Secrète naît : créer une application consacrée aux endroits méconnus, cachés et magnifiques de France. Commence alors un travail de recherche pour repérer ces lieux et imaginer un guide qui les ferait découvrir autrement.',
         Icons.travel_explore_rounded,
       ),
       (
+        'DÉBUT AVRIL 2026',
+        'Les premiers développements avec Flutter',
+        'Début avril, le projet entre dans sa phase concrète. Le développement de l’application commence avec Android Studio et Flutter. Les premières pages, les fonctionnalités et la structure du guide prennent progressivement forme.',
+        Icons.code_rounded,
+      ),
+      (
         '13 AVRIL 2026',
-        'La première mise en ligne',
-        'France Secrète franchit une étape décisive avec sa sortie sur Google Play le 13 avril. La version Web est également accessible depuis un navigateur, y compris sur iPhone et iPad : chacun peut ainsi découvrir le projet sans qu’une publication sur l’App Store soit annoncée.',
+        'La sortie officielle avec 15 endroits',
+        'France Secrète est publiée sur Google Play le 13 avril 2026 avec une première sélection de 15 endroits. Pour les utilisateurs sur iPhone et iPad, l’accès se fait uniquement au format Web, depuis un navigateur : l’application n’est pas publiée sur l’App Store.',
         Icons.rocket_launch_rounded,
       ),
       (
