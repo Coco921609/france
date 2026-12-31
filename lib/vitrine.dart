@@ -322,6 +322,16 @@ class VitrineScreen extends StatelessWidget {
   ) {
     final item = milestones[index];
     final isLast = index == milestones.length - 1;
+    const historyColors = <Color>[
+      Color(0xFF55C6B0),
+      Color(0xFF62A9F5),
+      Color(0xFFAA8BEE),
+      Color(0xFFE58B69),
+      Color(0xFFE6B85C),
+      Color(0xFF79B978),
+      Color(0xFFE17FA5),
+    ];
+    final accent = historyColors[index % historyColors.length];
 
     final storyCard = Container(
       width: double.infinity,
@@ -332,13 +342,22 @@ class VitrineScreen extends StatelessWidget {
       ),
       padding: EdgeInsets.all(wide ? 22 : 17),
       decoration: BoxDecoration(
-        color: const Color(0xFF20232D),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            accent.withOpacity(.19),
+            const Color(0xFF20232D),
+            accent.withOpacity(.055),
+          ],
+          stops: const [0, .48, 1],
+        ),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: _gold.withOpacity(.22)),
+        border: Border.all(color: accent.withOpacity(.48), width: 1.1),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(.16),
-            blurRadius: 18,
+            color: accent.withOpacity(.10),
+            blurRadius: 20,
             offset: const Offset(0, 7),
           ),
         ],
@@ -351,14 +370,14 @@ class VitrineScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
-                  color: _gold.withOpacity(.13),
+                  color: accent.withOpacity(.17),
                   borderRadius: BorderRadius.circular(30),
-                  border: Border.all(color: _gold.withOpacity(.3)),
+                  border: Border.all(color: accent.withOpacity(.58)),
                 ),
                 child: Text(
                   item.$1,
-                  style: const TextStyle(
-                    color: _gold,
+                  style: TextStyle(
+                    color: accent,
                     fontSize: 9,
                     letterSpacing: 1.1,
                     fontWeight: FontWeight.w900,
@@ -369,7 +388,7 @@ class VitrineScreen extends StatelessWidget {
               Text(
                 'ÉTAPE ${(index + 1).toString().padLeft(2, '0')}',
                 style: TextStyle(
-                  color: Colors.white.withOpacity(.35),
+                  color: Colors.white.withOpacity(.48),
                   fontSize: 9,
                   letterSpacing: 1.2,
                   fontWeight: FontWeight.w800,
@@ -405,12 +424,16 @@ class VitrineScreen extends StatelessWidget {
             height: wide ? 48 : 40,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: _gold,
-              border: Border.all(color: const Color(0xFFFFE6A3), width: 2),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [accent, accent.withOpacity(.72)],
+              ),
+              border: Border.all(color: Colors.white.withOpacity(.72), width: 1.5),
               boxShadow: [
                 BoxShadow(
-                  color: _gold.withOpacity(.28),
-                  blurRadius: 18,
+                  color: accent.withOpacity(.38),
+                  blurRadius: 19,
                   spreadRadius: 2,
                 ),
               ],
@@ -420,14 +443,14 @@ class VitrineScreen extends StatelessWidget {
           if (!isLast)
             Expanded(
               child: Container(
-                width: 2,
+                width: 3,
                 margin: const EdgeInsets.symmetric(vertical: 5),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(4),
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [_gold.withOpacity(.75), _gold.withOpacity(.12)],
+                    colors: [accent.withOpacity(.9), historyColors[(index + 1) % historyColors.length].withOpacity(.45)],
                   ),
                 ),
               ),
