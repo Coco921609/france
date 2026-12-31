@@ -296,110 +296,7 @@ class VitrineScreen extends StatelessWidget {
             ),
             const SizedBox(height: 28),
             for (var i = 0; i < milestones.length; i++) ...[
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SizedBox(
-                    width: 48,
-                    child: Column(
-                      children: [
-                        Container(
-                          width: 42,
-                          height: 42,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: LinearGradient(
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                              colors: [_gold, _gold.withOpacity(.55)],
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: _gold.withOpacity(.20),
-                                blurRadius: 16,
-                                spreadRadius: 1,
-                              ),
-                            ],
-                          ),
-                          child: Icon(milestones[i].$4, color: const Color(0xFF171923), size: 20),
-                        ),
-                        if (i != milestones.length - 1)
-                          Expanded(
-                            child: Container(
-                              width: 2,
-                              margin: const EdgeInsets.symmetric(vertical: 7),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(4),
-                                gradient: LinearGradient(
-                                  begin: Alignment.topCenter,
-                                  end: Alignment.bottomCenter,
-                                  colors: [_gold.withOpacity(.65), _gold.withOpacity(.08)],
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Container(
-                      margin: const EdgeInsets.only(bottom: 17),
-                      padding: EdgeInsets.all(wide ? 22 : 17),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(.045),
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: _gold.withOpacity(.17)),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(.12),
-                            blurRadius: 18,
-                            offset: const Offset(0, 7),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Wrap(
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            spacing: 9,
-                            runSpacing: 7,
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                                decoration: BoxDecoration(
-                                  color: _gold.withOpacity(.13),
-                                  borderRadius: BorderRadius.circular(30),
-                                  border: Border.all(color: _gold.withOpacity(.25)),
-                                ),
-                                child: Text(
-                                  milestones[i].$1,
-                                  style: const TextStyle(color: _gold, fontSize: 9, letterSpacing: 1.15, fontWeight: FontWeight.w900),
-                                ),
-                              ),
-                              Text(
-                                '#${(i + 1).toString().padLeft(2, '0')}',
-                                style: TextStyle(color: Colors.white.withOpacity(.32), fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 11),
-                          Text(
-                            milestones[i].$2,
-                            style: TextStyle(color: Colors.white, fontSize: wide ? 19 : 17, fontWeight: FontWeight.w900, height: 1.25),
-                          ),
-                          const SizedBox(height: 9),
-                          Text(
-                            milestones[i].$3,
-                            style: const TextStyle(color: _muted, fontSize: 13, height: 1.75),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              _historicalMilestone(i, milestones, wide),
             ],
             const SizedBox(height: 2),
             Wrap(
@@ -414,6 +311,152 @@ class VitrineScreen extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _historicalMilestone(
+    int index,
+    List<(String, String, String, IconData)> milestones,
+    bool wide,
+  ) {
+    final item = milestones[index];
+    final isLast = index == milestones.length - 1;
+
+    final storyCard = Container(
+      width: double.infinity,
+      margin: EdgeInsets.only(
+        bottom: wide ? 22 : 16,
+        left: wide && index.isOdd ? 12 : 0,
+        right: wide && index.isEven ? 12 : 0,
+      ),
+      padding: EdgeInsets.all(wide ? 22 : 17),
+      decoration: BoxDecoration(
+        color: const Color(0xFF20232D),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: _gold.withOpacity(.22)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(.16),
+            blurRadius: 18,
+            offset: const Offset(0, 7),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(
+                  color: _gold.withOpacity(.13),
+                  borderRadius: BorderRadius.circular(30),
+                  border: Border.all(color: _gold.withOpacity(.3)),
+                ),
+                child: Text(
+                  item.$1,
+                  style: const TextStyle(
+                    color: _gold,
+                    fontSize: 9,
+                    letterSpacing: 1.1,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+              ),
+              const Spacer(),
+              Text(
+                'ÉTAPE ${(index + 1).toString().padLeft(2, '0')}',
+                style: TextStyle(
+                  color: Colors.white.withOpacity(.35),
+                  fontSize: 9,
+                  letterSpacing: 1.2,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            item.$2,
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: wide ? 19 : 17,
+              height: 1.25,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          const SizedBox(height: 9),
+          Text(
+            item.$3,
+            style: const TextStyle(color: _muted, fontSize: 13, height: 1.75),
+          ),
+        ],
+      ),
+    );
+
+    final marker = SizedBox(
+      width: wide ? 58 : 46,
+      child: Column(
+        children: [
+          Container(
+            width: wide ? 48 : 40,
+            height: wide ? 48 : 40,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: _gold,
+              border: Border.all(color: const Color(0xFFFFE6A3), width: 2),
+              boxShadow: [
+                BoxShadow(
+                  color: _gold.withOpacity(.28),
+                  blurRadius: 18,
+                  spreadRadius: 2,
+                ),
+              ],
+            ),
+            child: Icon(item.$4, color: const Color(0xFF171923), size: 21),
+          ),
+          if (!isLast)
+            Expanded(
+              child: Container(
+                width: 2,
+                margin: const EdgeInsets.symmetric(vertical: 5),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(4),
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [_gold.withOpacity(.75), _gold.withOpacity(.12)],
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+
+    if (!wide) {
+      return IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            marker,
+            const SizedBox(width: 8),
+            Expanded(child: storyCard),
+          ],
+        ),
+      );
+    }
+
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: index.isEven ? storyCard : const SizedBox.shrink()),
+          marker,
+          Expanded(child: index.isOdd ? storyCard : const SizedBox.shrink()),
+        ],
       ),
     );
   }
