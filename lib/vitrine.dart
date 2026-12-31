@@ -371,26 +371,33 @@ class VitrineScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 7,
             children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                decoration: BoxDecoration(
-                  color: accent.withOpacity(.17),
-                  borderRadius: BorderRadius.circular(30),
-                  border: Border.all(color: accent.withOpacity(.58)),
-                ),
-                child: Text(
-                  item.$1,
-                  style: TextStyle(
-                    color: accent,
-                    fontSize: 9,
-                    letterSpacing: 1.1,
-                    fontWeight: FontWeight.w900,
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: wide ? 300 : 190),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: accent.withOpacity(.17),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: accent.withOpacity(.58)),
+                  ),
+                  child: Text(
+                    item.$1,
+                    softWrap: true,
+                    style: TextStyle(
+                      color: accent,
+                      fontSize: 9,
+                      letterSpacing: 1.0,
+                      height: 1.35,
+                      fontWeight: FontWeight.w900,
+                    ),
                   ),
                 ),
               ),
-              const Spacer(),
               Text(
                 'ÉTAPE ${(index + 1).toString().padLeft(2, '0')}',
                 style: TextStyle(
