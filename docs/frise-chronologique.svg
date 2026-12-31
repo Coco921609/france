@@ -1,68 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1940" viewBox="0 0 1200 1940" role="img" aria-labelledby="title desc">
-  <title id="title">L’histoire complète de France Secrète — 2026</title>
-  <desc id="desc">Frise chronologique détaillée en huit étapes, de la recherche d’une première idée à la refonte de décembre 2026 et plus de 72 lieux référencés.</desc>
-  <rect width="1200" height="1940" fill="#171923"/>
-  <text x="600" y="68" text-anchor="middle" fill="#F4F0E8" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" letter-spacing="1">L’HISTOIRE DE FRANCE SECRÈTE</text>
-  <text x="600" y="108" text-anchor="middle" fill="#B8BAC4" font-family="Arial, Helvetica, sans-serif" font-size="19">De la première idée à plus de 72 lieux — une aventure commencée en mars 2026</text>
-  <line x1="105" y1="165" x2="105" y2="1810" stroke="#626675" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2440" viewBox="0 0 1200 2440" role="img" aria-labelledby="title desc">
+  <title id="title">L’histoire détaillée de France Secrète — toutes les étapes de 2026</title>
+  <desc id="desc">Huit étapes détaillées reprenant la chronologie de la section histoire du projet dans lib/vitrine.dart : de la recherche d’une première idée à la refonte de décembre 2026, avec les fonctionnalités et chiffres clés du projet.</desc>
+  <rect width="1200" height="2440" fill="#171923"/>
   <g font-family="Arial, Helvetica, sans-serif">
-    <circle cx="105" cy="210" r="13" fill="#55C6B0"/>
-    <rect x="150" y="150" width="990" height="160" rx="15" fill="#20232D" stroke="#55C6B0" stroke-width="2"/>
-    <text x="182" y="188" fill="#55C6B0" font-size="17" font-weight="700" letter-spacing="1.5">MI-MARS 2026</text>
-    <text x="182" y="225" fill="#F4F0E8" font-size="25" font-weight="700">La recherche d’une première idée d’application</text>
-    <text x="182" y="263" fill="#D0D2DA" font-size="18">L’aventure commence par une réflexion : trouver une idée pour créer</text>
-    <text x="182" y="289" fill="#D0D2DA" font-size="18">une première application mobile. C’est le point de départ du projet.</text>
+    <text x="600" y="72" text-anchor="middle" fill="#F4F0E8" font-size="36" font-weight="700" letter-spacing="1">L’HISTOIRE DE FRANCE SECRÈTE</text>
+    <text x="600" y="116" text-anchor="middle" fill="#B8BAC4" font-size="19">Les étapes de création et d’évolution du projet · Mars — Décembre 2026</text>
+    <text x="600" y="163" text-anchor="middle" fill="#D0D2DA" font-size="17">Une idée indépendante : faire découvrir les endroits méconnus, cachés et magnifiques de France.</text>
 
-    <circle cx="105" cy="420" r="13" fill="#62A9F5"/>
-    <rect x="150" y="360" width="990" height="160" rx="15" fill="#20232D" stroke="#62A9F5" stroke-width="2"/>
-    <text x="182" y="398" fill="#62A9F5" font-size="17" font-weight="700" letter-spacing="1.5">FIN MARS 2026</text>
-    <text x="182" y="435" fill="#F4F0E8" font-size="25" font-weight="700">L’idée de France Secrète prend forme</text>
-    <text x="182" y="473" fill="#D0D2DA" font-size="18">L’idée naît : créer un guide consacré aux endroits méconnus, cachés</text>
-    <text x="182" y="499" fill="#D0D2DA" font-size="18">et magnifiques de France. Les recherches commencent pour repérer ces lieux.</text>
+    <line x1="105" y1="225" x2="105" y2="2070" stroke="#626675" stroke-width="3"/>
 
-    <circle cx="105" cy="630" r="13" fill="#AA8BEE"/>
-    <rect x="150" y="570" width="990" height="160" rx="15" fill="#20232D" stroke="#AA8BEE" stroke-width="2"/>
-    <text x="182" y="608" fill="#AA8BEE" font-size="17" font-weight="700" letter-spacing="1.5">DÉBUT AVRIL 2026</text>
-    <text x="182" y="645" fill="#F4F0E8" font-size="25" font-weight="700">Les premiers développements avec Flutter</text>
-    <text x="182" y="683" fill="#D0D2DA" font-size="18">Le projet devient concret : le développement de l’application commence</text>
-    <text x="182" y="709" fill="#D0D2DA" font-size="18">avec Android Studio et Flutter. Les premières pages et fonctionnalités prennent forme.</text>
+    <circle cx="105" cy="275" r="14" fill="#55C6B0"/>
+    <rect x="150" y="210" width="990" height="185" rx="16" fill="#20232D" stroke="#55C6B0" stroke-width="2"/>
+    <text x="182" y="250" fill="#55C6B0" font-size="17" font-weight="700" letter-spacing="1.5">ÉTAPE 01 · MI-MARS 2026</text>
+    <text x="182" y="290" fill="#F4F0E8" font-size="26" font-weight="700">La recherche d’une première idée d’application</text>
+    <text x="182" y="332" fill="#D0D2DA" font-size="18">À la mi-mars, l’aventure commence par une réflexion : trouver une idée pour créer</text>
+    <text x="182" y="360" fill="#D0D2DA" font-size="18">une première application mobile. C’est le point de départ d’un projet qui va</text>
+    <text x="182" y="388" fill="#D0D2DA" font-size="18">rapidement prendre une direction bien précise.</text>
 
-    <circle cx="105" cy="840" r="13" fill="#E58B69"/>
-    <rect x="150" y="780" width="990" height="160" rx="15" fill="#20232D" stroke="#E58B69" stroke-width="2"/>
-    <text x="182" y="818" fill="#E58B69" font-size="17" font-weight="700" letter-spacing="1.5">13 AVRIL 2026</text>
-    <text x="182" y="855" fill="#F4F0E8" font-size="25" font-weight="700">La sortie officielle avec 15 endroits</text>
-    <text x="182" y="893" fill="#D0D2DA" font-size="18">Publication sur Google Play avec une première sélection de 15 lieux.</text>
-    <text x="182" y="919" fill="#D0D2DA" font-size="18">Sur iPhone et iPad, l’accès est uniquement au format Web, via un navigateur.</text>
+    <circle cx="105" cy="505" r="14" fill="#62A9F5"/>
+    <rect x="150" y="440" width="990" height="185" rx="16" fill="#20232D" stroke="#62A9F5" stroke-width="2"/>
+    <text x="182" y="480" fill="#62A9F5" font-size="17" font-weight="700" letter-spacing="1.5">ÉTAPE 02 · FIN MARS 2026</text>
+    <text x="182" y="520" fill="#F4F0E8" font-size="26" font-weight="700">L’idée de France Secrète prend forme</text>
+    <text x="182" y="562" fill="#D0D2DA" font-size="18">À la fin du mois de mars, l’idée de France Secrète naît : créer une application</text>
+    <text x="182" y="590" fill="#D0D2DA" font-size="18">consacrée aux endroits méconnus, cachés et magnifiques de France. Commence alors</text>
+    <text x="182" y="618" fill="#D0D2DA" font-size="18">un travail de recherche pour repérer ces lieux et imaginer un guide différent.</text>
 
-    <circle cx="105" cy="1050" r="13" fill="#E6B85C"/>
-    <rect x="150" y="990" width="990" height="160" rx="15" fill="#20232D" stroke="#E6B85C" stroke-width="2"/>
-    <text x="182" y="1028" fill="#E6B85C" font-size="17" font-weight="700" letter-spacing="1.5">APRÈS LE 13 AVRIL → SEPTEMBRE 2026</text>
-    <text x="182" y="1065" fill="#F4F0E8" font-size="25" font-weight="700">De nouvelles découvertes et des évolutions continues</text>
-    <text x="182" y="1103" fill="#D0D2DA" font-size="18">Après le lancement, de nouveaux endroits enrichissent le guide, les contenus</text>
-    <text x="182" y="1129" fill="#D0D2DA" font-size="18">s’étoffent et les fonctionnalités ainsi que le design évoluent régulièrement.</text>
+    <circle cx="105" cy="735" r="14" fill="#AA8BEE"/>
+    <rect x="150" y="670" width="990" height="185" rx="16" fill="#20232D" stroke="#AA8BEE" stroke-width="2"/>
+    <text x="182" y="710" fill="#AA8BEE" font-size="17" font-weight="700" letter-spacing="1.5">ÉTAPE 03 · DÉBUT AVRIL 2026</text>
+    <text x="182" y="750" fill="#F4F0E8" font-size="26" font-weight="700">Les premiers développements avec Flutter</text>
+    <text x="182" y="792" fill="#D0D2DA" font-size="18">Début avril, le projet entre dans sa phase concrète. Le développement de</text>
+    <text x="182" y="820" fill="#D0D2DA" font-size="18">l’application commence avec Android Studio et Flutter. Les premières pages,</text>
+    <text x="182" y="848" fill="#D0D2DA" font-size="18">les fonctionnalités et la structure du guide prennent progressivement forme.</text>
 
-    <circle cx="105" cy="1260" r="13" fill="#79B978"/>
-    <rect x="150" y="1200" width="990" height="160" rx="15" fill="#20232D" stroke="#79B978" stroke-width="2"/>
-    <text x="182" y="1238" fill="#79B978" font-size="17" font-weight="700" letter-spacing="1.5">AOÛT 2026</text>
-    <text x="182" y="1275" fill="#F4F0E8" font-size="25" font-weight="700">Lancement de la page Instagram</text>
-    <text x="182" y="1313" fill="#D0D2DA" font-size="18">France Secrète ouvre sa page Instagram : un nouvel espace pour faire</text>
-    <text x="182" y="1339" fill="#D0D2DA" font-size="18">connaître le projet, partager son univers et présenter les beautés françaises.</text>
+    <circle cx="105" cy="965" r="14" fill="#E58B69"/>
+    <rect x="150" y="900" width="990" height="185" rx="16" fill="#20232D" stroke="#E58B69" stroke-width="2"/>
+    <text x="182" y="940" fill="#E58B69" font-size="17" font-weight="700" letter-spacing="1.5">ÉTAPE 04 · 13 AVRIL 2026</text>
+    <text x="182" y="980" fill="#F4F0E8" font-size="26" font-weight="700">La sortie officielle avec 15 endroits</text>
+    <text x="182" y="1022" fill="#D0D2DA" font-size="18">France Secrète est publiée sur Google Play le 13 avril 2026 avec une première</text>
+    <text x="182" y="1050" fill="#D0D2DA" font-size="18">sélection de 15 endroits. Pour les utilisateurs sur iPhone et iPad, l’accès se fait</text>
+    <text x="182" y="1078" fill="#D0D2DA" font-size="18">uniquement au format Web, depuis un navigateur : pas de publication sur l’App Store.</text>
 
-    <circle cx="105" cy="1470" r="13" fill="#E17FA5"/>
-    <rect x="150" y="1410" width="990" height="160" rx="15" fill="#20232D" stroke="#E17FA5" stroke-width="2"/>
-    <text x="182" y="1448" fill="#E17FA5" font-size="17" font-weight="700" letter-spacing="1.5">SEPTEMBRE 2026</text>
-    <text x="182" y="1485" fill="#F4F0E8" font-size="25" font-weight="700">Le cap des 55 endroits</text>
-    <text x="182" y="1523" fill="#D0D2DA" font-size="18">Le catalogue atteint 55 lieux référencés. Une étape importante qui</text>
-    <text x="182" y="1549" fill="#D0D2DA" font-size="18">confirme l’enrichissement du guide et sa progression depuis le lancement.</text>
+    <circle cx="105" cy="1195" r="14" fill="#E6B85C"/>
+    <rect x="150" y="1130" width="990" height="215" rx="16" fill="#20232D" stroke="#E6B85C" stroke-width="2"/>
+    <text x="182" y="1170" fill="#E6B85C" font-size="17" font-weight="700" letter-spacing="1.5">ÉTAPE 05 · APRÈS LE 13 AVRIL → SEPTEMBRE 2026</text>
+    <text x="182" y="1210" fill="#F4F0E8" font-size="26" font-weight="700">De nouvelles découvertes et des évolutions continues</text>
+    <text x="182" y="1252" fill="#D0D2DA" font-size="18">Après le lancement, le projet ne s’arrête pas : de nouveaux endroits viennent</text>
+    <text x="182" y="1280" fill="#D0D2DA" font-size="18">enrichir le guide, les contenus sont complétés et l’application reçoit régulièrement</text>
+    <text x="182" y="1308" fill="#D0D2DA" font-size="18">des nouveautés ainsi que des changements de design. L’objectif : améliorer la</text>
+    <text x="182" y="1336" fill="#D0D2DA" font-size="18">découverte des lieux et la préparation des sorties.</text>
 
-    <circle cx="105" cy="1680" r="13" fill="#D69ACB"/>
-    <rect x="150" y="1620" width="990" height="250" rx="15" fill="#20232D" stroke="#D69ACB" stroke-width="2"/>
-    <text x="182" y="1658" fill="#D69ACB" font-size="17" font-weight="700" letter-spacing="1.5">OCTOBRE → FIN DÉCEMBRE 2026</text>
-    <text x="182" y="1695" fill="#F4F0E8" font-size="25" font-weight="700">Une refonte ambitieuse et plus de 72 lieux</text>
-    <text x="182" y="1733" fill="#D0D2DA" font-size="18">Les derniers mois sont consacrés à une importante évolution de l’expérience :</text>
-    <text x="182" y="1759" fill="#D0D2DA" font-size="18">réorganisation de la navigation, refonte des cartes et des présentations,</text>
-    <text x="182" y="1785" fill="#D0D2DA" font-size="18">améliorations sur mobile et ordinateur, et recherche d’une identité plus premium.</text>
-    <text x="182" y="1835" fill="#F4F0E8" font-size="19" font-weight="700">En décembre : le design souhaité prend forme et le catalogue dépasse 72 lieux.</text>
+    <circle cx="105" cy="1455" r="14" fill="#79B978"/>
+    <rect x="150" y="1390" width="990" height="185" rx="16" fill="#20232D" stroke="#79B978" stroke-width="2"/>
+    <text x="182" y="1430" fill="#79B978" font-size="17" font-weight="700" letter-spacing="1.5">ÉTAPE 06 · AOÛT 2026</text>
+    <text x="182" y="1470" fill="#F4F0E8" font-size="26" font-weight="700">Lancement de la page Instagram</text>
+    <text x="182" y="1512" fill="#D0D2DA" font-size="18">France Secrète étend sa présence avec le lancement de sa page Instagram.</text>
+    <text x="182" y="1540" fill="#D0D2DA" font-size="18">Un nouvel espace pour faire connaître le projet, partager l’univers du guide</text>
+    <text x="182" y="1568" fill="#D0D2DA" font-size="18">et mettre les beautés françaises à portée de la communauté.</text>
+
+    <circle cx="105" cy="1685" r="14" fill="#E17FA5"/>
+    <rect x="150" y="1620" width="990" height="185" rx="16" fill="#20232D" stroke="#E17FA5" stroke-width="2"/>
+    <text x="182" y="1660" fill="#E17FA5" font-size="17" font-weight="700" letter-spacing="1.5">ÉTAPE 07 · SEPTEMBRE 2026</text>
+    <text x="182" y="1700" fill="#F4F0E8" font-size="26" font-weight="700">Le cap des 55 endroits</text>
+    <text x="182" y="1742" fill="#D0D2DA" font-size="18">Le guide atteint 55 endroits référencés. Ce cap marque le développement</text>
+    <text x="182" y="1770" fill="#D0D2DA" font-size="18">du catalogue et la volonté de proposer une sélection toujours plus riche</text>
+    <text x="182" y="1798" fill="#D0D2DA" font-size="18">de lieux à explorer à travers la France.</text>
+
+    <circle cx="105" cy="1915" r="14" fill="#D69ACB"/>
+    <rect x="150" y="1850" width="990" height="270" rx="16" fill="#20232D" stroke="#D69ACB" stroke-width="2"/>
+    <text x="182" y="1890" fill="#D69ACB" font-size="17" font-weight="700" letter-spacing="1.5">ÉTAPE 08 · OCTOBRE → FIN DÉCEMBRE 2026</text>
+    <text x="182" y="1930" fill="#F4F0E8" font-size="26" font-weight="700">Une refonte ambitieuse et plus de 72 lieux</text>
+    <text x="182" y="1972" fill="#D0D2DA" font-size="18">Les derniers mois de l’année sont consacrés à un important travail sur le design</text>
+    <text x="182" y="2000" fill="#D0D2DA" font-size="18">et l’expérience : réorganisation de la navigation, évolution des cartes et des</text>
+    <text x="182" y="2028" fill="#D0D2DA" font-size="18">présentations, améliorations pour les écrans d’ordinateur et de mobile, et</text>
+    <text x="182" y="2056" fill="#D0D2DA" font-size="18">recherche d’une identité plus premium. En décembre, le design souhaité prend forme</text>
+    <text x="182" y="2084" fill="#F4F0E8" font-size="19" font-weight="700">et le catalogue dépasse les 72 endroits.</text>
+
+    <text x="600" y="2185" text-anchor="middle" fill="#F4F0E8" font-size="23" font-weight="700">LE PROJET AUJOURD’HUI</text>
+    <rect x="80" y="2220" width="245" height="115" rx="14" fill="#20232D" stroke="#55C6B0" stroke-width="2"/>
+    <text x="202" y="2265" text-anchor="middle" fill="#55C6B0" font-size="29" font-weight="700">72+</text>
+    <text x="202" y="2300" text-anchor="middle" fill="#D0D2DA" font-size="16">lieux référencés</text>
+    <rect x="350" y="2220" width="245" height="115" rx="14" fill="#20232D" stroke="#62A9F5" stroke-width="2"/>
+    <text x="472" y="2265" text-anchor="middle" fill="#62A9F5" font-size="29" font-weight="700">3</text>
+    <text x="472" y="2300" text-anchor="middle" fill="#D0D2DA" font-size="16">langues</text>
+    <rect x="620" y="2220" width="245" height="115" rx="14" fill="#20232D" stroke="#AA8BEE" stroke-width="2"/>
+    <text x="742" y="2265" text-anchor="middle" fill="#AA8BEE" font-size="29" font-weight="700">44</text>
+    <text x="742" y="2300" text-anchor="middle" fill="#D0D2DA" font-size="16">outils dans Atelier Voyage</text>
+    <rect x="890" y="2220" width="230" height="115" rx="14" fill="#20232D" stroke="#E6B85C" stroke-width="2"/>
+    <text x="1005" y="2265" text-anchor="middle" fill="#E6B85C" font-size="29" font-weight="700">2</text>
+    <text x="1005" y="2300" text-anchor="middle" fill="#D0D2DA" font-size="16">France &amp; Outre-mer</text>
+    <text x="600" y="2390" text-anchor="middle" fill="#9296A4" font-size="14">FRANCE SECRÈTE · Une histoire de recherche, de création et d’amélioration continue.</text>
   </g>
 </svg>
