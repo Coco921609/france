@@ -217,32 +217,44 @@ class VitrineScreen extends StatelessWidget {
     final milestones = [
       (
         'MI-MARS 2026',
-        'La naissance de l’idée',
-        'France Secrète commence à prendre forme avec une envie simple : créer un guide qui donne de la visibilité aux endroits méconnus, parfois cachés, mais absolument magnifiques. Le projet débute par une phase de recherche, de repérage et de sélection de lieux à travers la France.',
+        'La naissance de France Secrète',
+        'À la mi-mars, une idée devient un projet concret : créer un guide indépendant pour faire découvrir une autre facette de la France. L’objectif est de sortir des itinéraires habituels et de mettre en lumière des endroits méconnus, parfois discrets ou cachés, mais remarquables par leur beauté, leur histoire ou leur atmosphère.',
         Icons.lightbulb_outline_rounded,
       ),
       (
         'MI-MARS → AVRIL 2026',
-        'Les premières explorations',
-        'Les recherches se poursuivent pour découvrir des paysages, des sites naturels, des monuments et des lieux de caractère qui méritent d’être connus. Chaque découverte nourrit le contenu et l’ambition du projet : proposer autre chose que les destinations les plus évidentes.',
+        'La recherche des trésors cachés',
+        'Pendant les premières semaines, place à la recherche et au repérage : explorer les régions, identifier des paysages, des sites naturels, des monuments et des lieux de caractère, vérifier les informations utiles et sélectionner les découvertes qui méritent leur place dans le guide. Cette phase pose les fondations éditoriales de France Secrète.',
         Icons.travel_explore_rounded,
       ),
       (
         '13 AVRIL 2026',
-        'La première sortie publique',
-        'Une première étape majeure est franchie : France Secrète est publiée sur Google Play. Le projet entre alors dans une nouvelle phase, avec une expérience conçue autour de Flutter pour évoluer sur mobile et sur le Web, et une base multiplateforme pensée également pour iOS.',
+        'La première mise en ligne',
+        'France Secrète franchit une étape décisive avec sa sortie sur Google Play le 13 avril. La version Web est également accessible depuis un navigateur, y compris sur iPhone et iPad : chacun peut ainsi découvrir le projet sans qu’une publication sur l’App Store soit annoncée.',
         Icons.rocket_launch_rounded,
       ),
       (
         'APRÈS LE 13 AVRIL → SEPTEMBRE 2026',
-        'Enrichir et faire évoluer l’application',
-        'Après le lancement, le travail continue : de nouveaux endroits sont ajoutés, les contenus s’étoffent et le design évolue au fil des améliorations. En septembre, le guide atteint le cap de 55 endroits à découvrir.',
+        'De nouvelles découvertes et des évolutions continues',
+        'Après le lancement, le projet ne s’arrête pas : de nouveaux endroits viennent enrichir le guide, les contenus sont complétés et l’application reçoit régulièrement des nouveautés ainsi que des changements de design. L’objectif est d’améliorer progressivement la découverte des lieux et la préparation des sorties.',
         Icons.add_location_alt_rounded,
       ),
       (
+        'AOÛT 2026',
+        'Lancement de la page Instagram',
+        'France Secrète étend sa présence avec le lancement de sa page Instagram France Secrète. Un nouvel espace pour faire connaître le projet, partager l’univers du guide et mettre les beautés françaises à portée de la communauté.',
+        Icons.camera_alt_rounded,
+      ),
+      (
+        'SEPTEMBRE 2026',
+        'Le cap des 55 endroits',
+        'Le guide atteint 55 endroits référencés. Ce cap marque le développement du catalogue et la volonté de proposer une sélection toujours plus riche de lieux à explorer à travers la France.',
+        Icons.location_on_rounded,
+      ),
+      (
         'OCTOBRE → FIN DÉCEMBRE 2026',
-        'Une nouvelle identité, plus de 72 lieux',
-        'Cette période est consacrée à une refonte visuelle progressive et à de nombreux ajustements pour atteindre, en décembre, l’univers premium recherché : une interface plus soignée, des cartes retravaillées, une navigation mieux structurée et une présentation plus immersive. Le catalogue dépasse alors les 72 lieux référencés.',
+        'Une refonte ambitieuse et plus de 72 lieux',
+        'Les derniers mois de l’année sont consacrés à un important travail sur le design et l’expérience : réorganisation de la navigation, évolution des cartes et des présentations, améliorations pour les écrans d’ordinateur et de mobile, et recherche d’une identité plus premium. En décembre, cette évolution aboutit au design souhaité, tandis que le catalogue dépasse les 72 endroits.',
         Icons.auto_awesome_rounded,
       ),
     ];
@@ -278,7 +290,7 @@ class VitrineScreen extends StatelessWidget {
             const ConstrainedBox(
               constraints: BoxConstraints(maxWidth: 900),
               child: Text(
-                'France Secrète est un projet indépendant imaginé pour mettre en lumière les trésors que l’on ne remarque pas toujours sur les itinéraires habituels. Derrière chaque fiche, il y a une recherche, une envie de transmettre et la volonté de donner à chacun les clés pour préparer sa propre découverte. Le projet grandit étape après étape, avec ses lieux, ses outils et une identité visuelle qui s’est construite au fil des mois.',
+                'Imaginé et développé comme un projet indépendant, France Secrète est né d’une envie : révéler les endroits que l’on ne trouve pas toujours dans les guides classiques. Chaque destination est le fruit d’un travail de recherche et de sélection, avec des informations pour mieux comprendre le lieu et préparer sa visite. Au fil des mois, le projet s’est transformé en une véritable expérience de découverte : fiches de destinations, recherche et filtres, favoris, profil personnel, cartes interactives de France et d’Outre-mer, ainsi qu’un Atelier Voyage réunissant des outils pour organiser, personnaliser et suivre ses explorations. L’application propose son interface en français, en anglais et en arabe. Son contenu et son design continuent d’évoluer au rythme des découvertes et des retours.',
                 style: TextStyle(color: _muted, fontSize: 14, height: 1.8),
               ),
             ),
