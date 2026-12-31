@@ -274,11 +274,7 @@ class VitrineScreen extends StatelessWidget {
           color: _surface,
           borderRadius: BorderRadius.circular(26),
           border: Border.all(color: _gold.withOpacity(.24)),
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF211F1A), Color(0xFF151923), Color(0xFF111722)],
-          ),
+          color: const Color(0xFF171923),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -348,25 +344,9 @@ class VitrineScreen extends StatelessWidget {
       ),
       padding: EdgeInsets.all(wide ? 22 : 17),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            accent.withOpacity(.19),
-            const Color(0xFF20232D),
-            accent.withOpacity(.055),
-          ],
-          stops: const [0, .48, 1],
-        ),
+        color: const Color(0xFF20232D),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: accent.withOpacity(.48), width: 1.1),
-        boxShadow: [
-          BoxShadow(
-            color: accent.withOpacity(.10),
-            blurRadius: 20,
-            offset: const Offset(0, 7),
-          ),
-        ],
+        border: Border.all(color: accent.withOpacity(.65), width: 1.1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -437,19 +417,8 @@ class VitrineScreen extends StatelessWidget {
             height: wide ? 48 : 40,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [accent, accent.withOpacity(.72)],
-              ),
-              border: Border.all(color: Colors.white.withOpacity(.72), width: 1.5),
-              boxShadow: [
-                BoxShadow(
-                  color: accent.withOpacity(.38),
-                  blurRadius: 19,
-                  spreadRadius: 2,
-                ),
-              ],
+              color: accent,
+              border: Border.all(color: accent, width: 1.5),
             ),
             child: Icon(item.$4, color: const Color(0xFF171923), size: 21),
           ),
@@ -459,12 +428,8 @@ class VitrineScreen extends StatelessWidget {
                 width: 3,
                 margin: const EdgeInsets.symmetric(vertical: 5),
                 decoration: BoxDecoration(
+                  color: accent.withOpacity(.55),
                   borderRadius: BorderRadius.circular(4),
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [accent.withOpacity(.9), historyColors[(index + 1) % historyColors.length].withOpacity(.45)],
-                  ),
                 ),
               ),
             ),
